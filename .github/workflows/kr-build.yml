@@ -47,12 +47,20 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      # ARM64 library cache only. The application build directory is never restored.
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            .cache/bundle/prefix
+            .cache/bundle/src
+          key: kr-debian12-arm64-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packaging/build-bundle.sh') }}
       - name: Build RG DS and RG DS Plus ARM64 package (upstream Debian 12 toolchain)
         run: bash packaging/build-bundle.sh
       - name: Verify separate package and architecture
         run: |
           python3 tools/test-kr.py --bundle
           file dist/ports/BananaPlayer_kr/bin/banana-player_kr | grep -E 'ARM aarch64|ARM64'
+          test -s dist/THIRD-PARTY-PACKAGES.tsv && test -s dist/PINNED-SOURCES.tsv
           cd dist
           sha256sum BananaPlayer_kr-*-aarch64.zip > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -61,4 +69,6 @@ jobs:
           path: |
             dist/BananaPlayer_kr-*-aarch64.zip
             dist/SHA256SUMS
+            dist/THIRD-PARTY-PACKAGES.tsv
+            dist/PINNED-SOURCES.tsv
           if-no-files-found: error

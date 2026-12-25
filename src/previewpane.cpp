@@ -406,7 +406,7 @@ namespace bp
 			auto mid = [&](Face f, float size, const lay::Box& b) { return b.y + (b.h - d.lineH(f, size) / c.k) / 2; };
 			auto fit = [&](Face f, float size, const std::string& t, float w) { return c.fit(f, size, t, (int)d.S(w)); };
 			brand(d, l.brandTile.x, l.brandTile.y, l.brandTile.w);
-			d.text(PIXEL, 15, "Banana Player", l.brandName.x, mid(PIXEL, 15, l.brandName), ACCENT);
+			d.text(PIXEL, 15, "바나나플레이어", l.brandName.x, mid(PIXEL, 15, l.brandName), ACCENT);
 			d.spaced(INTER_BOLD, 11, lay::caps(s.label), l.label.x, mid(INTER_BOLD, 11, l.label), s.labelDanger ? DANGER : ACCENT);
 			d.text(PIXEL, 28, fit(PIXEL, 28, s.title, l.title.w), l.title.x, mid(PIXEL, 28, l.title), TEXT);
 			d.text(INTER, 14.5f, fit(INTER, 14.5f, s.text, l.where.w), l.where.x, mid(INTER, 14.5f, l.where), DIM_ON);
@@ -510,7 +510,7 @@ namespace bp
 		else
 		{
 			brand(d, l.brandTile.x, l.brandTile.y, l.brandTile.w);
-			d.text(PIXEL, 15, "Banana Player", l.brandName.x, l.brandName.y + (l.brandName.h - d.lineH(PIXEL, 15) / c.k) / 2, ACCENT);
+			d.text(PIXEL, 15, "바나나플레이어", l.brandName.x, l.brandName.y + (l.brandName.h - d.lineH(PIXEL, 15) / c.k) / 2, ACCENT);
 		}
 		if (s.cover)
 		{

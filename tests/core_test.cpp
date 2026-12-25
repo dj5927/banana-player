@@ -8522,6 +8522,8 @@ static void testThemes()
 		if (id == "dark") dark = i;
 	}
 	CHECK_EQ(light > 0 && contrast > 0 && dark > 0, true);
+	CHECK_EQ(std::string(themeNames()[light]), "밝음");
+	CHECK_EQ(std::string(themeNames()[dark]), "어두움");
 	const Palette& L = palette(light);
 	CHECK_EQ(hx(L.RAIL) + hx(edgeOf(L.BUTTON, L.TEXT, L.EDGE_MIX)) + hx(edgeOf(L.SURFACE, L.TEXT, L.EDGE_MIX)), "ECE7DB767370828081");
 	CHECK_EQ(hx(edgeOf(L.ACCENT, L.TEXT, L.EDGE_MIX)) + hx(lipOf(L.ACCENT)) + hx(edgeOf(L.DANGER, L.TEXT, L.EDGE_MIX)), "2B2E362C3139581F1F");

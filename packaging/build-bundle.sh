@@ -234,6 +234,7 @@ cat > "$B/share/banana-player_kr/fonts.conf" <<'CONF'
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
 	<dir prefix="relative">fonts</dir>
+	<dir>/data/home/.config/banana-player_kr/fonts</dir>
 	<dir prefix="xdg">banana-player_kr/fonts</dir>
 	<alias><family>sans-serif</family><prefer><family>NanumGothic</family></prefer></alias>
 	<alias><family>serif</family><prefer><family>RIDIBatang</family></prefer></alias>
@@ -243,7 +244,7 @@ cat > "$B/share/banana-player_kr/fonts.conf" <<'CONF'
 	<selectfont><rejectfont><glob>*-ja-forms.ttf</glob></rejectfont></selectfont>
 </fontconfig>
 CONF
-cp /src/LICENSE /src/README.md "$B/"
+cp /src/LICENSE /src/README.md /src/README-KR.md "$B/"
 # licences of what's compiled in: the web dashboard's libraries (cpp-httplib, qrcodegen, htm, Sortable) and the fonts it serves
 L="$B/share/banana-player_kr/licenses"
 mkdir -p "$L"
@@ -300,6 +301,43 @@ needed() {
 		echo "$name $(ldd "$f" | awk -v n="$name" '$1 == n {print $3}')"
 	done
 }
+# Exact provenance of every copied shared library, also recorded outside the ZIP for release review.
+# The built dependencies' sources are provided alongside the binary release; Debian packages' source
+# versions are taken from the installed dpkg database, not inferred from SONAME or the host.
+MANIFEST="$B/share/banana-player_kr/THIRD-PARTY-PACKAGES.tsv"
+printf 'library\torigin\tbinary-package\tbinary-version\tsource-package\tsource-version\n' > "$MANIFEST"
+mkdir -p "$L/debian"
+record_source() {
+	local name=$1 path=$2 real owner pkg meta
+	real=$(readlink -f "$path")
+	case "$real" in
+		"$PREFIX"/*)
+			printf '%s\tpinned-build\t-\t-\t-\t-\n' "$name" >> "$MANIFEST" ;;
+		*)
+			owner=$(dpkg-query -S "$real" 2>/dev/null | head -1 || true)
+			[ -n "$owner" ] || owner=$(dpkg-query -S "$path" 2>/dev/null | head -1 || true)
+			[ -n "$owner" ] || { echo "no Debian ownership for bundled $name ($path)" >&2; exit 1; }
+			pkg=${owner%%: /*}
+			meta=$(dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}' "$pkg")
+			printf '%s\tdebian\t%s\n' "$name" "$meta" >> "$MANIFEST"
+			cp -L "/usr/share/doc/${pkg%%:*}/copyright" "$L/debian/${pkg//:/_}.copyright"
+			;;
+	esac
+}
+{
+	printf 'FFmpeg\t%s\nlibplacebo\t%s\nlibmpv\t%s\nlibass\t%s\nlibsmb2\t%s\nuchardet\t%s\nlibarchive\t%s\nPDFium\t%s\n' \
+		"$FFMPEG_VERSION" "$LIBPLACEBO_VERSION" "$MPV_VERSION" "$LIBASS_VERSION" "$LIBSMB2_VERSION" "$UCHARDET_VERSION" "$LIBARCHIVE_VERSION" "$PDFIUM_RELEASE"
+	printf 'libplacebo-commit\t%s\nmpv-commit\t%s\n' "$(git -C "$SRC/libplacebo" rev-parse HEAD)" "$(git -C "$SRC/mpv" rev-parse HEAD)"
+	git -C "$SRC/libplacebo" submodule status --recursive
+} > "$B/share/banana-player_kr/PINNED-SOURCES.tsv"
+# Full upstream notices omitted by the original bundle are included with their exact sources.
+cp "$SRC/ffmpeg-$FFMPEG_VERSION/LICENSE.md" "$SRC/ffmpeg-$FFMPEG_VERSION/COPYING.LGPLv2.1" "$L/"
+cp "$SRC/mpv/Copyright" "$L/mpv-Copyright.txt"
+cp "$SRC/mpv/LICENSE.GPL" "$L/mpv-LICENSE.GPL.txt"
+cp "$SRC/mpv/LICENSE.LGPL" "$L/mpv-LICENSE.LGPL.txt"
+cp "$SRC/libplacebo/LICENSE" "$L/libplacebo-LICENSE.txt"
+cp "$SRC/libass-$LIBASS_VERSION/COPYING" "$L/libass-COPYING.txt"
+cp "$SRC/libsmb2-$LIBSMB2_VERSION/COPYING" "$L/libsmb2-COPYING.txt"
 declare -A seen
 queue=("$B/bin/banana-player_kr")
 while [ ${#queue[@]} -gt 0 ]; do
@@ -308,6 +346,7 @@ while [ ${#queue[@]} -gt 0 ]; do
 		[[ "$name" =~ $SYSTEM ]] && continue
 		[ -n "${seen[$name]:-}" ] && continue
 		seen[$name]=1
+		record_source "$name" "$path"
 		cp -L "$path" "$B/lib/$name"
 		queue+=("$B/lib/$name")
 	done < <(needed "$f")
@@ -329,4 +368,6 @@ else python3 /src/packaging/icon/make-icon.py "$OUT/media/box/바나나플레이
 echo "bundled libraries:"; ls "$B/lib" | sed 's/^/  /'
 du -sh "$B"
 cd "$OUT" && rm -f /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip && zip -qr /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip "바나나플레이어.sh" BananaPlayer_kr media
+cp "$MANIFEST" /src/dist/THIRD-PARTY-PACKAGES.tsv
+cp "$B/share/banana-player_kr/PINNED-SOURCES.tsv" /src/dist/PINNED-SOURCES.tsv
 echo "done: dist/ports/ and dist/BananaPlayer_kr-$VERSION-aarch64.zip"

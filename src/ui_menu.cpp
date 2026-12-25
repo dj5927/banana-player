@@ -33,9 +33,9 @@ namespace bp
 			"음악, 앨범, 아티스트, 영상, 책의 이름으로 검색합니다.",
 		};
 
-		std::string count(size_t n, const char* one, const char* many)
+		std::string count(size_t n, const char* noun)
 		{
-			return std::to_string(n) + " " + (n == 1 ? one : many);
+			return std::string(noun) + " " + std::to_string(n) + "개";
 		}
 	}
 
@@ -112,17 +112,17 @@ namespace bp
 		notesAt = now;
 		std::vector<std::string> n(lay::MENU_TILES);
 		const Home& home = *ui.browse->homeView;
-		n[0] = !p.settings.keepHistory ? "기록 저장이 꺼져 있습니다" : home.recent.empty() ? "아직 항목이 없습니다" : count(home.recent.size(), "item", "items");
+		n[0] = !p.settings.keepHistory ? "기록 저장이 꺼져 있습니다" : home.recent.empty() ? "아직 항목이 없습니다" : count(home.recent.size(), "항목");
 		size_t cards = 0;
 		for (auto& r : ui.places()) cards += r.card;
-		n[1] = cards ? count(cards, "card", "cards") : count(ui.places().size(), "place", "places");
+		n[1] = cards ? count(cards, "카드") : count(ui.places().size(), "위치");
 		auto snap = ui.mediaIndex ? ui.mediaIndex->snapshot() : nullptr;
 		size_t lists = ui.browse->playlists->plStore ? ui.browse->playlists->plStore->list().size() : 0;
-		n[2] = snap && !snap->songs.empty() ? count(snap->songs.size(), "song", "songs") + " \xC2\xB7 " + count(lists, "list", "lists")
+		n[2] = snap && !snap->songs.empty() ? count(snap->songs.size(), "음악") + " \xC2\xB7 " + count(lists, "목록")
 			: "음악이 없습니다";
-		n[3] = snap && !snap->videos.empty() ? count(snap->videos.size(), "video", "videos") : "영상이 없습니다";
+		n[3] = snap && !snap->videos.empty() ? count(snap->videos.size(), "영상") : "영상이 없습니다";
 		ui.books->build();
-		n[4] = !ui.books->shelf.empty() ? count(ui.books->shelf.size(), "book", "books") : "책이 없습니다";
+		n[4] = !ui.books->shelf.empty() ? count(ui.books->shelf.size(), "책") : "책이 없습니다";
 		n[5] = p.settings.mangaOn ? "만화 뷰어" : "켜진 항목 없음";
 		n[6] = std::string("테마: ") + theme::themeNames()[std::clamp(p.settings.theme, 0, theme::themeCount() - 1)];
 		n[7] = "음악, 영상, 책";
