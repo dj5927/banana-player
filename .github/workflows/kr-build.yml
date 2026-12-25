@@ -42,7 +42,6 @@ jobs:
           if-no-files-found: warn
   arm64:
     if: github.repository == 'dj5927/banana-player'
-    needs: desktop
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     steps:

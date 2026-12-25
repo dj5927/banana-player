@@ -724,9 +724,12 @@ namespace bp
 		std::string fileOpts = pendingOpts;
 		if (isNet) fileOpts += netFileOptions(path);
 		else if (!isAudio && !isPhoto) fileOpts += localSubOptions(path);
-		// (the file's options take loadfile's index argument before them: -1, "replace" has no place)
-		const char* cmd[] = {"loadfile", path.c_str(), "replace", "-1", fileOpts.c_str(), nullptr};
-		mpv_command_async(mpv, LOAD_REPLY + (uint64_t)loadSerial, cmd);
+		// mpv 0.38 (client API 2.3) added the index argument before the per-file options.
+		// RG DS bundles 0.40; a desktop with 0.37 must not mistake "-1" for its options.
+		const char* modern[] = {"loadfile", path.c_str(), "replace", "-1", fileOpts.c_str(), nullptr};
+		const char* legacy[] = {"loadfile", path.c_str(), "replace", fileOpts.c_str(), nullptr};
+		mpv_command_async(mpv, LOAD_REPLY + (uint64_t)loadSerial,
+			mpv_client_api_version() >= MPV_MAKE_VERSION(2, 3) ? modern : legacy);
 	}
 
 	// what the panel says when a network file couldn't be played on

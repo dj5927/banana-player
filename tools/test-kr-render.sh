@@ -22,18 +22,18 @@ ffmpeg -hide_banner -loglevel error -y -f lavfi -i color=c=0x203040:s=640x480:r=
 for font in inter inter-bold pixelify fusion-pixel ridi-batang nanum-gothic; do
     state="$work/state-$font"
     mkdir -p "$state"
-    printf 'layout-asked = yes\nfont = %s\n' "$font" > "$state/settings.conf"
+    printf 'layout-asked = yes\nlayout = normal\nfont = %s\n' "$font" > "$state/settings.conf"
     timeout 60 xvfb-run -a env LD_LIBRARY_PATH="${BP_KR_APP_LIB:-${LD_LIBRARY_PATH:-}}" "$app" --windowed -v --state-dir "$state" "$work/video/test.mp4" --press "prop:sub-text,shot:$font-video,Start,Right,A,shot:$font-preview" > "$out/$font.log" 2>&1 || { tail -80 "$out/$font.log"; exit 1; }
     test -s "$out/$font-video-top.png"
     test -s "$out/$font-preview-bottom.png"
-    grep -q '한글 자막 테스트 가나다 ABC' "$out/$font.log"
+    grep -q '한글 자막 테스트 가나다 ABC' "$out/$font.log" || { tail -120 "$out/$font.log"; exit 1; }
 done
 printf '한글 책 읽기 테스트 가나다 ABC\n리디바탕 나눔고딕 한글 문장\n' > "$work/book/한글.txt"
 for font in serif sans ridi-batang nanum-gothic; do
     state="$work/book-$font"; mkdir -p "$state"
-    printf 'layout-asked = yes\ntext-font = %s\n' "$font" > "$state/settings.conf"
+    printf 'layout-asked = yes\nlayout = normal\ntext-font = %s\n' "$font" > "$state/settings.conf"
     timeout 60 xvfb-run -a env LD_LIBRARY_PATH="${BP_KR_APP_LIB:-${LD_LIBRARY_PATH:-}}" "$app" --windowed --state-dir "$state" "$work/book" --press "A,info,shot:book-$font" > "$out/book-$font.log" 2>&1 || { tail -80 "$out/book-$font.log"; exit 1; }
-    grep -q 'text: opened ' "$out/book-$font.log"
+    grep -q 'text: opened ' "$out/book-$font.log" || { tail -100 "$out/book-$font.log"; exit 1; }
     test -s "$out/book-$font-top.png"
 done
 # Distinguish styled ASS from the plain SRT path. It must retain its declared font and draw Hangul.
@@ -52,7 +52,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:45.00,Default,,0,0,0,,한글 ASS 자막 테스트
 ASS
 mkdir -p "$work/ass-state"
-printf 'layout-asked = yes\nfont = nanum-gothic\n' > "$work/ass-state/settings.conf"
+printf 'layout-asked = yes\nlayout = normal\nfont = nanum-gothic\n' > "$work/ass-state/settings.conf"
 timeout 60 xvfb-run -a env LD_LIBRARY_PATH="${BP_KR_APP_LIB:-${LD_LIBRARY_PATH:-}}" "$app" --windowed -v --state-dir "$work/ass-state" "$work/ass/test.mp4" --press 'prop:sub-text,shot:ass-video' > "$out/ass.log" 2>&1
 test -s "$out/ass-video-top.png"
 grep -q '한글 ASS 자막 테스트' "$out/ass.log"
