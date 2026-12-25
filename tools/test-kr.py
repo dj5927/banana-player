@@ -14,8 +14,11 @@ for name,sha in fonts.items():
         cmap=TTFont(f).getBestCmap()
         assert all(c in cmap for c in range(0xAC00,0xD7A4))
 sd=json.loads((root/'packaging/store/catalog-entry.json').read_text())
-assert sd['id']=='bananaplayer_kr' and sd['name']=='바나나플레이어'
+assert sd['id']=='bananaplayer-kr' and sd['name']=='바나나플레이어'
 assert sd['package']['root']=='BananaPlayer_kr'
+assert sd['menu']['system']=='bananaplayerkr'
+assert sd['package']['dest'].endswith('/bananaplayer_kr')
+assert sd['menu']['folder'].endswith('/bananaplayer_kr')
 assert sd['release']['github']=='dj5927/banana-player'
 assert sd['release']['asset']=='BananaPlayer_kr-{version}-aarch64.zip'
 assert '/data/home/.config/banana-player_kr' in (root/'src/main.cpp').read_text()

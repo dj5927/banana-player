@@ -1,5 +1,5 @@
 {
-  "id": "bananaplayer_kr",
+  "id": "bananaplayer-kr",
   "name": "바나나플레이어",
   "tile": "바나나플레이어",
   "kind": "app",
@@ -35,7 +35,7 @@
     "version_match": "([0-9][0-9.]*)"
   },
   "menu": {
-    "system": "bananaplayer_kr",
+    "system": "bananaplayerkr",
     "folder": "/storage/.config/rocknixds/apps/bananaplayer_kr",
     "entry": "바나나플레이어.sh",
     "launch": "launch.sh",

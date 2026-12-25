@@ -4,7 +4,7 @@
 원본 글꼴·라이선스·개발자 출처를 유지합니다. 프로젝트의 이름 및 설치 ID는 서로 충돌하지 않습니다.
 
 - 앱 이름: **바나나플레이어**
-- Store 패키지: `bananaplayer_kr`, 별도 배포 파일 `BananaPlayer_kr-<version>-aarch64.zip`
+- Store 내부 ID: `bananaplayer-kr` (Store의 ID 규칙은 밑줄 불가), 메뉴 ID `bananaplayerkr`. 실제 설치 폴더는 `/data/store/apps/bananaplayer_kr`, 별도 배포 파일 `BananaPlayer_kr-<version>-aarch64.zip`
 - Ports 설치: ZIP을 SD의 `roms/ports`에 풀면 `바나나플레이어.sh`와 `BananaPlayer_kr/`가 생깁니다. 기존 Banana Player와 함께 설치해도 경로가 겹치지 않습니다.
 - 설정과 로그: `/data/home/.config/banana-player_kr/`
 - 사용자 글꼴: `/data/home/.config/banana-player_kr/fonts/`에 TTF/OTF/TTC 복사. 책의 **글꼴 → 사용자 글꼴**은 `reader.ttf` 또는 `reader.otf`를 우선하고 그 외 파일은 이름 순으로 선택합니다. 앱 재시작 후 적용합니다.
@@ -20,7 +20,7 @@
 
 ## 관리
 원본 업데이트는 별도 브랜치에서 merge하고, `tools/localize-kr.py`와 `tools/localize-web-kr.py`의 정확한 문자열 카탈로그를 검토한 뒤 다시 적용합니다. 원본과 충돌 시 자동 릴리즈하지 않고 변경된 필드, 설명, 문자열을 수동 검토합니다. 원본과 한글판 설정 폴더는 계속 분리합니다.
-테스트/ARM64 빌드가 성공하기 전에는 release/Store 배포를 하지 않습니다. 웹 대시보드 및 긴 설명의 일부 영문은 후속 한글화가 필요할 수 있습니다.
+테스트/ARM64 빌드가 성공하기 전에는 release/Store 배포를 하지 않습니다. 동일 원본 버전의 추가 한글판 업데이트는 숫자 네 번째 버전 요소(예: 0.9.12.1)를 사용합니다. 웹 대시보드 및 긴 설명의 일부 영문은 후속 한글화가 필요할 수 있습니다.
 
 ```sh
 # 독립 검토 브랜치에서만 업데이트하여 원본과의 충돌을 검토
