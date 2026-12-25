@@ -246,8 +246,8 @@ GLYPH(G_CHAPTERS, "###.#######", "###.#######", "...........", "###.#####..", "#
 	// the icon of a level card by its name (Volume, Browser volume: the speaker; Brightness: the sun; Zoom: the glass)
 	inline CardGlyph levelIcon(const std::string& label)
 	{
-		if (label == "Brightness") return {G_SUN_ROWS, G_SUN.h};
-		if (label == "Zoom") return {G_SEARCH_ROWS, G_SEARCH.h};
+		if (label == "밝기") return {G_SUN_ROWS, G_SUN.h};
+		if (label == "확대") return {G_SEARCH_ROWS, G_SEARCH.h};
 		return {G_SPEAKER_ROWS, G_SPEAKER.h};
 	}
 	// the small mark in a generated book cover's corner, by bookcover::Kind

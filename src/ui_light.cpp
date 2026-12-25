@@ -11,7 +11,7 @@ namespace bp
 {
 	namespace
 	{
-		const char* LIGHT_FILTERS[DOC_FILTERS] = {"Off", "Warm", "Warmer", "Dim"};
+		const char* LIGHT_FILTERS[DOC_FILTERS] = {"끔", "따뜻하게", "더 따뜻하게", "어둡게"};
 
 		enum { LR_SCREENS, LR_TOP, LR_BOTTOM, LR_SAME, LR_DIM, LR_FILTER };
 
@@ -180,7 +180,7 @@ namespace bp
 			auto rs = rows();
 			lay::ControlSheet l = layout();
 			Kit& k = *ui.kit;
-			k.sheet(l.sheet, {&G_SUN, "Brightness", "", false});
+			k.sheet(l.sheet, {&G_SUN, "밝기", "", false});
 			for (int i = 0; i < (int)rs.size(); i++)
 			{
 				int row = rs[i], v = value(row, p);
@@ -196,7 +196,7 @@ namespace bp
 					continue;
 				}
 				const char* label = row == LR_SCREENS ? "Screens" : row == LR_TOP ? "Top screen" : row == LR_BOTTOM ? "Bottom screen"
-					: row == LR_DIM ? "Extra dim" : "Filter";
+					: row == LR_DIM ? "Extra dim" : "필터";
 				if (row == LR_FILTER)
 				{
 					k.choiceRow(l.row[i], l.seg[i], label, std::vector<std::string>(LIGHT_FILTERS, LIGHT_FILTERS + DOC_FILTERS), v, at);
@@ -205,14 +205,14 @@ namespace bp
 				Kit::SliderRow s;
 				s.label = label;
 				// the value on the right; Extra dim says what it is for when it's off
-				s.value = row == LR_DIM ? (v ? std::to_string(v) + "% darker" : "Off") : std::to_string(v) + "%";
+				s.value = row == LR_DIM ? (v ? std::to_string(v) + "% darker" : "끔") : std::to_string(v) + "%";
 				s.share = row == LR_DIM ? lightShare(v, 0, 80) : lightShare(v, 10, 100);
 				s.focused = at;
 				s.held = ui.slideHeld(SL_LIGHT, i);
 				s.away = row == LR_DIM && v;
 				k.sliderRow(l.row[i], l.track[i], s);
 			}
-			k.hints({{"UP/DOWN", "Choose"}, {"LEFT/RIGHT", "Change"}, {"B", "Close"}});
+			k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"B", "닫기"}});
 		}
 
 		std::string signature(const Player&) const override

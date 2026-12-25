@@ -141,7 +141,7 @@ namespace bp
 					for (auto& l : r.landed)
 						j->moved.push_back({j->srcs[l.first], isNetPath(j->dest) ? netJoin(j->dest, l.second) : j->dest + "/" + l.second});
 				}
-				if (r.cancelled) fail(r.landed.empty() ? "Cancelled: nothing was changed" : "Cancelled: " + of + " were done");
+				if (r.cancelled) fail(r.landed.empty() ? "취소됨: 변경 사항 없음" : "Cancelled: " + of + " were done");
 				else if (!r.error.empty()) fail(r.landed.empty() ? r.error : r.error + " (" + of + " were done)");
 				fprintf(stderr, "files: network group %s: %s of %zu\n", j->op == CLIP_MOVE ? "move" : "copy", std::to_string(r.landed.size()).c_str(), j->srcs.size());
 				j->finished = true;
@@ -325,7 +325,7 @@ namespace bp
 	bool Ui::Browse::netReadOnlySaid(const std::string& path, Player& p)
 	{
 		if (!isNetPath(path) || netWritable) return false;
-		ui.alert("This folder is read only", "This account can\xE2\x80\x99t change anything in this network folder: you can copy from it, not into it.");
+		ui.alert("읽기 전용 폴더입니다", "This account can\xE2\x80\x99t change anything in this network folder: you can copy from it, not into it.");
 		return true;
 	}
 
@@ -361,7 +361,7 @@ namespace bp
 			j->srcEnds.push_back(e);
 			j->names.push_back(isNetPath(s) ? netBaseName(s) : nameOf(s));
 		}
-		if (gone) { ui.alert("This connection is gone", "It was deleted. Add it again in Network."); return; }
+		if (gone) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network."); return; }
 		ui.fileJob = j;
 		ui.fileJobPressed = -1;
 		fprintf(stderr, "files: network group %s %zu files -> %s\n", op == CLIP_COPY ? "copy" : "move", srcs.size(), dest.c_str());
@@ -378,7 +378,7 @@ namespace bp
 		j->src = src;
 		j->dest = dest;
 		j->name = name;
-		if (!end(src, j->srcEnd) || (!dest.empty() && !end(dest, j->destEnd))) { ui.alert("This connection is gone", "It was deleted. Add it again in Network.");; return; }
+		if (!end(src, j->srcEnd) || (!dest.empty() && !end(dest, j->destEnd))) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network.");; return; }
 		ui.fileJob = j;
 		ui.fileJobPressed = -1;
 		fprintf(stderr, "files: network job %d %s -> %s/%s\n", op, src.c_str(), dest.c_str(), name.c_str());
@@ -429,22 +429,22 @@ namespace bp
 		{
 		case CTX_F_COPY:
 		case CTX_F_MOVE:
-			if (what == CTX_F_MOVE && playing) { ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again."); return; }
+			if (what == CTX_F_MOVE && playing) { ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요."); return; }
 			clipOp = what == CTX_F_COPY ? CLIP_COPY : CLIP_MOVE;
 			clipPath = path;
 			clipPaths.clear();
 			ui.ctxOpen = false;
-			p.osd(std::string(clipOp == CLIP_COPY ? "Copy" : "Move") + ": open the folder it goes in, then SELECT", 2500);
+			p.osd(std::string(clipOp == CLIP_COPY ? "복사" : "이동") + ": open the folder it goes in, then SELECT", 2500);
 			return;
 		case CTX_F_RENAME:
-			if (playing) { ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again."); return; }
+			if (playing) { ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요."); return; }
 			ui.ctxOpen = false;
 			fileRenamePath = path;
 			fileNameNote.clear();
 			ui.openKeyboard(FILE_NAME, name);	// (a network name decoded: what the server shows)
 			return;
 		case CTX_F_DELETE:
-			if (playing) { ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again."); return; }
+			if (playing) { ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요."); return; }
 			// twice: it's gone for good
 			if (!ui.ctxArmed) { ui.ctxArmed = true; return; }
 			ui.ctxOpen = false;
@@ -452,7 +452,7 @@ namespace bp
 			removeTree(path);
 			{
 				struct stat st;
-				if (lstat(path.c_str(), &st) == 0) ui.alert("Couldn\xE2\x80\x99t delete it", "\"" + name + "\" (or something in it) couldn\xE2\x80\x99t be deleted. Is the card read only?");
+				if (lstat(path.c_str(), &st) == 0) ui.alert("삭제하지 못했습니다", "\"" + name + "\" (or something in it) couldn\xE2\x80\x99t be deleted. Is the card read only?");
 				else p.osd("Deleted \"" + name + "\"", 2000);
 			}
 			{
@@ -585,7 +585,7 @@ namespace bp
 			if (folder && (dest == src || dest.rfind(src + "/", 0) == 0)) { ui.alert("Can\xE2\x80\x99t put it there", "A folder can\xE2\x80\x99t go into itself.");; return; }
 			if (clipOp == CLIP_MOVE && p.playing() && (p.currentPath() == src || p.currentPath().rfind(src + "/", 0) == 0))
 			{
-				ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again.");
+				ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요.");
 				return;
 			}
 		}
@@ -634,13 +634,13 @@ namespace bp
 			if (j->op == JOB_FETCH)
 			{
 				if (err.empty()) openFile(j->openAfter, p);
-				else if (err.rfind("Cancelled", 0) == 0) p.osd("Cancelled", 1200);
+				else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd("취소됨", 1200);
 				else alert("Couldn\xE2\x80\x99t open it", err);
 				return;
 			}
 			std::string renamed = j->op == JOB_RENAME ? netJoin(j->dest, j->newName) : "";
 			if (err.empty() && j->op == JOB_RENAME) pathMoved(j->src, renamed, p);
-			if (!err.empty()) alert(j->op == JOB_RENAME ? "Couldn\xE2\x80\x99t rename it" : "Couldn\xE2\x80\x99t delete it", err);
+			if (!err.empty()) alert(j->op == JOB_RENAME ? "Couldn\xE2\x80\x99t rename it" : "삭제하지 못했습니다", err);
 			else p.osd(j->op == JOB_RENAME ? "Renamed to \"" + j->newName + "\"" : "Deleted \"" + j->name + "\"", 2500);
 			if (page == Page::Browse && isNetPath(browse->browseDir))
 			{
@@ -665,7 +665,7 @@ namespace bp
 				for (auto& m : moved) pathMoved(m.first, m.second, p);
 			fprintf(stderr, "files: %s %zu files: %s\n", copy ? "copy" : "move", j->srcs.size(), err.empty() ? "done" : err.c_str());
 			if (err.empty()) p.osd(std::string(copy ? "Copied " : "Moved ") + std::to_string(moved.size()) + (moved.size() == 1 ? " file" : " files"), 2500);
-			else if (err.rfind("Cancelled", 0) == 0) p.osd(err, 2000);
+			else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
 			else alert(copy ? "Couldn\xE2\x80\x99t copy them" : "Couldn\xE2\x80\x99t move them", err);
 			if (page == Page::Browse && browse->browseDir == j->dest)
 			{
@@ -682,7 +682,7 @@ namespace bp
 		std::string landed = isNetPath(j->dest) ? netJoin(j->dest, j->name) : j->dest + "/" + j->name;
 		if (!copy && err.empty()) pathMoved(j->src, landed, p);
 		if (err.empty()) p.osd(std::string(copy ? "Copied \"" : "Moved \"") + j->name + "\"", 2500);
-		else if (err.rfind("Cancelled", 0) == 0) p.osd(err, 2000);
+		else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
 		else alert(copy ? "Couldn\xE2\x80\x99t copy it" : "Couldn\xE2\x80\x99t move it", err);
 		// the folder listed again, the cursor on what came
 		if (page == Page::Browse && browse->browseDir == j->dest)
@@ -725,7 +725,7 @@ namespace bp
 			jname = j.name;
 			cur = j.current;
 		}
-		const char* verb = j.op == JOB_RENAME ? "Renaming" : j.op == JOB_DELETE ? "Deleting" : j.op == JOB_FETCH ? "Opening" : copy ? "Copying" : "Moving";
+		const char* verb = j.op == JOB_RENAME ? "Renaming" : j.op == JOB_DELETE ? "Deleting" : j.op == JOB_FETCH ? "여는 중" : copy ? "복사 중" : "Moving";
 		std::string title = verb;
 		if ((j.op == CLIP_COPY || j.op == CLIP_MOVE) && !j.dest.empty()) title += " to " + (isNetPath(j.dest) ? std::string("the server") : baseName(j.dest));
 		if (!j.srcs.empty()) title += " \xC2\xB7 " + std::to_string(j.srcs.size()) + (j.srcs.size() == 1 ? " file" : " files");
@@ -747,7 +747,7 @@ namespace bp
 		b.share = share;
 		b.glyph = j.op == JOB_RENAME ? &G_PENCIL : j.op == JOB_DELETE ? &G_TRASH : j.op == JOB_FETCH ? &G_DOWNLOAD : copy ? &G_PAGE : &G_MOVE;
 		b.tick = (int)(SDL_GetTicks() / 110 % 8);
-		b.key = j.cancel ? "Stopping\xE2\x80\xA6" : "Cancel";
+		b.key = j.cancel ? "Stopping\xE2\x80\xA6" : "취소";
 		b.cap = "B";
 		b.pressed = fileJobPressed == 0;
 		kit->busySheet(lay::busySheet(), b);
@@ -763,11 +763,11 @@ namespace bp
 		bool can = clipCanPaste();
 		lay::FilesClip l = lay::filesClipBar(lay::shell().body);
 		Kit::Clip c;
-		c.what = paths.size() == 1 ? std::string(clipOp == CLIP_COPY ? "Copy" : "Move") + " \"" + nameOf(paths.front()) + "\""
+		c.what = paths.size() == 1 ? std::string(clipOp == CLIP_COPY ? "복사" : "이동") + " \"" + nameOf(paths.front()) + "\""
 			: std::to_string(paths.size()) + " files held";
 		c.size = bytes ? sizeText(bytes) : "";
-		c.put = {clipOp == CLIP_COPY ? &G_PAGE : &G_MOVE, clipOp == CLIP_COPY ? "Copy here" : "Move here", "SELECT", Kit::Tone::Normal, false, !can, true};
-		c.cancel = {nullptr, "Cancel", "X", Kit::Tone::Normal, false, false, false};
+		c.put = {clipOp == CLIP_COPY ? &G_PAGE : &G_MOVE, clipOp == CLIP_COPY ? "여기에 복사" : "여기로 이동", "SELECT", Kit::Tone::Normal, false, !can, true};
+		c.cancel = {nullptr, "취소", "X", Kit::Tone::Normal, false, false, false};
 		lay::ClipBar cb;
 		cb.box = l.box;
 		cb.text = l.text;
@@ -816,7 +816,7 @@ namespace bp
 				if (!viewer && p.playing() && (p.currentPath() == path || p.currentPath().rfind(path + "/", 0) == 0))
 				{
 					close();
-					ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again.");
+					ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요.");
 					return;
 				}
 			int done = 0;
@@ -834,7 +834,7 @@ namespace bp
 			if (done > 0) ui.filesChanged++;
 			if (done == (int)paths.size())
 				p.osd("Deleted " + std::to_string(done) + (done == 1 ? " file" : " files"), 2000);
-			else if (done == 0) ui.alert("Couldn\xE2\x80\x99t delete it", "Is the card read only?");
+			else if (done == 0) ui.alert("삭제하지 못했습니다", "SD 카드가 읽기 전용인가요?");
 			else ui.alert("Not all of it was deleted", std::to_string(done) + " of " + std::to_string(paths.size()) + " were removed.");
 		}
 		bool key(Button b, Player& p) override
@@ -877,8 +877,8 @@ namespace bp
 			Kit::ConfirmSpec c;
 			c.title = title();
 			c.text = text();
-			c.safe = "Cancel";
-			c.action = "Delete";
+			c.safe = "취소";
+			c.action = "삭제";
 			c.danger = true;
 			c.focus = focus;
 			c.pressed = pressed;
@@ -901,7 +901,7 @@ namespace bp
 		ui.showAfterLeave = path;
 		ui.leaveWanted = true;
 		ui.slideshow = false;
-		p.osd(std::string(what == CTX_F_COPY ? "Copy" : "Move") + ": open the folder it goes in, then SELECT", 2500);
+		p.osd(std::string(what == CTX_F_COPY ? "복사" : "이동") + ": open the folder it goes in, then SELECT", 2500);
 	}
 
 	void Ui::Browse::filesDeleteAsk(std::vector<std::string> paths, Player& p, bool photoViewer)
@@ -910,7 +910,7 @@ namespace bp
 		for (const std::string& path : paths)
 			if (!photoViewer && p.playing() && (p.currentPath() == path || p.currentPath().rfind(path + "/", 0) == 0))
 			{
-				ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again.");
+				ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요.");
 				return;
 			}
 		ui.pushOverlay(std::make_unique<FileDeleteAsk>(ui, std::move(paths), photoViewer));
@@ -986,7 +986,7 @@ namespace bp
 			lay::FilesHeader h = lay::filesHeader(s.header);
 			k.iconKey(h.back, G_BACK, pressed == 200, 2, true);
 			int cy = h.title.y + h.title.h / 2;
-			ui.drawTextMid("Info", F_P20, TEXT, h.title.x, cy, std::max(40, h.title.w - 10));
+			ui.drawTextMid("정보", F_P20, TEXT, h.title.x, cy, std::max(40, h.title.w - 10));
 			std::string crumb = ui.infoTitle;
 			if (k.textW(crumb, F_I12) > h.crumb.w) crumb = ui.elideLeft(crumb, F_I12, h.crumb.w);
 			ui.drawTextMid(crumb, F_I12, DIM, h.crumb.x, h.crumb.y + h.crumb.h / 2, h.crumb.w);
@@ -1011,7 +1011,7 @@ namespace bp
 				ui.drawTextMid(label, F_I12, DIM, r.x, ry, 120);
 				ui.drawTextMid(value, F_I12, TEXT, r.x + 132, ry, std::max(1, r.w - 132));
 			}
-			k.hints({{"UP/DOWN", "Scroll"}, {"A/B", "Back"}});
+			k.hints({{"UP/DOWN", "스크롤"}, {"A/B", "뒤로"}});
 		}
 		std::string signature(const Player&) const override
 		{
@@ -1057,23 +1057,23 @@ namespace bp
 	{
 		infoGroups.clear();
 		InfoGroup file;
-		file.title = "File";
+		file.title = "파일";
 		if (isNetPath(path))
 		{
 			// a network file or folder: what its folder's listing said
 			std::string name = netBaseName(path);
 			infoTitle = title.empty() ? name : title;
 			bool folder = browse->netSizes.find(path) == browse->netSizes.end();
-			std::string kind = folder ? "Folder" : isVideoFile(name) ? "Video" : isAudioFile(name) ? "Song" : isPhotoFile(name) ? "Photo"
-				: isComicName(name) ? "Comic" : isPdfName(name) ? "PDF" : isDocumentName(name) ? (strcasecmp(name.c_str() + name.size() - 5, ".epub") == 0 ? "Book (EPUB)" : "Text") : "File";
-			file.rows.push_back({"Name", name});
-			file.rows.push_back({"Kind", kind});
-			if (!folder && browse->netSizes[path] >= 0) file.rows.push_back({"Size", sizeText((uint64_t)browse->netSizes[path])});
+			std::string kind = folder ? "폴더" : isVideoFile(name) ? "영상" : isAudioFile(name) ? "곡" : isPhotoFile(name) ? "사진"
+				: isComicName(name) ? "만화" : isPdfName(name) ? "PDF" : isDocumentName(name) ? (strcasecmp(name.c_str() + name.size() - 5, ".epub") == 0 ? "책 (EPUB)" : "텍스트") : "파일";
+			file.rows.push_back({"이름", name});
+			file.rows.push_back({"종류", kind});
+			if (!folder && browse->netSizes[path] >= 0) file.rows.push_back({"크기", sizeText((uint64_t)browse->netSizes[path])});
 			for (auto& e : extra) file.rows.push_back(e);
-			file.rows.push_back({"Where", whereOf(netParent(path))});
+			file.rows.push_back({"위치", whereOf(netParent(path))});
 			file.rows.push_back({"Access", browse->netWritable ? "Read and write" : "Read only (for this account)"});
 			NetPath np;
-			if (parseNetPath(path, np)) file.rows.push_back({"Path", np.path});
+			if (parseNetPath(path, np)) file.rows.push_back({"경로", np.path});
 			infoGroups.push_back(std::move(file));
 			pushOverlay(std::make_unique<Browse::FileInfoSheet>(*this));
 			return;
@@ -1083,27 +1083,27 @@ namespace bp
 		bool there = stat(path.c_str(), &st) == 0;
 		bool folder = there && S_ISDIR(st.st_mode);
 		std::string name = nameOf(path);
-		std::string kind = folder ? "Folder" : isVideoFile(name) ? "Video" : isAudioFile(name) ? "Song" : isPhotoFile(name) ? "Photo"
-			: isComicName(name) ? "Comic" : isPdfName(name) ? "PDF" : isDocumentName(name) ? (strcasecmp(name.c_str() + name.size() - 5, ".epub") == 0 ? "Book (EPUB)" : "Text")
-			: "File";
+		std::string kind = folder ? "폴더" : isVideoFile(name) ? "영상" : isAudioFile(name) ? "곡" : isPhotoFile(name) ? "사진"
+			: isComicName(name) ? "만화" : isPdfName(name) ? "PDF" : isDocumentName(name) ? (strcasecmp(name.c_str() + name.size() - 5, ".epub") == 0 ? "책 (EPUB)" : "텍스트")
+			: "파일";
 		size_t dot = name.rfind('.');
-		if (!folder && kind == "File" && dot != std::string::npos && dot > 0) kind += " (." + name.substr(dot + 1) + ")";
-		file.rows.push_back({"Name", name});
-		file.rows.push_back({"Kind", kind});
-		if (!there) file.rows.push_back({"Size", "It isn't there any more"});
+		if (!folder && kind == "파일" && dot != std::string::npos && dot > 0) kind += " (." + name.substr(dot + 1) + ")";
+		file.rows.push_back({"이름", name});
+		file.rows.push_back({"종류", kind});
+		if (!there) file.rows.push_back({"크기", "It isn't there any more"});
 		else if (folder)
 		{
 			// (everything in it counted; a big folder takes a moment, on the card)
 			TreeInfo t;
 			scanTree(path, t);
-			file.rows.push_back({"Size", sizeText(t.bytes) + "  \xC2\xB7  " + std::to_string(t.files) + (t.files == 1 ? " file" : " files")});
+			file.rows.push_back({"크기", sizeText(t.bytes) + "  \xC2\xB7  " + std::to_string(t.files) + (t.files == 1 ? " file" : " files")});
 		}
-		else file.rows.push_back({"Size", sizeText((uint64_t)st.st_size)});
+		else file.rows.push_back({"크기", sizeText((uint64_t)st.st_size)});
 		double secs = 0;
 		if (!folder && (isVideoFile(name) || isAudioFile(name)) && cachedDuration(path, secs) && secs > 0)
-			file.rows.push_back({"Length", formatTime(secs)});
+			file.rows.push_back({"길이", formatTime(secs)});
 		for (auto& e : extra) file.rows.push_back(e);
-		file.rows.push_back({"Where", whereOf(parentFolder(path))});
+		file.rows.push_back({"위치", whereOf(parentFolder(path))});
 		if (there)
 		{
 			char when[64];
@@ -1113,13 +1113,13 @@ namespace bp
 			strftime(when, sizeof when, "%d %b %Y, %H:%M", &tmv);
 			file.rows.push_back({"Modified", when});
 		}
-		file.rows.push_back({"Path", path});
+		file.rows.push_back({"경로", path});
 		infoGroups.push_back(std::move(file));
 		// its tracks, as the file's own player knows them (the one loaded): Video, Audio, Subtitles
 		if (p && !p->currentPath().empty() && p->currentPath() == path)
 		{
 			struct { const char* title; TrackType type; } kinds[] = {
-				{"Video", TrackType::Video}, {"Audio", TrackType::Audio}, {"Subtitles", TrackType::Sub}};
+				{"영상", TrackType::Video}, {"오디오", TrackType::Audio}, {"자막", TrackType::Sub}};
 			for (auto& kd : kinds)
 			{
 				auto list = p->tracksOf(kd.type);

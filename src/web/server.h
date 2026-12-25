@@ -78,7 +78,7 @@ namespace bp
 		std::vector<std::string> deny;	// more folders never served; the server adds stateDir, /data/home,
 										// /data/banana and /data/store
 		uint32_t eventType = 0;			// the SDL user event main.cpp registered for the bridge
-		int port = 8080;				// the first tried (then the next 9, then any); env BP_WEB_PORT overrides
+		int port = 8180;				// the first tried (then the next 9, then any); env BP_WEB_PORT overrides
 		std::string webDir;				// serve the app from this folder, not the binary; env BP_WEB_DIR overrides
 		WebFn snapshot;					// GET /api/state: the snapshot now (else the last published one)
 	};

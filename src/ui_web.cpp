@@ -317,8 +317,8 @@ namespace bp
 		// dashboard); the page has no rail (it is a settings group opened from anywhere)
 		lay::PlayerLayout header = lay::shellHeader({0, 0, W, lay::SHELL_HEAD});
 		Kit::Header hd;
-		hd.title = "Web dashboard";
-		hd.crumb = "Settings";
+		hd.title = "웹 대시보드";
+		hd.crumb = "설정";
 		hd.inlineTitle = true;
 		hd.back = true;
 		hd.backPressed = ui.pressedBtn == BACK_ICON;
@@ -336,11 +336,11 @@ namespace bp
 		// the switch row, on every state: the one control a finger needs (the trail is drawn by Kit::row; the row is
 		// the touch target, as a switch's always is)
 		Kit::Row sw;
-		sw.name = "Web dashboard";
+		sw.name = "웹 대시보드";
 		sw.trail = v == WEB_INCOGNITO_VIEW || v == WEB_OFF_VIEW ? Kit::Trail::SwitchOff : Kit::Trail::SwitchOn;
 		sw.off = v == WEB_INCOGNITO_VIEW;
 		sw.note = v == WEB_ON_VIEW ? (ui.webClients() ? std::to_string(ui.webClients()) + (ui.webClients() == 1 ? " browser" : " browsers")
-			: "On") : v == WEB_OFF_VIEW ? "Off" : v == WEB_INCOGNITO_VIEW ? "Off in incognito" : "On, no address";
+			: "켬") : v == WEB_OFF_VIEW ? "끔" : v == WEB_INCOGNITO_VIEW ? "시크릿 모드에서 끔" : "On, no address";
 		sw.pressed = ui.pressedBtn == WEB_SWITCH;
 		sw.under = BG;
 		k.row(l.sw, sw);
@@ -358,7 +358,7 @@ namespace bp
 			leave.key = "Y";
 			leave.pressed = ui.pressedBtn == EMPTY_BTN;
 			k.key(l.empty, leave);
-			k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"Y", "Leave incognito"}, {"L/R", "Group"}, {"B", "Back"}});
+			k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"Y", "Leave incognito"}, {"L/R", "그룹"}, {"B", "뒤로"}});
 			return;
 		}
 		if (v != WEB_ON_VIEW)
@@ -371,25 +371,25 @@ namespace bp
 					"on your Wi-Fi.", F_I14, 560, 3);
 				int y = l.body.y + 70;
 				for (size_t i = 0; i < lines.size(); i++) ui.drawTextMid(lines[i], F_I14, DIM_ON, l.body.x, y + (int)i * 22, 560);
-				k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"A", "Turn on"}, {"B", "Back"}});
+				k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"A", "켜기"}, {"B", "뒤로"}});
 				return;
 			}
 			lay::Notice nl = lay::notice({l.body.x, l.body.y + 58, l.body.w}, true, false, 0);
 			Kit::NoticeRow n;
 			n.tone = Kit::NoticeTone::Failed;
 			n.glyph = v == WEB_NOWIFI_VIEW ? &G_NETWORK : &G_ALERT;
-			n.text = v == WEB_NOWIFI_VIEW ? "No Wi-Fi" : "The dashboard couldn't start";
+			n.text = v == WEB_NOWIFI_VIEW ? "Wi-Fi 연결 없음" : "The dashboard couldn't start";
 			n.second = v == WEB_NOWIFI_VIEW ? "Connect to Wi-Fi in BananaOS first. It comes back on with the Wi-Fi."
 				: "Something else is using port 8080. Try again in a moment.";
 			k.notice(nl, n);
 			Kit::Key again;
 			again.glyph = &G_REFRESH;
-			again.label = "Try again";
+			again.label = "다시 시도";
 			again.key = "A";
 			again.pressed = ui.pressedBtn == EMPTY_BTN;
 			k.key(l.empty, again);
 			k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H},
-				{{"A", "Try again"}, {"X", "Turn off"}, {"L/R", "Group"}, {"B", "Back"}});
+				{{"A", "다시 시도"}, {"X", "끄기"}, {"L/R", "그룹"}, {"B", "뒤로"}});
 			return;
 		}
 		std::string addr = ui.webAddress(), pin = ui.webPin();
@@ -443,7 +443,7 @@ namespace bp
 
 		// Address and PIN, large at the right of the code
 		Kit::SectionLine sl;
-		sl.text = "Address";
+		sl.text = "주소";
 		sl.caps = true;
 		k.sectionLine(lay::sectionLine(l.addrHead, false), sl);
 		ui.drawTextMid(addr, F_P28, ACCENT, l.addr.x, l.addr.y + l.addr.h / 2, l.addr.w);
@@ -490,18 +490,18 @@ namespace bp
 
 		Kit::Key np;
 		np.glyph = ui.pinArmed ? nullptr : &G_REFRESH;
-		np.label = ui.pinArmed ? "Press again" : "New PIN";
+		np.label = ui.pinArmed ? "한 번 더 누르기" : "New PIN";
 		np.key = "Y";
 		np.tone = ui.pinArmed ? Kit::Tone::Danger : Kit::Tone::Normal;
 		np.pressed = ui.pressedBtn == WEB_NEWPIN;
 		k.key(l.newPin, np);
 		Kit::Key off;
 		off.glyph = &G_POWER;
-		off.label = "Turn off";
+		off.label = "끄기";
 		off.key = "X";
 		off.pressed = ui.pressedBtn == WEB_OFF;
 		k.key(l.off, off);
 		k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H},
-			{{"A", "On / off"}, {"Y", "New PIN"}, {"X", "Turn off"}, {"L/R", "Group"}, {"B", "Back"}});
+			{{"A", "On / off"}, {"Y", "New PIN"}, {"X", "끄기"}, {"L/R", "그룹"}, {"B", "뒤로"}});
 	}
 }

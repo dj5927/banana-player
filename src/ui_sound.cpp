@@ -201,7 +201,7 @@ namespace bp
 			p.osd(eqRenaming ? "Renamed to " + quoted(name) : "Saved " + quoted(name));
 			return;
 		// what's wrong, under the field; the keyboard stays up to put it right
-		case EqNameError::Empty: eqNameNote = "Type a name"; break;
+		case EqNameError::Empty: eqNameNote = "이름 입력"; break;
 		case EqNameError::TooLong: eqNameNote = "24 characters at most"; break;
 		case EqNameError::Builtin: eqNameNote = quoted(name) + " is a built-in name"; break;
 		case EqNameError::Taken: eqNameNote = "You have one called " + quoted(name); break;

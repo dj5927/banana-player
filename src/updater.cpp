@@ -12,7 +12,7 @@ extern char** environ;
 
 namespace bp
 {
-	static const char* LATEST = "https://api.github.com/repos/tonywei92/banana-player/releases/latest";
+	static const char* LATEST = "https://api.github.com/repos/dj5927/banana-player/releases/latest";
 
 	// a word for the shell, quoted: a path with spaces ("Banana Player"), a URL
 	static std::string quote(const std::string& s)
@@ -50,12 +50,12 @@ namespace bp
 		if (st == State::Idle)
 		{
 			// what a download cut short (the player quit during it) left
-			unlink((parentDir + "/BananaPlayer-update.zip.part").c_str());
-			unlink((parentDir + "/BananaPlayer-update.zip.part.sha256").c_str());
-			system(("rm -rf " + quote(parentDir + "/BananaPlayer.update.part")).c_str());
+			unlink((parentDir + "/BananaPlayer_kr-update.zip.part").c_str());
+			unlink((parentDir + "/BananaPlayer_kr-update.zip.part.sha256").c_str());
+			system(("rm -rf " + quote(parentDir + "/BananaPlayer_kr.update.part")).c_str());
 		}
 		// one downloaded before and not yet in place (launch.sh puts it there at the next start)
-		std::string ready = parentDir + "/BananaPlayer.update/BananaPlayer";
+		std::string ready = parentDir + "/BananaPlayer_kr.update/BananaPlayer_kr";
 		if (st == State::Idle && isDir(ready) && compareVersions(readText(ready + "/VERSION"), version) > 0)
 		{
 			release.version = readText(ready + "/VERSION");
@@ -180,11 +180,11 @@ namespace bp
 		{
 			std::lock_guard<std::mutex> g(lock);
 			r = release;
-			partPath = parentDir + "/BananaPlayer-update.zip.part";
+			partPath = parentDir + "/BananaPlayer_kr-update.zip.part";
 		}
 		worker = std::thread([this, r] {
-			std::string zip = parentDir + "/BananaPlayer-update.zip.part", sha = zip + ".sha256";
-			std::string tmp = parentDir + "/BananaPlayer.update.part", ready = parentDir + "/BananaPlayer.update";
+			std::string zip = parentDir + "/BananaPlayer_kr-update.zip.part", sha = zip + ".sha256";
+			std::string tmp = parentDir + "/BananaPlayer_kr.update.part", ready = parentDir + "/BananaPlayer_kr.update";
 			auto clean = [&] {
 				unlink(zip.c_str());
 				unlink(sha.c_str());
@@ -219,12 +219,12 @@ namespace bp
 			// BananaOS's unzip, else Python's (it keeps no file modes: set below)
 			std::string unzip = "unzip -q -o " + quote(zip) + " -d " + quote(tmp) + " >/dev/null 2>&1 || python3 -m zipfile -e " +
 				quote(zip) + " " + quote(tmp) + " >/dev/null 2>&1";
-			std::string bin = tmp + "/BananaPlayer/bin/banana-player";
+			std::string bin = tmp + "/BananaPlayer_kr/bin/banana-player_kr";
 			if (system(unzip.c_str()) != 0 || access(bin.c_str(), F_OK) != 0) { clean(); fail("The update couldn't be unpacked"); return; }
 			chmod(bin.c_str(), 0755);
-			chmod((tmp + "/BananaPlayer/launch.sh").c_str(), 0755);
-			chmod((tmp + "/Banana Player.sh").c_str(), 0755);
-			if (readText(tmp + "/BananaPlayer/VERSION") != r.version) { clean(); fail("The update isn't the version it said"); return; }
+			chmod((tmp + "/BananaPlayer_kr/launch.sh").c_str(), 0755);
+			chmod((tmp + "/바나나플레이어.sh").c_str(), 0755);
+			if (readText(tmp + "/BananaPlayer_kr/VERSION") != r.version) { clean(); fail("The update isn't the version it said"); return; }
 			// ready for launch.sh: one rename, so it's whole or not there
 			system(("rm -rf " + quote(ready)).c_str());
 			if (rename(tmp.c_str(), ready.c_str()) != 0) { clean(); fail("The update couldn't be put beside the player"); return; }

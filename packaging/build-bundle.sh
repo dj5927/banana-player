@@ -11,8 +11,8 @@
 # version below changes, or with --clean); the player builds incrementally in .cache/bp-build (per checkout), through ccache (.cache/bundle/ccache);
 # .cache/bundle is the main checkout's, shared by every worktree.
 #
-# Out: dist/ports/BananaPlayer/ (bin, lib, share) and dist/ports/Banana Player.sh, ready for roms/ports on the card;
-# dist/BananaPlayer-<version>-aarch64.zip with both; dist/symbols/banana-player-<version>, the player unstripped (for crash.log).
+# Out: dist/ports/BananaPlayer_kr/ (bin, lib, share) and dist/ports/바나나플레이어.sh, ready for roms/ports on the card;
+# dist/BananaPlayer_kr-<version>-aarch64.zip with both; dist/symbols/banana-player-<version>, the player unstripped (for crash.log).
 #
 # Bundled, built from source with only what playing needs: FFmpeg (decoders and demuxers), libplacebo, libass,
 # uchardet (subtitles' code pages), libarchive (CBR) and libmpv; pdfium (PDF) as its pinned prebuilt release; and the few libraries they pull in; libsmb2 (network folders over SMB); Debian's libjpeg-turbo (libjpeg.so.62:
@@ -59,6 +59,7 @@ if [ "${1:-}" != "--inside" ]; then
 	# stays per checkout (two bundles at once in two worktrees: fine, unless both have to build the libraries)
 	SHARED="$(cd "$(git -C "$HERE" rev-parse --git-common-dir)/.." && pwd)/.cache/bundle"
 	mkdir -p "$HERE/dist" "$SHARED" "$HERE/.cache/bp-build"
+	bash "$HERE/tools/fetch-kr-fonts.sh"
 	TAG="bp-builder:$(printf '%s' "$BUILDER" | shasum -a 256 | cut -c1-12)"
 	if ! docker image inspect "$TAG" >/dev/null 2>&1; then
 		echo "== the build tools image ($TAG), once"
@@ -219,21 +220,24 @@ grep -E "warning" $BPB/build.log || true
 echo "== bundle"
 VERSION=$(grep -oP 'project\(banana-player VERSION \K[0-9.]+' /src/CMakeLists.txt)
 OUT=/src/dist/ports
-B="$OUT/BananaPlayer"
-rm -rf "$OUT" && mkdir -p "$B/bin" "$B/lib" "$B/share/banana-player"
-cp $BPB/banana-player "$B/bin/"
-cp -r /src/assets/fonts "$B/share/banana-player/"
-cp -r /src/assets/icons "$B/share/banana-player/"	# (the player's own pictures: the app's on the top screen, the manga reader's)
+B="$OUT/BananaPlayer_kr"
+rm -rf "$OUT" && mkdir -p "$B/bin" "$B/lib" "$B/share/banana-player_kr"
+cp $BPB/banana-player "$B/bin/banana-player_kr"
+cp -r /src/assets/fonts "$B/share/banana-player_kr/"
+cp -r /src/assets/icons "$B/share/banana-player_kr/"	# (the player's own pictures: the app's on the top screen, the manga reader's)
 # About's support block: the static ko-fi QR, beside icon.png (Ui::drawAboutSupport reads it from the fonts' folder up)
-cp /src/packaging/support/kofi-qr.png "$B/share/banana-player/"
+cp /src/packaging/support/kofi-qr.png "$B/share/banana-player_kr/"
 # fontconfig's view of the fonts: the player's folder only (less the Japanese forms' subset) (the launcher sets FONTCONFIG_FILE), its cache in
 # $XDG_CACHE_HOME (run-port: /data/home/.cache)
-cat > "$B/share/banana-player/fonts.conf" <<'CONF'
+cat > "$B/share/banana-player_kr/fonts.conf" <<'CONF'
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
 	<dir prefix="relative">fonts</dir>
-	<cachedir prefix="xdg">fontconfig</cachedir>
+	<dir prefix="xdg">banana-player_kr/fonts</dir>
+	<alias><family>sans-serif</family><prefer><family>NanumGothic</family></prefer></alias>
+	<alias><family>serif</family><prefer><family>RIDIBatang</family></prefer></alias>
+	<cachedir prefix="xdg">banana-player_kr/fontconfig</cachedir>
 	<!-- Fusion Pixel's Japanese forms only, for the panels' own text with kana (src/fontruns.h): never a fallback
 	     libass picks for a Chinese subtitle -->
 	<selectfont><rejectfont><glob>*-ja-forms.ttf</glob></rejectfont></selectfont>
@@ -241,7 +245,7 @@ cat > "$B/share/banana-player/fonts.conf" <<'CONF'
 CONF
 cp /src/LICENSE /src/README.md "$B/"
 # licences of what's compiled in: the web dashboard's libraries (cpp-httplib, qrcodegen, htm, Sortable) and the fonts it serves
-L="$B/share/banana-player/licenses"
+L="$B/share/banana-player_kr/licenses"
 mkdir -p "$L"
 cp /src/third_party/httplib/LICENSE "$L/cpp-httplib-LICENSE.txt"
 cp /src/third_party/qrcodegen/LICENSE "$L/qrcodegen-LICENSE.txt"
@@ -254,6 +258,8 @@ cp /src/web/vendor/jassub/COPYRIGHT.txt "$L/jassub-COPYRIGHT.txt"
 cp /src/assets/fonts/licenses/PixelifySans-OFL.txt "$L/Pixelify-Sans-OFL.txt"
 cp /src/assets/fonts/licenses/Inter-LICENSE.txt "$L/Inter-LICENSE.txt"
 cp /src/assets/fonts/licenses/IBMPlexSans-OFL.txt "$L/IBM-Plex-Sans-OFL.txt"
+cp /src/assets/fonts/licenses/RIDIBatang-OFL.txt "$L/RIDIBatang-OFL.txt"
+cp /src/assets/fonts/licenses/NanumGothic-OFL.txt "$L/NanumGothic-OFL.txt"
 # the manga reader's: Lua and lexbor (compiled in), libjpeg-turbo (bundled, Debian's: its copyright file holds the
 # IJG and BSD licences)
 cp /src/third_party/lua/LICENSE "$L/Lua-LICENSE.txt"
@@ -278,12 +284,12 @@ mkdir -p "$B/java" && cp /src/packaging/java/bp-dns.jar "$B/java/"
 echo "$VERSION" > "$B/VERSION"
 # the tile's picture: an experiment's PNG when there is one (packaging/icon/app-icon-experiment.png: delete it to go
 # back), else the generated pixel art
-if [ -f /src/packaging/icon/app-icon-experiment.png ]; then cp /src/packaging/icon/app-icon-experiment.png "$B/share/banana-player/icon.png"
-else python3 /src/packaging/icon/make-icon.py "$B/share/banana-player/icon.png" 16; fi
+if [ -f /src/packaging/icon/app-icon-experiment.png ]; then cp /src/packaging/icon/app-icon-experiment.png "$B/share/banana-player_kr/icon.png"
+else python3 /src/packaging/icon/make-icon.py "$B/share/banana-player_kr/icon.png" 16; fi
 # the same picture under a name no other app uses: the Store copies a tile's picture into one shared folder by its file
 # name alone (/data/store/tiles/images), so an icon.png replaced every other app's icon.png. icon.png stays for
 # catalogs that still name it
-cp "$B/share/banana-player/icon.png" "$B/share/banana-player/bananaplayer-tile.png"
+cp "$B/share/banana-player_kr/icon.png" "$B/share/banana-player_kr/bananaplayer-tile.png"
 
 # what the player loads that BananaOS doesn't have: libmpv and everything it needs, minus the system's own
 SYSTEM='^(linux-vdso|ld-linux|libc\.|libm\.|libdl\.|libpthread\.|librt\.|libresolv\.|libstdc\+\+|libgcc_s|libSDL2|libasound|libfreetype|libz\.|libpng|libdrm|libEGL|libGLES|libGL\.|libgbm|libGLdispatch|libGLX|libX|libxcb|libwayland|libbz2|libbrotli|libcrypto|libssl|libcurl)'
@@ -295,7 +301,7 @@ needed() {
 	done
 }
 declare -A seen
-queue=("$B/bin/banana-player")
+queue=("$B/bin/banana-player_kr")
 while [ ${#queue[@]} -gt 0 ]; do
 	f=${queue[0]}; queue=("${queue[@]:1}")
 	while read -r name path; do
@@ -309,18 +315,18 @@ done
 # each bundled library finds its neighbours first
 for l in "$B"/lib/*.so*; do patchelf --set-rpath '$ORIGIN' "$l"; done
 # the unstripped player, outside the zip: for addr2line on a crash.log (DEVELOPMENT.md, "Crash log")
-mkdir -p /src/dist/symbols && cp "$B/bin/banana-player" "/src/dist/symbols/banana-player-$VERSION"
-strip --strip-unneeded "$B/bin/banana-player" "$B"/lib/*.so* 2>/dev/null || true
+mkdir -p /src/dist/symbols && cp "$B/bin/banana-player_kr" "/src/dist/symbols/banana-player-$VERSION"
+strip --strip-unneeded "$B/bin/banana-player_kr" "$B"/lib/*.so* 2>/dev/null || true
 
-cp /src/packaging/banana-player-port.sh "$OUT/Banana Player.sh"
-chmod +x "$OUT/Banana Player.sh" "$B/launch.sh" "$B/bin/banana-player"
-if [ "$QUICK" = 1 ]; then du -sh "$B"; echo "done (quick): dist/ports/BananaPlayer"; exit 0; fi
+cp /src/packaging/banana-player-port.sh "$OUT/바나나플레이어.sh"
+chmod +x "$OUT/바나나플레이어.sh" "$B/launch.sh" "$B/bin/banana-player_kr"
+if [ "$QUICK" = 1 ]; then du -sh "$B"; echo "done (quick): dist/ports/BananaPlayer_kr"; exit 0; fi
 # the shelf's picture: BananaOS looks for media/box/<entry's name>.png beside the entries
 mkdir -p "$OUT/media/box"
-if [ -f /src/packaging/icon/app-icon-experiment.png ]; then cp /src/packaging/icon/app-icon-experiment.png "$OUT/media/box/Banana Player.png"
-else python3 /src/packaging/icon/make-icon.py "$OUT/media/box/Banana Player.png" 16; fi
+if [ -f /src/packaging/icon/app-icon-experiment.png ]; then cp /src/packaging/icon/app-icon-experiment.png "$OUT/media/box/바나나플레이어.png"
+else python3 /src/packaging/icon/make-icon.py "$OUT/media/box/바나나플레이어.png" 16; fi
 
 echo "bundled libraries:"; ls "$B/lib" | sed 's/^/  /'
 du -sh "$B"
-cd "$OUT" && rm -f /src/dist/BananaPlayer-$VERSION-aarch64.zip && zip -qr /src/dist/BananaPlayer-$VERSION-aarch64.zip "Banana Player.sh" BananaPlayer media
-echo "done: dist/ports/ and dist/BananaPlayer-$VERSION-aarch64.zip"
+cd "$OUT" && rm -f /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip && zip -qr /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip "바나나플레이어.sh" BananaPlayer_kr media
+echo "done: dist/ports/ and dist/BananaPlayer_kr-$VERSION-aarch64.zip"

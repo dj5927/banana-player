@@ -8,6 +8,8 @@
 #include <cmath>
 #include <cstdio>
 #include <set>
+#include <filesystem>
+#include <cctype>
 
 namespace bp
 {
@@ -32,6 +34,9 @@ namespace bp
 			{"JetBrainsMono.ttf", nullptr, false},
 			{"PixelifySans-Regular.ttf", nullptr, false},
 			{"fusion-pixel-12px-proportional-zh_hans.ttf", nullptr, true},
+			{"RIDIBatang.otf", nullptr, false},
+			{"NanumGothic-Regular.ttf", nullptr, false},
+			{"NanumGothic-Regular.ttf", nullptr, false},	// User font falls back safely when absent
 		};
 		// for what a family hasn't (Cyrillic in a pixel font, CJK, Thai, Arabic...): the first of these that has it
 		const char* FALLBACK_FILES[] = {"Inter-Regular.ttf", "fusion-pixel-12px-proportional-zh_hans.ttf", "NotoSansThai.ttf",
@@ -59,10 +64,11 @@ namespace bp
 		pr.shutdown();
 	}
 
-	bool TextReader::init(bool gles, const std::string& dir)
+	bool TextReader::init(bool gles, const std::string& dir, const std::string& stateDir)
 	{
 		if (ready) return true;
 		fontsDir = dir;
+		userFontsDir = stateDir.empty() ? std::string() : stateDir + "/fonts";
 		if (!pr.init([](const char* n) { return SDL_GL_GetProcAddress(n); }, gles)) return false;
 		pr.setUploadAll(true);	// (a row is small: every new one goes up in the frame that shows it)
 		ready = true;
@@ -88,6 +94,31 @@ namespace bp
 	void TextReader::openFonts()
 	{
 		closeFonts();
+		// The state directory lives outside the app's replaceable package. No symlinks,
+		// network files or recursive scans; font order is stable between launches.
+		userFonts.clear(); customFont.clear();
+		std::error_code ec;
+		if (!userFontsDir.empty())
+		{
+			std::filesystem::create_directories(userFontsDir, ec); ec.clear();
+			for (std::filesystem::directory_iterator it(userFontsDir, ec), end; !ec && it != end; it.increment(ec))
+			{
+				if (userFonts.size() >= 64) break;
+				if (!it->is_regular_file(ec) || it->is_symlink(ec)) { ec.clear(); continue; }
+				auto path = it->path();
+				std::string ext = path.extension().string();
+				for (char& c : ext) c = (char)std::tolower((unsigned char)c);
+				if (ext == ".ttf" || ext == ".otf" || ext == ".ttc") userFonts.push_back(path.string());
+			}
+			std::sort(userFonts.begin(), userFonts.end());
+			// Prefer reader.otf or reader.ttf if present, otherwise the first valid file.
+			std::stable_partition(userFonts.begin(), userFonts.end(), [](const std::string& path) {
+				auto n = std::filesystem::path(path).filename().string();
+				return n == "reader.otf" || n == "reader.ttf";
+			});
+			for (const auto& path : userFonts)
+				if (TTF_Font* f = TTF_OpenFont(path.c_str(), 18)) { customFont = path; TTF_CloseFont(f); break; }
+		}
 		const Family& fam = FAMILIES[std::clamp(style.font, 0, TXT_FONTS - 1)];
 		double scale = viewH / 480.0;
 		int body = (int)std::lround(SIZE_UNITS[std::clamp(style.size, 0, TXT_SIZES - 1)] * scale);
@@ -104,7 +135,8 @@ namespace bp
 			if (bold && fam.bold && !pre) file = fam.bold;
 			double size = s >= 4 && s <= 6 ? body * headings[s - 4] : pre ? body * 0.9 : body;
 			slotPx[s] = px(size, pixel12);
-			fonts[s] = TTF_OpenFont((fontsDir + "/" + file).c_str(), slotPx[s]);
+			std::string path = style.font == TXT_FONT_CUSTOM && !pre && !customFont.empty() ? customFont : fontsDir + "/" + file;
+			fonts[s] = TTF_OpenFont(path.c_str(), slotPx[s]);
 			if (!fonts[s])
 			{
 				fprintf(stderr, "text: font %s: %s\n", file, TTF_GetError());
@@ -125,11 +157,33 @@ namespace bp
 	{
 		TTF_Font* f = fonts[slot] ? fonts[slot] : fonts[0];
 		if (!f || cp < 0x20 || TTF_GlyphIsProvided32(f, cp)) return f;
+		// The non-pixel options choose a smooth Korean face before Fusion Pixel.
+		// Custom fonts may fill other missing characters, but pixel modes keep their pixel fallback.
+		bool pixel = style.font == TXT_FONT_PIXEL || style.font == TXT_FONT_CJK;
+		auto tryFont = [&](int i, const std::string& path) -> TTF_Font* {
+			auto& list = fallbacks[{i, slot}];
+			if (list.empty())
+			{
+				TTF_Font* fb = TTF_OpenFont(path.c_str(), slotPx[slot]);
+				if (fb) TTF_SetFontStyle(fb, ((slot == 1 || slot == 3 || (slot >= 4 && slot <= 6)) ? TTF_STYLE_BOLD : 0) |
+					((slot == 2 || slot == 3) ? TTF_STYLE_ITALIC : 0));
+				list.push_back(fb);
+			}
+			return list[0] && TTF_GlyphIsProvided32(list[0], cp) ? list[0] : nullptr;
+		};
+		if (!pixel)
+		{
+			if (style.font == TXT_FONT_SERIF || style.font == TXT_FONT_RIDI)
+				if (auto* ko = tryFont(-1, fontsDir + "/RIDIBatang.otf")) return ko;
+			if (auto* ko = tryFont(-2, fontsDir + "/NanumGothic-Regular.ttf")) return ko;
+			for (size_t i = 0; i < userFonts.size(); ++i)
+				if (auto* u = tryFont(-3 - (int)i, userFonts[i])) return u;
+		}
 		for (int i = 0; i < FALLBACK_COUNT; i++)
 		{
 			bool pixel12 = i == 1;
 			int px = pixel12 ? std::max(12, (int)std::lround(slotPx[slot] / 12.0) * 12) : slotPx[slot];
-			auto& list = fallbacks[{i, px}];
+			auto& list = fallbacks[{i, slot}];
 			if (list.empty())
 			{
 				TTF_Font* fb = TTF_OpenFont((fontsDir + "/" + FALLBACK_FILES[i]).c_str(), px);

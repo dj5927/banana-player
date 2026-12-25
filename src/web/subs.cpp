@@ -79,9 +79,9 @@ namespace bp
 			if (const char* e = getenv("BP_WEB_CACHE_DIR")) d = e;
 			if (d.empty())
 			{
-				if (const char* c = getenv("XDG_CONFIG_HOME")) d = std::string(c) + "/banana-player/webcache";
-				else if (const char* h = getenv("HOME")) d = std::string(h) + "/.local/state/banana-player/webcache";
-				else d = "/tmp/banana-player-webcache";
+				if (const char* c = getenv("XDG_CONFIG_HOME")) d = std::string(c) + "/banana-player_kr/webcache";
+				else if (const char* h = getenv("HOME")) d = std::string(h) + "/.local/state/banana-player_kr/webcache";
+				else d = "/tmp/banana-player_kr-webcache";
 			}
 			return d;
 		}

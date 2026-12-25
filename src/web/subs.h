@@ -25,7 +25,7 @@ namespace bp
 	std::vector<SubEntry> listSubtitles(const std::string& real, const MediaInfo& m);
 
 	// where cached WebVTT goes: <dir>/subs/. Call with <stateDir>/webcache at start; env BP_WEB_CACHE_DIR overrides;
-	// unset, it is <XDG_CONFIG_HOME or the player's default state dir>/banana-player/webcache
+	// unset, it is <XDG_CONFIG_HOME or the player's default state dir>/banana-player_kr/webcache
 	void setSubsCacheDir(const std::string& dir);
 
 	struct SubsAnswer

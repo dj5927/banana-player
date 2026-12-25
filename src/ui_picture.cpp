@@ -19,8 +19,8 @@ namespace bp
 			return {m(a.r, b.r), m(a.g, b.g), m(a.b, b.b), 255};
 		}
 
-		const char* const SIZE_NAMES[lay::PICTURE_SIZES] = {"Fit", "Fill", "Stretch"};
-		const char* const ADJUST_NAMES[4] = {"Brightness", "Contrast", "Saturation", "Gamma"};
+		const char* const SIZE_NAMES[lay::PICTURE_SIZES] = {"맞춤", "채우기", "늘이기"};
+		const char* const ADJUST_NAMES[4] = {"밝기", "대비", "채도", "감마"};
 	}
 
 	struct Ui::PictureSheet : Ui::Overlay
@@ -240,9 +240,9 @@ namespace bp
 			Kit& k = *ui.kit;
 			lay::PicturePage d = layout();
 			Player::LookInUse l = p.lookInUse();
-			k.sheet(d.sheet, {&G_PICTURE, "Picture", headNote(p), false});
+			k.sheet(d.sheet, {&G_PICTURE, "화면", headNote(p), false});
 
-			ui.drawTextMid("Size", F_I12, DIM, d.sizeLabel.x + 2, d.sizeLabel.y + d.sizeLabel.h / 2);
+			ui.drawTextMid("크기", F_I12, DIM, d.sizeLabel.x + 2, d.sizeLabel.y + d.sizeLabel.h / 2);
 			for (int i = 0; i < lay::PICTURE_SIZES; i++)
 			{
 				Kit::Choice c;
@@ -295,11 +295,11 @@ namespace bp
 			adj.pressed = press == d.adjustAt();
 			k.row(d.adjust, adj);
 
-			std::vector<Hint> hints{{"D-PAD", "Move"}};
+			std::vector<Hint> hints{{"D-PAD", "이동"}};
 			if (cursor == d.strengthAt()) hints.push_back({"LEFT/RIGHT", "10% steps"});
-			hints.push_back({"A", "Choose"});
+			hints.push_back({"A", "선택"});
 			if (l.look != LOOK_OFF) hints.push_back({"Y", "Hold: compare"});
-			hints.push_back({"SELECT/B", "Close"});
+			hints.push_back({"SELECT/B", "닫기"});
 			k.hints(hints);
 		}
 

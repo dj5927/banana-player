@@ -108,7 +108,7 @@ namespace bp
 		job.kind = MangaWorker::Job::Filters;
 		f.serial = mangaNet->worker().submit(job);
 		f.loading = f.serial != 0;
-		if (!f.serial) f.error = "Couldn\xE2\x80\x99t ask the source";
+		if (!f.serial) f.error = "소스에 연결할 수 없습니다";
 		mangaFilterLocal++;
 	}
 
@@ -386,7 +386,7 @@ namespace bp
 			return;
 		}
 
-		std::string title = "Filters";
+		std::string title = "필터";
 		const std::vector<MangaFilter>* walk = &f->defs;
 		for (int i : f->path)
 		{
@@ -416,7 +416,7 @@ namespace bp
 				{
 					bool on = i < (int)v.multi.size() && v.multi[i];
 					g = on ? &G_CHECK : &G_BOX;
-					if (on) note = "On";
+					if (on) note = "켬";
 				}
 				else
 				{
@@ -427,7 +427,7 @@ namespace bp
 				}
 				return put(g, d.options[i].name, note, exclude);
 			});
-			k.hints({{"A", d.type == "tri" ? "Off / In / Ex" : "Check"}, {"B", "Back"}});
+			k.hints({{"A", d.type == "tri" ? "Off / In / Ex" : "확인"}, {"B", "뒤로"}});
 			return;
 		}
 
@@ -438,12 +438,12 @@ namespace bp
 		k.sheet(sh, {&G_SEARCH, title, "", false});
 		mangaSheetRows(mlFilter, sh, n, MF_ROWS, f->scroll, f->cursor, [&](int i) {
 			const MFRow& row = rows[i];
-			if (row.kind == MFRowKind::Reset) return put(&G_CROSS, "Reset", "Defaults", false);
-			if (row.kind == MFRowKind::Apply) return put(&G_CHECK, "Apply", "", false);
+			if (row.kind == MFRowKind::Reset) return put(&G_CROSS, "초기화", "Defaults", false);
+			if (row.kind == MFRowKind::Apply) return put(&G_CHECK, "적용", "", false);
 			if (row.kind == MFRowKind::Refresh)
 			{
-				static const char* TABS[3] = {"Popular", "Latest", "Search"};
-				return put(&G_REFRESH, "Refresh", TABS[std::clamp(mangaSrcTab, 0, 2)], false);
+				static const char* TABS[3] = {"인기", "최신", "검색"};
+				return put(&G_REFRESH, "새로 고침", TABS[std::clamp(mangaSrcTab, 0, 2)], false);
 			}
 			const MangaFilter& d = (*defs)[row.index];
 			const MangaFilterValue& v = (*levelValues)[row.index];
@@ -451,6 +451,6 @@ namespace bp
 				return put(v.sortAsc ? &G_UP : &G_DOWN, "Direction", v.sortAsc ? "Ascending" : "Descending", false);
 			return put(filterGlyph(d, v), d.name, mangaFilterSummary(d, v), false);
 		});
-		k.hints({{"A", "Choose"}, {"LEFT/RIGHT", "Change"}, {"B", "Back"}});
+		k.hints({{"A", "선택"}, {"LEFT/RIGHT", "변경"}, {"B", "뒤로"}});
 	}
 }

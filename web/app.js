@@ -1,4 +1,4 @@
-// Banana Player web dashboard: the entry point (shell, app and boot). Preact + htm, no build step; the rest is in js/.
+// 바나나플레이어 web dashboard: the entry point (shell, app and boot). Preact + htm, no build step; the rest is in js/.
 import { html, render, useEffect, useMemo } from './vendor/htm-preact-standalone.module.js';
 import { B, S, SUBS, browserPlay, browserStop, continueHere, ctl, el, hereNow, setBrowserVol, setTarget, toggleCaptions, view } from './js/browser-player.js';
 import { applySnap, closeSSE, openSSE } from './js/events.js';
@@ -131,7 +131,7 @@ function Side({ nav }) {
 	const bat = sn && sn.battery >= 0 ? sn.battery : null, conn = !s.reconnecting;
 	const navItems = navWithManga(!!(sn && sn.mangaOn));
 	return html`<aside class="side" aria-label="Sections">
-		<div class="logo"><img class="logo32" src="/logo.png" width="32" height="32" alt="" /><b>Banana Player</b></div>
+		<div class="logo"><img class="logo32" src="/logo.png" width="32" height="32" alt="" /><b>바나나플레이어</b></div>
 		<${SearchField} cls="inside" />
 		<button class="nav search-nav" aria-label="Search library" aria-current=${r.page === 'search' ? 'page' : undefined} onClick=${() => go('#/search')}><${Icon} n="search" k=${2} />Search</button>
 		<nav aria-label="Main" style="display:contents">${navItems.map(([k, l, ic, h]) => html`<button class="nav" aria-current=${r.page === k ? 'page' : undefined} onClick=${() => nav(k, h)}><${Icon} n=${ic} k=${2} />${l}</button>`)}</nav>
@@ -206,7 +206,7 @@ function Shell() {
 	return html`<div class=${'shell' + (miniShown ? ' has-mini' : '') + (fabShown ? ' has-fab' : '') + (r.page === 'playing' ? ' on-playing' : '') + (full ? ' fullplayer' + (s.sheetOpen ? ' sheet-open' : '') : '')}>
 		<${Side} nav=${nav} />
 		<div class="mainwrap">
-			<main class="main" id="main">${s.updated && !s.reconnecting && html`<div class="reconnecting updated" role="status"><span>Banana Player was updated</span><button class="btn sm primary" onClick=${() => location.reload()}>Reload</button></div>`}${s.reconnecting && html`<div class="reconnecting" role="status"><span class="cdot off"></span>Reconnecting to your handheld…</div>`}${page}</main>
+			<main class="main" id="main">${s.updated && !s.reconnecting && html`<div class="reconnecting updated" role="status"><span>바나나플레이어 was updated</span><button class="btn sm primary" onClick=${() => location.reload()}>Reload</button></div>`}${s.reconnecting && html`<div class="reconnecting" role="status"><span class="cdot off"></span>Reconnecting to your handheld…</div>`}${page}</main>
 			<${UploadFab} />
 			<${JobFab} />
 			<${SleepWarnCard} />
@@ -234,7 +234,7 @@ function App() {
 	if (s.elsewhere && s.authed) return html`<div class="downwrap"><${ElsewhereScreen} />${s.upload.items.length > 0 && html`<${UploadFab} down=${true} />`}<${Toasts} /></div>`;
 	if (s.conn === 'down' && s.authed !== false) return html`<div class="downwrap"><${DownScreen} />${s.upload.items.length > 0 && html`<${UploadFab} down=${true} />`}<${Toasts} />
 		${s.modals.map(m => html`<div class=${'mwrap' + (m.out ? ' out' : '')} key=${m.id}>${m.render(m.close)}</div>`)}</div>`;
-	if (s.authed === null) return html`<main class="login"><div class="signin"><div class="brand"><img src="/logo.png" alt="" width="64" height="64" />Banana Player</div><p class="dim" aria-live="polite">${slow ? 'Connecting…' : ' '}</p></div></main>`;
+	if (s.authed === null) return html`<main class="login"><div class="signin"><div class="brand"><img src="/logo.png" alt="" width="64" height="64" />바나나플레이어</div><p class="dim" aria-live="polite">${slow ? 'Connecting…' : ' '}</p></div></main>`;
 	if (!s.authed) return html`<${Login} />`;
 	return html`<${Shell} />`;
 }

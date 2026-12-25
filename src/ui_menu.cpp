@@ -19,18 +19,18 @@ namespace bp
 {
 	namespace
 	{
-		const char* const NAMES[lay::MENU_TILES] = {"Recent", "Files", "Music", "Videos", "Books", "Extensions", "Settings", "Search"};
+		const char* const NAMES[lay::MENU_TILES] = {"최근", "파일", "음악", "동영상", "책", "확장 기능", "설정", "검색"};
 		const Ui::Glyph* const GLYPHS[lay::MENU_TILES] = {&G_CLOCK, &G_FOLDER, &G_NOTE, &G_FILM, &G_BOOK, &G_BLOCKS, &G_GEAR, &G_SEARCH};
 		// what the top panel says of each place while its tile has the cursor
 		const char* const SENTENCES[lay::MENU_TILES] = {
-			"Everything you played, newest first: videos, songs and books.",
-			"Your cards and your network shares, folder by folder.",
-			"Every song on your cards, by album and by artist, and your playlists.",
-			"Every video on your cards, the unfinished ones first.",
-			"Books, comics and documents on your cards.",
-			"What you add to Banana Player. Nothing of one runs until you turn it on.",
-			"Playback, subtitles, the screens, the theme and the rest. About is its last tile.",
-			"Find a song, an album, an artist, a video or a book on your cards by its name.",
+			"최근 재생한 영상, 음악, 책을 확인하세요.",
+			"SD 카드와 네트워크 공유 폴더를 탐색하세요.",
+			"앨범과 아티스트별 음악 및 재생 목록입니다.",
+			"SD 카드의 동영상과 이어보기 목록입니다.",
+			"SD 카드의 책, 만화, 문서입니다.",
+			"바나나플레이어의 확장 기능을 관리합니다.",
+			"재생, 자막, 화면, 테마 등의 설정입니다.",
+			"음악, 앨범, 아티스트, 영상, 책의 이름으로 검색합니다.",
 		};
 
 		std::string count(size_t n, const char* one, const char* many)
@@ -122,8 +122,8 @@ namespace bp
 			: "No songs yet";
 		n[3] = snap && !snap->videos.empty() ? count(snap->videos.size(), "video", "videos") : "No videos yet";
 		ui.books->build();
-		n[4] = !ui.books->shelf.empty() ? count(ui.books->shelf.size(), "book", "books") : "No books yet";
-		n[5] = p.settings.mangaOn ? "Manga reader" : "None on";
+		n[4] = !ui.books->shelf.empty() ? count(ui.books->shelf.size(), "book", "books") : "책이 없습니다";
+		n[5] = p.settings.mangaOn ? "만화 뷰어" : "None on";
 		n[6] = std::string("Theme: ") + theme::themeNames()[std::clamp(p.settings.theme, 0, theme::themeCount() - 1)];
 		n[7] = "Songs, videos and books";
 		notes = std::move(n);
@@ -196,8 +196,8 @@ namespace bp
 		ui.openMore([this](const Player&) {
 			MoreSpec m;
 			m.glyph = &G_GRID;
-			m.title = "Main menu";
-			m.note = "Console UI";
+			m.title = "메인 메뉴";
+			m.note = "콘솔 UI";
 			auto row = [](const Glyph* g, const std::string& label, const std::string& note, std::function<bool(Player&)> act) {
 				MoreItem i;
 				i.glyph = g;
@@ -206,9 +206,9 @@ namespace bp
 				i.act = std::move(act);
 				return i;
 			};
-			m.rows.push_back(row(&G_SUN, "Quick settings", "", [this](Player& pl) { ui.toggleQuick(pl); return false; }));
+			m.rows.push_back(row(&G_SUN, "빠른 설정", "", [this](Player& pl) { ui.toggleQuick(pl); return false; }));
 			// (the dashboard has no tile: its page is here, in Quick settings and in About)
-			m.rows.push_back(row(&G_QR, "Web dashboard", "", [this](Player&) { ui.openWeb(); return false; }));
+			m.rows.push_back(row(&G_QR, "웹 대시보드", "", [this](Player&) { ui.openWeb(); return false; }));
 			m.rows.push_back(row(&G_HOME, "Back to Normal", "The rail at the left; START opens Settings", [](Player& pl) {
 				Settings st = pl.settings;
 				st.consoleUi = false;
@@ -216,7 +216,7 @@ namespace bp
 				fprintf(stderr, "layout: Normal chosen (the main menu's More)\n");
 				return false;
 			}));
-			m.rows.push_back(row(&G_POWER, "Quit", "", [this](Player&) { ui.askQuit(); return false; }));
+			m.rows.push_back(row(&G_POWER, "종료", "", [this](Player&) { ui.askQuit(); return false; }));
 			return m;
 		}, "menumore");
 	}
@@ -229,13 +229,13 @@ namespace bp
 		if (focus == lay::MENU_AT_TOP)
 		{
 			Home::Continue c = ui.browse->homeView->continueOf(p);
-			h.push_back({"A", c.live ? "Player" : c.shown ? (c.key.empty() ? "Open" : c.key) : "Open Files"});
+			h.push_back({"A", c.live ? "플레이어" : c.shown ? (c.key.empty() ? "열기" : c.key) : "파일 열기"});
 		}
-		else h.push_back({"A", "Open"});
-		h.push_back({"B", back.set ? "Back" : "Quit"});
-		h.push_back({"X", "More"});
-		if (ui.nowPlayable(p) && focus != lay::MENU_AT_TOP) h.push_back({"SELECT", "Player"});
-		if (back.set) h.push_back({"START", "Back"});
+		else h.push_back({"A", "열기"});
+		h.push_back({"B", back.set ? "뒤로" : "종료"});
+		h.push_back({"X", "더 보기"});
+		if (ui.nowPlayable(p) && focus != lay::MENU_AT_TOP) h.push_back({"SELECT", "플레이어"});
+		if (back.set) h.push_back({"START", "뒤로"});
 		h.push_back({"F", "Quick"});
 		return h;
 	}
@@ -257,7 +257,7 @@ namespace bp
 			card.progress = c.frac;
 			card.off = !c.missing.empty();
 			// Now playing: the key is the player (SELECT does the same), the picture's mark pauses; else the card's key
-			card.key = c.live ? "Player" : c.key;
+			card.key = c.live ? "플레이어" : c.key;
 			card.keyGlyph = c.live ? nullptr : card.off ? nullptr : &G_PLAY;
 			auto art = home.pictureFor(c.path, c.kind, c.artKey.empty() ? c.title : c.artKey, 10);
 			bool live = c.live, paused = c.paused;
@@ -282,9 +282,9 @@ namespace bp
 			// an empty library (or the history off): one key to Files
 			card.kind = &G_FOLDER;
 			card.label = "Start here";
-			card.title = "Nothing played yet";
+			card.title = "재생 기록이 없습니다";
 			card.note = "Your videos, songs and books are in Files.";
-			card.key = "Open Files";
+			card.key = "파일 열기";
 		}
 		k.continueCard(lay::continueCard(box), card);
 	}
@@ -294,7 +294,7 @@ namespace bp
 		Kit& k = *ui.kit;
 		lay::MainMenu m = lay::mainMenu();
 		ShellHead h;
-		h.title = "Banana Player";
+		h.title = "바나나플레이어";
 		h.back = false;
 		h.brand = true;
 		h.more = true;
@@ -326,20 +326,20 @@ namespace bp
 	void Ui::MainMenu::topPane(PaneSpec& out, const Player& p) const
 	{
 		out = PaneSpec{};
-		out.label = "Main menu";
+		out.label = "메인 메뉴";
 		if (focus == lay::MENU_AT_TOP)
 		{
 			Home::Continue c = ui.browse->homeView->continueOf(p);
-			out.title = c.shown ? c.title : "Nothing played yet";
+			out.title = c.shown ? c.title : "재생 기록이 없습니다";
 			out.text = c.shown ? c.note : "Copy videos, songs and books onto a card, or open the Web dashboard to send them from a computer.";
-			out.keys = {{"A", c.shown ? (c.key.empty() ? "Open" : c.key) : "Open Files"}, {"START", "Main menu"}};
+			out.keys = {{"A", c.shown ? (c.key.empty() ? "열기" : c.key) : "파일 열기"}, {"START", "메인 메뉴"}};
 		}
 		else
 		{
 			out.title = NAMES[focus];
 			out.text = SENTENCES[focus];
-			if (focus < (int)notes.size()) out.rows = {{"Now", notes[focus]}};
-			out.keys = {{"A", "Open"}, {"L2/R2", "Sections"}, {"F", "Quick settings"}};
+			if (focus < (int)notes.size()) out.rows = {{"지금", notes[focus]}};
+			out.keys = {{"A", "열기"}, {"L2/R2", "메뉴"}, {"F", "빠른 설정"}};
 		}
 		out.key = "menu|" + std::to_string(focus) + "|" + out.title + "|" + out.text;
 		for (auto& r : out.rows) out.key += "|" + r.second;

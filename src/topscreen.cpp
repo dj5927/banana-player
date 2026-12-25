@@ -430,9 +430,9 @@ namespace bp
 			{
 				SDL_GL_MakeCurrent(top, gl);
 #ifdef BP_GLES
-				if (!textReady) textReady = textReader.init(true, fontsDir);
+				if (!textReady) textReady = textReader.init(true, fontsDir, stateDir);
 #else
-				if (!textReady) textReady = textReader.init(false, fontsDir);
+				if (!textReady) textReady = textReader.init(false, fontsDir, stateDir);
 #endif
 				int w, h;
 				SDL_GL_GetDrawableSize(top, &w, &h);

@@ -1950,7 +1950,7 @@ namespace bp
 		std::string key = soundFxKey(fx);
 		// a reverb's impulse response, a file amovie reads: beside the settings (else, none kept or a folder a filter
 		// graph can't name, in /tmp), written when it isn't there as this build makes it. Checked once a run
-		std::string dir = lavfiSafePath(opts.stateDir) ? opts.stateDir : "/tmp/banana-player";
+		std::string dir = lavfiSafePath(opts.stateDir) ? opts.stateDir : "/tmp/banana-player_kr";
 		std::string path = dir + "/ir-" + key + ".wav";
 		if (irWritten.find(" " + key + " ") != std::string::npos) return soundFxFilter(fx, path);
 		std::string wav = soundFxIrWav(fx);

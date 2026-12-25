@@ -8683,36 +8683,36 @@ static void testSettingsTable()
 	stepSetting(hinge, s, 1);
 	CHECK_EQ(s.mangaHinge, 200);
 	const SettingDef& pan = defs[settingIndex("pan-area")];
-	CHECK_EQ(settingValueText(pan, s), "Left");
+	CHECK_EQ(settingValueText(pan, s), "왼쪽");
 	stepSetting(pan, s, -1);
-	CHECK_EQ(settingValueText(pan, s), "Right");
+	CHECK_EQ(settingValueText(pan, s), "오른쪽");
 	CHECK_EQ(serializeSettings(s).find("pan-area = right\n") != std::string::npos, true);
 	// the lid's two new rows: Ignored by default, and Close all for incognito
 	const SettingDef& sh = defs[settingIndex("lid-shoulder")];
-	CHECK_EQ(settingValueText(sh, s), "Ignored");
+	CHECK_EQ(settingValueText(sh, s), "무시");
 	stepSetting(sh, s, 1);
-	CHECK_EQ(settingValueText(sh, s), "Hold");
+	CHECK_EQ(settingValueText(sh, s), "들고 보는 방향");
 	stepSetting(sh, s, 1);
-	CHECK_EQ(settingValueText(sh, s), "As usual");
+	CHECK_EQ(settingValueText(sh, s), "기본 동작");
 	stepSetting(sh, s, 1);
-	CHECK_EQ(settingValueText(sh, s), "Ignored");	// round
+	CHECK_EQ(settingValueText(sh, s), "무시");	// round
 	const SettingDef& linc = defs[settingIndex("lid-incognito")];
-	CHECK_EQ(settingValueText(linc, s), "Close all");
+	CHECK_EQ(settingValueText(linc, s), "모두 닫기");
 	stepSetting(linc, s, 1);
-	CHECK_EQ(settingValueText(linc, s), "Quit");
+	CHECK_EQ(settingValueText(linc, s), "종료");
 	stepSetting(linc, s, 1);
-	CHECK_EQ(settingValueText(linc, s), "Nothing");
+	CHECK_EQ(settingValueText(linc, s), "아무 동작 안 함");
 	const SettingDef& pdfv = defs[settingIndex("pdf-view")];
-	CHECK_EQ(settingValueText(pdfv, s), "Single page");
+	CHECK_EQ(settingValueText(pdfv, s), "한 페이지");
 	stepSetting(pdfv, s, 1);
-	CHECK_EQ(settingValueText(pdfv, s), "Strip");
+	CHECK_EQ(settingValueText(pdfv, s), "연속 스크롤");
 	const SettingDef& scr = defs[settingIndex("screen-off")];
 	s.screenOffAfter = SOFF_NEVER;
 	stepSetting(scr, s, -1);
 	CHECK_EQ(s.screenOffAfter, (int)SOFF_NEVER);	// not round
 	const SettingDef& clk = defs[settingIndex("clock")];
 	stepSetting(clk, s, -1);
-	CHECK_EQ(settingValueText(clk, s), "Off");	// round
+	CHECK_EQ(settingValueText(clk, s), "끔");	// round
 	const SettingDef& vis = defs[settingIndex("visualizer")];
 	s.visualizer = VIS_MIRROR;
 	stepSetting(vis, s, 1);
@@ -8942,7 +8942,7 @@ static void testSettings()
 	CHECK_EQ(visualizerGraph(VIS_FADERS, true), visualizerGraph(VIS_PEAKS_BANANA, true));
 	CHECK_EQ(visualizerGraph(VIS_LANTERNS, false), visualizerGraph(VIS_PEAKS_BANANA, false));
 	CHECK_EQ(visualizerGraph(VIS_LANTERNS, true), visualizerGraph(VIS_PEAKS_BANANA, true));
-	CHECK_EQ(std::string(loopLabel(LOOP_ALL)), std::string("Loop all"));
+	CHECK_EQ(std::string(loopLabel(LOOP_ALL)), std::string("전체 반복"));
 	// the setting before 0.1.1, carried over
 	Settings old = parseSettings("audio-display = cover-bars\n");
 	CHECK_EQ(old.musicShow == SHOW_BOTH && old.visualizer == VIS_PEAKS_BANANA, true);
@@ -10081,15 +10081,15 @@ static void testUpdate()
 
 	// GitHub's answer, in its order: the zip's name, size, then its URL (an uploader's object between, no size)
 	std::string json = "{\"tag_name\": \"v0.3.0\", \"name\": \"Banana Player 0.3.0\", \"assets\": ["
-		"{\"name\": \"BananaPlayer-0.3.0-aarch64.zip\", \"uploader\": {\"login\": \"x\"}, \"size\": 14344040, "
-		"\"browser_download_url\": \"https:\\/\\/github.com\\/a\\/BananaPlayer-0.3.0-aarch64.zip\"},"
-		"{\"name\": \"BananaPlayer-0.3.0-aarch64.zip.sha256\", \"size\": 97, "
-		"\"browser_download_url\": \"https://github.com/a/BananaPlayer-0.3.0-aarch64.zip.sha256\"}]}";
+		"{\"name\": \"BananaPlayer_kr-0.3.0-aarch64.zip\", \"uploader\": {\"login\": \"x\"}, \"size\": 14344040, "
+		"\"browser_download_url\": \"https:\\/\\/github.com\\/a\\/BananaPlayer_kr-0.3.0-aarch64.zip\"},"
+		"{\"name\": \"BananaPlayer_kr-0.3.0-aarch64.zip.sha256\", \"size\": 97, "
+		"\"browser_download_url\": \"https://github.com/a/BananaPlayer_kr-0.3.0-aarch64.zip.sha256\"}]}";
 	Release r;
 	CHECK_EQ(parseRelease(json, r), true);
 	CHECK_EQ(r.version, std::string("0.3.0"));
-	CHECK_EQ(r.zipUrl, std::string("https://github.com/a/BananaPlayer-0.3.0-aarch64.zip"));
-	CHECK_EQ(r.shaUrl, std::string("https://github.com/a/BananaPlayer-0.3.0-aarch64.zip.sha256"));
+	CHECK_EQ(r.zipUrl, std::string("https://github.com/a/BananaPlayer_kr-0.3.0-aarch64.zip"));
+	CHECK_EQ(r.shaUrl, std::string("https://github.com/a/BananaPlayer_kr-0.3.0-aarch64.zip.sha256"));
 	CHECK_EQ(r.zipSize, (int64_t)14344040);
 	CHECK_EQ(parseRelease("{\"message\": \"API rate limit exceeded\"}", r), false);
 
@@ -17776,23 +17776,23 @@ static void testUpdaterDownload()
 {
 	char tmpl[] = "/tmp/bp-updtest-XXXXXX";
 	std::string root = mkdtemp(tmpl);
-	std::string pkg = root + "/BananaPlayer", src = root + "/src", rel = root + "/rel";
+	std::string pkg = root + "/BananaPlayer_kr", src = root + "/src", rel = root + "/rel";
 	auto sh = [&](const std::string& c) { return system(c.c_str()); };
-	sh("mkdir -p '" + pkg + "' '" + src + "/BananaPlayer/bin' '" + rel + "'");
+	sh("mkdir -p '" + pkg + "' '" + src + "/BananaPlayer_kr/bin' '" + rel + "'");
 	sh("echo 0.0.1 > '" + pkg + "/VERSION'");
-	sh("echo 9.9.9 > '" + src + "/BananaPlayer/VERSION'; echo x > '" + src + "/BananaPlayer/bin/banana-player'; echo x > '" + src + "/BananaPlayer/launch.sh'; echo x > '" + src + "/Banana Player.sh'");
-	std::string zip = rel + "/BananaPlayer-9.9.9-aarch64.zip";
-	CHECK_EQ(sh("cd '" + src + "' && zip -q -r '" + zip + "' BananaPlayer 'Banana Player.sh'"), 0);
+	sh("echo 9.9.9 > '" + src + "/BananaPlayer_kr/VERSION'; echo x > '" + src + "/BananaPlayer_kr/bin/banana-player_kr'; echo x > '" + src + "/BananaPlayer_kr/launch.sh'; echo x > '" + src + "/바나나플레이어.sh'");
+	std::string zip = rel + "/BananaPlayer_kr-9.9.9-aarch64.zip";
+	CHECK_EQ(sh("cd '" + src + "' && zip -q -r '" + zip + "' BananaPlayer_kr '바나나플레이어.sh'"), 0);
 	std::string good = bp::sha256File(zip);
-	auto writeSha = [&](const std::string& h) { sh("echo '" + h + "  BananaPlayer-9.9.9-aarch64.zip' > '" + zip + ".sha256'"); };
+	auto writeSha = [&](const std::string& h) { sh("echo '" + h + "  BananaPlayer_kr-9.9.9-aarch64.zip' > '" + zip + ".sha256'"); };
 	writeSha(good);
-	std::string json = "{\"tag_name\":\"v9.9.9\",\"assets\":[{\"name\":\"BananaPlayer-9.9.9-aarch64.zip\",\"size\":1,\"browser_download_url\":\"file://" + zip +
-		"\"},{\"name\":\"BananaPlayer-9.9.9-aarch64.zip.sha256\",\"size\":1,\"browser_download_url\":\"file://" + zip + ".sha256\"}]}";
+	std::string json = "{\"tag_name\":\"v9.9.9\",\"assets\":[{\"name\":\"BananaPlayer_kr-9.9.9-aarch64.zip\",\"size\":1,\"browser_download_url\":\"file://" + zip +
+		"\"},{\"name\":\"BananaPlayer_kr-9.9.9-aarch64.zip.sha256\",\"size\":1,\"browser_download_url\":\"file://" + zip + ".sha256\"}]}";
 	{ std::ofstream(rel + "/latest.json") << json; }
 	setenv("BP_UPDATE_URL", ("file://" + rel + "/latest.json").c_str(), 1);
 
-	std::string part = root + "/BananaPlayer-update.zip.part", staged = root + "/BananaPlayer.update";
-	auto leftovers = [&] { return updExists(part) || updExists(part + ".sha256") || updExists(root + "/BananaPlayer.update.part"); };
+	std::string part = root + "/BananaPlayer_kr-update.zip.part", staged = root + "/BananaPlayer_kr.update";
+	auto leftovers = [&] { return updExists(part) || updExists(part + ".sha256") || updExists(root + "/BananaPlayer_kr.update.part"); };
 	using S = bp::Updater::State;
 	auto prime = [&](bp::Updater& u) {
 		u.init(pkg, "0.0.1");
@@ -17809,8 +17809,8 @@ static void testUpdaterDownload()
 		CHECK(updWait(u, {S::Ready, S::Failed}));
 		CHECK(u.state() == S::Ready);
 		CHECK_EQ(u.message(), std::string());
-		CHECK(updExists(staged + "/BananaPlayer/VERSION"));
-		CHECK(updExists(staged + "/BananaPlayer/bin/banana-player"));
+		CHECK(updExists(staged + "/BananaPlayer_kr/VERSION"));
+		CHECK(updExists(staged + "/BananaPlayer_kr/bin/banana-player_kr"));
 		CHECK(!leftovers());
 	}
 	sh("rm -rf '" + staged + "'");

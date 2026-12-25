@@ -128,7 +128,7 @@ namespace bp
 	std::string Ui::modeLabel(const Player& p) const
 	{
 		if (!p.settings.shuffle) return p.settings.loop == LOOP_OFF ? "In order" : loopLabel(p.settings.loop);
-		return p.settings.loop == LOOP_ALL ? "Shuffle" : p.settings.loop == LOOP_ONE ? "Shuffle \xC2\xB7 Loop one" : "Shuffle \xC2\xB7 Once through";
+		return p.settings.loop == LOOP_ALL ? "무작위 재생" : p.settings.loop == LOOP_ONE ? "Shuffle \xC2\xB7 Loop one" : "Shuffle \xC2\xB7 Once through";
 	}
 
 	bool Ui::photoKey(Button b, Player& p)
@@ -144,8 +144,8 @@ namespace bp
 			photoZoomTo(zoomed ? 1 : 2, v.panX, v.panY, p);
 			return true;
 		}
-		case Button::Left: case Button::L: if (!p.prev()) p.osd("This is the first one"); return true;
-		case Button::Right: case Button::R: if (!p.next()) p.osd("This is the last one"); return true;
+		case Button::Left: case Button::L: if (!p.prev()) p.osd("첫 번째 항목입니다"); return true;
+		case Button::Right: case Button::R: if (!p.next()) p.osd("마지막 항목입니다"); return true;
 		case Button::Up: case Button::Down: photoZoomTo(stepZoom(v.zoom, b == Button::Up ? 1 : -1), v.panX, v.panY, p); return true;
 		case Button::L3: p.rotatePhoto(); p.osd("Turned " + std::to_string(p.photo().rotate) + "°", 800); return true;
 		case Button::X: case Button::Y: return true;	// (X opens More, above, before this)
@@ -280,7 +280,7 @@ namespace bp
 				fill({bx + bw - 2, by, 2, bh}, ACCENT);
 			}
 		}
-		else if (p.thumbPending()) drawText("Loading" + std::string(SDL_GetTicks() / 400 % 4, '.'), 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
+		else if (p.thumbPending()) drawText("로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.'), 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
 		else drawText("No preview", 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
 
 		// under the pan area: the zoom and the size; how to use it
@@ -294,13 +294,13 @@ namespace bp
 		bool hints = p.settings.buttonHotkeys;
 		struct { const char* label; const char* hint; bool off; } btns[PHOTO_BTNS] = {
 			{"Prev", "L", p.index() == 0},
-			{"Next", "R", p.index() + 1 >= p.count()},
+			{"다음", "R", p.index() + 1 >= p.count()},
 			{"Zoom -", "DOWN", v.zoom <= 1.001},
 			{"Zoom +", "UP", v.zoom >= MAX_ZOOM - 0.001},
 			{"Rotate", "L3", false},
-			{v.fill ? "Fill" : "Fit", "", false},
-			{"Info", "", false},
-			{"Settings", "START", false},
+			{v.fill ? "채우기" : "맞춤", "", false},
+			{"정보", "", false},
+			{"설정", "START", false},
 		};
 		for (int i = 0; i < PHOTO_BTNS; i++)
 		{
@@ -328,7 +328,7 @@ namespace bp
 		// a photo's Close, as B (a song's or a video's Stop is in X's More sheet: PlayerPage::moreSpec)
 		Kit::Key key;
 		key.glyph = &G_CROSS;
-		key.label = "Close";
+		key.label = "닫기";
 		key.key = p.settings.buttonHotkeys ? "B" : "";
 		key.pressed = pressedBtn == QUIT_BTN;
 		kit->key(buttonRect(QUIT_BTN), key);

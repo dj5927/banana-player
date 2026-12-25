@@ -50,13 +50,13 @@ namespace bp
 				snprintf(buf, sizeof buf, "Chapter %g", c.number);
 				return buf;
 			}
-			return "Chapter";
+			return "챕터";
 		}
 
 		// a typed password as the form draws it: never the text itself
 		std::string passwordBullets(const std::string& pw)
 		{
-			if (pw.empty()) return "None";
+			if (pw.empty()) return "없음";
 			return std::string(std::min<size_t>(pw.size(), 12), '*');
 		}
 
@@ -360,14 +360,14 @@ namespace bp
 		if (!mangaNet || !mangaNet->started())
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "The reader\xE2\x80\x99s network side is off";
+			mangaSrvError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		const MangaServer* s = mangaNet->servers().find(mangaSrvId);
 		if (!s)
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "This server isn\xE2\x80\x99t saved";
+			mangaSrvError = "서버가 저장되지 않았습니다";
 			return;
 		}
 		std::string pw = mangaNet->servers().password(mangaSrvId);
@@ -396,7 +396,7 @@ namespace bp
 		if (!mangaSrvFetchSerial)
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "Couldn\xE2\x80\x99t ask the server";
+			mangaSrvError = "서버에 연결할 수 없습니다";
 		}
 		mangaSrvLocal++;
 	}
@@ -407,14 +407,14 @@ namespace bp
 		if (!mangaNet || !mangaNet->started())
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "The reader\xE2\x80\x99s network side is off";
+			mangaSrvError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		const MangaServer* s = mangaNet->servers().find(mangaSrvId);
 		if (!s || url.empty())
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "This server isn\xE2\x80\x99t saved";
+			mangaSrvError = "서버가 저장되지 않았습니다";
 			return;
 		}
 		RemoteRequest rq = remoteAuth(*s, mangaNet->servers().password(mangaSrvId), url);
@@ -427,7 +427,7 @@ namespace bp
 		if (!mangaSrvFetchSerial)
 		{
 			mangaSrvLoading = false;
-			mangaSrvError = "Couldn\xE2\x80\x99t ask the server";
+			mangaSrvError = "서버에 연결할 수 없습니다";
 		}
 		mangaSrvLocal++;
 	}
@@ -600,7 +600,7 @@ namespace bp
 		mangaServersPoll();
 		if (mangaSrvView == MGSRV_FORM) { drawMangaServerForm(p); return; }
 		if (ui.page == Page::MangaSeries || mangaSrvView == MGSRV_SERIES) { drawMangaServerSeries(p); return; }
-		ui.drawHeader(mangaSrvHere.empty() ? (mangaSrvName.empty() ? "Server" : mangaSrvName) : mangaSrvHere, p);
+		ui.drawHeader(mangaSrvHere.empty() ? (mangaSrvName.empty() ? "서버" : mangaSrvName) : mangaSrvHere, p);
 		int n = (int)mangaSrvItems.size();
 		if (n && mangaSrvCursor >= n) mangaSrvCursor = n - 1;
 		// server cover headers: the server's auth (Basic or Kavita's API key in the URL) for every cover on this page
@@ -640,12 +640,12 @@ namespace bp
 		coverFetchUrl = nullptr;
 		tabCrumb = mangaSrvName + " \xC2\xB7 " + kindName(mangaSrvKind);
 		if (!mangaSrvError.empty() && n) tabCrumb = mangaSrvError;
-		else if (mangaSrvLoading && n) tabCrumb = "Loading\xE2\x80\xA6";
+		else if (mangaSrvLoading && n) tabCrumb = "로딩 중…";
 		if (n == 0 && !mangaSrvError.empty()) drawMangaTabEmpty(p, G_LAPTOP, "Couldn\xE2\x80\x99t reach it", mangaSrvError + ". A: try again");
-		else if (n == 0 && mangaSrvLoading) ui.drawLoader(area.x + area.w / 2, area.y + area.h / 2, "Loading\xE2\x80\xA6");
+		else if (n == 0 && mangaSrvLoading) ui.drawLoader(area.x + area.w / 2, area.y + area.h / 2, "로딩 중…");
 		else if (n == 0) drawMangaTabEmpty(p, G_LAPTOP, mangaSrvKind == "komga" ? "This server has no libraries" : "Nothing in this catalogue", "");
-		if (!mangaSrvError.empty()) ui.drawHints({{"A", "Try again"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Open"}, {"B", "Back"}});
+		if (!mangaSrvError.empty()) ui.drawHints({{"A", "다시 시도"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "열기"}, {"B", "뒤로"}});
 	}
 
 	// ---- a server's series and its chapters ----
@@ -655,7 +655,7 @@ namespace bp
 		if (!mangaNet || !mangaNet->started() || key.empty()) return;
 		mangaServerCancel();
 		mangaSrvSeriesKey = key;
-		mangaSrvSeriesTitle = title.empty() ? "Series" : title;
+		mangaSrvSeriesTitle = title.empty() ? "작품" : title;
 		mangaSrvSeriesId = serverItemId(mangaSrvId, key);
 		mangaSrvSeriesFrom = from;
 		mangaSrvChapters.clear();
@@ -726,14 +726,14 @@ namespace bp
 		if (!mangaNet || !mangaNet->started())
 		{
 			mangaSrvSerLoading = false;
-			mangaSrvSerError = "The reader\xE2\x80\x99s network side is off";
+			mangaSrvSerError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		const MangaServer* s = mangaNet->servers().find(mangaSrvId);
 		if (!s || mangaSrvSeriesKey.empty())
 		{
 			mangaSrvSerLoading = false;
-			mangaSrvSerError = "This server isn\xE2\x80\x99t saved";
+			mangaSrvSerError = "서버가 저장되지 않았습니다";
 			return;
 		}
 		std::string pw = mangaNet->servers().password(mangaSrvId);
@@ -745,7 +745,7 @@ namespace bp
 		if (!mangaSrvSerSerial)
 		{
 			mangaSrvSerLoading = false;
-			mangaSrvSerError = "Couldn\xE2\x80\x99t ask the server";
+			mangaSrvSerError = "서버에 연결할 수 없습니다";
 		}
 		mangaSrvLocal++;
 	}
@@ -862,7 +862,7 @@ namespace bp
 	void Ui::Manga::drawMangaServerSeries(const Player& p)
 	{
 		mangaServersPoll();
-		ui.drawHeader(mangaSrvSeriesTitle.empty() ? "Series" : mangaSrvSeriesTitle, p);
+		ui.drawHeader(mangaSrvSeriesTitle.empty() ? "작품" : mangaSrvSeriesTitle, p);
 		int n = (int)mangaSrvChapters.size();
 		std::vector<std::string> ids;
 		ids.reserve(n);
@@ -888,7 +888,7 @@ namespace bp
 		MangaResumePoint resume = mangaResume(marks);
 		Kit::Key rk;
 		rk.glyph = &G_PLAY;
-		rk.label = !n ? "No chapters"
+		rk.label = !n ? "챕터가 없습니다"
 			: mangaResumeKeyLabel(mangaSrvChapters[resume.chapter].name,
 				mangaStore ? mangaStore->progress(serverItemId(mangaSrvId, mangaSrvChapters[resume.chapter].key)) : nullptr, mangaServerResumeRect().w);
 		rk.key = "A";
@@ -902,12 +902,12 @@ namespace bp
 			if (!mangaSrvSerError.empty())
 			{
 				drawMangaTabEmpty(p, G_LAPTOP, "Couldn\xE2\x80\x99t read it", mangaSrvSerError + ". A: try again");
-				ui.drawHints({{"A", "Try again"}, {"B", "Back"}});
+				ui.drawHints({{"A", "다시 시도"}, {"B", "뒤로"}});
 			}
 			else
 			{
-				if (!mangaSrvSerLoading) drawMangaTabEmpty(p, G_BOOK, "No chapters", "");
-				ui.drawHints({{"B", "Back"}});
+				if (!mangaSrvSerLoading) drawMangaTabEmpty(p, G_BOOK, "챕터가 없습니다", "");
+				ui.drawHints({{"B", "뒤로"}});
 			}
 			return;
 		}
@@ -917,7 +917,7 @@ namespace bp
 			const RemoteChapter& c = mangaSrvChapters[i];
 			return mangaChapterRow(chapterLabel(c), serverItemId(mangaSrvId, c.key), i == rc, c.pages);
 		});
-		ui.drawHints({{"A", "Read"}, {"B", "Back"}});
+		ui.drawHints({{"A", "읽기"}, {"B", "뒤로"}});
 	}
 
 	// ---- reading a chapter ----
@@ -960,9 +960,9 @@ namespace bp
 	void Ui::Manga::mangaServerChapterOpen(int i, Player& p, int at)
 	{
 		if (i < 0 || i >= (int)mangaSrvChapters.size()) return;
-		if (!mangaNet || !mangaNet->started()) { mangaSrvSerError = "The reader\xE2\x80\x99s network side is off"; return; }
+		if (!mangaNet || !mangaNet->started()) { mangaSrvSerError = "뷰어의 네트워크 기능이 꺼져 있습니다"; return; }
 		const MangaServer* s = mangaNet->servers().find(mangaSrvId);
-		if (!s) { mangaSrvSerError = "This server isn\xE2\x80\x99t saved"; return; }
+		if (!s) { mangaSrvSerError = "서버가 저장되지 않았습니다"; return; }
 		const RemoteChapter& c = mangaSrvChapters[i];
 		std::string pw = mangaNet->servers().password(mangaSrvId);
 		std::vector<std::string> urls;
@@ -1047,7 +1047,7 @@ namespace bp
 
 	void Ui::Manga::mangaServerAddOpen(Player& p)
 	{
-		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add servers", "The player has no folder to keep them in.");; return; }
+		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add servers", "저장할 폴더가 없습니다.");; return; }
 		mangaServerCancel();
 		mangaSrvFormId.clear();
 		mangaSrvFormKind = "komga";
@@ -1169,7 +1169,7 @@ namespace bp
 	void Ui::Manga::mangaServerTest()
 	{
 		mangaSrvTestText.clear();
-		if (!mangaNet || !mangaNet->started()) { mangaSrvTestText = "The reader\xE2\x80\x99s network side is off"; return; }
+		if (!mangaNet || !mangaNet->started()) { mangaSrvTestText = "뷰어의 네트워크 기능이 꺼져 있습니다"; return; }
 		std::string urlKey;
 		MangaServer s = mangaFormServer(mangaSrvFormKind, trimmed(mangaSrvFormName),
 			withoutUrlCredentials(trimmed(mangaSrvFormUrl)), trimmed(mangaSrvFormUser), urlKey);
@@ -1181,7 +1181,7 @@ namespace bp
 		RemoteRequest rq = s.kind == "komga" ? remoteKomgaLibraries(s, pw) : remoteOpdsStart(s, pw);
 		if (mangaSrvTestSerial) mangaNet->fetchApi().cancel(mangaSrvTestSerial);
 		mangaSrvTestSerial = mangaNet->fetchApi().get(rq.url, rq.headers, 4 * 1024 * 1024);
-		mangaSrvTestText = mangaSrvTestSerial ? "Testing\xE2\x80\xA6" : "Couldn\xE2\x80\x99t ask the server";
+		mangaSrvTestText = mangaSrvTestSerial ? "Testing\xE2\x80\xA6" : "서버에 연결할 수 없습니다";
 		mangaSrvFormNote.clear();
 		mangaSrvLocal++;
 	}
@@ -1202,7 +1202,7 @@ namespace bp
 		// the store takes a Kavita key out of the address itself and seals it: the address is handed over as typed
 		s.url = url;
 		if (!isMangaServerKind(s.kind)) { mangaSrvFormNote = "Choose a kind"; mangaSrvLocal++; return; }
-		if (s.name.empty()) { mangaSrvFormNote = "Type a name"; mangaSrvFormCursor = SRV_FORM_NAME; mangaSrvLocal++; return; }
+		if (s.name.empty()) { mangaSrvFormNote = "이름 입력"; mangaSrvFormCursor = SRV_FORM_NAME; mangaSrvLocal++; return; }
 		if (s.name.size() > 40) { mangaSrvFormNote = "A name of up to 40 characters"; mangaSrvLocal++; return; }
 		if (!isMangaServerUrl(s.url))
 		{
@@ -1256,18 +1256,18 @@ namespace bp
 	{
 		// the same form as a network connection (screens.js manga-server): a form row per field, Test and Save the keys
 		// at the foot, what Test said (or Save needs) over them
-		ui.drawHeader(mangaSrvFormId.empty() ? "Add server" : "Edit server", p);
+		ui.drawHeader(mangaSrvFormId.empty() ? "서버 추가" : "Edit server", p);
 		tabCrumb = "Manga \xE2\x80\xBA Browse \xE2\x80\xBA Komga, Kavita, OPDS";
 		Kit& k = *ui.kit;
 		std::string pass;
 		if (mangaSrvFormPasswordTyped) pass = passwordBullets(mangaSrvFormPassword);
 		else if (!mangaSrvFormId.empty() && mangaNet && mangaNet->started() &&
 			mangaNet->servers().find(mangaSrvFormId) && mangaNet->servers().find(mangaSrvFormId)->hasPassword())
-			pass = "Saved";
-		const char* LABELS[5] = {"Kind", "Name", "Address", "User", mangaSrvFormKind == "kavita" ? "API key" : "Password"};
+			pass = "저장됨";
+		const char* LABELS[5] = {"종류", "이름", "주소", "사용자", mangaSrvFormKind == "kavita" ? "API key" : "비밀번호"};
 		std::string values[5] = {std::string("\xE2\x97\x80 ") + kindName(mangaSrvFormKind) + " \xE2\x96\xB6", mangaSrvFormName,
 			mangaSrvFormUrl, mangaSrvFormUser, pass};
-		const char* HOLD[5] = {"", "A name to know it by", "http://server:port", "None", "None"};
+		const char* HOLD[5] = {"", "A name to know it by", "http://server:port", "없음", "없음"};
 		for (int i = 0; i < 5; i++)
 		{
 			Kit::FormField f;
@@ -1279,12 +1279,12 @@ namespace bp
 		}
 		Kit::Key test;
 		test.glyph = &G_REFRESH;
-		test.label = "Test";
+		test.label = "테스트";
 		test.focused = mangaSrvFormCursor == SRV_FORM_TEST;
 		k.key(mangaSrvFormRowRect(SRV_FORM_TEST), test);
 		Kit::Key save;
 		save.glyph = &G_CHECK;
-		save.label = "Save";
+		save.label = "저장";
 		save.tone = Kit::Tone::Primary;
 		save.focused = mangaSrvFormCursor == SRV_FORM_SAVE;
 		k.key(mangaSrvFormRowRect(SRV_FORM_SAVE), save);
@@ -1294,7 +1294,7 @@ namespace bp
 			: mangaSrvFormKind == "kavita" ? "The API key is sealed on Save and never shown again."
 			: "A password is sealed on Save and never shown again.";
 		ui.drawTextMid(line, F_I12, !mangaSrvFormNote.empty() ? DANGER : DIM, keys.x, keys.y - 14, lay::shell().body.w - 24);
-		ui.drawHints({{"A", "Change"}, {"LEFT/RIGHT", "Kind"}, {"B", "Back"}});
+		ui.drawHints({{"A", "변경"}, {"LEFT/RIGHT", "종류"}, {"B", "뒤로"}});
 	}
 
 	// ---- X on a server row: Edit / Delete, the delete asked twice ----
@@ -1371,16 +1371,16 @@ namespace bp
 		std::string name = mangaSrvMenuId;
 		if (mangaNet && mangaNet->started())
 			if (const MangaServer* s = mangaNet->servers().find(mangaSrvMenuId)) name = s->name;
-		m.title = "Server";
+		m.title = "서버";
 		m.note = mangaSrvDeleteArmed ? "Press A again to delete" : name;
 		for (int i = 0; i < 2; i++)
 		{
 			MoreItem it;
 			it.glyph = i == 0 ? &G_PENCIL : &G_TRASH;
-			it.label = i == 0 ? "Edit" : "Delete";
+			it.label = i == 0 ? "편집" : "삭제";
 			it.danger = i == 1;
 			it.lit = i == 1 && mangaSrvDeleteArmed;
-			it.note = i == 1 && mangaSrvDeleteArmed ? "Press again" : "";
+			it.note = i == 1 && mangaSrvDeleteArmed ? "한 번 더 누르기" : "";
 			it.stay = true;	// (Delete is asked twice: the keys' own handler ends the menu)
 			it.act = [this, i](Player& p) { mangaSrvMenuCursor = i; return mangaServerModalKey(Button::A, p); };
 			m.rows.push_back(it);

@@ -232,7 +232,7 @@ namespace bp
 				ui.drawTextMid(lines[i], F_I12, DIM, e.lines.x + e.lines.w / 2, e.lines.y + 10 + (int)i * 20, e.lines.w, 2);
 			Kit::Key key;
 			key.glyph = &G_GEAR;
-			key.label = "Manage extensions";
+			key.label = "확장 기능 관리";
 			key.key = "A";
 			key.tone = Kit::Tone::Primary;
 			key.pressed = extPagePressed == EXT_EMPTY_KEY;
@@ -244,7 +244,7 @@ namespace bp
 		Kit::Row row;
 		row.under = BG;
 		row.mark = [this](lay::Box m) { drawMangaIcon(m); };
-		row.name = "Manga reader";
+		row.name = "만화 뷰어";
 		// what is in it once the reader has been opened (the store read); else what the extension is. Unread counts
 		// aren't cheap without each series' chapters, so the line names the series and the downloads only.
 		row.second = "Comics and manga from files, servers and sources";
@@ -264,7 +264,7 @@ namespace bp
 		Kit::Row manage;
 		manage.under = BG;
 		manage.glyph = &G_GEAR;
-		manage.name = "Manage extensions";
+		manage.name = "확장 기능 관리";
 		manage.note = "On / off \xC2\xB7 their settings";
 		manage.trail = Kit::Trail::Chevron;
 		manage.focused = extPageCursor == 1;
@@ -363,7 +363,7 @@ namespace bp
 		Kit::Row row;
 		row.under = BG;
 		row.mark = [this](lay::Box m) { drawMangaIcon(m); };
-		row.name = "Manga reader";
+		row.name = "만화 뷰어";
 		row.second = "Comics and manga from files, servers and sources";
 		row.trail = on ? Kit::Trail::SwitchOn : Kit::Trail::SwitchOff;
 		row.focused = true;
@@ -400,9 +400,9 @@ namespace bp
 			Rect b = extSheetBtn(i);
 			bool at = extSheetCursor == i;
 			ui.drawBox(b, extPressed == EXT_OPEN + i ? PRESSED : at ? ACCENT : BUTTON, R_BUTTON, at);
-			ui.drawTextMid(i ? "Done" : "Open Manga", 1, at ? ON_ACCENT : TEXT, b.x + b.w / 2, b.y + b.h / 2, b.w - 16, 2);
+			ui.drawTextMid(i ? "완료" : "Open Manga", 1, at ? ON_ACCENT : TEXT, b.x + b.w / 2, b.y + b.h / 2, b.w - 16, 2);
 		}
-		ui.drawHints({{"A", "Choose"}, {"LEFT/RIGHT", "Move"}, {"B", "Done"}});
+		ui.drawHints({{"A", "선택"}, {"LEFT/RIGHT", "이동"}, {"B", "완료"}});
 	}
 
 	// ---- the guard: Manga while a video plays (docs/redesign: manga-guard) ----
@@ -414,10 +414,10 @@ namespace bp
 		bool dontAsk = false;
 		// what the video stops for: Manga's row (go empty: extStopVideo), or a comic opened from Files / Recent
 		// (go: stops the video and opens it)
-		std::string what = "Manga";
+		std::string what = "만화";
 		std::function<void(Player&)> go;
 
-		MangaGuard(Ui& u, const Player& p, std::string w = "Manga", std::function<void(Player&)> g = nullptr)
+		MangaGuard(Ui& u, const Player& p, std::string w = "만화", std::function<void(Player&)> g = nullptr)
 			: Overlay(u), what(std::move(w)), go(std::move(g))
 		{
 			title = videoName(p);
@@ -427,7 +427,7 @@ namespace bp
 
 		std::vector<std::string> lines() const
 		{
-			std::vector<std::string> out = ui.kit->sheetText(std::string(go ? "A comic" : "Manga") + " needs the memory the video is using, so the two can\xE2\x80\x99t run together.");
+			std::vector<std::string> out = ui.kit->sheetText(std::string(go ? "A comic" : "만화") + " needs the memory the video is using, so the two can\xE2\x80\x99t run together.");
 			for (auto& l : ui.kit->sheetText(title + " stops at " + at + " and waits in Continue on Home. Music and photos are not affected."))
 				out.push_back(l);
 			return out;

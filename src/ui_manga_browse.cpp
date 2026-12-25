@@ -61,7 +61,7 @@ namespace bp
 				snprintf(buf, sizeof buf, "Chapter %g", c.number);
 				return buf;
 			}
-			return "Chapter";
+			return "챕터";
 		}
 
 	}
@@ -346,7 +346,7 @@ namespace bp
 			// (the card's listing not in yet: what it has found so far, not a "0 series")
 			int count = mangaScanning && !mangaScanned ? (int)mangaScanCount : (int)mangaLocal.size();
 			m.glyph = &G_CARD;
-			m.name = "On this handheld";
+			m.name = "이 기기에서";
 			m.note = mangaScanning && !mangaScanned && count == 0 ? std::string("Reading\xE2\x80\xA6") :
 				count == 1 ? "1 series" : std::to_string(count) + " series";
 			return m;
@@ -375,7 +375,7 @@ namespace bp
 				m.name = s.name;
 				m.note = s.kind;
 				if (!m.note.empty()) m.note[0] = (char)std::toupper((unsigned char)m.note[0]);
-				m.keyLabel = "Edit";
+				m.keyLabel = "편집";
 				m.keyCap = "X";
 			}
 			return m;
@@ -408,7 +408,7 @@ namespace bp
 			m.name = r->name;
 			m.note = r->lang;
 			for (char& c : m.note) c = (char)std::toupper((unsigned char)c);
-			if (r->obsolete) { m.pill = "Obsolete"; m.pillBad = true; m.obsolete = true; }
+			if (r->obsolete) { m.pill = "이전 버전"; m.pillBad = true; m.obsolete = true; }
 		}
 		return m;
 	}
@@ -425,12 +425,12 @@ namespace bp
 		int n = mangaBrowseCount(p);
 		if (mbrowseCursor >= n) mbrowseCursor = n - 1;
 		if (mbrowseCursor < 0) mbrowseCursor = 0;
-		tabCrumb = "Browse";
+		tabCrumb = "탐색";
 		mangaRows(mlBrowse, p, n, mbrowseScroll, mbrowseCursor, [this, &p](int i) { return mangaBrowseRowAt(p, i); });
 		int nets = mangaNetFoldersCount();
 		bool onServer = mbrowseCursor > nets && mbrowseCursor <= nets + mangaBrowseServerCount();
-		if (onServer) ui.drawHints({{"A", "Open"}, {"X", "Edit"}, {"Y", "Add server"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Open"}, {"X", "Sources"}, {"Y", "Add server"}, {"B", "Back"}});
+		if (onServer) ui.drawHints({{"A", "열기"}, {"X", "편집"}, {"Y", "서버 추가"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "열기"}, {"X", "소스"}, {"Y", "서버 추가"}, {"B", "뒤로"}});
 	}
 
 	// ---- a source's page: Popular · Latest · Search, a cover grid, Search ----
@@ -510,7 +510,7 @@ namespace bp
 	{
 		if (!mangaNet || !mangaNet->started())
 		{
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 			return;
 		}
 		if (mangaSrcListSerial)
@@ -563,7 +563,7 @@ namespace bp
 		if (!mangaNet || !mangaNet->started() || mangaSrcId.empty())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 			return;
 		}
 		MangaWorker::Job job;
@@ -583,7 +583,7 @@ namespace bp
 		if (!mangaSrcListSerial)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 		}
 	}
 
@@ -665,8 +665,8 @@ namespace bp
 		ui.openMore([this](const Player&) {
 			MoreSpec m;
 			m.glyph = &G_BOOK;
-			m.title = mangaSrcName.empty() ? std::string("Source") : mangaSrcName;
-			m.rows.push_back({&G_SEARCH, "Search this source", "", "", [this](Player& p) {
+			m.title = mangaSrcName.empty() ? std::string("소스") : mangaSrcName;
+			m.rows.push_back({&G_SEARCH, "소스 검색", "", "", [this](Player& p) {
 				if (mangaSrcTab == SRC_SEARCH) ui.openKeyboard(MANGA_SEARCH_FIELD, mangaSrcQuery);
 				else mangaSourceTabSet(SRC_SEARCH, p);
 				return false;
@@ -720,8 +720,8 @@ namespace bp
 	{
 		// a source's catalogue (screens.js manga-source): its name the header's title, where it is in the crumb, the
 		// tabs (L / R), and a cover grid that fills as you move
-		ui.drawHeader(mangaSrcName.empty() ? "Source" : mangaSrcName, p);
-		static const char* NAMES[3] = {"Popular", "Latest", "Search"};
+		ui.drawHeader(mangaSrcName.empty() ? "소스" : mangaSrcName, p);
+		static const char* NAMES[3] = {"인기", "최신", "검색"};
 		std::vector<int> slots = mangaSrcSlots();
 		lay::TabPage tp = mangaSrcTabPage(p);
 		std::vector<std::string> labels;
@@ -758,25 +758,25 @@ namespace bp
 				tabCrumb += " \xE2\x80\xBA " + lang;
 			}
 		if (!javaStatus.empty() && mangaNet && mangaNet->javaExt().state() == JavaExtHost::State::Failed) tabCrumb = javaStatus;
-		else if (mangaSrcLoading && n > 0) tabCrumb = mangaSrcPage > 1 ? "Loading more\xE2\x80\xA6" : "Loading\xE2\x80\xA6";
+		else if (mangaSrcLoading && n > 0) tabCrumb = mangaSrcPage > 1 ? "Loading more\xE2\x80\xA6" : "로딩 중…";
 		else if (mangaSrcTab == SRC_SEARCH && !mangaSrcQuery.empty()) tabCrumb = "Search: " + mangaSrcQuery;
 		// the grid's first page on its way: the loading mark in the middle; an empty one says why
 		if (n == 0 && mangaSrcError.empty() && mangaSrcLoading)
-			ui.drawLoader(tp.content.x + tp.content.w / 2, tp.content.y + tp.content.h / 2, "Loading\xE2\x80\xA6");
+			ui.drawLoader(tp.content.x + tp.content.w / 2, tp.content.y + tp.content.h / 2, "로딩 중…");
 		else if (n == 0 && !mangaSrcError.empty())
 			drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "This source is behind a browser check" : "Couldn\xE2\x80\x99t load it",
 				browserCheckText(mangaSrcError) ? "A: try again" : mangaSrcError + ". A: try again");
 		else if (n == 0 && javaStatus.empty())
-			drawMangaTabEmpty(p, G_SEARCH, mangaSrcTab == SRC_SEARCH ? (mangaSrcQuery.empty() ? "Search this source" : "No results")
+			drawMangaTabEmpty(p, G_SEARCH, mangaSrcTab == SRC_SEARCH ? (mangaSrcQuery.empty() ? "소스 검색" : "No results")
 				: "Nothing here yet", mangaSrcTab == SRC_SEARCH && mangaSrcQuery.empty() ? "A asks for the words." : "Try another tab.");
 		if (!mangaSrcError.empty())
 		{
-			if (mangaFilterAvailable()) ui.drawHints({{"A", "Try again"}, {"Y", "Filters"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Back"}});
-			else ui.drawHints({{"A", "Try again"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Back"}});
+			if (mangaFilterAvailable()) ui.drawHints({{"A", "다시 시도"}, {"Y", "필터"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "뒤로"}});
+			else ui.drawHints({{"A", "다시 시도"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "뒤로"}});
 		}
 		else if (mangaFilterAvailable())
-			ui.drawHints({{"A", "Open"}, {"Y", "Filters"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Open"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Back"}});
+			ui.drawHints({{"A", "열기"}, {"Y", "필터"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "열기"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "뒤로"}});
 		if (mangaFilterShown()) later([this, &p] { drawMangaFilters(p); });
 	}
 
@@ -878,7 +878,7 @@ namespace bp
 					MangaFilterSession& f = it->second;
 					f.serial = 0;
 					f.loading = false;
-					if (!r.ok) f.error = r.error.empty() ? "The source didn\xE2\x80\x99t answer" : r.error;
+					if (!r.ok) f.error = r.error.empty() ? "소스 응답 없음" : r.error;
 					else
 					{
 						std::vector<MangaFilter> defs;
@@ -919,7 +919,7 @@ namespace bp
 						}
 						continue;
 					}
-					mangaSrcError = r.error.empty() ? "The source didn\xE2\x80\x99t answer" : r.error;
+					mangaSrcError = r.error.empty() ? "소스 응답 없음" : r.error;
 					mangaSrcFailed = FAIL_LIST;
 					continue;
 				}
@@ -947,7 +947,7 @@ namespace bp
 					// shows the source's line as it always has
 					if (!mangaSrcHadList && !mangaSrcChaptersOn)
 					{
-						mangaSrcError = r.error.empty() ? "The source didn\xE2\x80\x99t answer" : r.error;
+						mangaSrcError = r.error.empty() ? "소스 응답 없음" : r.error;
 						mangaSrcFailed = FAIL_SERIES;
 					}
 				}
@@ -969,7 +969,7 @@ namespace bp
 				{
 					if (!mangaSrcHadList && !mangaSrcChaptersOn)
 					{
-						mangaSrcError = r.error.empty() ? "The source didn\xE2\x80\x99t answer" : r.error;
+						mangaSrcError = r.error.empty() ? "소스 응답 없음" : r.error;
 						mangaSrcFailed = FAIL_SERIES;
 					}
 				}
@@ -1000,7 +1000,7 @@ namespace bp
 				}
 				if (r.pages.empty())
 				{
-					mangaSrcError = "This chapter has no pages";
+					mangaSrcError = "챕터에 페이지가 없습니다";
 					mangaSrcFailed = FAIL_PAGES;
 					continue;
 				}
@@ -1030,7 +1030,7 @@ namespace bp
 				if (!r.ok)
 				{
 					mangaSrcLoading = false;
-					mangaSrcError = r.error.empty() ? "A page didn\xE2\x80\x99t come" : r.error;
+					mangaSrcError = r.error.empty() ? "페이지를 불러오지 못했습니다" : r.error;
 					mangaSrcFailed = FAIL_PAGES;
 					continue;
 				}
@@ -1153,13 +1153,13 @@ namespace bp
 		{
 			ui.drawTextMid("The chapter didn\xE2\x80\x99t open", F_P20, DANGER, W / 2, mid - 14, 560, 2);
 			ui.drawTextMid(mangaSrcError, F_I14, TEXT, W / 2, mid + 18, 560, 2);
-			ui.kit->hints({{"A", "Try again"}, {"B", "Back"}});
+			ui.kit->hints({{"A", "다시 시도"}, {"B", "뒤로"}});
 		}
 		else
 		{
 			ui.drawLoader(W / 2, mid - 10, "Getting the chapter\xE2\x80\xA6");
 			ui.drawTextMid("Asking the source for its pages", F_I12, DIM, W / 2, mid + 52, 560, 2);
-			ui.kit->hints({{"B", "Back"}});
+			ui.kit->hints({{"B", "뒤로"}});
 		}
 	}
 
@@ -1181,7 +1181,7 @@ namespace bp
 				out.text += (out.text.empty() ? "" : " \xC2\xB7 ") + mangaChoosePendName;
 			out.share = (float)v.share;
 			out.timeLine = v.line;
-			out.keys = {{"B", "Cancel"}};
+			out.keys = {{"B", "취소"}};
 			out.foot = "Opens by itself when it\xE2\x80\x99s ready";
 			if (!mangaOpenWaitFail.empty())
 			{
@@ -1192,7 +1192,7 @@ namespace bp
 				out.iconH = G_NETWORK.h;
 				out.text = v.line + " \xC2\xB7 " + out.text;
 				out.timeLine.clear();
-				out.keys = {{"A", "Try again"}, {"B", "Back"}};
+				out.keys = {{"A", "다시 시도"}, {"B", "뒤로"}};
 				out.foot.clear();
 			}
 			out.key = "mangaenginewait|" + out.title + "|" + out.text + "|" + out.timeLine + "|" + std::to_string(out.spinner);
@@ -1212,7 +1212,7 @@ namespace bp
 			out.iconH = G_NETWORK.h;
 			out.title = "The chapter didn\xE2\x80\x99t open";
 			out.text = mangaSrcError;
-			out.keys = {{"A", "Try again"}};
+			out.keys = {{"A", "다시 시도"}};
 		}
 		else
 		{
@@ -1220,7 +1220,7 @@ namespace bp
 			out.spinner = step;
 			out.title = "Getting the chapter\xE2\x80\xA6";
 			out.text = what;
-			out.keys = {{"B", "Back"}};
+			out.keys = {{"B", "뒤로"}};
 		}
 		out.key = "mangawait|" + out.title + "|" + out.text + "|" + std::to_string(out.spinner);
 		return true;
@@ -1247,7 +1247,7 @@ namespace bp
 		if (!mangaNet || !mangaNet->started())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 			return;
 		}
 		std::string full, key;
@@ -1257,7 +1257,7 @@ namespace bp
 		if (!row)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Source not installed";
+			mangaSrcError = "소스 미설치";
 			return;
 		}
 		MangaWorker::Job job;
@@ -1270,7 +1270,7 @@ namespace bp
 		if (!mangaSrcPagesSerial)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 		}
 	}
 
@@ -1291,7 +1291,7 @@ namespace bp
 		if (!mangaSrcImageSerial)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 			mangaSrcFailed = FAIL_PAGES;
 		}
 	}
@@ -1320,7 +1320,7 @@ namespace bp
 		if (mangaSrcUrls.empty())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "This chapter has no pages";
+			mangaSrcError = "챕터에 페이지가 없습니다";
 			mangaSrcFailed = FAIL_PAGES;
 			return;
 		}
@@ -1328,7 +1328,7 @@ namespace bp
 			if (u.empty())
 			{
 				mangaSrcLoading = false;
-				mangaSrcError = "A page didn\xE2\x80\x99t come";
+				mangaSrcError = "페이지를 불러오지 못했습니다";
 				mangaSrcFailed = FAIL_PAGES;
 				return;
 			}
@@ -1507,12 +1507,12 @@ namespace bp
 		mangaSrcDetailsSerial = mangaSrcChaptersSerial = 0;
 		if (!mangaNet || !mangaNet->started())
 		{
-			mangaSourceSeriesFail("Couldn\xE2\x80\x99t ask the source");
+			mangaSourceSeriesFail("소스에 연결할 수 없습니다");
 			return;
 		}
 		if (mangaSrcFile.empty())
 		{
-			mangaSourceSeriesFail("Source not installed");
+			mangaSourceSeriesFail("소스 미설치");
 			return;
 		}
 		MangaWorker::Job job;
@@ -1524,7 +1524,7 @@ namespace bp
 		job.kind = MangaWorker::Job::Chapters;
 		mangaSrcChaptersSerial = mangaNet->worker().submit(job);
 		mangaSrcLoading = mangaSrcDetailsSerial != 0 || mangaSrcChaptersSerial != 0;
-		if (!mangaSrcDetailsSerial && !mangaSrcChaptersSerial) mangaSourceSeriesFail("Couldn\xE2\x80\x99t ask the source");
+		if (!mangaSrcDetailsSerial && !mangaSrcChaptersSerial) mangaSourceSeriesFail("소스에 연결할 수 없습니다");
 	}
 
 	void Ui::Manga::mangaSourceSeriesRefresh(Player& p)
@@ -1842,7 +1842,7 @@ namespace bp
 		// the series page while a Resume or a chapter waits for the engine: what it waits for, the seconds against the
 		// usual time, and that it goes on by itself; the top panel says it large (waitingPane)
 		std::string title = mangaSrcInfoOn && !mangaSrcInfo.title.empty() ? mangaSrcInfo.title : mangaSrcTitle;
-		ui.drawHeader(title.empty() ? "Series" : title, p);
+		ui.drawHeader(title.empty() ? "작품" : title, p);
 		MangaWaitView v = mangaOpenWaitView();
 		Rect area = mangaAreaRect();
 		int mid = area.y + area.h / 2;
@@ -1850,7 +1850,7 @@ namespace bp
 		{
 			ui.drawTextMid(v.title, F_P20, TEXT, W / 2, mid - 20, 560, 2);
 			ui.drawTextMid(v.line, F_I14, DIM, W / 2, mid + 14, 560, 2);
-			ui.drawHints({{"A", "Retry"}, {"B", "Back"}});
+			ui.drawHints({{"A", "다시 시도"}, {"B", "뒤로"}});
 			return;
 		}
 		ui.drawLoader(W / 2, mid - 48, "");
@@ -1862,17 +1862,17 @@ namespace bp
 			ui.fillRound({bar.x, bar.y, std::max(6, (int)std::lround(bar.w * v.share)), bar.h}, ACCENT, 3);
 			ui.drawTextMid(v.line, F_I14, TEXT, W / 2, mid + 44, 560, 2);
 		}
-		std::string next = mangaResumePending ? std::string("Resume") : mangaChoosePendName;
+		std::string next = mangaResumePending ? std::string("이어보기") : mangaChoosePendName;
 		ui.drawTextMid((next.empty() ? std::string("It") : next) + " opens by itself when it\xE2\x80\x99s ready", F_I12, DIM, W / 2,
 			mid + (v.share >= 0 ? 72 : 28), 560, 2);
-		ui.drawHints({{"B", "Cancel"}});
+		ui.drawHints({{"B", "취소"}});
 	}
 
 	std::string Ui::Manga::mangaSourceLabel(const std::string& seriesId) const
 	{
 		// where a series comes from, by name: an extension's or a Lua source's, a server's, or the card
-		if (seriesId.compare(0, 6, "local:") == 0) return "On this handheld";
-		if (isServerId(seriesId)) return "Server";
+		if (seriesId.compare(0, 6, "local:") == 0) return "이 기기에서";
+		if (isServerId(seriesId)) return "서버";
 		if (!isSourceId(seriesId)) return "";
 		std::string full, key;
 		splitSourceId(seriesId, full, key);
@@ -2058,7 +2058,7 @@ namespace bp
 		mangaDlAskPump();
 		if (mangaOpenWaiting()) { drawMangaOpenWait(p); return; }
 		std::string title = mangaSrcInfoOn && !mangaSrcInfo.title.empty() ? mangaSrcInfo.title : mangaSrcTitle;
-		ui.drawHeader(title.empty() ? "Series" : title, p);
+		ui.drawHeader(title.empty() ? "작품" : title, p);
 		const MangaSeries* ms = mangaStore ? mangaStore->series(mangaSeriesId) : nullptr;
 		int n = (int)mangaSrcChapters.size();
 		// the count and Resume walk every chapter (and the store): made again only when either changed, not on every
@@ -2130,7 +2130,7 @@ namespace bp
 		std::string line;
 		bool bad = !mangaSrcError.empty();
 		if (bad) line = browserCheckText(mangaSrcError) ? "Behind a browser check" : mangaSrcError;
-		else if (mangaSrcLoading && n == 0 && !mangaSrcRefreshing) line = "Loading\xE2\x80\xA6";
+		else if (mangaSrcLoading && n == 0 && !mangaSrcRefreshing) line = "로딩 중…";
 		int64_t now = (int64_t)time(nullptr);
 		bool stale = !bad && !mangaSrcRefreshing && mangaCheckedStale(mangaSrcFetchedAt, now);
 		if (!bad && mangaSrcRefreshing) line = "Checking for new chapters\xE2\x80\xA6";
@@ -2152,7 +2152,7 @@ namespace bp
 		bool onRow = mserCursor < 0;
 		bool inLib = mangaSourceSeriesInLib();
 		struct K { const Glyph* g; const char* label; const char* cap; bool off, lit; };
-		const K keys[MG_SRC_KEYS] = {{&G_PLAY, "Resume", "A", n == 0, false}, {&G_DOWNLOAD, "Get", "R", n == 0, false},
+		const K keys[MG_SRC_KEYS] = {{&G_PLAY, "이어보기", "A", n == 0, false}, {&G_DOWNLOAD, "가져오기", "R", n == 0, false},
 			{&G_INFO, "", "", false, false}, {inLib ? &G_HEART : &G_HEART_O, "", "", false, inLib}};
 		for (int i = 0; i < MG_SRC_KEYS; i++)
 		{
@@ -2173,14 +2173,14 @@ namespace bp
 			{
 				drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "This source is behind a browser check" : "Couldn\xE2\x80\x99t load it",
 					"The list you had is kept. A: try again");
-				ui.drawHints({{"A", "Try again"}, {"L", "Check"}, {"B", "Back"}});
+				ui.drawHints({{"A", "다시 시도"}, {"L", "확인"}, {"B", "뒤로"}});
 			}
 			else
 			{
 				lay::Box a = mangaListArea(p);
-				if (!mangaSrcLoading) drawMangaTabEmpty(p, G_BOOK, "No chapters", "");
+				if (!mangaSrcLoading) drawMangaTabEmpty(p, G_BOOK, "챕터가 없습니다", "");
 				else ui.drawLoader(a.x + a.w / 2, a.y + a.h / 2, "Loading chapters\xE2\x80\xA6");
-				ui.drawHints({{"L", "Check"}, {"B", "Back"}});
+				ui.drawHints({{"L", "확인"}, {"B", "뒤로"}});
 			}
 			return;
 		}
@@ -2198,25 +2198,25 @@ namespace bp
 			switch (dm.kind)
 			{
 			case MangaDlMark::Running:
-				m.pill = dm.total > 0 ? std::to_string(dm.done) + " / " + std::to_string(dm.total) : "Downloading";
+				m.pill = dm.total > 0 ? std::to_string(dm.done) + " / " + std::to_string(dm.total) : "다운로드 중";
 				m.pillLive = true;
 				m.bar = dm.total > 0 ? dm.done / (double)dm.total : 0;
 				break;
-			case MangaDlMark::Queued: m.pill = "Queued"; m.pillLive = false; break;
-			case MangaDlMark::Paused: m.pill = "Paused"; m.pillLive = false; break;
+			case MangaDlMark::Queued: m.pill = "대기 중"; m.pillLive = false; break;
+			case MangaDlMark::Paused: m.pill = "일시 정지"; m.pillLive = false; break;
 			case MangaDlMark::Failed: m.pill = "Failed \xC2\xB7 R retries"; m.pillBad = true; m.pillLive = false; break;
-			case MangaDlMark::OnCard: m.pill = "On card"; m.pillLive = false; break;
+			case MangaDlMark::OnCard: m.pill = "SD 카드"; m.pillLive = false; break;
 			default: break;
 			}
 			return m;
 		});
 		if (mserCursor < 0)
 		{
-			static const char* ROW[MG_SRC_KEYS] = {"Resume", "Get", "Info", "Library"};
-			ui.drawHints({{"A", ROW[std::clamp(mserBtn, 0, MG_SRC_KEYS - 1)]}, {"LEFT/RIGHT", "Keys"}, {"DOWN", "Chapters"}, {"B", "Back"}});
+			static const char* ROW[MG_SRC_KEYS] = {"이어보기", "가져오기", "정보", "라이브러리"};
+			ui.drawHints({{"A", ROW[std::clamp(mserBtn, 0, MG_SRC_KEYS - 1)]}, {"LEFT/RIGHT", "Keys"}, {"DOWN", "챕터"}, {"B", "뒤로"}});
 		}
-		else if (!mangaSourceEngineReady() && !mangaJavaCheckPending) ui.drawHints({{"", "Loading manga engine\xE2\x80\xA6"}, {"X", "Read \xC2\xB7 hold: more"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Read"}, {"X", "Read / unread"}, {"R", "Get"}, {"L", "Check"}, {"B", "Back"}});
+		else if (!mangaSourceEngineReady() && !mangaJavaCheckPending) ui.drawHints({{"", "Loading manga engine\xE2\x80\xA6"}, {"X", "읽기 · 길게 누르면 더 보기"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "읽기"}, {"X", "Read / unread"}, {"R", "가져오기"}, {"L", "확인"}, {"B", "뒤로"}});
 		if (mdlSheet != MDLS_NONE) later([this, &p] { drawMangaDlSheet(p); });
 	}
 
@@ -2314,7 +2314,7 @@ namespace bp
 			{
 				const LocalSeries& s = mangaLocal[mListCursor];
 				int n = (int)s.chapters.size();
-				ui.openFileInfo(s.path, s.title, {{"Chapters", std::to_string(n)}}, &p);
+				ui.openFileInfo(s.path, s.title, {{"챕터", std::to_string(n)}}, &p);
 			}
 			return;
 		}
@@ -2344,7 +2344,7 @@ namespace bp
 		if (!inside || s.path.find("/../") != std::string::npos)
 		{
 			fprintf(stderr, "manga: not deleting %s (outside the Manga folders)\n", s.path.c_str());
-			ui.alert("Couldn\xE2\x80\x99t delete it", "\"" + s.title + "\" couldn\xE2\x80\x99t be deleted. Is the card read only?");
+			ui.alert("삭제하지 못했습니다", "\"" + s.title + "\" couldn\xE2\x80\x99t be deleted. Is the card read only?");
 			return;
 		}
 		Uint32 t0 = SDL_GetTicks();
@@ -2398,9 +2398,9 @@ namespace bp
 			it.act = [this, at](Player& p) { mangaLocalMenuAct(at, p); return false; };
 			m.rows.push_back(it);
 		};
-		row(&G_PLAY, "Open", "", false, false);
-		row(&G_INFO, "Info", "", false, false);
-		row(&G_TRASH, "Delete", mlocDeleteArmed ? "Press again" : count, true, mlocDeleteArmed);
+		row(&G_PLAY, "열기", "", false, false);
+		row(&G_INFO, "정보", "", false, false);
+		row(&G_TRASH, "삭제", mlocDeleteArmed ? "한 번 더 누르기" : count, true, mlocDeleteArmed);
 		return m;
 	}
 
@@ -2438,11 +2438,11 @@ namespace bp
 		// the series' details: Info's page (the one Files shows), its description in the lines it wraps to
 		std::string title = mangaSrcInfoOn && !mangaSrcInfo.title.empty() ? mangaSrcInfo.title : mangaSrcTitle;
 		InfoGroup g;
-		g.title = "Series";
+		g.title = "작품";
 		if (mangaSrcInfoOn && !mangaSrcInfo.author.empty()) g.rows.push_back({"Author", mangaSrcInfo.author});
 		if (mangaSrcInfoOn && !mangaSrcInfo.status.empty()) g.rows.push_back({"Status", mangaSrcInfo.status});
 		std::string from = mangaSourceLabel(mangaSeriesId);
-		if (!from.empty()) g.rows.push_back({"Source", from});
+		if (!from.empty()) g.rows.push_back({"소스", from});
 		InfoGroup d;
 		d.title = "Description";
 		if (mangaSrcInfoOn && !mangaSrcInfo.description.empty())
@@ -2451,6 +2451,6 @@ namespace bp
 		std::vector<InfoGroup> groups;
 		if (!g.rows.empty()) groups.push_back(std::move(g));
 		groups.push_back(std::move(d));
-		ui.openInfoGroups(title.empty() ? "Series" : title, std::move(groups));
+		ui.openInfoGroups(title.empty() ? "작품" : title, std::move(groups));
 	}
 }

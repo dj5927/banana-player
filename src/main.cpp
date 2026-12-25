@@ -137,7 +137,7 @@ static std::string findFont()
 		SDL_free(b);
 	}
 	// installed (the App Store package: bin/ and share/ side by side), then the source tree
-	for (std::string p : {base + "../share/banana-player/fonts/PixelifySans-Regular.ttf",
+	for (std::string p : {base + "../share/banana-player_kr/fonts/PixelifySans-Regular.ttf",
 			 base + "assets/fonts/PixelifySans-Regular.ttf",
 			 std::string(BP_ASSETS_DIR) + "/fonts/PixelifySans-Regular.ttf"})
 		if (pathThere(p)) return p;
@@ -147,9 +147,9 @@ static std::string findFont()
 static std::string defaultStateDir()
 {
 	// a Store app's files go under /data/home (run-store-app sets XDG_CONFIG_HOME there)
-	if (const char* cfg = getenv("XDG_CONFIG_HOME")) return std::string(cfg) + "/banana-player";
-	if (pathThere("/data/banana")) return "/data/home/.config/banana-player";
-	if (const char* home = getenv("HOME")) return std::string(home) + "/.local/state/banana-player";
+	if (const char* cfg = getenv("XDG_CONFIG_HOME")) return std::string(cfg) + "/banana-player_kr";
+	if (pathThere("/data/banana")) return "/data/home/.config/banana-player_kr";
+	if (const char* home = getenv("HOME")) return std::string(home) + "/.local/state/banana-player_kr";
 	return "";
 }
 
@@ -996,7 +996,7 @@ int main(int argc, char** argv)
 							: pathThere("/data/screenshots") ? "/data/screenshots" : getenv("HOME") ? getenv("HOME") : ".";
 			char name[64];
 			time_t now = time(nullptr);
-			strftime(name, sizeof name, "/Banana Player %Y-%m-%d %H-%M-%S.png", localtime(&now));
+			strftime(name, sizeof name, "/바나나플레이어 %Y-%m-%d %H-%M-%S.png", localtime(&now));
 			bool ok = false;
 			if (t)
 			{

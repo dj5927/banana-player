@@ -182,8 +182,8 @@ namespace bp
 				ui.openDocument(path, p);
 				return false;
 			}});
-			m.rows.push_back({&G_INFO, "Info", "", "", [this, path](Player& p) { ui.openFileInfo(path, ""); return false; }});
-			m.rows.push_back({&G_FOLDER, "Show in Files", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_INFO, "정보", "", "", [this, path](Player& p) { ui.openFileInfo(path, ""); return false; }});
+			m.rows.push_back({&G_FOLDER, "파일에서 보기", "", "", [this, path](Player& p) {
 				ui.showInFiles(path, p);
 				return false;
 			}});
@@ -196,7 +196,7 @@ namespace bp
 
 	std::vector<Ui::Hint> Ui::Books::hintList(const Player&) const
 	{
-		return {{"A", "Open"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Quit"}};
+		return {{"A", "열기"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "종료"}};
 	}
 
 	void Ui::Books::accentFirst(Kit::Empty& e, const std::vector<std::string>& lines, const char* word) const
@@ -220,18 +220,18 @@ namespace bp
 		h.hints = hintList(p);
 		if (onCatalogs())
 		{
-			h.title = "Books";
+			h.title = "책";
 			catalogs->head(h);
 			return h;
 		}
 		if (reading.empty() && shelf.empty())
 		{
-			h.title = "Books";
+			h.title = "책";
 			h.more = false;
 			h.crumb = fromWords.empty() ? "No Books or Ebooks folder on either card" : mediaEmptyWords(bookFolders());
 			return h;
 		}
-		h.title = "Books";
+		h.title = "책";
 		h.more = true;
 		// the crumb: where from and how much ("From Books and Ebooks on both cards · 21 books")
 		std::string count = std::to_string(shelf.size()) + (shelf.size() == 1 ? " book" : " books");
@@ -424,12 +424,12 @@ namespace bp
 			emptyKey[1] = e.key[1];
 			Kit::Empty v;
 			v.glyph = &G_BOOK;
-			v.title = "No books yet";
+			v.title = "책이 없습니다";
 			v.lines = lines;
-			accentFirst(v, lines, "Books");
-			v.key1 = "Browse Files";
+			accentFirst(v, lines, "책");
+			v.key1 = "파일 탐색";
 			v.glyph1 = &G_FOLDER;
-			v.key2 = "Web dashboard";
+			v.key2 = "웹 대시보드";
 			v.glyph2 = &G_QR;
 			v.pressed1 = touch == T_EMPTY1 && !touchMoved;
 			v.pressed2 = touch == T_EMPTY2 && !touchMoved;

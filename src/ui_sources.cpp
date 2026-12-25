@@ -55,10 +55,10 @@ namespace bp
 	{
 		MoreItem i;
 		i.glyph = &G_QR;
-		i.label = "Web dashboard";
+		i.label = "웹 대시보드";
 		// what it says about the dashboard: its address, "Off" (the page opens on its switch), or no Wi-Fi
 		std::string addr = webAddress();
-		i.note = !p.settings.webDashboard ? "Off" : addr.empty() ? "No Wi-Fi" : addr;
+		i.note = !p.settings.webDashboard ? "끔" : addr.empty() ? "Wi-Fi 연결 없음" : addr;
 		i.act = [this](Player&) { openWeb(); return false; };
 		return i;
 	}

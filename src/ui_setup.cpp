@@ -55,7 +55,7 @@ namespace bp
 				s.consoleUi = i == 0;
 				s.layoutAsked = true;
 				p.setSettings(s);
-				fprintf(stderr, "setup: layout chosen, %s\n", s.consoleUi ? "Console UI" : "Normal");
+				fprintf(stderr, "setup: layout chosen, %s\n", s.consoleUi ? "콘솔 UI" : "보통");
 				if (s.lidAsk)
 				{
 					step = LID;
@@ -68,7 +68,7 @@ namespace bp
 				s.lidKeepPlaying = i == 1;
 				s.lidAsk = false;
 				p.setSettings(s);	// (saved: the line is in settings.conf from now on)
-				fprintf(stderr, "setup: lid chosen, %s\n", i ? "Keep playing" : "Pause");
+				fprintf(stderr, "setup: lid chosen, %s\n", i ? "계속 재생" : "일시 정지");
 			}
 			close();
 			// the main menu in Console UI, Home in Normal (main applies the layout; Ui::layoutChanged lands)
@@ -150,10 +150,10 @@ namespace bp
 			if (on) k.ring(l.box, theme::R_TILE, ACCENT);
 			struct Choice { const char* name; const char* pill; std::vector<std::string> text; const Glyph* glyph; };
 			Choice c = step == LAYOUT
-				? (i == 0 ? Choice{"Console UI", "Recommended", {"A main menu of big tiles; every page", "uses the whole screen. START opens", "the menu from anywhere."}, nullptr}
-						  : Choice{"Normal", nullptr, {"The sections in a rail at the left.", "START opens Settings."}, nullptr})
-				: (i == 0 ? Choice{"Pause", nullptr, {"Playback pauses and the handheld", "sleeps, as usual."}, &G_PAUSE}
-						  : Choice{"Keep playing", nullptr, {"The sound goes on with the lid shut.", "Then the power key pauses and", "plays, and holding a volume key skips."}, &G_PLAY});
+				? (i == 0 ? Choice{"콘솔 UI", "추천", {"큰 타일 방식의 메인 메뉴", "전체 화면으로 표시됩니다.", "START로 메뉴를 열 수 있습니다."}, nullptr}
+						  : Choice{"보통", nullptr, {"왼쪽 사이드 메뉴 방식입니다.", "START로 설정을 엽니다."}, nullptr})
+				: (i == 0 ? Choice{"일시 정지", nullptr, {"재생을 일시 정지하고", "기기가 절전 모드로 전환됩니다."}, &G_PAUSE}
+						  : Choice{"계속 재생", nullptr, {"뚜껑을 닫아도 소리가 재생됩니다.", "전원 키로 재생·일시 정지,", "음량 키를 길게 눌러 곡을 넘깁니다."}, &G_PLAY});
 			if (step == LAYOUT) drawLayout(l.pic, i == 0, on);
 			else
 			{
@@ -181,11 +181,11 @@ namespace bp
 			int cy = l.header.y + l.header.h / 2;
 			if (canGoBack()) k.iconKey(l.back, G_BACK, pressed == lay::SETUP_AT_BACK, 3, true);
 			else k.brandMark(l.brand.x, l.brand.y, l.brand.w);
-			ui.drawTextMid(both || step == LID ? "Welcome to Banana Player" : "New: Console UI", F_P20, TEXT, l.title.x, cy, l.title.w);
+			ui.drawTextMid(both || step == LID ? "바나나플레이어에 오신 것을 환영합니다" : "새로운 콘솔 UI", F_P20, TEXT, l.title.x, cy, l.title.w);
 			if (both)
 			{
 				// the step's dots (the current one long, in the accent) and "1 of 2"
-				std::string of = step == LAYOUT ? "1 of 2" : "2 of 2";
+				std::string of = step == LAYOUT ? "1 / 2" : "2 / 2";
 				int right = l.dots.x + l.dots.w, tw = k.textW(of, F_I12);
 				ui.drawTextMid(of, F_I12, DIM, right - tw, cy);
 				int x = right - tw - 12 - (22 + 6 + 8);
@@ -199,16 +199,16 @@ namespace bp
 			}
 			ui.fill({0, l.header.h - 1, lay::PANEL_W, 1}, RULE);
 			bool layout = step == LAYOUT;
-			ui.drawTextMid(layout ? "How should the app look?" : "When you close the lid", F_P20, TEXT, l.question.x, l.question.y + l.question.h / 2, l.question.w);
-			ui.drawTextMid(layout ? "Both show the same things; change it any time in Settings \xE2\x80\xBA Power & screens."
-				: "What a song or a video does then.", F_I12, DIM, l.line.x, l.line.y + l.line.h / 2, l.line.w);
+			ui.drawTextMid(layout ? "어떤 화면 구성을 사용할까요?" : "뚜껑을 닫았을 때", F_P20, TEXT, l.question.x, l.question.y + l.question.h / 2, l.question.w);
+			ui.drawTextMid(layout ? "설정의 전원 및 화면에서 언제든 변경할 수 있습니다."
+				: "음악과 영상의 재생 동작을 선택합니다.", F_I12, DIM, l.line.x, l.line.y + l.line.h / 2, l.line.w);
 			for (int i = 0; i < 2; i++) drawCard(lay::choiceCard(l.card[i]), i);
-			std::string foot = layout ? (both ? "Next: what closing the lid does." : "Then the app opens as you chose.")
-				: "Change it any time in Settings \xE2\x80\xBA Power & screens.";
+			std::string foot = layout ? (both ? "다음: 뚜껑 닫기 동작 설정" : "선택한 설정으로 앱을 시작합니다.")
+				: "설정의 전원 및 화면에서 변경할 수 있습니다.";
 			ui.drawTextMid(foot, F_I12, DIM, l.foot.x + l.foot.w / 2, l.foot.y + l.foot.h / 2, l.foot.w, 2);
-			std::vector<Hint> hints = {{"A", "Choose"}};
-			if (canGoBack()) hints.push_back({"B", "Back"});
-			hints.push_back({"LEFT/RIGHT", "Change"});
+			std::vector<Hint> hints = {{"A", "선택"}};
+			if (canGoBack()) hints.push_back({"B", "뒤로"});
+			hints.push_back({"LEFT/RIGHT", "변경"});
 			k.hints(l.hints, hints);
 		}
 

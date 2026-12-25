@@ -199,7 +199,7 @@ export function Home() {
 	// the smallest About: one dim line at the foot, the version, Source, Support (a plain link, a new tab; nothing
 	// loaded from it)
 	const ver = s.snap && s.snap.version;
-	const foot = html`<footer class="hm-foot">Banana Player${ver ? ' ' + ver : ''} · <a href="https://github.com/tonywei92/banana-player" target="_blank" rel="noopener">Source</a> · <a href="https://ko-fi.com/tonysong" target="_blank" rel="noopener">Support Banana Player</a></footer>`;
+	const foot = html`<footer class="hm-foot">바나나플레이어${ver ? ' ' + ver : ''} · <a href="https://github.com/dj5927/banana-player" target="_blank" rel="noopener">Source</a> · <a href="https://ko-fi.com/tonysong" target="_blank" rel="noopener">Support 바나나플레이어</a></footer>`;
 	const head = html`<div class="phead hm-head"><div class="row"><h1>Home</h1>${has && wide && playOn}
 		${has && html`<button class="btn icon" aria-label="More about Recent" aria-haspopup="dialog" onClick=${e => openSheet('Recent', 'clock', [items.some(it => it.gone && !it.out) && { label: 'Clear missing', icon: 'minus', sub: plural(items.filter(it => it.gone && !it.out).length, 'file', 'files') + ' no longer on the handheld', fn: clearMissing }, { label: 'Clear Recent…', icon: 'trash', danger: true, sub: 'On the handheld too', fn: clearRecent }], { anchor: e.currentTarget, sub: plural(items.length, 'item', 'items') + ' · kept on the handheld' })}><${MoreDots} /></button>`}<${AppMenu} /></div>
 		${has && !wide && playOn}</div>`;

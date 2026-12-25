@@ -106,11 +106,11 @@ namespace bp
 		case JavaExtHost::State::Installed:
 		{
 			int64_t bytes = h.installedBytes();
-			return bytes > 0 ? "Installed \xC2\xB7 " + javaMb(bytes) : "Installed";
+			return bytes > 0 ? "Installed \xC2\xB7 " + javaMb(bytes) : "설치됨";
 		}
 		case JavaExtHost::State::Starting: return "Starting\xE2\x80\xA6";
 		case JavaExtHost::State::Running: return "Running";
-		case JavaExtHost::State::Failed: return h.error().empty() ? "Failed" : "Failed: " + h.error();
+		case JavaExtHost::State::Failed: return h.error().empty() ? "실패" : "Failed: " + h.error();
 		}
 		return "";
 	}
@@ -155,7 +155,7 @@ namespace bp
 	{
 		// the reader's own settings (screens.js manga-settings), as Settings draws a group: the kit's setting rows in
 		// the shell's body, the focused row's help under them
-		ui.drawHeader("Manga settings", p);
+		ui.drawHeader("만화 설정", p);
 		Kit& k = *ui.kit;
 		lay::SettingsRows l = lay::settingsRowsIn(lay::shell().body);
 		auto rows = mangaSettingRows();
@@ -180,8 +180,8 @@ namespace bp
 			{
 				// the cache's Clear: an action (its size from the cache itself), asked twice
 				uint64_t size = mangaPageCache.size() + mangaNetCacheBytes;
-				s.label = "Clear cache";
-				s.value = mangaCacheAt ? "Press again to clear" : size ? "Clear \xC2\xB7 " + formatBytes((long long)size) : "Empty";
+				s.label = "캐시 지우기";
+				s.value = mangaCacheAt ? "한 번 더 눌러 지우기" : size ? "Clear \xC2\xB7 " + formatBytes((long long)size) : "비어 있음";
 				s.action = true;
 			}
 			else if (row == MANGA_JAVA_ROW)
@@ -234,16 +234,16 @@ namespace bp
 			auto lines = ui.wrapText(help, 0, l.help.w, 2);
 			for (size_t i = 0; i < lines.size(); i++) ui.drawTextMid(lines[i], 0, DIM, l.help.x, l.help.y + (int)i * 22, l.help.w);
 		}
-		std::vector<Hint> hints = {{"UP/DOWN", "Choose"}, {"LEFT/RIGHT", "Change"}, {"B", "Back"}};
+		std::vector<Hint> hints = {{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"B", "뒤로"}};
 		if (mangaNet && ui.cursor >= 0 && ui.cursor < n && rows[ui.cursor] == MANGA_JAVA_ROW)
 		{
 			const char* verb = nullptr;
 			switch (mangaNet->javaExt().state())
 			{
-			case JavaExtHost::State::NotInstalled: verb = "Install"; break;
-			case JavaExtHost::State::Downloading: verb = "Cancel"; break;
-			case JavaExtHost::State::Installed: verb = mangaJavaAt ? "Remove again" : "Remove"; break;
-			case JavaExtHost::State::Failed: verb = "Try again"; break;
+			case JavaExtHost::State::NotInstalled: verb = "설치"; break;
+			case JavaExtHost::State::Downloading: verb = "취소"; break;
+			case JavaExtHost::State::Installed: verb = mangaJavaAt ? "Remove again" : "제거"; break;
+			case JavaExtHost::State::Failed: verb = "다시 시도"; break;
 			default: break;
 			}
 			if (verb) hints.insert(hints.begin() + 2, Hint{"A", verb});

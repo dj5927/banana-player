@@ -72,7 +72,7 @@ namespace bp
 			s.badges.push_back({nullptr, std::to_string(p.boost) + "%", lay::boostBadgeDanger(p.boost)});
 		// something plays in a dashboard page's browser: its name (the page's own, "Browser" unknown)
 		if (SessionHost::get().pageIsOutput()) s.badges.push_back({&G_WEB, ui.pageName()});
-		if (ui.wifiOff()) s.badges.push_back({&G_WIFI, "Off", true});
+		if (ui.wifiOff()) s.badges.push_back({&G_WIFI, "끔", true});
 		if (ui.incognito) s.badges.push_back({&G_INCOGNITO, ""});
 	}
 
@@ -173,8 +173,8 @@ namespace bp
 		}
 		if (m.pills.empty())
 		{
-			int w = textW("Now playing", F_I12);
-			ui.drawTextMid("Now playing", F_I12, DIM, x, l.cy, w + 1, 1);
+			int w = textW("재생 중", F_I12);
+			ui.drawTextMid("재생 중", F_I12, DIM, x, l.cy, w + 1, 1);
 			x -= w + 10;
 		}
 		else
@@ -264,7 +264,7 @@ namespace bp
 		k.tone = Tone::Primary;
 		k.pressed = a.pressed;
 		key(l.key, k);
-		hints({{"A", a.key}, {"B", "Close"}});
+		hints({{"A", a.key}, {"B", "닫기"}});
 	}
 
 	void Ui::Kit::confirmSheet(const lay::ConfirmSheet& l, const ConfirmSpec& c, const std::vector<std::string>& lines)
@@ -314,7 +314,7 @@ namespace bp
 		std::vector<Hint> h;
 		if (l.third.w > 0)
 		{
-			h.push_back({"LEFT/RIGHT", "Choose"});
+			h.push_back({"LEFT/RIGHT", "선택"});
 			h.push_back({"A", c.focus == 0 ? c.safe : c.focus == 1 ? c.action : c.third});
 			h.push_back({"B", c.action});
 			if (!c.thirdKey.empty()) h.push_back({c.thirdKey, c.third});
@@ -322,7 +322,7 @@ namespace bp
 		else
 		{
 			// (A is on the focused key's cap: the hints name the two buttons of their own)
-			h.push_back({"LEFT/RIGHT", "Choose"});
+			h.push_back({"LEFT/RIGHT", "선택"});
 			if (c.noCaps) h.push_back({"A", c.focus == 0 ? c.safe : c.action});
 			h.push_back({"B", c.safe});
 			if (!c.noCaps) h.push_back({"X", c.action});
@@ -767,7 +767,7 @@ namespace bp
 		if (std::fabs(p.speed - 1.0) > 1e-6) out.push_back(speedLabel(p.speed));
 		if (p.playingAudio())
 		{
-			if (st.shuffle) out.push_back("Shuffle");
+			if (st.shuffle) out.push_back("무작위 재생");
 			if (st.eqOn) out.push_back(st.eqPreset.empty() ? CUSTOM_NAME : st.eqPreset);
 			if (st.soundFx != SoundFx::None) out.push_back(FX_SHORT[std::clamp((int)st.soundFx, 0, SOUNDFX_COUNT - 1)]);
 		}
@@ -1018,7 +1018,7 @@ namespace bp
 		}
 		if (v.playing || v.paused)
 		{
-			right -= pill(right, l.note.y + l.note.h / 2, v.paused ? "Paused" : "Playing",
+			right -= pill(right, l.note.y + l.note.h / 2, v.paused ? "일시 정지" : "재생 중",
 				v.paused ? Pill::Fact : Pill::Live) + 8;
 		}
 		ui.drawTextMid(v.name, F_P16, off(v.focused ? ACCENT : TEXT, v.off), l.name.x, l.name.y + l.name.h / 2, std::max(1, right - l.name.x));
@@ -1064,7 +1064,7 @@ namespace bp
 			ui.drawTextMid(h.lines[1], F_I12, DIM, l.line[1].x, l.line[1].y + l.line[1].h / 2, l.line[1].w);
 		Key play;
 		play.glyph = &G_PLAY;
-		play.label = "Play";
+		play.label = "재생";
 		play.key = h.hotkeys ? "A" : "";
 		play.tone = Tone::Primary;
 		play.focused = h.focused == 0;
@@ -1072,7 +1072,7 @@ namespace bp
 		key(l.key[0], play);
 		Key shuffle;
 		shuffle.glyph = &G_SHUFFLE;
-		shuffle.label = "Shuffle";
+		shuffle.label = "무작위 재생";
 		shuffle.key = h.hotkeys ? "Y" : "";
 		shuffle.focused = h.focused == 1;
 		shuffle.pressed = h.pressed == 1;
@@ -1135,7 +1135,7 @@ namespace bp
 			ui.drawTextMid(p.note, F_I12, off(p.focused ? DIM_ON : DIM, p.off), l.right, cy, l.row.w / 2, 1);
 		}
 		// the Now pill (a play mark and the word), held out of the name's room so it always shows after the name
-		int nowW = p.playing ? 16 + ui.glyphW(G_PLAY, 1) + 4 + textW("Playing", F_I11B) : 0;
+		int nowW = p.playing ? 16 + ui.glyphW(G_PLAY, 1) + 4 + textW("재생 중", F_I11B) : 0;
 		int room = std::max(1, l.right - noteW - lay::SP8 - (nowW ? nowW + lay::SP6 : 0) - l.name.x);
 		std::string name = elided(p.name, F_SMALL, room);
 		int nameW = textW(name, F_SMALL);
@@ -1149,7 +1149,7 @@ namespace bp
 			SDL_Color pillInk = clean ? ACCENT : ON_ACCENT;
 			ui.fillRound(pr, clean ? sdl(theme::mix(rgbOf(BG), rgbOf(ACCENT), 17)) : ACCENT, theme::R_CAP);
 			ui.drawGlyphMid(G_PLAY, pr.x + 8 + ui.glyphW(G_PLAY, 1) / 2, cy, pillInk, 1);
-			ui.drawTextMid("Playing", F_I11B, pillInk, pr.x + 12 + ui.glyphW(G_PLAY, 1), cy);
+			ui.drawTextMid("재생 중", F_I11B, pillInk, pr.x + 12 + ui.glyphW(G_PLAY, 1), cy);
 		}
 	}
 
@@ -1226,14 +1226,14 @@ namespace bp
 			st.wifi = 3;
 			st.battery = 64;
 			st.clock = "9:41";
-			st.badges = {{&G_INCOGNITO, "Incognito", false}, {&G_QR, "Chrome", false}};
+			st.badges = {{&G_INCOGNITO, "시크릿 모드", false}, {&G_QR, "Chrome", false}};
 			int left = k.status(624, 22, st);
 			ui.drawTextMid("Header status", F_I12, DIM, 16, 22, left - 24);
 			Kit::Status low;
 			low.battery = 9;
 			low.wifi = 0;
 			low.clock = "23:05";
-			low.badges = {{nullptr, "Read only", true}, {nullptr, "Boost", false}};
+			low.badges = {{nullptr, "읽기 전용", true}, {nullptr, "Boost", false}};
 			left = k.status(624, 48, low);
 			ui.drawTextMid("Low battery, red badge", F_I12, DIM, 16, 48, left - 24);
 			Kit::Status chg;
@@ -1243,13 +1243,13 @@ namespace bp
 			left = k.status(624, 74, chg);
 			ui.drawTextMid("Charging", F_I12, DIM, 16, 74, left - 24);
 			// filter chips: the chosen one, the D-pad's, a count
-			std::vector<Kit::FilterItem> items = {{"All", 24}, {"Videos", 9}, {"Songs", 12}, {"Books", 3}};
+			std::vector<Kit::FilterItem> items = {{"전체", 24}, {"동영상", 9}, {"곡", 12}, {"책", 3}};
 			lay::FilterChips fc = lay::filterChips({16, 90, 608, lay::CHIP_STRIP}, k.filterWidths(items));
 			k.filters(fc, items, 0, 2);
 			// form rows
-			Kit::FormField f1{"Name", "Home server", "", false, false, false, false};
-			Kit::FormField f2{"Address", "", "192.168.1.10", false, true, false, false};
-			Kit::FormField f3{"Password", "hunter22", "", true, false, false, false};
+			Kit::FormField f1{"이름", "Home server", "", false, false, false, false};
+			Kit::FormField f2{"주소", "", "192.168.1.10", false, true, false, false};
+			Kit::FormField f3{"비밀번호", "hunter22", "", true, false, false, false};
 			k.formRow(lay::formRow({16, 150, 608, lay::FORM_ROW}), f1);
 			k.formRow(lay::formRow({16, 196, 608, lay::FORM_ROW}), f2);
 			k.formRow(lay::formRow({16, 242, 608, lay::FORM_ROW}), f3);
@@ -1272,7 +1272,7 @@ namespace bp
 			n2.second = "12 of 40 series";
 			n2.share = 0.3;
 			k.notice(lay::notice({324, 376, 300, 0}, true, true, 0), n2);
-			k.hints({{"L/R", "Filter"}, {"A", "Open"}, {"B", "Back"}});
+			k.hints({{"L/R", "필터"}, {"A", "열기"}, {"B", "뒤로"}});
 		}
 
 		void page2(Kit& k)
@@ -1280,7 +1280,7 @@ namespace bp
 			ui.fill({0, 0, W, H}, BG);
 			// tiles: menu tiles in a row of four, then a shortcut and two toggles (one off with its reason)
 			const Glyph* gl[4] = {&G_FOLDER, &G_PLAYLIST, &G_NETWORK, &G_GEAR};
-			const char* names[4] = {"Files", "Playlists", "Network", "Settings"};
+			const char* names[4] = {"파일", "재생 목록", "네트워크", "설정"};
 			const char* notes[4] = {"3 cards", "5 saved", "Not set up", "Yellow"};
 			for (int i = 0; i < 4; i++)
 			{
@@ -1300,22 +1300,22 @@ namespace bp
 			k.tile(lay::tileCell({16, 100, 608, 0}, 3, 3, 56, 0), a);
 			Kit::Tile b;
 			b.glyph = &G_INCOGNITO;
-			b.name = "Incognito";
-			b.note = "Off in incognito";
+			b.name = "시크릿 모드";
+			b.note = "시크릿 모드에서 끔";
 			b.off = true;
 			k.tile(lay::tileCell({16, 100, 608, 0}, 3, 3, 56, 1), b);
 			Kit::Tile c;
 			c.glyph = &G_SUN;
-			c.name = "Brightness";
+			c.name = "밝기";
 			c.note = "70%";
 			k.tile(lay::tileCell({16, 100, 608, 0}, 3, 3, 56, 2), c);
 			// the Continue card and four Recent cards
 			Kit::Card cc;
 			cc.kind = &G_FILM;
-			cc.label = "Continue";
+			cc.label = "계속";
 			cc.title = "Big Buck Bunny";
 			cc.note = "Video \xC2\xB7 4:12 left";
-			cc.key = "Resume";
+			cc.key = "이어보기";
 			cc.keyGlyph = &G_PLAY;
 			cc.progress = 0.62;
 			k.continueCard(lay::continueCard({16, 164, 608, lay::CONTINUE_H}), cc);
@@ -1324,7 +1324,7 @@ namespace bp
 				Kit::Card r;
 				r.kind = i % 2 ? &G_NOTE : &G_FILM;
 				r.title = i % 2 ? "Test tones" : "Sintel";
-				r.note = i % 2 ? "Song" : "Video";
+				r.note = i % 2 ? "곡" : "영상";
 				r.progress = i == 3 ? -1 : 0.25 * (i + 1) - 0.1;
 				r.focused = i == 1;
 				k.recentTile(lay::albumTile({16 + i * (lay::RECENT_W + lay::RECENT_GAP), 278, lay::RECENT_W, lay::RECENT_H}), r);
@@ -1333,8 +1333,8 @@ namespace bp
 			Kit::Clip clip;
 			clip.what = "Holding 3 files";
 			clip.size = "148 MB";
-			clip.put = {nullptr, "Move here", "SELECT", Kit::Tone::Normal, false, false, true};
-			clip.cancel = {nullptr, "Cancel", "X", Kit::Tone::Normal, false, false, false};
+			clip.put = {nullptr, "여기로 이동", "SELECT", Kit::Tone::Normal, false, false, true};
+			clip.cancel = {nullptr, "취소", "X", Kit::Tone::Normal, false, false, false};
 			lay::ClipBar cb = lay::clipBar();
 			k.clipBar(cb, clip);
 		}
@@ -1367,10 +1367,10 @@ namespace bp
 			k.miniBar(at(10), mini);
 			// the select bar
 			Kit::BarKey keys[4] = {
-				{&G_PLAYLIST, "Playlist", "", Kit::Tone::Normal, false, false, false},
-				{&G_FILE, "Copy", "", Kit::Tone::Normal, false, false, false},
-				{&G_MOVE, "Move", "", Kit::Tone::Normal, false, false, false},
-				{&G_TRASH, "Delete", "", Kit::Tone::Danger, false, false, false},
+				{&G_PLAYLIST, "재생 목록", "", Kit::Tone::Normal, false, false, false},
+				{&G_FILE, "복사", "", Kit::Tone::Normal, false, false, false},
+				{&G_MOVE, "이동", "", Kit::Tone::Normal, false, false, false},
+				{&G_TRASH, "삭제", "", Kit::Tone::Danger, false, false, false},
 			};
 			lay::Box sb[4];
 			lay::selectBar(sb);
@@ -1379,9 +1379,9 @@ namespace bp
 			Kit::NoticeRow n3;
 			n3.tone = Kit::NoticeTone::Failed;
 			n3.glyph = &G_ALERT;
-			n3.text = "No Wi-Fi";
+			n3.text = "Wi-Fi 연결 없음";
 			n3.second = "Connect to browse";
-			n3.key = "Retry";
+			n3.key = "다시 시도";
 			n3.cap = "Y";
 			k.notice(lay::notice({16, 64, 608, 0}, true, false, 110), n3);
 			ui.drawTextMid("Notice row with a key; select bar; mini bar in three states", F_I12, DIM, 16, 40, 600);
@@ -1392,12 +1392,12 @@ namespace bp
 			ui.fill({0, 0, W, H}, BG);
 			Kit::Empty e;
 			e.glyph = &G_BOOK;
-			e.title = "No books yet";
+			e.title = "책이 없습니다";
 			e.lines = {"Put CBZ, EPUB or PDF files on the card,", "then open the folder here."};
-			e.key1 = "Open Files";
-			e.key2 = "Add";
+			e.key1 = "파일 열기";
+			e.key2 = "추가";
 			k.emptyState(lay::emptyState({0, 54, W, H - 54 - lay::HINTS_H}, 2, 2), e);
-			k.hints({{"A", "Open Files"}, {"Y", "Add"}, {"B", "Back"}});
+			k.hints({{"A", "파일 열기"}, {"Y", "추가"}, {"B", "뒤로"}});
 		}
 
 		void page5(Kit& k)
@@ -1409,14 +1409,14 @@ namespace bp
 			v.note = "Any address, with or without http://";
 			v.special = {"https://", "http://", ".json", ".local"};
 			v.rows = {{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"}, {"q", "w", "e", "r", "t", "y", "u", "i", "o", "p"}, {"a", "s", "d", "f", "g", "h", "j", "k", "l", "-"}, {"z", "x", "c", "v", "b", "n", "m", ".", "/", ":"}};
-			v.bottom = {{"Shift", "Y", true}, {"123", "L3"}, {"Space", "X"}, {"Clear", "L2"}, {"Del", "B"}, {"Done", "START", false, true}};
+			v.bottom = {{"Shift", "Y", true}, {"123", "L3"}, {"Space", "X"}, {"지우기", "L2"}, {"Del", "B"}, {"완료", "START", false, true}};
 			v.cursor = 23;
 			lay::Keyboard l = lay::keyboard({lay::MARGIN, 60, lay::PANEL_W - 2 * lay::MARGIN, lay::PANEL_H - 60 - lay::HINTS_H},
 				{100, 90, 80, 90}, {10, 10, 10, 10}, 2);
 			k.keyboard(l, v);
 			k.iconKey({16, 8, 56, 46}, G_BACK, false, 3, true);
-			ui.drawTextMid("Address", F_P28, TEXT, 84, 31, 400);
-			k.hints({{"A", "Type"}, {"B", "Delete"}, {"L/R", "Move"}, {"START", "Done"}});
+			ui.drawTextMid("주소", F_P28, TEXT, 84, 31, 400);
+			k.hints({{"A", "유형"}, {"B", "삭제"}, {"L/R", "이동"}, {"START", "완료"}});
 		}
 
 		void page6(Kit& k)
@@ -1438,7 +1438,7 @@ namespace bp
 			c.title = "Delete 3 files?";
 			c.text = "They are removed from the card. This can't be undone.";
 			c.safe = "Keep them";
-			c.action = "Delete";
+			c.action = "삭제";
 			c.danger = true;
 			c.foot = "Don't ask again";
 			c.focus = 0;
@@ -1450,7 +1450,7 @@ namespace bp
 		{
 			backdrop(k);
 			Kit::BusySpec b;
-			b.title = "Copying";
+			b.title = "복사 중";
 			b.file = "Big Buck Bunny.mp4";
 			b.left = "3 of 12 \xC2\xB7 25%";
 			b.right = "About 2 min left";
@@ -1463,7 +1463,7 @@ namespace bp
 		void page9(Kit& k)
 		{
 			ui.fill({0, 0, W, H}, BG);
-			ui.drawTextMid("Search", F_P28, TEXT, 16, 20, 400);
+			ui.drawTextMid("검색", F_P28, TEXT, 16, 20, 400);
 			Kit::SearchFieldView f;
 			f.value = "bunn";
 			k.searchField(lay::searchField({16, 40, 608, lay::SEARCH_FIELD_H}), f);
@@ -1511,7 +1511,7 @@ namespace bp
 			r.matchAt = 14;
 			r.matchLen = 5;
 			k.resultRow(lay::resultRow({16, 372, 608, lay::RESULT_ROW_H}), r);
-			k.hints({{"A", "Open"}, {"X", "More"}, {"Y", "Edit"}, {"B", "Back"}});
+			k.hints({{"A", "열기"}, {"X", "더 보기"}, {"Y", "편집"}, {"B", "뒤로"}});
 		}
 
 		// Music and Videos: the page's line, three list rows (album, artist, video) and the Books shelf
@@ -1559,7 +1559,7 @@ namespace bp
 				c.progress = i == 0 ? 0.07 : i == 1 ? 0.58 : -1;
 				k.coverTile(lay::coverTile(cells[i], true, c.progress >= 0), c);
 			}
-			k.hints({{"L/R", "View"}, {"A", "Open"}, {"X", "More"}, {"L3", "Search"}});
+			k.hints({{"L/R", "보기"}, {"A", "열기"}, {"X", "더 보기"}, {"L3", "검색"}});
 		}
 
 		// Music: the view chips at the body's top (the from-line is the header's crumb), the album grid (one
@@ -1567,14 +1567,14 @@ namespace bp
 		void page11(Kit& k)
 		{
 			ui.fill({0, 0, W, H}, BG);
-			std::vector<Kit::FilterItem> views = {{"Albums", 148}, {"Artists", 61}, {"Playlists", 5}};
+			std::vector<Kit::FilterItem> views = {{"앨범", 148}, {"아티스트", 61}, {"재생 목록", 5}};
 			lay::MusicHeader mh = lay::musicHeader({16, 4, 608, 0}, k.filterWidths(views));
 			k.filters(mh.chips, views, 0);
 			lay::AlbumGrid grid = lay::albumGrid({16, 56, 608, 310}, 10);
 			const char* albums[10][2] = {{"Yellow Album", "The Plantains"}, {"Late Night", "The Carrots"},
 				{"Pixel Sea", "Harbor Cats"}, {"Field Recordings", "Various"}, {"Steel", "Tin Roof"},
 				{"Grape", "The Plantains"}, {"Meadow", "Bunny Hop Band"}, {"Red Room", "Tin Roof"},
-				{"Honey", "The Carrots"}, {"Unknown album", "Unknown artist"}};
+				{"Honey", "The Carrots"}, {"알 수 없는 앨범", "알 수 없는 아티스트"}};
 			for (int i = 0; i < 10 && i < (int)grid.cell.size(); i++)
 			{
 				Kit::Album a;
@@ -1591,7 +1591,7 @@ namespace bp
 			artist.second = "3 albums \xC2\xB7 34 songs \xC2\xB7 2 h 6 min";
 			artist.focused = true;
 			k.artistRow(lay::artistRow({16, 380, 608, lay::ARTIST_ROW_H}), artist);
-			k.hints({{"L/R", "View"}, {"A", "Open"}, {"X", "More"}, {"L3", "Search"}});
+			k.hints({{"L/R", "보기"}, {"A", "열기"}, {"X", "더 보기"}, {"L3", "검색"}});
 		}
 
 		// Videos: a row left part way (its resume line), one finished (a tick), a fresh one, and a folder
@@ -1625,7 +1625,7 @@ namespace bp
 			Kit::SectionLine line;
 			line.text = "From Videos and Movies on both cards \xC2\xB7 86 videos \xC2\xB7 9 folders";
 			k.sectionLine(lay::sectionLine({16, 280, 608, lay::LINE_H}, false), line);
-			k.hints({{"L/R", "View"}, {"A", "Play"}, {"X", "More"}, {"LEFT/RIGHT", "Page"}});
+			k.hints({{"L/R", "보기"}, {"A", "재생"}, {"X", "더 보기"}, {"LEFT/RIGHT", "페이지"}});
 		}
 
 		// Books: the Reading now strip (title and progress) over the shelf's grid (title only), the book's own drawn cover
@@ -1661,7 +1661,7 @@ namespace bp
 				c.title = shelf[i];
 				k.coverTile(lay::coverTile(sh.shelf[i], true, false), c);
 			}
-			k.hints({{"A", "Open"}, {"X", "More"}, {"L/R", "Shelf"}, {"L3", "Search"}});
+			k.hints({{"A", "열기"}, {"X", "더 보기"}, {"L/R", "Shelf"}, {"L3", "검색"}});
 		}
 
 		// Search: the field, two groups' headings and rows, Recent searches and its Clear row
@@ -1693,7 +1693,7 @@ namespace bp
 			r.matchAt = 0;
 			r.matchLen = 5;
 			k.resultRow(lay::resultRow(p.row[p.group[1].firstRow]), r);
-			head.text = "Recent searches";
+			head.text = "최근 검색";
 			k.sectionLine(lay::sectionLine(p.recentHead, false), head);
 			const char* recent[2] = {"bunn", "late night"};
 			for (int i = 0; i < 2 && i < (int)p.recent.size(); i++)
@@ -1705,9 +1705,9 @@ namespace bp
 			}
 			r = Kit::Result();
 			r.glyph = &G_TRASH;
-			r.name = "Clear recent searches";
+			r.name = "최근 검색 지우기";
 			k.resultRow(lay::resultRow(p.clear), r);
-			k.hints({{"A", "Open"}, {"Y", "Edit"}, {"B", "Back"}});
+			k.hints({{"A", "열기"}, {"Y", "편집"}, {"B", "뒤로"}});
 		}
 
 		// an album's page (screens.js music-album): the head with its art and the Play / Shuffle / Add keys, then
@@ -1740,7 +1740,7 @@ namespace bp
 			row(2, "3", "Bunny Hop", "2:58", "VIDEO", false, false, true, false);
 			row(3, "4", "Ripe", "3:12", "", false, true, false, true);
 			row(4, "5", "Peel Slowly", "5:07", "", false, false, false, false);
-			k.hints({{"A", "Play"}, {"Y", "Shuffle"}, {"DOWN", "Songs"}, {"X", "More"}, {"B", "Albums"}});
+			k.hints({{"A", "재생"}, {"Y", "무작위 재생"}, {"DOWN", "곡"}, {"X", "더 보기"}, {"B", "앨범"}});
 		}
 
 		// an artist's page (screens.js music-artist): the head with the initial's disc (the same head, one line),
@@ -1779,7 +1779,7 @@ namespace bp
 			t.note = "Yellow Album \xC2\xB7 3:34";
 			t.focused = true;
 			k.trackRow(lay::trackRow({16, gy + lay::ALBUM_CELL_H + lay::SP12 + lay::LINE_H + lay::SP8, 608, lay::TRACK_ROW_H}), t);
-			k.hints({{"A", "Play"}, {"Y", "Shuffle"}, {"DOWN", "Albums, songs"}, {"X", "More"}, {"B", "Artists"}});
+			k.hints({{"A", "재생"}, {"Y", "무작위 재생"}, {"DOWN", "Albums, songs"}, {"X", "더 보기"}, {"B", "아티스트"}});
 		}
 
 		// Music's Playlists view (screens.js playlists): the view chips, then the rows — Liked's heart, the Now
@@ -1788,7 +1788,7 @@ namespace bp
 		void page17(Kit& k)
 		{
 			ui.fill({0, 0, W, H}, BG);
-			std::vector<Kit::FilterItem> views = {{"Albums", 148}, {"Artists", 61}, {"Playlists", 5}};
+			std::vector<Kit::FilterItem> views = {{"앨범", 148}, {"아티스트", 61}, {"재생 목록", 5}};
 			lay::MusicHeader mh = lay::musicHeader({16, 4, 608, 0}, k.filterWidths(views));
 			k.filters(mh.chips, views, 2);
 			int y = mh.strip.y + lay::CHIP_STRIP + lay::SP6;
@@ -1805,13 +1805,13 @@ namespace bp
 				k.playlistRow(lay::playlistRow({16, y, 608, lay::PLAYLIST_ROW_H}), p);
 				y += lay::PLAYLIST_ROW_H;
 			};
-			row(nullptr, true, "Liked", "42 items", false, false, false);
+			row(nullptr, true, "좋아요", "42 items", false, false, false);
 			row(&G_PLAYLIST, false, "Late night", "9 items", true, true, false);
 			row(&G_PLAYLIST, false, "Audiobooks", "3 items", false, false, false);
 			row(&G_PLAYLIST, false, "Road trip", "18 items \xC2\xB7 4 videos", false, false, false);
 			row(&G_PLAYLIST, false, "Workout", "27 items", false, false, false);
-			row(&G_PLUS, false, "New playlist", "", false, false, true);
-			k.hints({{"A", "Open"}, {"X", "More"}, {"L/R", "View"}, {"L3", "Search"}});
+			row(&G_PLUS, false, "새 재생 목록", "", false, false, true);
+			k.hints({{"A", "열기"}, {"X", "더 보기"}, {"L/R", "보기"}, {"L3", "검색"}});
 		}
 
 		// the library's empty states (screens.js music-empty, videos-empty): the how-to names the folders — the
@@ -1821,14 +1821,14 @@ namespace bp
 			ui.fill({0, 0, W, H}, BG);
 			Kit::Empty m;
 			m.glyph = &G_NOTE;
-			m.title = "No music here yet";
+			m.title = "음악이 없습니다";
 			m.lines = {"Put your music in a folder named Music on either",
 				"card. Musics counts too, in any capitals. Albums",
 				"and artists are made from the songs' tags."};
 			m.accent = {{0, 33, 5}, {1, 6, 6}};
-			m.key1 = "Browse Files";
+			m.key1 = "파일 탐색";
 			m.glyph1 = &G_FOLDER;
-			m.key2 = "Web dashboard";
+			m.key2 = "웹 대시보드";
 			m.glyph2 = &G_QR;
 			k.emptyState(lay::emptyState({16, 2, 608, 238}, 3, 2), m);
 			Kit::Empty v;
@@ -1838,9 +1838,9 @@ namespace bp
 				"Movies on either card. They are listed here by",
 				"name, with your place in each kept."};
 			v.accent = {{0, 34, 6}, {1, 0, 6}};
-			v.key1 = "Browse Files";
+			v.key1 = "파일 탐색";
 			v.glyph1 = &G_FOLDER;
-			v.key2 = "Web dashboard";
+			v.key2 = "웹 대시보드";
 			v.glyph2 = &G_QR;
 			k.emptyState(lay::emptyState({16, 240, 608, 240}, 3, 2), v);
 		}
@@ -1887,7 +1887,7 @@ namespace bp
 			r.name = "Caminandes 1.mkv";
 			r.second = "Shorts \xC2\xB7 148 MB \xC2\xB7 3 Nov";
 			k.videoRow(lay::videoRow({16, 372, 608, lay::VIDEO_ROW_H}), r);
-			k.hints({{"A", "Open"}, {"X", "More"}, {"L/R", "View"}, {"L3", "Search"}});
+			k.hints({{"A", "열기"}, {"X", "더 보기"}, {"L/R", "보기"}, {"L3", "검색"}});
 		}
 
 		// Match album art's backdrop (screens.js dyn-art): a synthetic art through artBackdrop to a page,
@@ -1951,15 +1951,15 @@ namespace bp
 		void page21(Kit& k)
 		{
 			ui.fill({0, 0, W, H}, BG);
-			std::vector<std::string> labels = {"Library", "History", "Browse", "Downloads 2"};
+			std::vector<std::string> labels = {"라이브러리", "기록", "탐색", "Downloads 2"};
 			std::vector<int> widths;
 			for (auto& l : labels) widths.push_back(k.tabW(l));
 			lay::TabPage tp = lay::tabPage(lay::shell().body, widths, k.tabCapW("L/R"));
 			k.tabs(tp.strip.area, labels, 0, "L/R", BG);
 			ui.fill({tp.content.x, tp.content.y, tp.content.w, 1}, RULE);
 			ui.drawTextMid("content", F_I12, DIM, tp.content.x + 12, tp.content.y + 16, 200);
-			k.tabs({16, 300, 608, 54}, {"Up next", "Chapters"}, 1, "L/R", BG, 0);
-			k.hints({{"A", "Open"}, {"X", "More"}, {"L/R", "Tab"}, {"L2/R2", "Sections"}});
+			k.tabs({16, 300, 608, 54}, {"다음 재생", "챕터"}, 1, "L/R", BG, 0);
+			k.hints({{"A", "열기"}, {"X", "더 보기"}, {"L/R", "탭"}, {"L2/R2", "메뉴"}});
 		}
 
 		void draw(const Player&) override

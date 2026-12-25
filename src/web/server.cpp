@@ -934,7 +934,7 @@ namespace bp
 			why.clear();
 			if (const char* d = getenv("BP_WEB_DIR")) cfg.webDir = d;
 			if (const char* p = getenv("BP_WEB_PORT")) cfg.port = atoi(p);
-			if (cfg.port <= 0 || cfg.port > 65535) cfg.port = 8080;
+			if (cfg.port <= 0 || cfg.port > 65535) cfg.port = 8180;
 			denied = cfg.deny;
 			for (const char* d : {"/data/home", "/data/banana", "/data/store"}) denied.push_back(d);
 			if (!cfg.stateDir.empty()) denied.push_back(cfg.stateDir);

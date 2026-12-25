@@ -27,7 +27,7 @@ namespace bp
 
 	namespace
 	{
-		const char* const MANGA_TAB_NAMES[4] = {"Library", "History", "Browse", "Downloads"};	// Ui::MANGA_TABS
+		const char* const MANGA_TAB_NAMES[4] = {"라이브러리", "기록", "탐색", "다운로드"};	// Ui::MANGA_TABS
 
 		int chapterIndexOf(const LocalSeries& s, const std::string& chapterId)
 		{
@@ -1885,29 +1885,29 @@ namespace bp
 		ShellHead h;
 		h.back = true;
 		h.more = false;	// (X is each page's own: a menu, Sources, Options; the header's ⋯ would press it blind)
-		std::string ext = std::string("Extensions") + SHELL_DOT;
+		std::string ext = std::string("확장 기능") + SHELL_DOT;
 		if (ui.page == Page::Extensions)
 		{
-			h.title = "Manage extensions";
-			h.crumb = ext + "Manage extensions";
+			h.title = "확장 기능 관리";
+			h.crumb = ext + "확장 기능 관리";
 			if (extSheet) return h;
 			h.hints = {{"A", "On / Off"}};
 			if (p.settings.mangaOn) h.hints.push_back({"X", "Its settings"});
-			h.hints.push_back({"B", "Back"});
-			h.hints.push_back({"L2/R2", "Sections"});
+			h.hints.push_back({"B", "뒤로"});
+			h.hints.push_back({"L2/R2", "메뉴"});
 			return h;
 		}
 		h.hints = ui.capHints;
 		if (ui.page == Page::MangaSettings)
 		{
-			h.title = "Manga settings";
-			h.crumb = ext + "Manga" + SHELL_DOT + "Settings";
+			h.title = "만화 설정";
+			h.crumb = ext + "만화" + SHELL_DOT + "설정";
 			return h;
 		}
 		if (tabView())
 		{
 			// the tab and what is in it (screens.js manga: "Library · 9 series")
-			h.title = "Manga";
+			h.title = "만화";
 			std::string what = MANGA_TAB_NAMES[mangaTab];
 			auto series = [](size_t n) { return std::to_string(n) + (n == 1 ? " series" : " series"); };
 			if (mangaTab == MT_LIBRARY && !mangaLib.empty()) what += " \xC2\xB7 " + series(mangaLib.size());
@@ -1920,21 +1920,21 @@ namespace bp
 			if ((mangaTab == MT_BROWSE || mangaTab == MT_DOWNLOADS) && !tabCrumb.empty()) h.crumb = tabCrumb;
 			// Library and History are the kit's (no old hints to catch): their own, as the spec draws them
 			if (mangaTab == MT_LIBRARY)
-				h.hints = mangaLib.empty() ? std::vector<Hint>{{"X", "More"}, {"B", "Back"}}
-					: std::vector<Hint>{{"D-pad", "Move"}, {"A", "Open"}, {"X", "More"}, {"B", "Back"}};
+				h.hints = mangaLib.empty() ? std::vector<Hint>{{"X", "더 보기"}, {"B", "뒤로"}}
+					: std::vector<Hint>{{"D-pad", "이동"}, {"A", "열기"}, {"X", "더 보기"}, {"B", "뒤로"}};
 			else if (mangaTab == MT_HISTORY)
-				h.hints = !p.settings.mangaHistory ? std::vector<Hint>{{"X", "Manga settings"}, {"B", "Back"}}
-					: mangaHistory.empty() ? std::vector<Hint>{{"X", "More"}, {"B", "Back"}}
-					: std::vector<Hint>{{"A", "Continue"}, {"Y", "The series"}, {"X", "More"}, {"B", "Back"}};
+				h.hints = !p.settings.mangaHistory ? std::vector<Hint>{{"X", "만화 설정"}, {"B", "뒤로"}}
+					: mangaHistory.empty() ? std::vector<Hint>{{"X", "더 보기"}, {"B", "뒤로"}}
+					: std::vector<Hint>{{"A", "계속"}, {"Y", "The series"}, {"X", "더 보기"}, {"B", "뒤로"}};
 			// the tabs step with L2 / R2 (L / R are the sections, as on every shell page)
 			bool hasTab = false;
 			for (auto& x : h.hints) hasTab |= x.key == "L/R";
-			if (!hasTab) h.hints.push_back({"L/R", "Tab"});
+			if (!hasTab) h.hints.push_back({"L/R", "탭"});
 			return h;
 		}
-		h.title = ui.capTitle.empty() ? std::string("Manga") : ui.capTitle;
-		h.crumb = ext + "Manga";
-		if (ui.page == Page::MangaSources) h.crumb += std::string(SHELL_DOT) + "Sources";
+		h.title = ui.capTitle.empty() ? std::string("만화") : ui.capTitle;
+		h.crumb = ext + "만화";
+		if (ui.page == Page::MangaSources) h.crumb += std::string(SHELL_DOT) + "소스";
 		// the page's own line, as it drew it (a series' chapters and source, a catalogue's place)
 		if (!tabCrumb.empty()) h.crumb = tabCrumb;
 		return h;
@@ -2256,7 +2256,7 @@ namespace bp
 		if (st == JavaExtHost::State::NotInstalled) return;	// (the install's thread hasn't said Downloading yet)
 		// Installed (or already starting): done
 		mengSheet = mengBusy = false;
-		p.osd("Manga engine ready", 2000);
+		p.osd("만화 엔진 준비", 2000);
 		h.want();	// on its way up for the sources
 	}
 
@@ -2319,8 +2319,8 @@ namespace bp
 				b.share = std::clamp((double)done / (double)total, 0.0, 1.0);
 				b.left = std::to_string((long long)(done / 1000000)) + " of " + std::to_string((long long)(total / 1000000)) + " MB";	// (MB as the offer counts them: 241, 58)
 			}
-			b.right = "Keep Banana Player open";
-			b.key = "Cancel";
+			b.right = "바나나플레이어 계속 열기";
+			b.key = "취소";
 			k.busySheet(mangaEngineBusy(), b);
 			return;
 		}
@@ -2543,7 +2543,7 @@ namespace bp
 	lay::TabPage Ui::Manga::mangaSrcTabPage(const Player& p) const
 	{
 		(void)p;
-		static const char* NAMES[3] = {"Popular", "Latest", "Search"};
+		static const char* NAMES[3] = {"인기", "최신", "검색"};
 		std::vector<int> widths;
 		for (int s : mangaSrcSlots()) widths.push_back(ui.kit->tabW(NAMES[s]));
 		return lay::tabPage(lay::shell().body, widths, ui.kit->tabCapW("L/R"));
@@ -2552,7 +2552,7 @@ namespace bp
 	lay::TabPage Ui::Manga::mangaSourcesTabPage(const Player& p) const
 	{
 		(void)p;
-		return lay::tabPage(lay::shell().body, {ui.kit->tabW("Available"), ui.kit->tabW("Repositories")},
+		return lay::tabPage(lay::shell().body, {ui.kit->tabW("사용 가능"), ui.kit->tabW("저장소")},
 			ui.kit->tabCapW("L/R"));
 	}
 
@@ -2775,7 +2775,7 @@ namespace bp
 			return;
 		}
 		auto gone = mangaMissing();
-		if (gone.empty()) { mlibMenu = false; mangaNotice("Nothing is missing", 1500); return; }
+		if (gone.empty()) { mlibMenu = false; mangaNotice("누락된 항목 없음", 1500); return; }
 		// twice: their places and read marks go with them
 		if (!mlibArmed) { mlibArmed = true; return; }
 		for (const auto& id : gone) mangaStore->removeSeries(id);
@@ -2798,15 +2798,15 @@ namespace bp
 	{
 		MoreSpec m;
 		if (!mlibMenu) return m;
-		m.title = "Library";
+		m.title = "라이브러리";
 		auto gone = mangaMissing();
 		// (said under the title: what Remove missing takes, and the card that may only be out)
 		m.note = mlibArmed ? "Their read marks go too. A card that's out? Put it back first"
 			: gone.empty() ? "Every series is on a card" : "Series no longer on a card, and books Files now opens";
 		MoreItem rm;
 		rm.glyph = &G_TRASH;
-		rm.label = "Remove missing";
-		rm.note = gone.empty() ? "None" : mlibArmed ? "A again" : std::to_string(gone.size()) + " gone";
+		rm.label = "누락 항목 제거";
+		rm.note = gone.empty() ? "없음" : mlibArmed ? "A again" : std::to_string(gone.size()) + " gone";
 		rm.danger = !gone.empty();
 		rm.lit = mlibArmed;
 		rm.stay = true;	// (asked twice: the act ends the menu itself)
@@ -2814,7 +2814,7 @@ namespace bp
 		m.rows.push_back(rm);
 		MoreItem st;
 		st.glyph = &G_GEAR;
-		st.label = "Manga settings";
+		st.label = "만화 설정";
 		st.stay = true;
 		st.act = [this](Player& p) { mlibMenuCursor = 1; mangaLibMenuAct(p); return false; };
 		m.rows.push_back(st);
@@ -2864,9 +2864,9 @@ namespace bp
 	{
 		MoreSpec m;
 		if (!mhisMenu) return m;
-		m.title = "History";
+		m.title = "기록";
 		static const char* ROWS[MHIS_MENU_ROWS] = {"Clear the selected item", "Clear the last hour", "Clear today",
-			"Clear the last 24 hours", "Clear all", "Manga settings"};
+			"Clear the last 24 hours", "Clear all", "만화 설정"};
 		for (int i = 0; i < MHIS_MENU_ROWS; i++)
 		{
 			MoreItem it;
@@ -2983,17 +2983,17 @@ namespace bp
 		int n = (int)mangaLocal.size();
 		if (mBrowseList)
 		{
-			tabCrumb = "On this handheld";
+			tabCrumb = "이 기기에서";
 			if (n == 0 && mangaScanning)
 			{
 				drawMangaTabEmpty(p, G_FOLDER, mangaReadingLine(), "The series on your card show up here in a moment.");
-				ui.drawHints({{"B", "Back"}});
+				ui.drawHints({{"B", "뒤로"}});
 				return;
 			}
 			if (n == 0)
 			{
 				drawMangaTabEmpty(p, G_FOLDER, "No series found", "Copy manga into " + mangaLocalFolder() + ". X shows how.");
-				ui.drawHints({{"X", "How to add"}, {"B", "Back"}});
+				ui.drawHints({{"X", "추가 방법"}, {"B", "뒤로"}});
 				return;
 			}
 			if (mListCursor >= n) mListCursor = n - 1;
@@ -3003,7 +3003,7 @@ namespace bp
 			mangaRows(mlLocal, p, n, mListScroll, mListCursor, [this](int i) { return mangaLocalRowAt(i); });
 			// while the card is read the header says so (the list may still change); its keys work meanwhile
 			if (mangaScanning) tabCrumb = mangaReadingLine();
-			ui.drawHints({{"A", "Open"}, {"Y", "Options"}, {"X", "How to add"}, {"B", "Back"}});
+			ui.drawHints({{"A", "열기"}, {"Y", "옵션"}, {"X", "추가 방법"}, {"B", "뒤로"}});
 			return;
 		}
 		// On this handheld, then the installed sources (and, still to come, the network's own)
@@ -3033,12 +3033,12 @@ namespace bp
 		}
 		const MangaSeries* ms = mangaStore ? mangaStore->series(mangaSeriesId) : nullptr;
 		const LocalSeries* s = mangaLocalSeries(mangaSeriesId);
-		std::string title = ms && !ms->title.empty() ? ms->title : s ? s->title : "Series";
+		std::string title = ms && !ms->title.empty() ? ms->title : s ? s->title : "작품";
 		ui.drawHeader(title, p);
 		if (!s)
 		{
 			drawMangaTabEmpty(p, G_BOOK, "Not on this card", "The card was taken out, or the series moved.");
-			ui.drawHints({{"B", "Back"}});
+			ui.drawHints({{"B", "뒤로"}});
 			return;
 		}
 		int n = (int)s->chapters.size();
@@ -3072,7 +3072,7 @@ namespace bp
 		Kit& k = *ui.kit;
 		Kit::Key rk;
 		rk.glyph = &G_PLAY;
-		rk.label = !n ? "No chapters"
+		rk.label = !n ? "챕터가 없습니다"
 			: mangaResumeKeyLabel(s->chapters[resume.chapter].title, mangaStore ? mangaStore->progress(s->chapters[resume.chapter].path) : nullptr, mangaResumeRect().w);
 		rk.key = "A";
 		rk.tone = Kit::Tone::Primary;
@@ -3086,11 +3086,11 @@ namespace bp
 		hk.lit = inLib;
 		hk.pressed = mangaPressed == MG_HEART;
 		k.key(mangaHeartRect(), hk);
-		if (n == 0) { ui.drawHints({{"B", "Back"}}); return; }
+		if (n == 0) { ui.drawHints({{"B", "뒤로"}}); return; }
 		if (mserCursor >= n) mserCursor = n - 1;
 		mlChapters.refresh = [this](Player&) { mangaScan(); };	// pull to refresh: the Manga folders read again
 		mangaRows(mlChapters, p, n, mserScroll, mserCursor, [this, s, rc = resume.chapter](int i) { return mangaChapterRow(s->chapters[i].title, s->chapters[i].path, i == rc, -1); });
-		ui.drawHints({{"A", "Read"}, {"X", "Read \xC2\xB7 hold: more"}, {"Y", "In library"}, {"B", "Back"}});
+		ui.drawHints({{"A", "읽기"}, {"X", "읽기 · 길게 누르면 더 보기"}, {"Y", "In library"}, {"B", "뒤로"}});
 	}
 
 	Ui::Manga::MangaRow Ui::Manga::mangaChapterRow(const std::string& title, const std::string& progressId, bool resume, int pages) const
@@ -3104,7 +3104,7 @@ namespace bp
 		m.dotOn = resume && !read;
 		m.name = title;
 		m.off = read;
-		if (read) m.note = "Read";
+		if (read) m.note = "읽기";
 		else if (pr && (pr->pages > 0 || pr->page > 0)) m.note = chapterPageLine(pr->page, pr->pages);
 		else if (pages > 0) m.note = std::to_string(pages) + " pages";
 		return m;
@@ -3171,7 +3171,7 @@ namespace bp
 		// the header (docs/redesign, manga-read): the series' name at 18 units beside the back key; under it the chapter,
 		// the page and how it reads; More at the right (as X)
 		const PageReader::ReaderStatus& st = ui.pageReader->readerStatus;
-		static const char* MODES[MANGA_MODES] = {"Right to left", "Left to right", "Vertical scroll"};
+		static const char* MODES[MANGA_MODES] = {"오른쪽에서 왼쪽", "왼쪽에서 오른쪽", "세로 스크롤"};
 		int m = st.mode >= 0 && st.mode < MANGA_MODES ? st.mode : 0;
 		bool strip = m == MANGA_STRIP;
 		int pages = st.pages, shown = ui.slideHeld(SL_MANGA) ? (int)ui.slide.value : st.page;
@@ -3192,12 +3192,12 @@ namespace bp
 		drawMangaSlider();
 		// the big surface: it takes the finger's drag (the redesign's pad: a strip says "Drag to scroll", a page its
 		// turn chevrons and the double-tap)
-		ui.kit->readerSurface(l.surface, strip, strip ? "Drag to scroll" : "Swipe here to turn the page",
+		ui.kit->readerSurface(l.surface, strip, strip ? "드래그하여 스크롤" : "Swipe here to turn the page",
 			st.failedHere ? "" : strip ? "Double-tap: 200% and back" : "Double-tap: 200% \xC2\xB7 the page snaps when you let go");
 		if (st.failedHere) ui.pageReader->drawMangaRetry(false);
 		Rect top{l.surface.x, l.surface.y + 14, l.surface.w, 20};
 		if (!st.error.empty()) ui.drawTextMid(st.error, F_I14, DANGER, W / 2, top.y + top.h / 2, top.w - 24, 2);
-		else if (st.loading) ui.drawTextMid("Loading" + std::string(SDL_GetTicks() / 400 % 4, '.'), F_I12, DIM, W / 2, top.y + top.h / 2, 0, 2);
+		else if (st.loading) ui.drawTextMid("로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.'), F_I12, DIM, W / 2, top.y + top.h / 2, 0, 2);
 		// the chapter's end: what comes next by name, or that there is nothing after it (docs/redesign: manga-end;
 		// the top panel's card says it too: mangaEndCard)
 		if (st.atEnd)
@@ -3213,8 +3213,8 @@ namespace bp
 		}
 		drawMangaReadKeys(p);
 		// what the keys do (the row above names Y, START and SELECT)
-		if (strip) ui.kit->hints({{"LEFT/RIGHT", "Scroll"}, {"UP/DOWN", "Zoom"}, {"A", "200%"}, {"X", "More"}, {"B", "Chapters"}});
-		else ui.kit->hints({{"LEFT/RIGHT", "Page"}, {"UP/DOWN", "Zoom"}, {"A", "200%"}, {"L3", "Turn"}, {"X", "More"}, {"B", "Chapters"}});
+		if (strip) ui.kit->hints({{"LEFT/RIGHT", "스크롤"}, {"UP/DOWN", "확대"}, {"A", "200%"}, {"X", "더 보기"}, {"B", "챕터"}});
+		else ui.kit->hints({{"LEFT/RIGHT", "페이지"}, {"UP/DOWN", "확대"}, {"A", "200%"}, {"L3", "넘기기"}, {"X", "더 보기"}, {"B", "챕터"}});
 		if (ui.pageReader->mangaPages) ui.pageReader->drawMangaPages(p);
 	}
 
@@ -3261,12 +3261,12 @@ namespace bp
 		};
 		// (the chapter keys are narrow: their mark and cap alone)
 		keyOf(lay::MRK_PREV, &G_PREV, "", "L2");
-		keyOf(lay::MRK_PAGES, &G_BLOCKS, "Pages", "Y");
-		keyOf(lay::MRK_VIEW, &G_EYE, "View", "START");
-		keyOf(lay::MRK_FULL, nullptr, "Fullscreen", "SELECT");
+		keyOf(lay::MRK_PAGES, &G_BLOCKS, "페이지", "Y");
+		keyOf(lay::MRK_VIEW, &G_EYE, "보기", "START");
+		keyOf(lay::MRK_FULL, nullptr, "전체 화면", "SELECT");
 		// Light: its sun; while Extra dim or a filter is on, what's on in place of the name
 		std::string note = ui.lightNote(p);
-		keyOf(lay::MRK_LIGHT, &G_SUN, note.empty() ? "Light" : note, "", !note.empty());
+		keyOf(lay::MRK_LIGHT, &G_SUN, note.empty() ? "밝게" : note, "", !note.empty());
 		keyOf(lay::MRK_NEXT, &G_NEXT, "", "R2");
 	}
 
@@ -3439,13 +3439,13 @@ namespace bp
 			s.share = pages > 1 ? pg / (double)(pages - 1) : 0;
 		}
 		s.note = pages > 0 ? "of " + std::to_string(pages) : "";
-		s.keys[0] = {&G_PAGE, "Pages", "Y", ""};
-		s.keys[1] = {&G_EYE, "View", "START", ""};
-		s.keys[2] = {&G_SUN, "Light", "", ui.lightNote(p)};
+		s.keys[0] = {&G_PAGE, "페이지", "Y", ""};
+		s.keys[1] = {&G_EYE, "보기", "START", ""};
+		s.keys[2] = {&G_SUN, "밝게", "", ui.lightNote(p)};
 		s.keys[3] = {&G_NEXT, "Next chapter", "R2", ""};
-		s.leave = "One screen";
+		s.leave = "한 화면";
 		s.leaveKey = "B";
-		s.hints = {{"UP/DOWN", "Turn"}, {"LEFT/RIGHT", "Zoom"}, {"L/R", "One page"}, {"X", "More"}};
+		s.hints = {{"UP/DOWN", "넘기기"}, {"LEFT/RIGHT", "확대"}, {"L/R", "One page"}, {"X", "더 보기"}};
 		s.topLeft = ui.pageReader->readerStatus.book == MANGA_BOOK_LEFT;
 		s.pressed = mangaBookBarPressed;
 		KitNew::bookBar(*ui.kit, b, s);

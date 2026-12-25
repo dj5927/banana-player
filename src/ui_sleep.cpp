@@ -443,14 +443,14 @@ namespace bp
 			lay::SleepSheet l = lay::sleepSheet();
 			Kit& k = *ui.kit;
 			Sleep& s = *ui.sleep;
-			std::string note = !s.running() ? "Off" : s.t.kind == SleepKind::ItemEnd ? "This " + s.word() : s.label() + " left";
-			k.sheet(l.sheet, {&G_CLOCK, "Sleep timer", note});
+			std::string note = !s.running() ? "끔" : s.t.kind == SleepKind::ItemEnd ? "This " + s.word() : s.label() + " left";
+			k.sheet(l.sheet, {&G_CLOCK, "취침 타이머", note});
 			ui.drawTextMid("Pause after", F_I12, DIM_ON, l.label.x, l.label.y + l.label.h / 2);
 			int on = inUse();
 			for (int i = 0; i < lay::SLEEP_TILES; i++)
 			{
 				Kit::Choice c;
-				c.name = i < 5 ? std::to_string(SLEEP_LENGTHS[i]) + " min" : i == 5 ? "End of this " + s.word() : "Off";
+				c.name = i < 5 ? std::to_string(SLEEP_LENGTHS[i]) + " min" : i == 5 ? "End of this " + s.word() : "끔";
 				c.on = i == on;
 				c.focused = i == cursor;
 				c.pressed = i == pressed;
@@ -459,9 +459,9 @@ namespace bp
 			}
 			ui.drawTextMid("The last minute fades the volume. Then it pauses, and the handheld sleeps.", F_I12, DIM, l.foot.x,
 				l.foot.y + l.foot.h / 2, l.foot.w);
-			std::vector<Hint> hints{{"A", "Set"}};
+			std::vector<Hint> hints{{"A", "설정"}};
 			if (s.running()) hints.push_back({"X", std::to_string(ui.sleep->player->settings.sleepSnooze) + " more min"});
-			hints.push_back({"B", "Back"});
+			hints.push_back({"B", "뒤로"});
 			k.hints(hints);
 		}
 		std::string signature(const Player&) const override
@@ -537,13 +537,13 @@ namespace bp
 			k.key(l.snooze, snooze);
 			Kit::Key off;
 			off.glyph = &G_CROSS;
-			off.label = "Timer off";
+			off.label = "타이머 끔";
 			off.key = "B";
 			off.pressed = pressed == 1;
 			k.key(l.off, off);
 			// its own hint bar, over the page's
 			ui.fill({0, H - lay::HINTS_H, W, lay::HINTS_H}, BG);
-			k.hints({{"A", std::to_string(s.player->settings.sleepSnooze) + " more min"}, {"B", "Timer off"}, {"UP/DOWN", "Volume"}});
+			k.hints({{"A", std::to_string(s.player->settings.sleepSnooze) + " more min"}, {"B", "타이머 끔"}, {"UP/DOWN", "음량"}});
 		}
 		std::string signature(const Player&) const override { return std::to_string(pressed) + ui.sleep->signature(); }
 	};

@@ -170,8 +170,8 @@ namespace bp
 			auto ls = lines(p);
 			Kit::ConfirmSpec c;
 			c.title = "Turn on incognito?";
-			c.safe = "Cancel";
-			c.action = "Turn on";
+			c.safe = "취소";
+			c.action = "켜기";
 			c.focus = focus;
 			c.pressed = pressed;
 			ui.kit->confirmSheet(lay::confirmSheet((int)ls.size(), false), c, ls);
@@ -193,7 +193,7 @@ namespace bp
 		const char* name() const override { return "quitask"; }
 		std::vector<std::string> lines(const Player& p) const
 		{
-			return ui.kit->sheetText(ui.nowPlayable(p) ? "What's playing stops." : "Banana Player closes.");
+			return ui.kit->sheetText(ui.nowPlayable(p) ? "현재 재생이 중지됩니다." : "바나나플레이어를 종료합니다.");
 		}
 		void act()
 		{
@@ -227,9 +227,9 @@ namespace bp
 		{
 			auto ls = lines(p);
 			Kit::ConfirmSpec c;
-			c.title = "Quit Banana Player?";
-			c.safe = "Cancel";
-			c.action = "Quit";
+			c.title = "바나나플레이어를 종료할까요?";
+			c.safe = "취소";
+			c.action = "종료";
 			c.danger = true;
 			c.noCaps = true;	// (the D-pad and A choose, B cancels: no button quits by itself)
 			c.focus = focus;

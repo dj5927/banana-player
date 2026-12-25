@@ -1,0 +1,64 @@
+name: Korean Banana Player QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kr-build
+  cancel-in-progress: false
+jobs:
+  desktop:
+    if: github.repository == 'dj5927/banana-player'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Dependencies and pinned Korean fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake pkg-config libmpv-dev libsdl2-dev libsdl2-ttf-dev zlib1g-dev libssl-dev libavutil-dev libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libjpeg-dev libpng-dev libcurl4-openssl-dev libarchive-dev libuchardet-dev libegl-dev libgles-dev libdrm-dev xvfb xauth zip unzip python3-fonttools python3-pil
+          bash tools/fetch-kr-fonts.sh
+      - name: Korean glyph and package isolation checks
+        run: python3 tools/test-kr.py
+      - name: Build native desktop and core tests
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j2
+      - name: Core tests
+        run: ./build/core-test
+      - name: Localized first-launch smoke
+        run: |
+          mkdir -p /tmp/bp-kr-state /tmp/bp-kr-shots
+          SDL_AUDIODRIVER=dummy BP_SHOTS=/tmp/bp-kr-shots timeout 60 xvfb-run -a ./build/banana-player --windowed --state-dir /tmp/bp-kr-state --press 'shot:welcome'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: desktop-kr-ui-proof
+          path: /tmp/bp-kr-shots
+          if-no-files-found: warn
+  arm64:
+    if: github.repository == 'dj5927/banana-player'
+    needs: desktop
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build RG DS and RG DS Plus ARM64 package (upstream Debian 12 toolchain)
+        run: bash packaging/build-bundle.sh
+      - name: Verify separate package and architecture
+        run: |
+          python3 tools/test-kr.py --bundle
+          file dist/ports/BananaPlayer_kr/bin/banana-player_kr | grep -E 'ARM aarch64|ARM64'
+          cd dist
+          sha256sum BananaPlayer_kr-*-aarch64.zip > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: banana-player-kr-arm64-development
+          path: |
+            dist/BananaPlayer_kr-*-aarch64.zip
+            dist/SHA256SUMS
+          if-no-files-found: error

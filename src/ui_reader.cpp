@@ -70,7 +70,7 @@ namespace bp
 	{
 		Rect r = mangaRetryRect(full);
 		Kit::Key key;
-		key.label = "Try again";
+		key.label = "다시 시도";
 		key.key = "A";
 		key.tone = Kit::Tone::Primary;
 		ui.kit->key(r, key);
@@ -263,7 +263,7 @@ namespace bp
 			ui.drawTextMid((n.chapter.empty() ? "" : n.chapter + " \xC2\xB7 ") + "Page " + std::to_string(at + 1) + " of " + std::to_string(pages), F_SMALL, DIM, l.page.x + l.page.w, l.page.y + l.page.h / 2, l.page.w, 1);
 		k.progress(l.track, ui.slideShare(n.slider, 0, pages > 1 ? at / (double)(pages - 1) : 0), {}, held, held ? "Page " + std::to_string(at + 1) : "");
 		static const Glyph* const GLYPHS[FN_KEYS] = {&G_PREV, &G_LEFT, &G_RIGHT, &G_NEXT, &G_BLOCKS, &G_EYE, &G_FULL};
-		static const char* const LABELS[FN_KEYS] = {"Chapter", "Page", "Page", "Chapter", "Pages", "View", "One screen"};
+		static const char* const LABELS[FN_KEYS] = {"챕터", "페이지", "페이지", "챕터", "페이지", "보기", "한 화면"};
 		static const char* const CAPS[FN_KEYS] = {"L2", "L", "R", "R2", "Y", "START", "SELECT"};
 		for (int id = 0; id < FN_KEYS; id++)
 		{
@@ -529,7 +529,7 @@ namespace bp
 			ui.drawGlyphMid(G_BOOKMARK, v.x + v.w / 2, v.y + v.h / 2 - 34, DIM, 2);
 			ui.drawTextMid("No bookmarks in this one yet", F_P16, TEXT, v.x + v.w / 2, v.y + v.h / 2 + 4, v.w, 2);
 			ui.drawTextMid("While reading: X \xC2\xB7 More, then Bookmark this page", F_I12, DIM, v.x + v.w / 2, v.y + v.h / 2 + 30, v.w, 2);
-			k.hints({{"L/R", "Tab"}, {"Y/B", "Close"}});
+			k.hints({{"L/R", "탭"}, {"Y/B", "닫기"}});
 			return;
 		}
 		// the grid: thumbnails with numbered places for pages not decoded yet, a row of them a row of a smooth
@@ -600,7 +600,7 @@ namespace bp
 				}
 				// the cursor: the accent outline 2 clear of the picture
 				if (at) k.ring({t.x - 4, t.y - 4, t.w + 8, t.h + 8}, theme::R_GRIP + 2, ACCENT);
-				if (page == here) k.pill(t.x + 3 + k.pillW("Here"), t.y + 13, "Here", Kit::Pill::Fact);
+				if (page == here) k.pill(t.x + 3 + k.pillW("여기"), t.y + 13, "여기", Kit::Pill::Fact);
 				// a bookmarked page: the mark at its top right corner
 				if (std::binary_search(pageMarks.begin(), pageMarks.end(), page)) ui.drawGlyphMid(G_BOOKMARK, t.x + t.w - 11, t.y + 9, ACCENT);
 				ui.drawTextMid(std::to_string(page + 1), F_I12, at ? ACCENT : DIM, c.number.x + c.number.w / 2, c.number.y + c.number.h / 2, 0, 2);
@@ -617,7 +617,7 @@ namespace bp
 			if (old->second.tex) SDL_DestroyTexture(old->second.tex);
 			mpTex.erase(old);
 		}
-		k.hints({{"D-PAD", "Move"}, {"A", "Go"}, {"L2/R2", "A screenful"}, {"L/R", "Tab"}, {"Y/B", "Close"}});
+		k.hints({{"D-PAD", "이동"}, {"A", "이동"}, {"L2/R2", "A screenful"}, {"L/R", "탭"}, {"Y/B", "닫기"}});
 	}
 
 	void Ui::PageReader::FollowList::follow(Rect view, int rowH, int n, int cols, int& scroll, int* cursor)

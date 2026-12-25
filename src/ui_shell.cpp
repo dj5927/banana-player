@@ -47,12 +47,12 @@ namespace bp
 		// always in the rail: opening it starts and stops nothing.
 		(void)p;
 		return {
-			{Section::Home, &G_HOME, "Home"},
-			{Section::Files, &G_FOLDER, "Files"},
-			{Section::Videos, &G_FILM, "Videos"},
-			{Section::Music, &G_NOTE, "Music"},
-			{Section::Books, &G_BOOK, "Books"},
-			{Section::Extensions, &G_BLOCKS, "Extensions"},
+			{Section::Home, &G_HOME, "홈"},
+			{Section::Files, &G_FOLDER, "파일"},
+			{Section::Videos, &G_FILM, "동영상"},
+			{Section::Music, &G_NOTE, "음악"},
+			{Section::Books, &G_BOOK, "책"},
+			{Section::Extensions, &G_BLOCKS, "확장 기능"},
 		};
 	}
 
@@ -193,11 +193,11 @@ namespace bp
 			h.menu = true;
 			h.cancel = false;
 			for (Hint& x : h.hints)
-				if (x.key == "B" || x.key.rfind("B/", 0) == 0) { x.key = "B"; x.verb = "Main menu"; }
+				if (x.key == "B" || x.key.rfind("B/", 0) == 0) { x.key = "B"; x.verb = "메인 메뉴"; }
 			if (std::none_of(h.hints.begin(), h.hints.end(), [](const Hint& x) { return x.key == "B"; }))
 			{
 				auto at = std::find_if(h.hints.begin(), h.hints.end(), [](const Hint& x) { return x.key == "L2/R2"; });
-				h.hints.insert(at, Hint{"B", "Main menu"});
+				h.hints.insert(at, Hint{"B", "메인 메뉴"});
 			}
 		}
 		else if (atSectionHome(p))
@@ -209,7 +209,7 @@ namespace bp
 			for (Hint& x : h.hints)
 				if (x.key.rfind("B/", 0) == 0) x.key.erase(0, 2);
 			auto at = std::find_if(h.hints.begin(), h.hints.end(), [](const Hint& x) { return x.key == "L2/R2"; });
-			h.hints.insert(at, Hint{"B", "Quit"});
+			h.hints.insert(at, Hint{"B", "종료"});
 		}
 		return h;
 	}
@@ -230,13 +230,13 @@ namespace bp
 			// the Extensions section (docs/redesign: ext-section, ext-section-video, ext-section-empty): a list that
 			// starts nothing; A opens a row, B goes Home, L/R step the sections, L3 is Search. START is Settings
 			// everywhere: no hint bar repeats it
-			h.title = "Extensions";
+			h.title = "확장 기능";
 			h.crumb = p.settings.mangaOn ? "1 on" : "None on";
 			h.back = false;
 			h.more = false;
 			h.hints = p.settings.mangaOn
-				? std::vector<Hint>{{"A", "Open"}, {"B", "Home"}, {"L2/R2", "Sections"}, {"L3", "Search"}}
-				: std::vector<Hint>{{"A", "Manage extensions"}, {"B", "Home"}, {"L2/R2", "Sections"}, {"L3", "Search"}};
+				? std::vector<Hint>{{"A", "열기"}, {"B", "홈"}, {"L2/R2", "메뉴"}, {"L3", "검색"}}
+				: std::vector<Hint>{{"A", "확장 기능 관리"}, {"B", "홈"}, {"L2/R2", "메뉴"}, {"L3", "검색"}};
 			return h;
 		}
 		if (ui.page == Page::Settings)
@@ -251,8 +251,8 @@ namespace bp
 			if (ui.setGroup >= 0)
 			{
 				int prev = (ui.setGroup + GROUPS - 1) % GROUPS, next = (ui.setGroup + 1) % GROUPS;
-				static const char* const SHORT_GROUP[] = {"Playback", "Subtitles", "Music", "Photos", "Reading", "Files",
-					"Power", "Web", "Updates", "About"};
+				static const char* const SHORT_GROUP[] = {"재생", "자막", "음악", "사진", "독서", "파일",
+					"전원", "Web", "업데이트", "앱 정보"};
 				std::string prevName = SHORT_GROUP[prev], nextName = SHORT_GROUP[next];
 				Kit& k = *ui.kit;
 				h.rightW = k.capsW("L") + 6 + k.textW(prevName, F_I12) + 14 + k.textW(nextName, F_I12) + 6 + k.capsW("R");
@@ -287,7 +287,7 @@ namespace bp
 		}
 		if (b.filesPage())
 		{
-			h.title = b.fileSel ? (b.fileSelCount() ? std::to_string(b.fileSelCount()) + " selected" : std::string("Select"))
+			h.title = b.fileSel ? (b.fileSelCount() ? std::to_string(b.fileSelCount()) + " selected" : std::string("선택"))
 				: b.filesTitle();
 			h.crumb = b.filesCrumb();
 			if (b.addMode() || b.pickMode())
@@ -295,8 +295,8 @@ namespace bp
 				// adding files to a playlist: where, how many (the ticks go on across folders)
 				const Playlists& pl = *b.playlists;
 				int n = pl.selCount();
-				h.title = b.pickMode() ? "Add a folder to " + pl.selDestName : pl.selDest.empty() ? std::string("Select files") : "Add to " + pl.selDestName;
-				if (b.addMode()) h.crumb = (n ? std::to_string(n) + " selected" : std::string("None yet")) + " \xC2\xB7 " + h.crumb;
+				h.title = b.pickMode() ? "Add a folder to " + pl.selDestName : pl.selDest.empty() ? std::string("파일 선택") : "Add to " + pl.selDestName;
+				if (b.addMode()) h.crumb = (n ? std::to_string(n) + " selected" : std::string("아직 없음")) + " \xC2\xB7 " + h.crumb;
 				h.cancel = true;
 			}
 			h.hints = b.filesHints(p);
@@ -306,9 +306,9 @@ namespace bp
 			{
 				// the read-only badge sits in the right slot, left of the status cluster (as the old header had it)
 				Kit& k = *ui.kit;
-				h.rightW = lay::badgeW(k.textW(lay::caps("Read only"), F_I11B), true);
+				h.rightW = lay::badgeW(k.textW(lay::caps("읽기 전용"), F_I11B), true);
 				h.right = [this](int right, int cy) {
-					return right - ui.kit->badge(right, cy, {&G_LOCK, "Read only"});
+					return right - ui.kit->badge(right, cy, {&G_LOCK, "읽기 전용"});
 				};
 			}
 			return h;
@@ -323,29 +323,29 @@ namespace bp
 		}
 		if (dir == NETROOT || dir == FORMDIR || dir == FINDNET || isNetPath(dir))
 		{
-			h.title = dir == NETROOT ? "Network" : dir == FORMDIR ? (b.formId.empty() ? "Add connection" : "Edit connection")
-				: dir == FINDNET ? "Find on the network" : baseName(dir);
+			h.title = dir == NETROOT ? "네트워크" : dir == FORMDIR ? (b.formId.empty() ? "연결 추가" : "연결 편집")
+				: dir == FINDNET ? "네트워크 검색" : baseName(dir);
 			int servers = 0;
 			for (auto& row : b.browseRows) servers += row.id == 4;
 			// Network is a tab of Files: its crumb names Files first
-			std::string files = std::string("Files") + DOT + "Network";
+			std::string files = std::string("파일") + DOT + "네트워크";
 			h.crumb = dir == NETROOT ? files + " \xC2\xB7 " + (servers ? std::to_string(servers) + (servers == 1 ? " connection" : " connections")
 				: std::string("No connections")) : files;
 			h.more = dir == NETROOT;
 			if (dir == NETROOT && b.emptyAction())
-				h.hints = {{"A", "Find on the network"}, {"Y", "Add connection"}, {"B", "Home"}, {"L/R", "Tab"}, {"L2/R2", "Sections"}};
-			else if (dir == NETROOT) h.hints = {{"A", "Open"}, {"X", "More"}, {"Y", "Add"}, {"B", "Home"}, {"L/R", "Tab"}, {"L2/R2", "Sections"}};
-			else if (dir == FORMDIR) h.hints = {{"A", "Edit"}, {"LEFT/RIGHT", "Change"}, {"Y", "Test"}, {"START", "Save"}, {"B", "Cancel"}};
-			else if (dir == FINDNET) h.hints = {{"A", "Add this one"}, {"B", "Back"}};
-			else h.hints = {{"A", "Open"}, {"X", "More"}, {"Y", "Select"}, {"B", "Up"}, {"L2/R2", "Sections"}};
+				h.hints = {{"A", "네트워크 검색"}, {"Y", "연결 추가"}, {"B", "홈"}, {"L/R", "탭"}, {"L2/R2", "메뉴"}};
+			else if (dir == NETROOT) h.hints = {{"A", "열기"}, {"X", "더 보기"}, {"Y", "추가"}, {"B", "홈"}, {"L/R", "탭"}, {"L2/R2", "메뉴"}};
+			else if (dir == FORMDIR) h.hints = {{"A", "편집"}, {"LEFT/RIGHT", "변경"}, {"Y", "테스트"}, {"START", "저장"}, {"B", "취소"}};
+			else if (dir == FINDNET) h.hints = {{"A", "Add this one"}, {"B", "뒤로"}};
+			else h.hints = {{"A", "열기"}, {"X", "더 보기"}, {"Y", "선택"}, {"B", "위로"}, {"L2/R2", "메뉴"}};
 		}
 		else
 		{
 			// Files, and the folders under it: the folder's name, the way there under it ("Files › Videos › Movies")
-			h.title = dir.empty() ? "Files" : baseName(dir);
+			h.title = dir.empty() ? "파일" : baseName(dir);
 			std::string where = b.browseWhere();
-			h.crumb = dir.empty() ? "Your cards" : std::string("Files") + DOT + where;
-			h.hints = {{"A", "Open"}, {"B", "Up"}, {"X", "More"}, {"Y", "Select"}, {"L2/R2", "Sections"}};
+			h.crumb = dir.empty() ? "SD 카드" : std::string("파일") + DOT + where;
+			h.hints = {{"A", "열기"}, {"B", "위로"}, {"X", "더 보기"}, {"Y", "선택"}, {"L2/R2", "메뉴"}};
 		}
 		return h;
 	}
@@ -576,7 +576,7 @@ namespace bp
 			if (at >= 0)
 			{
 				pressedFrame = F_RAIL + at;
-				fprintf(stderr, "touch: shell rail %s\n", at < (int)cs.size() ? cs[at].label : "Settings");
+				fprintf(stderr, "touch: shell rail %s\n", at < (int)cs.size() ? cs[at].label : "설정");
 			}
 			// the Now playing key, pinned above Settings: a tap opens the player, a hold its More sheet; while
 			// nothing plays its slot is empty and presses nothing
@@ -703,7 +703,7 @@ namespace bp
 			it.label = c.label;
 			items.push_back(it);
 		}
-		KitNew::RailItem settings{&G_GEAR, "Settings", false};
+		KitNew::RailItem settings{&G_GEAR, "설정", false};
 		const bool searchLit = ui.page == Page::Search;	// Search shows: its key is filled (a tool, not a section)
 		const Player& bp = ui.barPlayer(p);
 		bool live = bp.playing() && !bp.playingPhoto();
@@ -786,7 +786,7 @@ namespace bp
 
 	namespace
 	{
-		const char* const PLACE_NAMES[] = {"Recent", "Files", "Music", "Videos", "Books", "Extensions", "Settings", "Search"};
+		const char* const PLACE_NAMES[] = {"최근", "파일", "음악", "동영상", "책", "확장 기능", "설정", "검색"};
 		const Ui::Glyph* const PLACE_GLYPHS[] = {&G_CLOCK, &G_FOLDER, &G_NOTE, &G_FILM, &G_BOOK, &G_BLOCKS, &G_GEAR, &G_SEARCH};
 	}
 

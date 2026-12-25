@@ -9,8 +9,8 @@ namespace bp
 {
 	// The built-in updater, for a player installed by hand on the Ports shelf (a Store install is the Store's to
 	// update): asks GitHub for the latest release, downloads its zip with BananaOS's curl, checks it against the
-	// release's .sha256, and unpacks it beside the installed folder as BananaPlayer.update. launch.sh puts it in place
-	// as the player next starts (the old folder kept as BananaPlayer.old); "Restart now" is the player quitting with
+	// release's .sha256, and unpacks it beside the installed folder as BananaPlayer_kr.update. launch.sh puts it in place
+	// as the player next starts (the old folder kept as BananaPlayer_kr.old); "Restart now" is the player quitting with
 	// RESTART_CODE, which launch.sh takes as "start again". All of it on a thread of its own: the network is slow, the
 	// handheld often offline
 	class Updater
@@ -19,7 +19,7 @@ namespace bp
 		enum class State { Off, Idle, Checking, UpToDate, Available, Downloading, Ready, Failed };
 		static constexpr int RESTART_CODE = 75;
 
-		// pkgDir: the installed BananaPlayer folder (VERSION, bin/); "" where there's none (a build on a computer):
+		// pkgDir: the installed BananaPlayer_kr folder (VERSION, bin/); "" where there's none (a build on a computer):
 		// off. A folder of the Store's: off, the Store's to update
 		void init(const std::string& pkgDir, const std::string& currentVersion);
 		~Updater();

@@ -26,7 +26,7 @@ namespace bp
 				snprintf(buf, sizeof buf, "Chapter %g", c.number);
 				return buf;
 			}
-			return "Chapter";
+			return "챕터";
 		}
 	}
 
@@ -56,7 +56,7 @@ namespace bp
 			}
 			if (!s)
 			{
-				out.error = "No such series";
+				out.error = "작품이 없습니다";
 				return false;
 			}
 			// its chapter files not all read: their numbers order the list, so the page waits for them
@@ -91,19 +91,19 @@ namespace bp
 
 		if (!isSourceId(seriesId))
 		{
-			out.error = "No such series";
+			out.error = "작품이 없습니다";
 			return false;
 		}
 		std::string full, key;
 		splitSourceId(seriesId, full, key);
 		if (full.empty() || key.empty())
 		{
-			out.error = "No such series";
+			out.error = "작품이 없습니다";
 			return false;
 		}
 		if (!mangaNet || !mangaNet->started())
 		{
-			out.error = "The manga reader isn't running";
+			out.error = "만화 뷰어가 실행 중이 아닙니다";
 			return false;
 		}
 
@@ -137,7 +137,7 @@ namespace bp
 				}
 			if (script.empty())
 			{
-				out.error = "Source not installed";
+				out.error = "소스 미설치";
 				return false;
 			}
 			if (st.itemJson.empty()) st.itemJson = mangaSourceItemJson(key, st.title.empty() ? key : st.title);
@@ -152,7 +152,7 @@ namespace bp
 			st.error.clear();
 			if (!st.serial)
 			{
-				out.error = "Couldn't ask the source";
+				out.error = "소스에 연결할 수 없습니다";
 				return false;
 			}
 		}
@@ -246,7 +246,7 @@ namespace bp
 		}
 		if (!mangaNet || !mangaNet->started())
 		{
-			error = "The manga reader isn't running";
+			error = "만화 뷰어가 실행 중이 아닙니다";
 			return false;
 		}
 		MangaWebChaptersState& st = it->second;
@@ -259,7 +259,7 @@ namespace bp
 			}
 		if (script.empty())
 		{
-			error = "Source not installed";
+			error = "소스 미설치";
 			return false;
 		}
 		std::vector<MangaChapter> chosen;
@@ -272,7 +272,7 @@ namespace bp
 				}
 		if (chosen.empty())
 		{
-			error = "No chapters to download";
+			error = "다운로드할 챕터 없음";
 			return false;
 		}
 		added = mangaDlQueueChapters(st.full, script, seriesId, st.title.empty() ? st.key : st.title, chosen);

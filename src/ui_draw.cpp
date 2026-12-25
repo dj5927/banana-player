@@ -77,7 +77,7 @@ namespace bp
 		{
 			// (as init opens the first three: Fusion Pixel, a 12-pixel font, at whole multiples of 12)
 			int px = (int)std::lround(FONT_DEFS[size].units * sy);
-			if (k == 0) px = std::max(12, (int)std::lround(FONT_DEFS[size].units * sy / 12.0) * 12);
+			if (fallbackFiles[k] == FONT_CJK) px = std::max(12, (int)std::lround(FONT_DEFS[size].units * sy / 12.0) * 12);
 			f = TTF_OpenFont((fontsDir + "/" + fallbackFiles[k]).c_str(), px);
 			if (!f) return fallbacks[k][F_SMALL];
 		}
@@ -106,7 +106,9 @@ namespace bp
 	std::vector<std::pair<TTF_Font*, std::string>> Ui::shapeRuns(const std::string& s, int size) const
 	{
 		// (fallback 0 is Fusion Pixel, the CJK font: init lists it first)
-		TTF_Font* cjk = fallbacks.empty() ? nullptr : fallbackFont(0, size);
+		TTF_Font* cjk = nullptr;
+		for (size_t k = 0; k < fallbackFiles.size(); ++k)
+			if (fallbackFiles[k] == FONT_CJK) { cjk = fallbackFont(k, size); break; }
 		TTF_Font* ja = cjk && hasKana(s) ? jaFormsFont(size) : nullptr;
 		return fontRuns(s, font(size), fallbacks.size(), [&](size_t k) { return fallbackFont(k, size); }, cjk, ja);
 	}
@@ -966,7 +968,7 @@ namespace bp
 		{
 		case Updater::State::Checking: return "Checking...";
 		case Updater::State::UpToDate: return "Up to date (" + updater->current() + ")";
-		case Updater::State::Available: case Updater::State::Downloading: return updater->available() + " is out";
+		case Updater::State::Available: case Updater::State::Downloading: return updater->available() + " 새 버전이 나왔습니다";
 		case Updater::State::Ready: return updater->available() + " ready";
 		case Updater::State::Failed: return "Didn't work";
 		default: return "This is " + updater->current();

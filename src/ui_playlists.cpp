@@ -281,8 +281,8 @@ namespace bp
 			if (moving) return "Moving " + std::to_string(n);
 			return n ? std::to_string(n) + " selected" : "Select items";
 		}
-		if (ui.browse->browseDir == PLROOT) return "Playlists";
-		return plCur.name.empty() ? "Playlist" : plCur.name;
+		if (ui.browse->browseDir == PLROOT) return "재생 목록";
+		return plCur.name.empty() ? "재생 목록" : plCur.name;
 	}
 
 	std::string Ui::Playlists::plCrumb(const Player&) const
@@ -294,7 +294,7 @@ namespace bp
 			if (plStore)
 				for (auto& i : plStore->list())
 					if (!i.builtin) n++;
-			return n ? std::to_string(n) + (n == 1 ? " playlist" : " playlists") : "No playlists yet";
+			return n ? std::to_string(n) + (n == 1 ? " playlist" : " playlists") : "재생 목록 없음";
 		}
 		std::string crumb = "Playlists  \xE2\x80\xBA  " + plCur.name;
 		if (selMode == SEL_EDIT)
@@ -319,15 +319,15 @@ namespace bp
 	{
 		if (selMode == SEL_EDIT)
 		{
-			if (moving) return {{"UP/DOWN", "Move"}, {"LEFT/RIGHT", "Page"}, {"L2/R2", "Top/bottom"}, {"A", "Put here"}, {"B", "Cancel"}};
-			return {{"A", "Tick"}, {"SELECT", "All"}, {"Y", "Move"}, {"X", "More"}, {"B", "Done"}};
+			if (moving) return {{"UP/DOWN", "이동"}, {"LEFT/RIGHT", "페이지"}, {"L2/R2", "Top/bottom"}, {"A", "여기에 넣기"}, {"B", "취소"}};
+			return {{"A", "체크"}, {"SELECT", "전체"}, {"Y", "이동"}, {"X", "더 보기"}, {"B", "완료"}};
 		}
-		if (ui.browse->browseDir == PLROOT) return {{"A", "Open"}, {"X", "More"}, {"L/R", "View"}, {"L3", "Search"}, {"B", "Quit"}};
+		if (ui.browse->browseDir == PLROOT) return {{"A", "열기"}, {"X", "더 보기"}, {"L/R", "보기"}, {"L3", "검색"}, {"B", "종료"}};
 		if (!plLoaded || plCur.entries.empty())
-			return ui.plIsLiked(plCur.file) ? std::vector<Hint>{{"A", "Browse Files"}, {"B", "Playlists"}, {"L2/R2", "Sections"}}
-				: std::vector<Hint>{{"A", "Add files"}, {"Y", "Add folder"}, {"B", "Playlists"}, {"L2/R2", "Sections"}};
-		std::vector<Hint> h{{"A", "Play"}, {"X", "More"}, {"Y", "Select"}, {"SELECT", "Now playing"}, {"B", "Playlists"}};
-		if (p.playing()) h[0] = {"A", "Play from here"};
+			return ui.plIsLiked(plCur.file) ? std::vector<Hint>{{"A", "파일 탐색"}, {"B", "재생 목록"}, {"L2/R2", "메뉴"}}
+				: std::vector<Hint>{{"A", "파일 추가"}, {"Y", "폴더 추가"}, {"B", "재생 목록"}, {"L2/R2", "메뉴"}};
+		std::vector<Hint> h{{"A", "재생"}, {"X", "더 보기"}, {"Y", "선택"}, {"SELECT", "재생 중"}, {"B", "재생 목록"}};
+		if (p.playing()) h[0] = {"A", "여기부터 재생"};
 		return h;
 	}
 
@@ -340,12 +340,12 @@ namespace bp
 			MoreSpec m;
 			m.glyph = &G_PLUS;
 			m.title = "Add to " + quoted(name);
-			m.rows.push_back({&G_FOLDER, "Add files\xE2\x80\xA6", "Videos and songs you tick", "", [this, file](Player& p) {
+			m.rows.push_back({&G_FOLDER, "파일 추가…", "Videos and songs you tick", "", [this, file](Player& p) {
 				selStart(SEL_ADD, file);
 				ui.browse->switchTab(TAB_LOCAL, p);
 				return false;
 			}});
-			m.rows.push_back({&G_FOLDER, "Add folder\xE2\x80\xA6", "Its videos and songs", "", [this, file](Player& p) {
+			m.rows.push_back({&G_FOLDER, "폴더 추가…", "Its videos and songs", "", [this, file](Player& p) {
 				selStart(SEL_PICK, file);
 				ui.browse->switchTab(TAB_LOCAL, p);
 				return false;
@@ -398,9 +398,9 @@ namespace bp
 			lay::EmptyState es = lay::emptyState(l.below, 1, plStore ? 1 : 0);
 			Kit::Empty e;
 			e.glyph = &G_PLAYLIST;
-			e.title = plStore ? "No playlists yet" : "Playlists aren't available";
+			e.title = plStore ? "재생 목록 없음" : "재생 목록을 사용할 수 없습니다";
 			e.lines = {plStore ? "Gather videos and songs to play in your order." : "There's no folder to keep them in."};
-			e.key1 = plStore ? "New playlist" : "";
+			e.key1 = plStore ? "새 재생 목록" : "";
 			e.glyph1 = &G_PLUS;
 			e.hotkeys = p.settings.buttonHotkeys;
 			k.emptyState(es, e);
@@ -472,11 +472,11 @@ namespace bp
 			lay::EmptyState es = lay::emptyState(l.area, 2, liked ? 1 : 2);
 			Kit::Empty e;
 			e.glyph = liked ? &G_HEART_O : &G_PLAYLIST;
-			e.title = liked ? "Nothing liked yet" : quoted(plCur.name) + " is empty";
+			e.title = liked ? "좋아요한 항목 없음" : quoted(plCur.name) + " is empty";
 			e.lines = liked ? std::vector<std::string>{"Press L3 on the player to like what plays.", "What you like is kept here, to play or shuffle."}
 				: std::vector<std::string>{"Add videos and songs from your cards or the network."};
-			e.key1 = liked ? "Browse Files" : "Add files";
-			e.key2 = liked ? "" : "Add folder";
+			e.key1 = liked ? "파일 탐색" : "파일 추가";
+			e.key2 = liked ? "" : "폴더 추가";
 			e.glyph1 = &G_FOLDER;
 			e.glyph2 = liked ? nullptr : &G_FOLDER;
 			e.hotkeys = p.settings.buttonHotkeys;
@@ -490,7 +490,7 @@ namespace bp
 			Kit::Key key;
 			key.tone = i == 0 ? Kit::Tone::Primary : Kit::Tone::Normal;
 			key.glyph = i == 0 ? &G_PLAY : i == 1 ? &G_SHUFFLE : &G_PLUS;
-			key.label = i == 0 ? "Play" : i == 1 ? "Shuffle" : "";
+			key.label = i == 0 ? "재생" : i == 1 ? "무작위 재생" : "";
 			key.key = i == 0 && keyFocus == 0 ? "A" : i == 1 && keyFocus == 1 ? "Y" : "";
 			key.focused = keyFocus == i;
 			key.pressed = keyPress == i;
@@ -523,7 +523,7 @@ namespace bp
 			if (chip)
 			{
 				row.leadGlyph = &G_PLAY;
-				static const char* NOW[] = {"", "Now", "Paused", "In browser", "Stopped"};
+				static const char* NOW[] = {"", "지금", "일시 정지", "브라우저에서", "재생 정지"};
 				row.pill = NOW[std::clamp(chip, 0, 4)];
 				row.tone = chip == 1 ? Kit::Pill::Live : Kit::Pill::Fact;
 				double len = e.duration > 0 ? e.duration : pl.duration;
@@ -593,7 +593,7 @@ namespace bp
 			{
 				key.tone = i == 0 ? Kit::Tone::Primary : Kit::Tone::Normal;
 				key.glyph = i == 0 ? &G_CHECK : &G_CROSS;
-				key.label = i == 0 ? "Put here" : "Cancel";
+				key.label = i == 0 ? "여기에 넣기" : "취소";
 				key.key = i == 0 ? "A" : "B";
 			}
 			else
@@ -601,8 +601,8 @@ namespace bp
 				key.tone = i == 0 ? Kit::Tone::Danger : Kit::Tone::Normal;
 				key.glyph = i == 0 ? (liked ? &G_HEART_O : &G_MINUS) : i == 1 ? &G_MOVE : &G_PLUS;
 				key.label = i == 0 ? (removeArmed ? (liked ? "Again: unlike " : "Again: remove ") + std::to_string((int)plSel.size())
-						: std::string(liked ? "Unlike" : "Remove"))
-					: i == 1 ? "Move" : "Add to\xE2\x80\xA6";
+						: std::string(liked ? "좋아요 취소" : "제거"))
+					: i == 1 ? "이동" : "추가…";
 				key.key = i == 1 ? "Y" : "";
 			}
 			key.focused = false;
@@ -880,7 +880,7 @@ namespace bp
 		std::string name = baseName(file);
 		for (auto& i : plStore->list())
 			if (i.file == file) name = i.name;
-		if (!plStore->remove(file)) { ui.alert("Couldn\xE2\x80\x99t delete the playlist", "Is the card read only?"); return; }
+		if (!plStore->remove(file)) { ui.alert("Couldn\xE2\x80\x99t delete the playlist", "SD 카드가 읽기 전용인가요?"); return; }
 		p.osd("Deleted " + quoted(name));
 		if (p.resumeStore().lastFolder == file) p.setLastFolder("");
 		int c = ui.cursor, s = ui.scroll;
@@ -907,7 +907,7 @@ namespace bp
 		{
 			// "New playlist" (or the folder's name), else the first number free
 			auto names = plNames();
-			std::string base = name.empty() ? std::string("New playlist") : name;
+			std::string base = name.empty() ? std::string("새 재생 목록") : name;
 			// room for " 12" (cut between characters)
 			if (base.size() > PL_NAME_MAX_BYTES - 4)
 			{
@@ -982,7 +982,7 @@ namespace bp
 		switch (e)
 		{
 		// (the store says Empty also when the file couldn't be written)
-		case PlNameError::Empty: plNameNote = name.empty() ? "Type a name" : "Couldn't save the playlist"; break;
+		case PlNameError::Empty: plNameNote = name.empty() ? "이름 입력" : "Couldn't save the playlist"; break;
 		case PlNameError::TooLong: plNameNote = "40 characters at most"; break;
 		case PlNameError::BadChar: plNameNote = "A name can't have / in it"; break;
 		case PlNameError::Taken: plNameNote = "You have one called " + quoted(taken); break;
@@ -1594,7 +1594,7 @@ namespace bp
 				// never listed: listed now (a moment; the busy dialog can cancel it), added when it comes
 				NetPath np;
 				const NetServer* sv = ui.netStore && parseNetPath(dir, np) ? ui.netStore->find(np.server) : nullptr;
-				if (!sv || !ui.netWorker) { ui.alert("This connection is gone", "It was deleted. Add it again in Network."); return; }
+				if (!sv || !ui.netWorker) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network."); return; }
 				addPending = {dir, dest, ++addSerial, back};
 				ui.netWorker->list(addSerial, *sv, ui.netStore->password(*sv), dir);
 				return;
@@ -1754,7 +1754,7 @@ namespace bp
 			if (i == 0)
 			{
 				row.glyph = &G_PLUS;
-				row.name = "New playlist\xE2\x80\xA6";
+				row.name = "새 재생 목록…";
 				return row;
 			}
 			auto& pl = pickerList[i - 1];
@@ -1792,7 +1792,7 @@ namespace bp
 			double at = std::clamp(list.sc.offset() / maxOff, 0.0, 1.0);
 			ui.fillRound({sh.box.x + sh.box.w - 12, top + (int)std::lround((height - h) * at), 4, h}, DIM, 2);
 		}
-		ui.kit->hints({{"A", pickerArmed > 0 ? "Add again" : "Add"}, {"B", "Close"}});
+		ui.kit->hints({{"A", pickerArmed > 0 ? "Add again" : "추가"}, {"B", "닫기"}});
 	}
 
 

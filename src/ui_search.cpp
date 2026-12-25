@@ -302,7 +302,7 @@ namespace bp
 			if (recent.empty()) return;
 			Row h;
 			h.kind = HEAD;
-			h.text = "Recent searches";
+			h.text = "최근 검색";
 			h.count = (int)recent.size();
 			rows.push_back(h);
 			for (auto& q : recent)
@@ -318,7 +318,7 @@ namespace bp
 			Row c;
 			c.kind = CLEAR;
 			c.glyph = &G_TRASH;
-			c.text = "Clear recent searches";
+			c.text = "최근 검색 지우기";
 			selectable.push_back((int)rows.size());
 			rows.push_back(c);
 			return;
@@ -326,10 +326,10 @@ namespace bp
 		if (!sameSearch) searchLibrary(p);
 		// the tab's rows, section by section (lay::searchSections: which are headed, how many show, where a
 		// "See all" row follows). Under All the two kinds of folder say whose they are
-		static const char* const KIND[TABS] = {"All", "Music", "Videos", "Books"};
-		static const char* const HEAD_ALL[lay::SEARCH_SECS] = {"Artists", "Albums", "Music folders", "Songs", "Video folders",
-			"Videos", "Books"};
-		static const char* const HEAD_OWN[lay::SEARCH_SECS] = {"Artists", "Albums", "Folders", "Songs", "Folders", "Videos", "Books"};
+		static const char* const KIND[TABS] = {"전체", "음악", "동영상", "책"};
+		static const char* const HEAD_ALL[lay::SEARCH_SECS] = {"아티스트", "앨범", "Music folders", "곡", "Video folders",
+			"동영상", "책"};
+		static const char* const HEAD_OWN[lay::SEARCH_SECS] = {"아티스트", "앨범", "폴더", "곡", "폴더", "동영상", "책"};
 		static const char* const MANY[lay::SEARCH_SECS] = {"artists", "albums", "music folders", "songs", "video folders",
 			"videos", "books"};
 		int counts[lay::SEARCH_SECS];
@@ -373,7 +373,7 @@ namespace bp
 
 	std::vector<std::string> Ui::Search::tabLabels() const
 	{
-		static const char* const KIND[TABS] = {"All", "Music", "Videos", "Books"};
+		static const char* const KIND[TABS] = {"전체", "음악", "동영상", "책"};
 		std::vector<std::string> out;
 		for (int t = 0; t < TABS; t++) out.push_back(std::string(KIND[t]) + " " + std::to_string(foundCount(t)));
 		return out;
@@ -417,12 +417,12 @@ namespace bp
 	{
 		if (typing)
 		{
-			if (!ui.mediaIndex || ui.mediaIndex->generation() == 0) return "Reading the cards";
+			if (!ui.mediaIndex || ui.mediaIndex->generation() == 0) return "SD 카드 읽는 중";
 			auto snap = ui.mediaIndex->snapshot();
 			size_t n = snap ? snap->songs.size() + snap->videos.size() : 0;
 			return "Music, Videos and Books \xC2\xB7 " + std::to_string(n) + " names";
 		}
-		if (query.empty()) return recent.empty() ? std::string("Music, Videos and Books") : std::string("Recent searches");
+		if (query.empty()) return recent.empty() ? std::string("Music, Videos and Books") : std::string("최근 검색");
 		rebuild(p);
 		int n = foundCount(T_ALL);
 		return "\xE2\x80\x9C" + query + "\xE2\x80\x9D \xC2\xB7 " + std::to_string(n) + " found" +
@@ -434,18 +434,18 @@ namespace bp
 		ShellHead h;
 		h.back = true;	// (the header's < is B: back to the page it was opened from)
 		h.more = false;
-		h.title = "Search library";	// (the media library only: Music, Videos, Books; Files' folders are Files')
+		h.title = "라이브러리 검색";	// (the media library only: Music, Videos, Books; Files' folders are Files')
 		h.crumb = crumb(p);
 		if (typing)
-			h.hints = {{"A", "Type"}, {"B", edit.text.empty() ? "Close" : "Delete"}, {"L/R", "Move"}, {"START", "Done"}};
+			h.hints = {{"A", "유형"}, {"B", edit.text.empty() ? "닫기" : "삭제"}, {"L/R", "이동"}, {"START", "완료"}};
 		else if (query.empty() && recent.empty())
-			h.hints = {{"A", "Type"}, {"Y", "Browse Files"}, {"B", "Back"}};
+			h.hints = {{"A", "유형"}, {"Y", "파일 탐색"}, {"B", "뒤로"}};
 		else if (emptyPage(p))
-			h.hints = {{"A", "Try another"}, {"Y", "Browse Files"}, {"B", "Back"}};
+			h.hints = {{"A", "다른 항목 시도"}, {"Y", "파일 탐색"}, {"B", "뒤로"}};
 		else if (query.empty())
-			h.hints = {{"A", "Run it"}, {"Y", "Edit"}, {"B", "Back"}};
+			h.hints = {{"A", "Run it"}, {"Y", "편집"}, {"B", "뒤로"}};
 		else
-			h.hints = {{"A", "Open"}, {"L/R", "Kind"}, {"Y", "Edit"}, {"B", "Back"}};
+			h.hints = {{"A", "열기"}, {"L/R", "종류"}, {"Y", "편집"}, {"B", "뒤로"}};
 		return h;
 	}
 
@@ -691,13 +691,13 @@ namespace bp
 		{
 			lay::Keyboard l = keyboard(b);
 			Kit::KeyboardView v;
-			v.title = "Search library";
+			v.title = "라이브러리 검색";
 			v.value = edit.text;
 			v.caret = edit.caret;
 			v.caretOn = (SDL_GetTicks() - kbSince) % 1060 < 530;
 			v.special = {};
 			if (!ui.mediaIndex || ui.mediaIndex->generation() == 0)
-				v.note = "Reading the cards";
+				v.note = "SD 카드 읽는 중";
 			else
 			{
 				auto snap = ui.mediaIndex->snapshot();
@@ -724,8 +724,8 @@ namespace bp
 			empty.glyph = &G_SEARCH;
 			empty.title = query.empty() ? "Search your library" : "Nothing called \xE2\x80\x9C" + query + "\xE2\x80\x9D";
 			empty.lines = emptyLines(p);
-			empty.key1 = query.empty() ? "Type" : "Try another";
-			empty.key2 = "Browse Files";
+			empty.key1 = query.empty() ? "유형" : "다른 항목 시도";
+			empty.key2 = "파일 탐색";
 			empty.glyph1 = query.empty() ? &G_SEARCH : &G_PENCIL;
 			empty.glyph2 = &G_FOLDER;
 			empty.pressed1 = pressEmpty == 1;
@@ -741,7 +741,7 @@ namespace bp
 			Kit::NoticeRow n;
 			n.tone = Kit::NoticeTone::Working;
 			n.glyph = &G_REFRESH;
-			n.text = "Reading the cards";
+			n.text = "SD 카드 읽는 중";
 			n.second = "Results fill in as it goes";
 			k.notice(lay::notice({l.notice.x, l.notice.y, l.notice.w}, true, true, 0), n);
 		}

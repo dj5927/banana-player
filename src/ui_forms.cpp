@@ -73,23 +73,23 @@ namespace bp
 		auto value = [](const std::string& v, const std::string& placeholder) { return v.empty() ? std::string(1, DIM_NOTE) + placeholder : v; };
 		bool ftp = form.type == NetType::Ftp;
 		NetServer s = formServer();
-		add(FORM_TYPE, "Type", ftp ? "< FTP >" : "< SMB (Windows, NAS) >");
-		add(FORM_NAME, "Name", value(form.name, automaticServerName(s)));
-		add(FORM_HOST, "Server", value(form.host, "Address or name"));
-		add(FORM_PORT, "Port", form.port > 0 && form.port != defaultPort(form.type) ? std::to_string(form.port) : std::string(1, DIM_NOTE) + std::to_string(defaultPort(form.type)));
-		if (ftp) add(FORM_FOLDER, "Folder", value(form.folder, "/"));
-		else add(FORM_SHARE, "Share", value(form.share, "Any (choose after)"));
-		add(FORM_SIGNIN, "Sign in", form.guest ? (ftp ? "< Anonymous >" : "< As a guest >") : "< With an account >");
+		add(FORM_TYPE, "유형", ftp ? "< FTP >" : "< SMB (Windows, NAS) >");
+		add(FORM_NAME, "이름", value(form.name, automaticServerName(s)));
+		add(FORM_HOST, "서버", value(form.host, "Address or name"));
+		add(FORM_PORT, "포트", form.port > 0 && form.port != defaultPort(form.type) ? std::to_string(form.port) : std::string(1, DIM_NOTE) + std::to_string(defaultPort(form.type)));
+		if (ftp) add(FORM_FOLDER, "폴더", value(form.folder, "/"));
+		else add(FORM_SHARE, "공유", value(form.share, "Any (choose after)"));
+		add(FORM_SIGNIN, "로그인", form.guest ? (ftp ? "< Anonymous >" : "< As a guest >") : "< With an account >");
 		if (!form.guest)
 		{
-			add(FORM_USER, "User", value(form.user, "User name"));
-			std::string pw = formPasswordTyped ? (formPassword.empty() ? std::string(1, DIM_NOTE) + "None" : std::string(std::min<size_t>(formPassword.size(), 12), '*'))
-				: !formId.empty() && !form.secret.empty() ? std::string(1, DIM_NOTE) + "Saved" : std::string(1, DIM_NOTE) + "None";
-			add(FORM_PASS, "Password", pw);
+			add(FORM_USER, "사용자", value(form.user, "사용자 이름"));
+			std::string pw = formPasswordTyped ? (formPassword.empty() ? std::string(1, DIM_NOTE) + "없음" : std::string(std::min<size_t>(formPassword.size(), 12), '*'))
+				: !formId.empty() && !form.secret.empty() ? std::string(1, DIM_NOTE) + "저장됨" : std::string(1, DIM_NOTE) + "없음";
+			add(FORM_PASS, "비밀번호", pw);
 		}
 		if (ftp) add(FORM_FTPS, "Encryption (FTPS)", form.ftps ? "< On >" : "< Off >");
-		add(FORM_TEST, "Test connection", testText);
-		add(FORM_SAVE, "Save", formNote);
+		add(FORM_TEST, "연결 테스트", testText);
+		add(FORM_SAVE, "저장", formNote);
 		fitList();
 		browseVersion++;
 	}
@@ -163,8 +163,8 @@ namespace bp
 
 	void Ui::Browse::startTest(const NetServer& s, const std::string& password)
 	{
-		if (!ui.netWorker) { testText = "No network support in this build"; return; }
-		testText = "Testing...";
+		if (!ui.netWorker) { testText = "이 빌드는 네트워크를 지원하지 않습니다"; return; }
+		testText = "테스트 중...";
 		ui.netWorker->test(++testSerial, s, password);
 	}
 
@@ -194,14 +194,14 @@ namespace bp
 		}
 		Kit::Key test;
 		test.glyph = &G_REFRESH;
-		test.label = "Test connection";
+		test.label = "연결 테스트";
 		test.key = "Y";
 		test.focused = ui.cursor == n;
 		test.pressed = netPressed == 100;
 		k.key(l.test, test);
 		Kit::Key save;
 		save.glyph = &G_CHECK;
-		save.label = "Save";
+		save.label = "저장";
 		save.key = "START";
 		save.tone = Kit::Tone::Primary;
 		save.focused = ui.cursor == n + 1;
@@ -211,7 +211,7 @@ namespace bp
 		if (!testText.empty() || !formNote.empty())
 		{
 			int cy = l.test.y - 14;
-			if (!testText.empty()) ui.drawTextMid(testText, F_I12, testText == "It works" ? ACCENT : DIM, l.list.x, cy, l.list.w);
+			if (!testText.empty()) ui.drawTextMid(testText, F_I12, testText == "연결 성공" ? ACCENT : DIM, l.list.x, cy, l.list.w);
 			else ui.drawTextMid(formNote, F_I12, DANGER, l.list.x, cy, l.list.w);
 		}
 	}
@@ -250,8 +250,8 @@ namespace bp
 		if (running) add(-1, "Searching...", "");
 		else
 		{
-			if (found.empty()) add(-1, ui.discovery ? "No servers found" : "No network support in this build", "");
-			add(R_SEARCH, "Search again", "");
+			if (found.empty()) add(-1, ui.discovery ? "No servers found" : "이 빌드는 네트워크를 지원하지 않습니다", "");
+			add(R_SEARCH, "다시 검색", "");
 		}
 		add(R_TYPE_ADDRESS, "Type the address instead", "");
 		fitList();

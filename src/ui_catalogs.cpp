@@ -352,10 +352,10 @@ namespace bp
 	void Ui::Books::Catalogs::signInRefused(const MangaServer& s, bool askedForOne)
 	{
 		std::string id = s.id;
-		ask(askedForOne ? "This catalog asks for a sign-in" : "The sign-in was refused",
+		ask(askedForOne ? "This catalog asks for a sign-in" : "로그인이 거부되었습니다",
 			askedForOne ? s.name + " wants a user and a password. Type them in the catalog's form."
 				: s.name + " didn't take the user and password saved for it.",
-			"Close", "Edit sign-in", 1, [this, id](Player&) {
+			"닫기", "Edit sign-in", 1, [this, id](Player&) {
 				const MangaServer* c = store.find(id);
 				if (!c) return;
 				openForm(c, 4);
@@ -462,7 +462,7 @@ namespace bp
 			if (!more)
 			{
 				f.error = E_SIGN_IN;
-				f.why = s.user.empty() ? "It asks for a sign-in" : "The sign-in was refused";
+				f.why = s.user.empty() ? "It asks for a sign-in" : "로그인이 거부되었습니다";
 			}
 			signInRefused(s, s.user.empty());
 			return;
@@ -560,18 +560,18 @@ namespace bp
 			const MangaServer* s = openCatalog();
 			m.title = feeds.empty() ? "" : feeds.back().title;
 			m.note = s ? s->name : "";
-			m.rows.push_back({&G_REFRESH, "Refresh", "", "", [this](Player&) {
+			m.rows.push_back({&G_REFRESH, "새로 고침", "", "", [this](Player&) {
 				if (!feeds.empty()) loadFeed((int)feeds.size() - 1);
 				return false;
 			}});
 			if (!feeds.empty() && feeds.back().books())
-				m.rows.push_back({&G_BOOK, "View", listView ? "List" : "Covers", "", [this](Player&) {
+				m.rows.push_back({&G_BOOK, "보기", listView ? "목록" : "Covers", "", [this](Player&) {
 					listView = !listView;
 					list.top();
 					return false;
 				}});
 			if (canSearch())
-				m.rows.push_back({&G_SEARCH, "Search this catalog", "", "Y", [this](Player&) {
+				m.rows.push_back({&G_SEARCH, "카탈로그 검색", "", "Y", [this](Player&) {
 					ui.openKeyboard(CAT_SEARCH_FIELD, searchWords);
 					return false;
 				}});
@@ -610,17 +610,17 @@ namespace bp
 			m.title = book.title;
 			m.note = book.author;
 			if (!offers.empty() && !dl.active)
-				m.rows.push_back({&G_DOWNLOAD, have.empty() ? "Download" : "Download again", "", "", [this](Player& pl) {
+				m.rows.push_back({&G_DOWNLOAD, have.empty() ? "다운로드" : "Download again", "", "", [this](Player& pl) {
 					if (fmt < (int)offers.size()) startDownload(book, offers[fmt], pl);
 					return false;
 				}});
 			if (!have.empty())
 			{
-				m.rows.push_back({&G_FOLDER, "Show in Files", "", "", [this, have](Player& pl) {
+				m.rows.push_back({&G_FOLDER, "파일에서 보기", "", "", [this, have](Player& pl) {
 					ui.showInFiles(have, pl);
 					return false;
 				}});
-				m.rows.push_back({&G_INFO, "Info", "", "", [this, have](Player&) {
+				m.rows.push_back({&G_INFO, "정보", "", "", [this, have](Player&) {
 					ui.openFileInfo(have, "");
 					return false;
 				}});
@@ -631,7 +631,7 @@ namespace bp
 						std::string names;
 						for (const std::string& f : files) names += (names.empty() ? "" : ", ") + nameOfPath(f);
 						ask("Delete from the card?", names + (files.size() > 1 ? " are" : " is") +
-							" removed from the card. The catalog still has the book.", "Cancel", "Delete", 0,
+							" removed from the card. The catalog still has the book.", "취소", "삭제", 0,
 							[this](Player& pl) { deleteFromCard(pl); }, true);
 						return false;
 					}};
@@ -690,7 +690,7 @@ namespace bp
 		std::string dir = savesTo(*s, &room);
 		if (dir.empty())
 		{
-			ui.alert("No card to save it on", "Banana Player found no card with a Books folder.");
+			ui.alert("저장할 SD 카드 없음", "Banana Player found no card with a Books folder.");
 			return;
 		}
 		if (offer.length > 0 && room >= 0 && room < offer.length + (1 << 20))
@@ -752,7 +752,7 @@ namespace bp
 			return;
 		}
 		ask("Couldn\xE2\x80\x99t download it", title + " was not saved. Nothing half-downloaded is left on the card. " + why,
-			"Close", "Try again", 1, [this](Player& pl) {
+			"닫기", "다시 시도", 1, [this](Player& pl) {
 				if (bookOpen && fmt < (int)offers.size()) startDownload(book, offers[fmt], pl);
 			}, false, true);
 	}
@@ -1025,7 +1025,7 @@ namespace bp
 		if (r.id != fTestReq || !formOpen) return;
 		OpdsFeed f;
 		std::string why;
-		if (r.status == 401) why = s.user.empty() ? "It asks for a sign-in: choose An account" : "The sign-in was refused";
+		if (r.status == 401) why = s.user.empty() ? "It asks for a sign-in: choose An account" : "로그인이 거부되었습니다";
 		else if (!r.error.empty()) why = reasonOf(r);
 		else if (!parseOpds(remoteWithoutKey(s, fTestPassword, bodyText(r)), f)) why = "Not a catalog: it answers with something else";
 		fTestOk = why.empty();
@@ -1043,7 +1043,7 @@ namespace bp
 			fSaveAfterTest = false;
 			if (fTestOk) formSave(p, true);
 			else
-				ask("Save it anyway?", "The test didn't work: " + why + ".", "Edit", "Save anyway", 0,
+				ask("Save it anyway?", "The test didn't work: " + why + ".", "편집", "Save anyway", 0,
 					[this](Player& pl) { formSave(pl, true); });
 		}
 	}
@@ -1365,17 +1365,17 @@ namespace bp
 			size_t n = store.list().size();
 			h.crumb = n == 0 ? "Catalogs \xC2\xB7 none saved" : "Catalogs \xC2\xB7 " + std::to_string(n) + " saved \xC2\xB7 OPDS";
 			h.more = n > 0;
-			if (n == 0) h.hints = {{"A", "Add a catalog"}, {"Y", "Try Gutenberg"}, {"L/R", "Tab"}, {"B", "Quit"}};
-			else h.hints = {{"A", "Open"}, {"Y", "Add"}, {"X", "More"}, {"L/R", "Tab"}, {"B", "Quit"}};
+			if (n == 0) h.hints = {{"A", "카탈로그 추가"}, {"Y", "Try Gutenberg"}, {"L/R", "탭"}, {"B", "종료"}};
+			else h.hints = {{"A", "열기"}, {"Y", "추가"}, {"X", "더 보기"}, {"L/R", "탭"}, {"B", "종료"}};
 			break;
 		}
 		case V_FORM:
-			h.title = "Add a catalog";
+			h.title = "카탈로그 추가";
 			if (const MangaServer* e = store.find(formId)) h.title = e->name;
 			h.crumb = "Books \xE2\x80\xBA Catalogs \xE2\x80\xBA OPDS 1.2";
 			h.back = true;
 			h.more = false;
-			h.hints = {{"A", "Change"}, {"Y", "Test"}, {"START", "Save"}, {"B", "Back"}};
+			h.hints = {{"A", "변경"}, {"Y", "테스트"}, {"START", "저장"}, {"B", "뒤로"}};
 			break;
 		case V_FEED:
 		{
@@ -1383,7 +1383,7 @@ namespace bp
 			h.title = f.title;
 			// the top: where it is ("Books › Catalogs › Home Calibre"); deeper: the catalog, then this page
 			std::string crumb = "Books \xE2\x80\xBA Catalogs \xE2\x80\xBA " + (s ? s->name : "");
-			if (feeds.size() > 1) crumb = (s ? s->name : "") + "  \xE2\x80\xBA  " + (f.search ? "Search" : f.title);
+			if (feeds.size() > 1) crumb = (s ? s->name : "") + "  \xE2\x80\xBA  " + (f.search ? "검색" : f.title);
 			if (!f.loading && f.error == E_NONE && f.books())
 			{
 				crumb += " \xC2\xB7 " + std::to_string(f.feed.entries.size());
@@ -1392,9 +1392,9 @@ namespace bp
 			h.crumb = crumb;
 			h.back = true;
 			h.more = true;
-			if (f.error != E_NONE) h.hints = {{"A", "Try again"}, {"Y", "Open the Shelf"}, {"X", "More"}, {"B", "Back"}};
-			else if (canSearch()) h.hints = {{"A", "Open"}, {"Y", "Search"}, {"X", "More"}, {"B", "Back"}};
-			else h.hints = {{"A", "Open"}, {"X", "More"}, {"B", "Back"}};
+			if (f.error != E_NONE) h.hints = {{"A", "다시 시도"}, {"Y", "Open the Shelf"}, {"X", "더 보기"}, {"B", "뒤로"}};
+			else if (canSearch()) h.hints = {{"A", "열기"}, {"Y", "검색"}, {"X", "더 보기"}, {"B", "뒤로"}};
+			else h.hints = {{"A", "열기"}, {"X", "더 보기"}, {"B", "뒤로"}};
 			break;
 		}
 		case V_BOOK:
@@ -1404,11 +1404,11 @@ namespace bp
 			h.back = true;
 			h.more = true;
 			bool getting = dl.active && dl.entryId == book.id && dl.catalogId == openId;
-			if (getting) h.hints = {{"Y", "Cancel"}, {"B", "Back: it carries on"}};
-			else if (!onCard(book.id).empty()) h.hints = {{"A", "Read"}, {"X", "More"}, {"B", "Back"}};
-			else if (offers.empty()) h.hints = {{"A", "Why"}, {"B", "Back"}};
-			else if (offers.size() > 1) h.hints = {{"A", "Download"}, {"LEFT/RIGHT", "Format"}, {"X", "More"}, {"B", "Back"}};
-			else h.hints = {{"A", "Download"}, {"X", "More"}, {"B", "Back"}};
+			if (getting) h.hints = {{"Y", "취소"}, {"B", "Back: it carries on"}};
+			else if (!onCard(book.id).empty()) h.hints = {{"A", "읽기"}, {"X", "더 보기"}, {"B", "뒤로"}};
+			else if (offers.empty()) h.hints = {{"A", "Why"}, {"B", "뒤로"}};
+			else if (offers.size() > 1) h.hints = {{"A", "다운로드"}, {"LEFT/RIGHT", "Format"}, {"X", "더 보기"}, {"B", "뒤로"}};
+			else h.hints = {{"A", "다운로드"}, {"X", "더 보기"}, {"B", "뒤로"}};
 			break;
 		}
 		}
@@ -1456,12 +1456,12 @@ namespace bp
 					m.glyph = &G_WEB;
 					m.title = s ? s->name : "";
 					m.note = s ? hostOf(s->url) : "";
-					m.rows.push_back({&G_RIGHT, "Open", "", "", [this, id](Player& pp) { openCatalogAt(id, pp); return false; }});
+					m.rows.push_back({&G_RIGHT, "열기", "", "", [this, id](Player& pp) { openCatalogAt(id, pp); return false; }});
 					m.rows.push_back({&G_PENCIL, "Edit catalog\xE2\x80\xA6", "", "", [this, id](Player&) {
 						if (const MangaServer* c = store.find(id)) openForm(c);
 						return false;
 					}});
-					m.rows.push_back({&G_WIFI, "Test connection", "", "", [this, id](Player&) {
+					m.rows.push_back({&G_WIFI, "연결 테스트", "", "", [this, id](Player&) {
 						if (const MangaServer* c = store.find(id))
 						{
 							openForm(c, 0);
@@ -1473,7 +1473,7 @@ namespace bp
 						const MangaServer* c = store.find(id);
 						if (!c) return false;
 						ask("Remove " + c->name + "?", "Its address and sign-in go. The books it downloaded stay on the "
-							"card and on the Shelf.", "Keep", "Remove", 0, [this, id](Player& pp) { removeCatalog(id, pp); }, true);
+							"card and on the Shelf.", "Keep", "제거", 0, [this, id](Player& pp) { removeCatalog(id, pp); }, true);
 						return false;
 					}, true});
 					ui.moreTwoColumns(m, {{&G_PLUS, "Add a catalog\xE2\x80\xA6", "", "", [this](Player&) {
@@ -1775,7 +1775,7 @@ namespace bp
 			em.glyph = &G_WEB;
 			em.title = "No catalogs yet";
 			em.lines = lines;
-			em.key1 = "Add a catalog";
+			em.key1 = "카탈로그 추가";
 			em.glyph1 = &G_PLUS;
 			em.key2 = "Try Gutenberg";
 			em.glyph2 = &G_BOOK;
@@ -1787,7 +1787,7 @@ namespace bp
 			if (shown > 0)
 			{
 				Rect first = emptyFoundRect(0);
-				ui.drawText("Found on this network", F_I12, DIM, first.x + lay::SP4, first.y - FOUND_LABEL_H + 2);
+				ui.drawText("네트워크에서 찾음", F_I12, DIM, first.x + lay::SP4, first.y - FOUND_LABEL_H + 2);
 				foundCursor = std::min(foundCursor, shown - 1);
 				for (int i = 0; i < shown; i++)
 					drawFoundRow(emptyFoundRect(i), o[i], foundCursor == i, pressed == 200 + i && !touchMoved);
@@ -1857,24 +1857,24 @@ namespace bp
 			switch (id)
 			{
 			case 0:
-				f.label = "Address";
+				f.label = "주소";
 				f.value = fAddress;
 				f.placeholder = "http://computer:8080/opds";
 				// a Kavita key in the address is never shown
 				if (size_t at = lowerAscii(fAddress).find("/api/opds/"); at != std::string::npos && fAddress.size() > at + 10)
 					f.value = fAddress.substr(0, at + 10) + "\xE2\x80\xA2\xE2\x80\xA2\xE2\x80\xA2\xE2\x80\xA2";
 				break;
-			case 1: f.label = "Name"; f.value = fName; f.placeholder = "Filled from the catalog"; break;
+			case 1: f.label = "이름"; f.value = fName; f.placeholder = "Filled from the catalog"; break;
 			case 2:
-				f.label = "Sign in";
-				f.value = std::string("\xE2\x97\x80 ") + (fAccount ? "An account" : "None") + " \xE2\x96\xB6";
+				f.label = "로그인";
+				f.value = std::string("\xE2\x97\x80 ") + (fAccount ? "An account" : "없음") + " \xE2\x96\xB6";
 				break;
-			case 3: f.label = "User"; f.value = fUser; f.placeholder = "User name"; break;
+			case 3: f.label = "사용자"; f.value = fUser; f.placeholder = "사용자 이름"; break;
 			case 4:
-				f.label = "Password";
+				f.label = "비밀번호";
 				if (fPasswordTyped) f.value = std::string(std::min<size_t>(fPassword.size(), 12), '*');
-				else if (!formId.empty() && store.find(formId) && store.find(formId)->hasPassword()) f.value = "Saved";
-				f.placeholder = "None";
+				else if (!formId.empty() && store.find(formId) && store.find(formId)->hasPassword()) f.value = "저장됨";
+				f.placeholder = "없음";
 				f.secret = fPasswordTyped && !fPassword.empty();
 				break;
 			default: f.label = "Copy from Manga\xE2\x80\x99s servers\xE2\x80\xA6"; f.value = "\xE2\x96\xB6"; break;
@@ -1887,7 +1887,7 @@ namespace bp
 					if (id == 6)
 					{
 						Rect r = formRowRect(i);
-						ui.drawText("Found on this network", F_I12, DIM, r.x + lay::SP4, r.y - FOUND_LABEL_H + 2);
+						ui.drawText("네트워크에서 찾음", F_I12, DIM, r.x + lay::SP4, r.y - FOUND_LABEL_H + 2);
 					}
 					drawFoundRow(formRowRect(i), o[id - 6], f.focused, f.pressed);
 				}
@@ -1902,14 +1902,14 @@ namespace bp
 		}
 		Kit::Key test;
 		test.glyph = &G_REFRESH;
-		test.label = "Test";
+		test.label = "테스트";
 		test.key = "Y";
 		test.focused = fCursor == n;
 		test.pressed = pressed == n && !touchMoved;
 		k.key(formRowRect(n), test);
 		Kit::Key save;
 		save.glyph = &G_CHECK;
-		save.label = "Save";
+		save.label = "저장";
 		save.key = "START";
 		save.tone = Kit::Tone::Primary;
 		save.focused = fCursor == n + 1;
@@ -1936,9 +1936,9 @@ namespace bp
 		{
 			// cat-offline: the page says what failed, A tries again, Y opens the Shelf
 			std::string title = f.error == E_REACH ? "Can\xE2\x80\x99t reach " + name : f.error == E_NOT_CATALOG ? "Not a catalog"
-				: f.error == E_SIGN_IN ? "Not signed in" : f.search ? "Nothing found for " + f.title : "Nothing here";
+				: f.error == E_SIGN_IN ? "Not signed in" : f.search ? "Nothing found for " + f.title : "항목이 없습니다";
 			// no network at all: that is the first line, curl's reason stays beneath it
-			if (f.error == E_REACH && ui.wifiOff()) title = "No Wi-Fi";
+			if (f.error == E_REACH && ui.wifiOff()) title = "Wi-Fi 연결 없음";
 			std::string why = f.error == E_NONE ? (f.search ? "The catalog's own search: what it matches is its choice."
 				: "This folder of the catalog is empty.") : f.why + ".";
 			std::vector<std::string> lines = ui.wrapText(why, F_I14, 400, 3);
@@ -1947,7 +1947,7 @@ namespace bp
 			em.glyph = f.error == E_NONE ? &G_SEARCH : &G_WIFI;
 			em.title = title;
 			em.lines = lines;
-			em.key1 = f.error == E_NONE && f.search ? "Search again" : "Try again";
+			em.key1 = f.error == E_NONE && f.search ? "다시 검색" : "다시 시도";
 			em.glyph1 = &G_REFRESH;
 			em.key2 = "Open the Shelf";
 			em.glyph2 = &G_BOOK;
@@ -1979,7 +1979,7 @@ namespace bp
 				share = dl.length > 0 ? std::min(0.99, (double)dl.bytes / dl.length) : 0;
 				return std::string();
 			}
-			if (!onCard(e.id).empty()) return std::string("On card");
+			if (!onCard(e.id).empty()) return std::string("SD 카드");
 			if (e.bookOffers().empty()) return std::string("Can\xE2\x80\x99t open");
 			return std::string();
 		};
@@ -2059,7 +2059,7 @@ namespace bp
 			{
 				Kit::Row sr;
 				sr.glyph = &G_SEARCH;
-				sr.name = "Search this catalog";
+				sr.name = "카탈로그 검색";
 				sr.key = "Y";
 				sr.under = BG;
 				sr.focused = cur == 0;
@@ -2098,7 +2098,7 @@ namespace bp
 			m.name = e->title;
 			m.second = e->author.empty() ? fm : fm.empty() ? e->author : e->author + " \xC2\xB7 " + fm;
 			m.pill = mark;
-			m.tone = mark == "On card" ? Kit::Pill::Live : Kit::Pill::Fact;
+			m.tone = mark == "SD 카드" ? Kit::Pill::Live : Kit::Pill::Fact;
 			if (share >= 0) m.note = std::to_string((int)(share * 100)) + "%";
 			m.focused = r == cur;
 			m.pressed = pressed == r && !touchMoved;
@@ -2124,7 +2124,7 @@ namespace bp
 			if (file.empty()) k.bookPlaceholder(l.cover, book.title, 5, book.author, fns.empty() ? "" : fns[0]);
 			else ui.drawCatalogCover(file, book.title, book.author, fns.empty() ? "" : fns[0], l.cover, 5);
 		}
-		if (!have.empty()) k.pill(l.cover.x + 6 + k.pillW("On card"), l.cover.y + l.cover.h - 14, "On card", Kit::Pill::Live);
+		if (!have.empty()) k.pill(l.cover.x + 6 + k.pillW("SD 카드"), l.cover.y + l.cover.h - 14, "SD 카드", Kit::Pill::Live);
 		ui.drawTextMid(book.author.empty() ? "Unknown author" : book.author, F_P16, TEXT, l.author.x, l.author.y + l.author.h / 2, l.author.w);
 		std::string facts;
 		auto add = [&facts](const std::string& s) { if (!s.empty()) facts += (facts.empty() ? "" : " \xC2\xB7 ") + s; };
@@ -2160,7 +2160,7 @@ namespace bp
 		}
 		Kit::Key key;
 		key.glyph = !have.empty() ? &G_BOOK : &G_DOWNLOAD;
-		key.label = !have.empty() ? "Read" : none ? "Download" : "Download the " + fmtName;
+		key.label = !have.empty() ? "읽기" : none ? "다운로드" : "Download the " + fmtName;
 		key.key = none ? "" : "A";
 		key.tone = none ? Kit::Tone::Normal : Kit::Tone::Primary;
 		key.off = none;
@@ -2180,7 +2180,7 @@ namespace bp
 		{
 			long long room = -1;
 			std::string dir = savesTo(*s, &room);
-			under = dir.empty() ? "No card to save it on" : "Saves to " + sourceLabel(dirOfPath(dir)) + " / " +
+			under = dir.empty() ? "저장할 SD 카드 없음" : "Saves to " + sourceLabel(dirOfPath(dir)) + " / " +
 				nameOfPath(dir) + (room >= 0 ? " \xC2\xB7 " + gb(room) + " free" : "");
 		}
 		std::vector<std::string> ul = ui.wrapText(under, F_I12, l.under.w, 2);
@@ -2203,11 +2203,11 @@ namespace bp
 			out.genAuthor = e.author;
 			out.genFmt = names.empty() ? "" : names[0];
 		}
-		out.label = e.author.empty() ? "Book" : e.author;
+		out.label = e.author.empty() ? "책" : e.author;
 		out.title = e.title;
 		out.text = e.summary.empty() ? "No summary." : e.summary;
 		out.wholeText = true;
-		out.keys = {{"A", have.empty() ? "Download" : "Read"}, {"X", "More"}};
+		out.keys = {{"A", have.empty() ? "다운로드" : "읽기"}, {"X", "더 보기"}};
 		out.key = "catbook|" + e.id + "|" + e.title + "|" + std::to_string(e.summary.size()) + "|" + (have.empty() ? "" : "got") +
 			(out.coverArt ? "|art" : "");
 	}
@@ -2238,7 +2238,7 @@ namespace bp
 		}
 		if (view() == V_FORM)
 		{
-			catInfoPane(out, "catform", "Books \xC2\xB7 Catalogs", formId.empty() ? "Add a catalog" : "Edit catalog",
+			catInfoPane(out, "catform", "Books \xC2\xB7 Catalogs", formId.empty() ? "카탈로그 추가" : "Edit catalog",
 				"Where the catalog answers, as its app shows it. Test says at once whether it is one.");
 			return true;
 		}
@@ -2253,7 +2253,7 @@ namespace bp
 			if (f.error != E_NONE || f.feed.entries.empty())
 			{
 				std::string line = f.error == E_REACH ? "Can\xE2\x80\x99t reach it" : f.error == E_NOT_CATALOG ? "Not a catalog"
-					: f.error == E_SIGN_IN ? "Not signed in" : f.search ? "Nothing found" : "Nothing here";
+					: f.error == E_SIGN_IN ? "Not signed in" : f.search ? "Nothing found" : "항목이 없습니다";
 				catInfoPane(out, "caterr", name, line, f.error == E_NONE ? f.title : f.why);
 				out.labelDanger = f.error != E_NONE;
 				return true;
@@ -2261,7 +2261,7 @@ namespace bp
 			const bool searchRow = !f.books() && canSearch() && !f.search && feeds.size() == 1;
 			if (f.cursor < 0 || f.cursor >= (int)f.feed.entries.size())
 			{
-				catInfoPane(out, "catsearch", name, searchRow ? "Search" : f.title,
+				catInfoPane(out, "catsearch", name, searchRow ? "검색" : f.title,
 					searchRow ? "Find a book by its title or author, with the catalog's own search." : "");
 				return true;
 			}
@@ -2275,7 +2275,7 @@ namespace bp
 			for (const OpdsLink& l : e.links)
 				if (l.count >= 0) n = l.count;
 			std::vector<std::pair<std::string, std::string>> rows;
-			if (n >= 0) rows.push_back({"Books", std::to_string(n)});
+			if (n >= 0) rows.push_back({"책", std::to_string(n)});
 			catInfoPane(out, "catfolder", name, e.title, e.summary.empty() ? "A folder of the catalog." : e.summary, rows);
 			return true;
 		}
@@ -2286,23 +2286,23 @@ namespace bp
 			std::vector<FoundCatalog> offer = offered();
 			if (foundCursor < 0 || foundCursor >= (int)offer.size() || !v.empty())
 			{
-				catInfoPane(out, "catadd", "Catalogs", v.empty() ? "Books from a catalog" : "Add a catalog",
+				catInfoPane(out, "catadd", "Catalogs", v.empty() ? "Books from a catalog" : "카탈로그 추가",
 					"A catalog is a library on your network or the web (Calibre, Calibre-Web, COPS, Kavita, Project Gutenberg). "
 					"Its books are listed here and saved to Books on the card.");
 				return true;
 			}
 			const FoundCatalog& c = offer[foundCursor];
-			catInfoPane(out, "catfound", "Found on this network", c.name,
+			catInfoPane(out, "catfound", "네트워크에서 찾음", c.name,
 				"A catalog announcing itself on this network. A opens the Add form with its address filled in.",
-				{{"Address", hostOf(c.url)}});
+				{{"주소", hostOf(c.url)}});
 			return true;
 		}
 		const MangaServer& c = v[listCursor];
 		catInfoPane(out, "catsaved" + c.id, "Catalog", c.name, "",
-			{{"Address", hostOf(c.url)},
-			 {"Sign-in", c.user.empty() ? (c.kind == "kavita" ? "Key saved" : "None") : c.user},
+			{{"주소", hostOf(c.url)},
+			 {"Sign-in", c.user.empty() ? (c.kind == "kavita" ? "Key saved" : "없음") : c.user},
 			 {"On the card", std::to_string(got(c.id).count()) + " books"}},
-			{{"A", "Open"}, {"X", "More"}});
+			{{"A", "열기"}, {"X", "더 보기"}});
 		return true;
 	}
 

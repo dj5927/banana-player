@@ -34,7 +34,7 @@ namespace bp
 		std::string tag = jsonString(json, "tag_name", 0);
 		if (tag.empty()) return false;
 		out.version = tag[0] == 'v' || tag[0] == 'V' ? tag.substr(1) : tag;
-		std::string zipName = "BananaPlayer-" + out.version + "-aarch64.zip";
+		std::string zipName = "BananaPlayer_kr-" + out.version + "-aarch64.zip";
 		// the assets: each a "name", then its "size", then its "browser_download_url"
 		for (size_t at = json.find("\"name\""); at != std::string::npos; at = json.find("\"name\"", at + 1))
 		{

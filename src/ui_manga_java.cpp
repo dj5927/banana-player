@@ -162,7 +162,7 @@ namespace bp
 		std::string name = mangaObsoleteFocused(p);
 		if (name.empty()) return false;
 		out = PaneSpec{};
-		out.label = "Obsolete";
+		out.label = "이전 버전";
 		out.labelDanger = true;
 		out.title = name;
 		out.text = "Removed from its repository. It may stop working, and it won\xE2\x80\x99t get updates.";
@@ -174,7 +174,7 @@ namespace bp
 
 	void Ui::Manga::mangaJavaAddRepo(const std::string& url, Player& p)
 	{
-		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add repositories", "The player has no folder to keep them in.");; return; }
+		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add repositories", "저장할 폴더가 없습니다.");; return; }
 		// without the engine it's kept, and sent to the engine once it runs
 		bool engine = mangaJavaInstalled();
 		if (engine) mangaJavaNeedHost();
@@ -264,7 +264,7 @@ namespace bp
 				ui.alert("The extension couldn\xE2\x80\x99t be updated", error);
 				return;
 			}
-			mstJavaBusy[pkg] = "Updating\xE2\x80\xA6";
+			mstJavaBusy[pkg] = "업데이트 중…";
 			mstJavaBusyAt[pkg] = SDL_GetTicks();
 			mstJavaLocal++;
 			return;
@@ -595,7 +595,7 @@ namespace bp
 		switch ((JavaExtHost::State)st)
 		{
 		case JavaExtHost::State::Starting: return "Loading manga engine\xE2\x80\xA6 " + std::to_string(secs) + " s";
-		case JavaExtHost::State::Running: return secs < 2 ? "Manga engine ready" : "";
+		case JavaExtHost::State::Running: return secs < 2 ? "만화 엔진 준비" : "";
 		case JavaExtHost::State::Failed: return secs < 4 ? "Manga engine didn\xE2\x80\x99t start" : "";
 		default: return "";
 		}
@@ -674,12 +674,12 @@ namespace bp
 			m.pillLive = true;
 		}
 		// installed, but no repository lists it any more: it may stop working, and gets no updates
-		else if (suwayomiInstalledObsolete(*e)) { m.pill = "Obsolete"; m.pillBad = true; }
+		else if (suwayomiInstalledObsolete(*e)) { m.pill = "이전 버전"; m.pillBad = true; }
 		// installed, but the engine couldn't load it (an extension built for a newer engine): it gives no sources
 		else if (e->isInstalled && e->sourcesKnown && e->sources.empty()) { m.pill = "Can't load"; m.pillBad = true; }
-		else if (e->isInstalled && e->hasUpdate) { m.pill = "Update"; m.pillLive = true; }
+		else if (e->isInstalled && e->hasUpdate) { m.pill = "업데이트"; m.pillLive = true; }
 		// (Available lists the installed on top: marked, so A's "up to date" isn't a surprise)
-		else if (tab == MST_AVAILABLE && e->isInstalled) m.pill = "Installed";
+		else if (tab == MST_AVAILABLE && e->isInstalled) m.pill = "설치됨";
 		return m;
 	}
 
@@ -787,7 +787,7 @@ namespace bp
 			ui.alert("The extension couldn\xE2\x80\x99t be updated", error);
 			return;
 		}
-		mstJavaBusy[e->pkgName] = "Updating\xE2\x80\xA6";
+		mstJavaBusy[e->pkgName] = "업데이트 중…";
 		mstJavaBusyAt[e->pkgName] = SDL_GetTicks();
 		mangaJavaModalClose();
 	}
@@ -845,8 +845,8 @@ namespace bp
 				ui.drawTextMid(value, F_I14, TEXT, bx + 96, y, bw - 96);
 			};
 			line("Package", e->pkgName, 0);
-			line("Version", javaExtVersion(*e), 1);
-			line("Language", e->lang.empty() ? "unknown" : e->lang, 2);
+			line("버전", javaExtVersion(*e), 1);
+			line("언어", e->lang.empty() ? "unknown" : e->lang, 2);
 		}
 		int n = mangaJavaModalRows();
 		bool updateRow = false;
@@ -863,22 +863,22 @@ namespace bp
 			{
 				if (updateRow && i == 0)
 				{
-					label = "Update";
+					label = "업데이트";
 					g = &G_REFRESH;
 					note = mstJavaBusy.count(mstJavaModalId) ? mstJavaBusy[mstJavaModalId] : "";
 				}
 				else
 				{
-					label = "Uninstall";
+					label = "제거";
 					g = &G_TRASH;
-					if (mstJavaUninstallArmed) note = "Press again";
+					if (mstJavaUninstallArmed) note = "한 번 더 누르기";
 				}
 			}
 			else
 			{
-				label = i == 0 ? "Refresh" : "Remove";
+				label = i == 0 ? "새로 고침" : "제거";
 				g = i == 0 ? &G_REFRESH : &G_TRASH;
-				if (i == 1 && mstJavaUninstallArmed) note = "Press again";
+				if (i == 1 && mstJavaUninstallArmed) note = "한 번 더 누르기";
 			}
 			Kit::Row r;
 			r.font = F_P16;
@@ -887,11 +887,11 @@ namespace bp
 			r.note = note;
 			r.focused = at;
 			r.off = dim;
-			r.lit = note == "Press again";
+			r.lit = note == "한 번 더 누르기";
 			k.row(sh.row(i), r);
 		}
-		if (mstJavaUninstallArmed) k.hints({{"A", "Remove"}, {"B", "Close"}});
-		else k.hints({{"A", "Choose"}, {"B", "Close"}});
+		if (mstJavaUninstallArmed) k.hints({{"A", "제거"}, {"B", "닫기"}});
+		else k.hints({{"A", "선택"}, {"B", "닫기"}});
 	}
 
 	// ---- a Java source's page (the hooks in ui_manga_browse.cpp call these) ----
@@ -933,7 +933,7 @@ namespace bp
 		if (!mangaNet || !mangaNet->started())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 			return;
 		}
 		if (!mangaJavaInstalled())
@@ -962,7 +962,7 @@ namespace bp
 		if (!mangaJavaListSerial)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 		}
 		mstJavaLocal++;
 	}
@@ -985,7 +985,7 @@ namespace bp
 		std::string error;
 		if (!suwayomiParseSourceManga(base, r.body, list, more, error))
 		{
-			mangaSrcError = error.empty() ? "The source didn\xE2\x80\x99t answer" : error;
+			mangaSrcError = error.empty() ? "소스 응답 없음" : error;
 			mangaSrcFailed = FAIL_LIST;
 			return true;
 		}
@@ -1027,7 +1027,7 @@ namespace bp
 		mangaJavaSeriesSerial = 0;
 		if (!mangaNet || !mangaNet->started() || !mangaJavaInstalled())
 		{
-			mangaSourceSeriesFail("Couldn\xE2\x80\x99t ask the source");
+			mangaSourceSeriesFail("소스에 연결할 수 없습니다");
 			return;
 		}
 		int mangaId = std::atoi(mangaSrcKey.c_str());
@@ -1046,7 +1046,7 @@ namespace bp
 		mangaJavaBase = mangaNet->javaExt().baseUrl();
 		mangaSrcLoading = true;
 		mangaJavaSeriesSerial = mangaNet->javaExt().graphql(suwayomiFetchMangaAndChapters(mangaId));
-		if (!mangaJavaSeriesSerial) mangaSourceSeriesFail("Couldn\xE2\x80\x99t ask the source");
+		if (!mangaJavaSeriesSerial) mangaSourceSeriesFail("소스에 연결할 수 없습니다");
 		mstJavaLocal++;
 	}
 
@@ -1085,7 +1085,7 @@ namespace bp
 		{
 			if (!mangaSrcHadList && !mangaSrcChaptersOn)
 			{
-				mangaSrcError = error.empty() ? "The source didn\xE2\x80\x99t answer" : error;
+				mangaSrcError = error.empty() ? "소스 응답 없음" : error;
 				mangaSrcFailed = FAIL_SERIES;
 			}
 			mangaSourceSeriesFetched();
@@ -1321,7 +1321,7 @@ namespace bp
 		if (!mangaJavaPagesSerial)
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Couldn\xE2\x80\x99t ask the source";
+			mangaSrcError = "소스에 연결할 수 없습니다";
 		}
 		mstJavaLocal++;
 	}
@@ -1375,7 +1375,7 @@ namespace bp
 		}
 		if (urls.empty())
 		{
-			mangaSrcError = "This chapter has no pages";
+			mangaSrcError = "챕터에 페이지가 없습니다";
 			mangaSrcFailed = FAIL_PAGES;
 			return true;
 		}
@@ -1396,7 +1396,7 @@ namespace bp
 		mangaJavaNeedHost();
 		f.javaSerial = mangaNet->javaExt().graphql(suwayomiFetchSourceFilters(MangaJava::suwayomiSourceId(mangaSrcId)));
 		f.loading = f.javaSerial != 0;
-		if (!f.javaSerial) f.error = "Couldn\xE2\x80\x99t ask the source";
+		if (!f.javaSerial) f.error = "소스에 연결할 수 없습니다";
 		mangaFilterLocal++;
 	}
 

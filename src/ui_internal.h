@@ -104,20 +104,20 @@ namespace bp
 	}
 	// the Settings page's groups in the spec's order (Ui::SetGroup)
 	inline const char* const GROUP_NAMES[] = {
-		"Playback",
-		"Subtitles",
+		"재생",
+		"자막",
 		"Music & sound",
-		"Photos",
-		"Reading",
+		"사진",
+		"독서",
 		"Files & history",
-		"Power & screens",
-		"Web dashboard",
-		"Updates",
-		"About",
+		"전원 및 화면",
+		"웹 대시보드",
+		"업데이트",
+		"앱 정보",
 	};
 	inline const char* RECENT = "\x01recent";
 	inline const char* HOMEDIR = "\x01home";	// Home: the Recent strip and the sections' tiles
-	inline const char* SECTION_NAMES[] = {"Files", "Playlists", "Network"};
+	inline const char* SECTION_NAMES[] = {"파일", "재생 목록", "네트워크"};
 	inline const Ui::Glyph* const SECTION_GLYPHS[] = {&G_CARD, &G_PLAYLIST, &G_NETWORK};
 	inline const char* NETROOT = "\x01net";	// the Network tab's first page: the saved connections
 	inline const char* FORMDIR = "\x01form";	// a connection's form (Add connection, Edit)
@@ -154,7 +154,7 @@ namespace bp
 		struct stat st;
 		return stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode) ? (long long)st.st_size : -1;
 	}
-	inline const char* LOOP_SHORT[LOOPS] = {"Off", "All", "One"};		// Loop as a chip's value
+	inline const char* LOOP_SHORT[LOOPS] = {"끔", "전체", "One"};		// Loop as a chip's value
 	// (the retired and dropped styles' ids: their replacements' glyphs, Peaks' for the dropped; nothing shows them)
 	inline const Ui::Glyph* const VIS_GLYPHS[VISUALIZERS] = {&G_VIS_BARS, &G_VIS_WAVES, &G_VIS_SPECTRUM, &G_VIS_MIRROR, &G_VIS_PEAKS,
 		&G_VIS_PEAKS_BANANA, &G_VIS_FADERS, &G_VIS_LED, &G_VIS_SYNTHWAVE, &G_VIS_BANANA, &G_VIS_CITY, &G_VIS_SCOPE, &G_VIS_HEART,
@@ -170,9 +170,9 @@ namespace bp
 	}
 	// the player's Display chip: a show mode's short form, on the chip only (the full names are musicShowLabel's; the
 	// chip is 115 wide and "Album art only" does not fit one line)
-	inline const char* SHOW_SHORT[] = {"Art", "Art + viz", "Visualizer", "None"};
+	inline const char* SHOW_SHORT[] = {"Art", "Art + viz", "Visualizer", "없음"};
 	// the effects' short names (the song's line, Settings' value), and what each is (the Effects tab)
-	inline const char* FX_SHORT[SOUNDFX_COUNT] = {"None", "Room", "Hall", "Church", "Cave", "Wide", "Phones"};
+	inline const char* FX_SHORT[SOUNDFX_COUNT] = {"없음", "Room", "Hall", "Church", "Cave", "넓게", "Phones"};
 	inline const char* FX_ABOUT[SOUNDFX_COUNT] = {"Just the music", "A small, lively room", "A big hall, a long warm tail",
 		"Stone walls, a very long tail", "Rock walls and echoes", "Wider than the speakers", "Less tiring in headphones"};
 	inline const char* CUSTOM_NAME = "Custom";	// an edited curve, not saved (eqPreset "")
@@ -187,7 +187,7 @@ namespace bp
 	{
 		std::string preset = s.eqPreset.empty() ? CUSTOM_NAME : s.eqPreset;
 		bool fx = s.soundFx != SoundFx::None;
-		if (!s.eqOn) return fx ? std::string("EQ off \xC2\xB7 ") + FX_SHORT[(int)s.soundFx] : "Off";
+		if (!s.eqOn) return fx ? std::string("EQ off \xC2\xB7 ") + FX_SHORT[(int)s.soundFx] : "끔";
 		return fx ? preset + " \xC2\xB7 " + FX_SHORT[(int)s.soundFx] : preset;
 	}
 

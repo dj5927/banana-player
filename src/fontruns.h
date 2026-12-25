@@ -17,6 +17,7 @@ namespace bp
 {
 	using FontRun = std::pair<TTF_Font*, std::string>;
 
+	constexpr const char* FONT_KR = "NanumGothic-Regular.ttf";
 	constexpr const char* FONT_CJK = "fusion-pixel-12px-proportional-zh_hans.ttf";
 	constexpr const char* FONT_JA_FORMS = "fusion-pixel-12px-proportional-ja-forms.ttf";
 

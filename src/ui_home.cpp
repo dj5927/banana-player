@@ -43,7 +43,7 @@ namespace bp
 {
 	namespace
 	{
-		const char* const FILTER_NAMES[4] = {"All", "Videos", "Music", "Books"};
+		const char* const FILTER_NAMES[4] = {"전체", "동영상", "음악", "책"};
 		bool isDocument(const std::string& path) { return isDocumentName(path) || isComicName(path); }
 
 		// a file's title without its extension, as a card's
@@ -254,13 +254,13 @@ namespace bp
 			}
 			tileSubs[TAB_LOCAL] = parts.empty() ? "No folders" : join(parts);
 			size_t n = ui.browse->playlists->plStore ? ui.browse->playlists->plStore->addTargets().size() : 0;
-			tileSubs[TAB_PLAYLISTS] = !ui.browse->playlists->plStore ? "Not available" : n == 0 ? "Liked"
+			tileSubs[TAB_PLAYLISTS] = !ui.browse->playlists->plStore ? "사용할 수 없음" : n == 0 ? "좋아요"
 				: "Liked \xC2\xB7 " + std::to_string(n) + (n == 1 ? " playlist" : " playlists");
 			std::vector<NetServer> list = ui.netStore ? ui.netStore->servers() : std::vector<NetServer>();
 			std::stable_sort(list.begin(), list.end(), [](const NetServer& a, const NetServer& b) { return a.lastUsed > b.lastUsed; });
 			parts.clear();
 			for (auto& sv : list) parts.push_back(serverName(sv));
-			tileSubs[TAB_NETWORK] = parts.empty() ? "No connections yet" : join(parts);
+			tileSubs[TAB_NETWORK] = parts.empty() ? "연결이 없습니다" : join(parts);
 		}
 		return g >= 0 && g < BROWSE_TABS ? tileSubs[g] : "";
 	}
@@ -386,10 +386,10 @@ namespace bp
 			c.shown = c.live = true;
 			c.path = p.currentPath();
 			lastLive = c.path;
-			c.label = "Now playing";
+			c.label = "재생 중";
 			// a page the output: the session's wish is the state shown (the player's pause follows it)
 			c.paused = ui.predicting(p) ? !ui.pagePlaying() : p.paused;
-			c.key = c.paused ? "Play" : "Pause";
+			c.key = c.paused ? "재생" : "일시 정지";
 			if (const RecentItem* it = findRecent(c.path))
 			{
 				// the tag's title when mpv has one (a song's "Song 2", not its file's "song2"), as the mini bar and
@@ -428,8 +428,8 @@ namespace bp
 			w = w.substr(0, w.find(" / "));
 			if (!w.empty()) c.note += " \xC2\xB7 " + w;
 			c.stopped = !mangaStopped.empty() && mangaStopped == e.path;
-			c.label = c.stopped ? "Stopped for Manga" : "Continue";
-			c.key = "Resume";
+			c.label = c.stopped ? "Stopped for Manga" : "계속";
+			c.key = "이어보기";
 			return c;
 		};
 		// what was played last: the card follows Recent's rules. Its file missing or its card out: the card says so
@@ -523,7 +523,7 @@ namespace bp
 		if (ctx.kind == RecentContext::FOLDER)
 		{
 			// a Files folder: the files beside it, as Files plays a song (openFile lists them itself)
-			if (!isNetPath(ctx.name) && !exists(ctx.name)) out.why = "Its folder " + quoted(baseName(ctx.name)) + " is gone";
+			if (!isNetPath(ctx.name) && !exists(ctx.name)) out.why = "폴더: " + quoted(baseName(ctx.name)) + " is gone";
 			else out.paths = {path};
 			return true;
 		}
@@ -544,7 +544,7 @@ namespace bp
 		if (ctx.kind == RecentContext::MUSIC_FOLDER)
 		{
 			out.folder = ctx.name;
-			if (!exists(ctx.name)) { out.why = "Its folder " + quoted(baseName(ctx.name)) + " is gone"; return true; }
+			if (!exists(ctx.name)) { out.why = "폴더: " + quoted(baseName(ctx.name)) + " is gone"; return true; }
 		}
 		out.index = -1;
 		for (int i = 0; i < (int)ctx.list.size(); i++)
@@ -657,7 +657,7 @@ namespace bp
 			int skipped = 0;
 			if (store && store->load(store->likedFile(), pl, skipped) && !pl.entries.empty())
 				ui.browse->playlists->plPlay(pl, 0, true, p);
-			else p.osd("Nothing liked yet");
+			else p.osd("좋아요한 항목 없음");
 			return;
 		}
 		if (i == 1) { ui.openWeb(); return; }
@@ -999,7 +999,7 @@ namespace bp
 	std::string Ui::Home::title() const
 	{
 		// (Console UI: Home is the place Recent; its Continue card is the main menu's top row)
-		return ui.browse->browseDir == RECENT ? "All recent" : ui.consoleUi() ? "Recent" : "Home";
+		return ui.browse->browseDir == RECENT ? "전체 최근 항목" : ui.consoleUi() ? "최근" : "홈";
 	}
 
 	std::string Ui::Home::crumb(const Player&) const
@@ -1015,13 +1015,13 @@ namespace bp
 		if (ui.browse->browseDir == RECENT)
 		{
 			bool empty = ui.browse->browseRows.empty() || (ui.browse->browseRows.size() == 1 && ui.browse->browseRows[0].id < 0);
-			h = empty ? std::vector<Hint>{{"A", "Browse Files"}, {"B", "Home"}, {"L2/R2", "Sections"}}
-				: std::vector<Hint>{{"A", "Resume"}, {"X", "More"}, {"B", "Home"}, {"L2/R2", "Sections"}};
+			h = empty ? std::vector<Hint>{{"A", "파일 탐색"}, {"B", "홈"}, {"L2/R2", "메뉴"}}
+				: std::vector<Hint>{{"A", "이어보기"}, {"X", "더 보기"}, {"B", "홈"}, {"L2/R2", "메뉴"}};
 			return h;
 		}
 		if (recent.empty() && !cardOf(p).shown)
 		{
-			h = {{"A", "Browse Files"}, {"Y", "Web dashboard"}, {"L2/R2", "Sections"}};
+			h = {{"A", "파일 탐색"}, {"Y", "웹 대시보드"}, {"L2/R2", "메뉴"}};
 			return h;
 		}
 		Continue c = cardOf(p);
@@ -1029,13 +1029,13 @@ namespace bp
 		// there is openFile's way back), any other plays a file
 		bool onPlaying = homeZone == HOME_CARDS && homeStrip >= 0 && homeStrip < (int)recent.size() && p.playing() &&
 			!p.playingPhoto() && recent[homeStrip].path == p.currentPath();
-		if (homeZone == HOME_CONTINUE && c.shown) h.push_back({"A", c.live ? "Go to it" : c.key});
-		else if (homeZone == HOME_SHORTCUTS) h.push_back({"A", "Open"});
-		else h.push_back({"A", onPlaying ? "Go to it" : "Play"});
+		if (homeZone == HOME_CONTINUE && c.shown) h.push_back({"A", c.live ? "이동" : c.key});
+		else if (homeZone == HOME_SHORTCUTS) h.push_back({"A", "열기"});
+		else h.push_back({"A", onPlaying ? "이동" : "재생"});
 		// SELECT's way back to what plays is named here (the rail's Now playing key says it too)
-		if (c.live) h.push_back({"SELECT", "Now playing"});
-		h.push_back({"X", "More"});
-		h.push_back({"L2/R2", "Sections"});
+		if (c.live) h.push_back({"SELECT", "재생 중"});
+		h.push_back({"X", "더 보기"});
+		h.push_back({"L2/R2", "메뉴"});
 		return h;
 	}
 
@@ -1118,11 +1118,11 @@ namespace bp
 			// home-first: nothing played yet (or the history off): what goes here and the two quickest ways to start
 			Kit::Empty e;
 			e.glyph = &G_HOME;
-			e.title = p.settings.keepHistory ? "Nothing played yet" : "Play history is off";
+			e.title = p.settings.keepHistory ? "재생 기록이 없습니다" : "Play history is off";
 			e.lines = wrapEmpty(emptyText(p));
 			lay::EmptyState es = lay::emptyState(sh.body, (int)e.lines.size(), 2);
-			e.key1 = "Browse Files";
-			e.key2 = "Web dashboard";
+			e.key1 = "파일 탐색";
+			e.key2 = "웹 대시보드";
 			e.glyph1 = &G_CARD;
 			e.glyph2 = &G_QR;
 			e.hotkeys = p.settings.buttonHotkeys;
@@ -1233,7 +1233,7 @@ namespace bp
 		if (hp.shortcuts > 0)
 		{
 			bool liked = ui.browse->playlists->plStore && ui.browse->playlists->plStore->likedCount() > 0;
-			const char* names[3] = {liked ? "Shuffle Liked" : "Browse Files", "Web dashboard", "All recent"};
+			const char* names[3] = {liked ? "Shuffle Liked" : "파일 탐색", "웹 대시보드", "전체 최근 항목"};
 			const Glyph* glyphs[3] = {liked ? &G_HEART_S : &G_CARD, &G_QR, &G_CLOCK};
 			for (int i = 0; i < hp.shortcuts; i++)
 			{
@@ -1273,10 +1273,10 @@ namespace bp
 			std::string msg = ui.browse->browseRows.empty() ? "" : ui.browse->browseRows[0].label;
 			Kit::Empty e;
 			e.glyph = &G_CLOCK;
-			e.title = msg.empty() || msg == "Nothing played yet" ? "Nothing played yet" : msg;
+			e.title = msg.empty() || msg == "재생 기록이 없습니다" ? "재생 기록이 없습니다" : msg;
 			e.lines = wrapEmpty(recentEmptyText(p));
 			lay::EmptyState es = lay::emptyState(sh.body, (int)e.lines.size(), 1);
-			e.key1 = "Browse Files";
+			e.key1 = "파일 탐색";
 			e.glyph1 = &G_CARD;
 			e.hotkeys = p.settings.buttonHotkeys;
 			e.pressed1 = false;
@@ -1298,7 +1298,7 @@ namespace bp
 			row.name = it ? it->name : r.label;
 			row.note = it ? it->sub : r.note;
 			if (it && !it->where.empty()) { row.pill = it->where; row.tone = Kit::Pill::Fact; }
-			else if (it && it->net) { row.pill = "Network"; row.tone = Kit::Pill::Fact; }
+			else if (it && it->net) { row.pill = "네트워크"; row.tone = Kit::Pill::Fact; }
 			row.focused = ui.cursor == i;
 			row.lit = false;
 			row.off = it && !it->missing.empty();
@@ -1390,12 +1390,12 @@ namespace bp
 			if (!missing)
 			{
 				{
-					MoreItem i = row(&G_PLAY, playing ? "Go to it" : "Resume", it->at, "", false, false, false);
+					MoreItem i = row(&G_PLAY, playing ? "이동" : "이어보기", it->at, "", false, false, false);
 					i.act = [this, path](Player& pl) { openRecent(path, pl); return false; };
 					left.push_back(i);
 				}
 				{
-					MoreItem i = row(&G_REFRESH, "Play from the start", "", "", false, false, false);
+					MoreItem i = row(&G_REFRESH, "처음부터 재생", "", "", false, false, false);
 					i.act = [this, path, doc, playing](Player& pl) {
 						if (doc) ui.docs->forgetPlace(path);
 						if (playing)
@@ -1415,12 +1415,12 @@ namespace bp
 					left.push_back(i);
 				}
 				{
-					MoreItem i = row(&G_CARD, "Show in folder", "", "", false, false, false);
+					MoreItem i = row(&G_CARD, "폴더에서 보기", "", "", false, false, false);
 					i.act = [this, path](Player& pl) { ui.showInFolder(path, pl); return false; };
 					left.push_back(i);
 				}
 				{
-					MoreItem i = row(&G_PLUS, "Add to playlist\xE2\x80\xA6", doc ? "Songs and videos" : "", "", false, doc, false);
+					MoreItem i = row(&G_PLUS, "재생 목록에 추가…", doc ? "음악과 영상" : "", "", false, doc, false);
 					i.act = [this, path, title](Player& pl) {
 						if (ui.browse->playlists->plStore) ui.browse->playlists->openAddOne(path, title, -1, pl);
 						return false;
@@ -1428,7 +1428,7 @@ namespace bp
 					left.push_back(i);
 				}
 				{
-					MoreItem i = row(liked ? &G_HEART : &G_HEART_O, liked ? "Unlike" : "Like", doc ? "Songs and videos" : "", "L3", false, doc, true);
+					MoreItem i = row(liked ? &G_HEART : &G_HEART_O, liked ? "좋아요 취소" : "좋아요", doc ? "음악과 영상" : "", "L3", false, doc, true);
 					i.lit = liked;
 					i.act = [this, path, title, liked](Player& pl) {
 						if (!ui.browse->playlists->plStore) return false;
@@ -1438,16 +1438,16 @@ namespace bp
 					left.push_back(i);
 				}
 				{
-					MoreItem i = row(&G_INFO, "Info", "", "", false, false, false);
+					MoreItem i = row(&G_INFO, "정보", "", "", false, false, false);
 					i.act = [this, path](Player& p) { ui.openFileInfo(path, "", {}, &p); return false; };
 					left.push_back(i);
 				}
 			}
 			{
-				MoreItem i = row(&G_MINUS, "Remove from Recent", "", "", false, false, false);
+				MoreItem i = row(&G_MINUS, "최근에서 삭제", "", "", false, false, false);
 				i.act = [this, path](Player& pl) {
 					pl.removeFromHistory(path);
-					pl.osd("Removed from Recent");
+					pl.osd("최근 항목에서 삭제됨");
 					ui.browse->enterFolder(ui.browse->browseDir, pl);
 					if (ui.browse->browseDir == HOMEDIR) homeStrip = std::max(0, std::min(homeStrip, (int)recent.size()));
 					return false;
@@ -1459,7 +1459,7 @@ namespace bp
 		{
 			MoreItem i;
 			i.glyph = &G_CLOCK;
-			i.label = "All recent";
+			i.label = "전체 최근 항목";
 			i.note = std::to_string(recent.size());
 			i.act = [this](Player& pl) { ui.browse->enterFolder(RECENT, pl); return false; };
 			right.push_back(i);
@@ -1467,15 +1467,15 @@ namespace bp
 		{
 			MoreItem i;
 			i.glyph = &G_CARD;
-			i.label = "Browse Files";
+			i.label = "파일 탐색";
 			i.act = [this](Player& pl) { ui.browse->openSection(TAB_LOCAL, pl); return false; };
 			right.push_back(i);
 		}
 		{
 			MoreItem i;
 			i.glyph = &G_EYE;
-			i.label = "Show hidden folders";
-			i.note = p.settings.showHiddenFolders ? "On" : "Off";
+			i.label = "숨긴 폴더 표시";
+			i.note = p.settings.showHiddenFolders ? "켬" : "끔";
 			i.stay = true;
 			i.act = [this](Player& pl) {
 				Settings st = pl.settings;
@@ -1500,14 +1500,14 @@ namespace bp
 			MoreItem i;
 			i.glyph = &G_TRASH;
 			i.label = "Clear recent\xE2\x80\xA6";
-			i.note = armed ? "Press again" : "";
+			i.note = armed ? "한 번 더 누르기" : "";
 			i.danger = armed;
 			i.stay = true;
 			i.act = [this](Player& pl) {
 				if (!clearArmedAt || SDL_GetTicks() >= clearArmedAt) { clearArmedAt = SDL_GetTicks() + 3000; return false; }
 				clearArmedAt = 0;
 				pl.clearHistory();
-				pl.osd("Recent cleared");
+				pl.osd("최근 기록 삭제됨");
 				ui.browse->enterFolder(HOMEDIR, pl);
 				homeZone = HOME_EMPTY;
 				homeStrip = 0;
@@ -1518,14 +1518,14 @@ namespace bp
 		{
 			MoreItem i;
 			i.glyph = &G_GEAR;
-			i.label = "Settings";
+			i.label = "설정";
 			i.act = [this](Player& pl) { ui.openSettings(pl, true); return false; };
 			right.push_back(i);
 		}
 		{
 			MoreItem i;
 			i.glyph = &G_SUN;
-			i.label = "Quick settings";
+			i.label = "빠른 설정";
 			i.act = [this](Player& pl) { ui.toggleQuick(pl); return false; };
 			right.push_back(i);
 		}
@@ -1534,7 +1534,7 @@ namespace bp
 			// Normal's way to the other layout (Console UI's main menu has Back to Normal)
 			MoreItem i;
 			i.glyph = &G_GRID;
-			i.label = "Console UI";
+			i.label = "콘솔 UI";
 			i.note = "A main menu; every page the whole width";
 			i.act = [](Player& pl) {
 				Settings st = pl.settings;
@@ -1548,7 +1548,7 @@ namespace bp
 		if (!forItem)
 		{
 			m.glyph = &G_HOME;
-			m.title = "Home";
+			m.title = "홈";
 			m.note = std::to_string(recent.size()) + (recent.size() == 1 ? " item" : " items") + " in Recent";
 			m.rows = right;
 			m.cols = 1;
@@ -1574,7 +1574,7 @@ namespace bp
 		if (isNetPath(path) && !isMediaFile(path))
 		{
 			std::string n = netBaseName(path);
-			if (isComicName(n) && !p.settings.mangaOn) { alert("Comics need the Manga reader", "Turn it on in Extensions to read CBZ and CBR files."); return; }
+			if (isComicName(n) && !p.settings.mangaOn) { alert("만화 뷰어가 필요합니다", "확장 기능에서 만화 뷰어를 켜면 CBZ와 CBR을 읽을 수 있습니다."); return; }
 			if (isDocumentName(n) || isComicName(n)) { browse->netOpenCopy(path, p); return; }
 			alert("Can\xE2\x80\x99t open this file", "\"" + n + "\" isn\xE2\x80\x99t a video, song, photo, book or document the player can open.");
 			return;
@@ -1711,8 +1711,8 @@ namespace bp
 
 	int Ui::drawChip(int right, int mid, int kind, bool card)
 	{
-		static const char* ROW[] = {"", "Playing", "Paused", "In browser", "Stopped"};
-		static const char* CARD[] = {"", "Now", "Paused", "Browser", "Stopped"};
+		static const char* ROW[] = {"", "재생 중", "일시 정지", "브라우저에서", "재생 정지"};
+		static const char* CARD[] = {"", "지금", "일시 정지", "브라우저", "재생 정지"};
 		const Glyph* g = kind == 1 ? &G_PLAY : kind == 2 ? &G_PAUSE : kind == 3 ? &G_LAPTOP : nullptr;
 		std::string t = (card ? CARD : ROW)[std::clamp(kind, 0, 4)];
 		int tw = (int)std::lround(textWidth(t, 0) / sx), gw = g ? glyphW(*g, 1) + 5 : 0;

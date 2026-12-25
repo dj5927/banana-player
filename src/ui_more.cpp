@@ -166,7 +166,7 @@ namespace bp
 				row.font = F_P16;
 				k.row(s.row(i), row);
 			}
-			k.hints({{s.spec.chips || s.spec.tiles || s.spec.cols > 1 ? "D-pad" : "UP/DOWN", "Move"}, {"A", "Choose"}, {"X/B", "Close"}});
+			k.hints({{s.spec.chips || s.spec.tiles || s.spec.cols > 1 ? "D-pad" : "UP/DOWN", "이동"}, {"A", "선택"}, {"X/B", "닫기"}});
 		}
 
 		std::string signature(const Player& p) const override

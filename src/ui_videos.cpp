@@ -22,7 +22,7 @@ namespace bp
 	namespace
 	{
 		// Videos' sorts (More › Sort, stepped in place): the labels the row's value shows
-		const char* SORT_LABELS[Ui::Videos::SORTS] = {"Name", "Newest first", "Biggest first"};
+		const char* SORT_LABELS[Ui::Videos::SORTS] = {"이름", "최신순", "큰 파일순"};
 
 		// (the file-scope helpers name what they use in full: Ui's own names are private to it, and its nested
 		// types need the Ui:: prefix here)
@@ -288,7 +288,7 @@ namespace bp
 			for (auto& e : p.resumeStore().all())
 				if (e.position >= 0 && worthResuming(e.position, e.duration) && paths.count(e.path)) unfinished++;
 		}
-		return {{"All", all}, {"Folders", folders}, {"Not finished", unfinished}};
+		return {{"전체", all}, {"폴더", folders}, {"Not finished", unfinished}};
 	}
 
 	// ---- playing ----
@@ -314,7 +314,7 @@ namespace bp
 		ui.playRequest.paths = paths;
 		ui.playRequest.index = index;
 		ui.playRequest.source.kind = SourceKind::Folder;
-		ui.playRequest.source.title = folder.empty() ? "Videos" : baseName(folder);
+		ui.playRequest.source.title = folder.empty() ? "동영상" : baseName(folder);
 	}
 
 	// ---- the head (the shell asks) ----
@@ -329,8 +329,8 @@ namespace bp
 
 	std::vector<Ui::Hint> Ui::Videos::hintList(const Player&) const
 	{
-		if (!folder.empty()) return {{"A", "Play"}, {"X", "More"}, {"\xE2\x97\x80/\xE2\x96\xB6", "Page"}, {"B", ui.search->visiting() ? "Results" : "Videos"}};
-		return {{"A", "Play / open"}, {"X", "More"}, {"L/R", "View"}, {"\xE2\x97\x80/\xE2\x96\xB6", "Page"}, {"B", "Quit"}};
+		if (!folder.empty()) return {{"A", "재생"}, {"X", "더 보기"}, {"\xE2\x97\x80/\xE2\x96\xB6", "페이지"}, {"B", ui.search->visiting() ? "검색 결과" : "동영상"}};
+		return {{"A", "재생 / 열기"}, {"X", "더 보기"}, {"L/R", "보기"}, {"\xE2\x97\x80/\xE2\x96\xB6", "페이지"}, {"B", "종료"}};
 	}
 
 	void Ui::Videos::accentFirst(Kit::Empty& e, const std::vector<std::string>& lines, const char* word) const
@@ -360,12 +360,12 @@ namespace bp
 			h.crumb = "Videos \xE2\x80\xBA " + baseName(folder);
 			return h;
 		}
-		h.title = "Videos";
+		h.title = "동영상";
 		if (!snap || generation() == 0)
 		{
 			// the first read's live line, as the mock-up draws it: where from is known at once, how far is the
 			// pass's own counter ("From Videos and Movies on both cards · 31 videos so far")
-			h.crumb = "Reading the cards";
+			h.crumb = "SD 카드 읽는 중";
 			h.more = false;
 			if (ui.indexWorker)
 			{
@@ -374,7 +374,7 @@ namespace bp
 				{
 					MediaFolders mf = mediaFolders();
 					std::string from = mediaFromWords(mf.videos);
-					h.crumb = (from.empty() ? std::string("Reading the cards") : "From " + from) + " \xC2\xB7 " +
+					h.crumb = (from.empty() ? std::string("SD 카드 읽는 중") : "From " + from) + " \xC2\xB7 " +
 						std::to_string(pr.videos) + (pr.videos == 1 ? " video so far" : " videos so far");
 				}
 			}
@@ -400,7 +400,7 @@ namespace bp
 			auto* store = ui.browse->playlists->plStore.get();
 			bool likable = store && PlaylistStore::likable(path);
 			bool liked = likable && store->isLiked(path);
-			m.rows.push_back({&G_PLAY, "Play from the start", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_PLAY, "처음부터 재생", "", "", [this, path](Player& p) {
 				if (p.playing() && !p.playingPhoto() && p.currentPath() == path)
 				{
 					p.seekFraction(0);
@@ -416,37 +416,37 @@ namespace bp
 				return false;
 			}});
 			if (store)
-				m.rows.push_back({&G_PLUS, "Add to playlist\xE2\x80\xA6", "", "", [this, path, label](Player& p) {
+				m.rows.push_back({&G_PLUS, "재생 목록에 추가…", "", "", [this, path, label](Player& p) {
 					ui.browse->playlists->openAddOne(path, label, -1, p);
 					return false;
 				}});
 			if (likable)
-				m.rows.push_back({liked ? &G_HEART : &G_HEART_O, liked ? "Unlike" : "Like", "", "",
+				m.rows.push_back({liked ? &G_HEART : &G_HEART_O, liked ? "좋아요 취소" : "좋아요", "", "",
 					[this, path, label, liked](Player& p) {
 						bool was = ui.browse->playlists->plStore && ui.browse->playlists->plStore->isLiked(path);
 						if (ui.setLikedPath(p, path, label, -1, !was) != was) ui.likeCard(p, !was, label);
 						return false;
 					}, false, false, liked, true});
-			m.rows.push_back({&G_FOLDER, "Show in Files", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_FOLDER, "파일에서 보기", "", "", [this, path](Player& p) {
 				ui.showInFiles(path, p);
 				return false;
 			}});
-			m.rows.push_back({&G_INFO, "Info", "", "", [this, path](Player& p) { ui.openFileInfo(path, ""); return false; }});
+			m.rows.push_back({&G_INFO, "정보", "", "", [this, path](Player& p) { ui.openFileInfo(path, ""); return false; }});
 			// the file's own rows, as Files' More has them (ui_fileops.cpp's fileOpsAct): the clipboard's flow is
 			// Files' (Copy: open the folder it goes in, then SELECT), Delete asks as it does there
-			m.rows.push_back({&G_PAGE, "Copy\xE2\x80\xA6", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_PAGE, "복사…", "", "", [this, path](Player& p) {
 				ui.browse->fileOpsAct(CTX_F_COPY, path, p);
 				return false;
 			}});
-			m.rows.push_back({&G_MOVE, "Move\xE2\x80\xA6", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_MOVE, "이동…", "", "", [this, path](Player& p) {
 				ui.browse->fileOpsAct(CTX_F_MOVE, path, p);
 				return false;
 			}});
-			m.rows.push_back({&G_PENCIL, "Rename\xE2\x80\xA6", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_PENCIL, "이름 변경…", "", "", [this, path](Player& p) {
 				ui.browse->fileOpsAct(CTX_F_RENAME, path, p);
 				return false;
 			}});
-			m.rows.push_back({&G_TRASH, "Delete", "", "", [this, path](Player& p) {
+			m.rows.push_back({&G_TRASH, "삭제", "", "", [this, path](Player& p) {
 				std::vector<std::string> one{path};
 				ui.browse->filesDeleteAsk(one, p);
 				return false;
@@ -455,7 +455,7 @@ namespace bp
 			// store's own newest-first), where it reads from, the Web dashboard
 			std::vector<MoreItem> section;
 			if (folder.empty() && view != 2)
-				section.push_back({&G_DOWN, "Sort", "", "", [this](Player&) {
+				section.push_back({&G_DOWN, "정렬", "", "", [this](Player&) {
 					sortStep(1);
 					return false;
 				}, false, false, false, true, SORT_LABELS[sort]});
@@ -648,11 +648,11 @@ namespace bp
 				v.glyph = &G_FILM;
 				v.title = "No videos here yet";
 				v.lines = lines;
-				accentFirst(v, lines, "Videos");
+				accentFirst(v, lines, "동영상");
 				accentFirst(v, lines, "Movies");
-				v.key1 = "Browse Files";
+				v.key1 = "파일 탐색";
 				v.glyph1 = &G_FOLDER;
-				v.key2 = "Web dashboard";
+				v.key2 = "웹 대시보드";
 				v.glyph2 = &G_QR;
 				v.pressed1 = touch == T_EMPTY1 && !touchMoved;
 				v.pressed2 = touch == T_EMPTY2 && !touchMoved;

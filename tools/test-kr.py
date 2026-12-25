@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Verify originals, coverage, names, and package coexistence, not physical handheld behavior."""
+import hashlib,json,sys,zipfile,pathlib
+root=pathlib.Path(__file__).resolve().parent.parent
+fonts={'RIDIBatang.otf':'f13a49c0815d254ac15e392953a0b056613dec08ceb378e54eeed14c4fda9a54','NanumGothic-Regular.ttf':'76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31'}
+for name,sha in fonts.items():
+    f=root/'assets/fonts'/name
+    assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        assert '--bundle' in sys.argv, 'fontTools is required for desktop tests'
+    else:
+        cmap=TTFont(f).getBestCmap()
+        assert all(c in cmap for c in range(0xAC00,0xD7A4))
+sd=json.loads((root/'packaging/store/catalog-entry.json').read_text())
+assert sd['id']=='bananaplayer_kr' and sd['name']=='바나나플레이어'
+assert sd['package']['root']=='BananaPlayer_kr'
+assert sd['release']['github']=='dj5927/banana-player'
+assert sd['release']['asset']=='BananaPlayer_kr-{version}-aarch64.zip'
+assert '/data/home/.config/banana-player_kr' in (root/'src/main.cpp').read_text()
+assert all(n in (root/'src/textreader.cpp').read_text() for n in fonts)
+assert 'userFontsDir' in (root/'src/textreader.cpp').read_text()
+if '--bundle' in sys.argv:
+    zip_path,=list((root/'dist').glob('BananaPlayer_kr-*-aarch64.zip'))
+    with zipfile.ZipFile(zip_path) as z:
+        names=set(z.namelist())
+        assert '바나나플레이어.sh' in names
+        assert 'BananaPlayer_kr/bin/banana-player_kr' in names
+        assert not any(n.startswith('BananaPlayer/') or n=='Banana Player.sh' for n in names)
+        for n,h in fonts.items():
+            assert hashlib.sha256(z.read('BananaPlayer_kr/share/banana-player_kr/fonts/'+n)).hexdigest()==h
+        for n in ('RIDIBatang-OFL.txt','NanumGothic-OFL.txt'):
+            assert 'BananaPlayer_kr/share/banana-player_kr/licenses/'+n in names
+print('KR FONT AND PACKAGE ISOLATION PASS')

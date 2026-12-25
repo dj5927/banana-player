@@ -33,9 +33,9 @@ namespace bp
 	namespace
 	{
 		// the strategies of the Reading rows (settings.cpp's ids, by index) and a group's short name
-		const char* const DOC_FONTS[5] = {"Serif", "Sans", "Mono", "Pixel", "CJK pixel"};
-		const char* const DOC_SIZES[5] = {"Small", "Medium", "Large", "Larger", "Largest"};
-		const char* const DOC_THEMES[5] = {"Match theme", "Dark", "Light", "Sepia", "Black"};
+		const char* const DOC_FONTS[5] = {"명조", "고딕", "고정폭", "픽셀", "CJK 픽셀"};
+		const char* const DOC_SIZES[5] = {"작게", "중간", "크게", "더 크게", "가장 크게"};
+		const char* const DOC_THEMES[5] = {"테마에 맞춤", "어둡게", "밝게", "세피아", "검정"};
 		std::string docLabel(const char* const* labels, int count, int v)
 		{
 			return labels[v >= 0 && v < count ? v : 0];
@@ -349,8 +349,8 @@ namespace bp
 			return std::string(theme::palette(s.theme).name) + " \xC2\xB7 screen off " + screenOffLabel(s.screenOffAfter) + " \xC2\xB7 " +
 				(s.lidKeepPlaying ? "the lid keeps playing" : "the lid pauses");
 		case GROUP_WEB:
-			if (ui.incognito) return "Off in incognito";
-			if (!s.webDashboard) return "Off";
+			if (ui.incognito) return "시크릿 모드에서 끔";
+			if (!s.webDashboard) return "끔";
 			return ui.webClients() == 0 ? "On \xC2\xB7 No browser yet"
 				: "On \xC2\xB7 " + std::to_string(ui.webClients()) + (ui.webClients() == 1 ? " browser" : " browsers");
 		case GROUP_UPDATES: return ui.updateStatus();
@@ -361,27 +361,27 @@ namespace bp
 
 	std::string Ui::SettingsPage::title() const
 	{
-		return ui.setGroup >= 0 ? GROUP_NAMES[ui.setGroup] : "Settings";
+		return ui.setGroup >= 0 ? GROUP_NAMES[ui.setGroup] : "설정";
 	}
 
 	std::string Ui::SettingsPage::crumb() const
 	{
 		if (ui.setGroup >= 0) return "Settings \xC2\xB7 " + std::to_string(ui.setGroup + 1) + " of " + std::to_string(GROUPS);
-		return std::string("Banana Player ") + BP_VERSION;
+		return std::string("바나나플레이어 ") + BP_VERSION;
 	}
 
 	std::vector<Ui::Hint> Ui::SettingsPage::hints(const Player&) const
 	{
 		// B closes Settings back to where START was pressed; Quit lives in Quick settings (F), which the hint keeps in
 		// sight now that the Menu's keys are gone
-		if (ui.setGroup < 0) return {{"D-PAD", "Move"}, {"A", "Open"}, {"F", "Quick settings"}, {"B/START", "Back"}};
+		if (ui.setGroup < 0) return {{"D-PAD", "이동"}, {"A", "열기"}, {"F", "빠른 설정"}, {"B/START", "뒤로"}};
 		auto rows = settingRows();
 		bool action = ui.cursor >= 0 && ui.cursor < (int)rows.size() && (rows[ui.cursor] == CHECK_ROW || rows[ui.cursor] == INSTALL_ROW ||
 			rows[ui.cursor] == CLEAR_ROW || rows[ui.cursor] == SOUND_ROW || rows[ui.cursor] == SOUND_FX_ROW);
 		if (action)
-			return {{"A", rows[ui.cursor] == CLEAR_ROW ? "Clear" : rows[ui.cursor] == CHECK_ROW ? "Check" : rows[ui.cursor] == SOUND_ROW || rows[ui.cursor] == SOUND_FX_ROW ? "Open" : "Update"},
-				{"UP/DOWN", "Choose"}, {"L/R", "Group"}, {"B", "Back"}};
-		return {{"UP/DOWN", "Choose"}, {"LEFT/RIGHT", "Change"}, {"L/R", "Group"}, {"B", "Back"}};
+			return {{"A", rows[ui.cursor] == CLEAR_ROW ? "지우기" : rows[ui.cursor] == CHECK_ROW ? "확인" : rows[ui.cursor] == SOUND_ROW || rows[ui.cursor] == SOUND_FX_ROW ? "열기" : "업데이트"},
+				{"UP/DOWN", "선택"}, {"L/R", "그룹"}, {"B", "뒤로"}};
+		return {{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"L/R", "그룹"}, {"B", "뒤로"}};
 	}
 
 	void Ui::SettingsPage::draw(const Player& p)
@@ -432,14 +432,14 @@ namespace bp
 			}
 			else if (row == TOP_LIGHT_ROW || row == BOTTOM_LIGHT_ROW)
 			{
-				r.label = row == BOTTOM_LIGHT_ROW ? "Bottom brightness" : p.settings.sameBrightness ? "Brightness" : "Top brightness";
+				r.label = row == BOTTOM_LIGHT_ROW ? "Bottom brightness" : p.settings.sameBrightness ? "밝기" : "Top brightness";
 				int pm = ui.backlight.permille(row == TOP_LIGHT_ROW ? Backlight::TOP : Backlight::BOTTOM);
 				value = pm < 0 ? "-" : std::to_string((pm + 5) / 10) + "%";
 			}
 			else if (row == SOUND_ROW)
 			{
-				r.label = "Equalizer";
-				value = !p.settings.eqOn ? "Off" : p.settings.eqPreset.empty() ? CUSTOM_NAME : p.settings.eqPreset;
+				r.label = "이퀄라이저";
+				value = !p.settings.eqOn ? "끔" : p.settings.eqPreset.empty() ? CUSTOM_NAME : p.settings.eqPreset;
 				action = true;
 			}
 			else if (row == SOUND_FX_ROW)
@@ -452,20 +452,20 @@ namespace bp
 			{
 				r.label = "Clear play history";
 				size_t n = p.history().items().size();
-				value = ui.clearArmed ? "Press again to clear" : n ? std::to_string(n) + (n == 1 ? " file" : " files") : "Empty";
+				value = ui.clearArmed ? "한 번 더 눌러 지우기" : n ? std::to_string(n) + (n == 1 ? " file" : " files") : "비어 있음";
 				action = true;
 			}
 			else if (row == CHECK_ROW || row == INSTALL_ROW)
 			{
-				r.label = "Check for updates";
+				r.label = "업데이트 확인";
 				value = ui.updateStatus();
 				if (row == INSTALL_ROW)
 				{
 					r.label = "Update to " + ui.updater->available();
 					int pct = ui.updater->progress();
-					value = ui.updater->state() == Updater::State::Ready ? "Restart now"
-						: ui.updater->state() == Updater::State::Downloading ? (pct >= 0 ? std::to_string(pct) + "%" : "Downloading")
-						: ui.updater->state() == Updater::State::Failed ? "Try again" : "Download";
+					value = ui.updater->state() == Updater::State::Ready ? "지금 다시 시작"
+						: ui.updater->state() == Updater::State::Downloading ? (pct >= 0 ? std::to_string(pct) + "%" : "다운로드 중")
+						: ui.updater->state() == Updater::State::Failed ? "다시 시도" : "다운로드";
 				}
 				action = true;
 			}

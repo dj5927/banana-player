@@ -111,7 +111,7 @@ namespace bp
 			if (isNetPath(p.currentPath()))
 			{
 				const NetServer* sv = ui.netStore && parseNetPath(p.currentPath(), np) ? ui.netStore->find(np.server) : nullptr;
-				out += std::string(" \xC2\xB7 ") + (sv ? serverName(*sv) : "Network");
+				out += std::string(" \xC2\xB7 ") + (sv ? serverName(*sv) : "네트워크");
 			}
 			return out;
 		}
@@ -137,7 +137,7 @@ namespace bp
 		};
 		auto track = [&](TrackType type) {
 			const Track* t = p.selected(type);
-			if (!t) return std::string("Off");
+			if (!t) return std::string("끔");
 			auto list = p.tracksOf(type);
 			int n = 1;
 			for (size_t i = 0; i < list.size(); i++)
@@ -147,11 +147,11 @@ namespace bp
 		const Settings& st = p.settings;
 		if (!p.playingAudio())
 		{
-			add(C_SUBS, &G_CC, "Subtitles", track(TrackType::Sub), false);
-			add(C_AUDIO, &G_SPEAKER, "Audio", track(TrackType::Audio), false);
+			add(C_SUBS, &G_CC, "자막", track(TrackType::Sub), false);
+			add(C_AUDIO, &G_SPEAKER, "오디오", track(TrackType::Audio), false);
 			// a look on is named in yellow (docs/redesign "video-look"): a film with lines on it is never a mystery
 			int look = p.lookInUse().look;
-			add(C_PICTURE, &G_PICTURE, "Picture", look != LOOK_OFF ? pictureLookLabel(look) : aspectName(p.aspect),
+			add(C_PICTURE, &G_PICTURE, "화면", look != LOOK_OFF ? pictureLookLabel(look) : aspectName(p.aspect),
 				look != LOOK_OFF || p.aspect != AspectMode::Fit);
 		}
 		else
@@ -159,7 +159,7 @@ namespace bp
 			// two chips, one per choice (the preset and the effect were one value before): what changes the sound is
 			// yellow, so an EQ or effect left on can't go unnoticed
 			std::string preset = st.eqPreset.empty() ? CUSTOM_NAME : st.eqPreset;
-			add(C_SOUND, &G_EQ, "Equalizer", st.eqOn ? preset : "Off", st.eqOn);
+			add(C_SOUND, &G_EQ, "이퀄라이저", st.eqOn ? preset : "끔", st.eqOn);
 			add(C_FX, &G_SPEAKER, "Sound FX", FX_SHORT[std::clamp((int)st.soundFx, 0, SOUNDFX_COUNT - 1)],
 				st.soundFx != SoundFx::None);
 			// the Show mode in its short forms on the chip only (the style is named on View › Display and in
@@ -167,16 +167,16 @@ namespace bp
 			int show = std::clamp(st.musicShow, 0, SHOWS - 1);
 			add(C_TOP, showGlyph(show, st.visualizer), "Display", SHOW_SHORT[show], false);
 		}
-		add(C_SPEED, &G_SPEED, "Speed", speedLabel(p.speed), std::fabs(p.speed - 1) > 1e-6);
+		add(C_SPEED, &G_SPEED, "배속", speedLabel(p.speed), std::fabs(p.speed - 1) > 1e-6);
 		// Repeat is its own state (Off / All / One): the chip steps it in place; a song's fourth chip is Shuffle
-		if (p.playingAudio()) add(C_SHUFFLE, &G_SHUFFLE, "Shuffle", st.shuffle ? "On" : "Off", st.shuffle);
-		else add(C_MODE, st.loop == LOOP_ONE ? &G_LOOP_ONE : &G_LOOP, "Repeat", LOOP_SHORT[std::clamp(st.loop, 0, LOOPS - 1)],
+		if (p.playingAudio()) add(C_SHUFFLE, &G_SHUFFLE, "무작위 재생", st.shuffle ? "켬" : "끔", st.shuffle);
+		else add(C_MODE, st.loop == LOOP_ONE ? &G_LOOP_ONE : &G_LOOP, "반복", LOOP_SHORT[std::clamp(st.loop, 0, LOOPS - 1)],
 			st.loop != LOOP_OFF);
 		// a browser page plays it: these are the handheld's (their graphs, its screen), so they say so and are dim;
 		// the buttons still answer (chipAct says why nothing changed)
 		if (ui.predicting(p))
 			for (auto& d : out)
-				if (d.kind == C_SOUND || d.kind == C_FX || d.kind == C_TOP || d.kind == C_PICTURE) { d.look.value = "Handheld"; d.look.off = true; }
+				if (d.kind == C_SOUND || d.kind == C_FX || d.kind == C_TOP || d.kind == C_PICTURE) { d.look.value = "휴대기기"; d.look.off = true; }
 		return out;
 	}
 
@@ -492,7 +492,7 @@ namespace bp
 			// the session's Step (Previous RESTART_S in restarts; a burst counts every press; a page playing it moves on
 			// there, the copy here following held). What the session doesn't have (it disagrees: logged), as before
 			if (SessionHost::get().stepsHere(p)) { SessionHost::get().step(b == Button::R ? 1 : -1); break; }
-			if (b == Button::L ? !p.back() : !p.next()) p.osd(b == Button::L ? "This is the first one" : "This is the last one");
+			if (b == Button::L ? !p.back() : !p.next()) p.osd(b == Button::L ? "첫 번째 항목입니다" : "마지막 항목입니다");
 			break;
 		default: break;
 		}
@@ -540,27 +540,27 @@ namespace bp
 		}));
 		m.tiles.push_back(item(&G_MOON, "Screen off", [u](Player&) { u->panel.set(false); return false; }));
 		// the sleep timer: its sheet (what is left, in yellow, while one runs)
-		m.tiles.push_back(item(&G_CLOCK, ui.sleep->running() ? ui.sleep->label() : "Sleep timer", [u](Player&) { u->sleep->openSheet(); return false; }));
+		m.tiles.push_back(item(&G_CLOCK, ui.sleep->running() ? ui.sleep->label() : "취침 타이머", [u](Player&) { u->sleep->openSheet(); return false; }));
 		m.tiles.back().lit = ui.sleep->running();
-		m.tiles.push_back(item(&G_INFO, "Info", [u](Player&) {
+		m.tiles.push_back(item(&G_INFO, "정보", [u](Player&) {
 			u->page = Page::Info;
 			u->cursor = u->scroll = 0;
 			u->infoAt = 0;	// read at once
 			return false;
 		}));
 		// its folder: the player left first (it plays on behind the browser), then the folder (showBrowser)
-		m.rows.push_back(item(&G_FOLDER, "Show in folder", [u](Player& p) { u->showAfterLeave = p.currentPath(); return true; }));
+		m.rows.push_back(item(&G_FOLDER, "폴더에서 보기", [u](Player& p) { u->showAfterLeave = p.currentPath(); return true; }));
 		// a song: Keep playing (Music rail lists play on past their last song), switched here in place
 		if (audio)
 		{
-			m.rows.push_back(item(&G_SHUFFLE, "Autoplay", [](Player& p) {
+			m.rows.push_back(item(&G_SHUFFLE, "자동 재생", [](Player& p) {
 				Settings st = p.settings;
 				st.keepPlaying = !st.keepPlaying;
 				p.setSettings(st);
 				fprintf(stderr, "ui: keep playing %s (More)\n", st.keepPlaying ? "on" : "off");
 				return false;
 			}));
-			m.rows.back().note = p.settings.keepPlaying ? "On" : "Off";
+			m.rows.back().note = p.settings.keepPlaying ? "켬" : "끔";
 			m.rows.back().lit = p.settings.keepPlaying;
 			m.rows.back().stay = true;
 		}
@@ -600,12 +600,12 @@ namespace bp
 			it.act = [act = std::move(act)](Player& p) { act(p); return false; };
 			return it;
 		};
-		m.chips.push_back(chip(&G_PICTURE, "Shown", p.photo().fill ? "Fill" : "Fit", p.photo().fill, [](Player& p) { p.togglePhotoFill(); }));
-		m.chips.push_back(chip(&G_REFRESH, "Keep zoom", p.settings.keepPhotoZoom ? "On" : "Off", !p.settings.keepPhotoZoom,
+		m.chips.push_back(chip(&G_PICTURE, "표시", p.photo().fill ? "채우기" : "맞춤", p.photo().fill, [](Player& p) { p.togglePhotoFill(); }));
+		m.chips.push_back(chip(&G_REFRESH, "Keep zoom", p.settings.keepPhotoZoom ? "켬" : "끔", !p.settings.keepPhotoZoom,
 			[](Player& p) { Settings s = p.settings; s.keepPhotoZoom = !s.keepPhotoZoom; p.setSettings(s); }));
-		m.chips.push_back(chip(&G_MOVE, "Pan area", p.settings.panRight ? "Right" : "Left", p.settings.panRight,
+		m.chips.push_back(chip(&G_MOVE, "이동 영역", p.settings.panRight ? "오른쪽" : "왼쪽", p.settings.panRight,
 			[](Player& p) { Settings s = p.settings; s.panRight = !s.panRight; p.setSettings(s); }));
-		m.chips.push_back(chip(&G_MOVE, "A drag moves", p.settings.dragBox ? "The box" : "The photo", !p.settings.dragBox,
+		m.chips.push_back(chip(&G_MOVE, "A drag moves", p.settings.dragBox ? "상자" : "사진", !p.settings.dragBox,
 			[](Player& p) { Settings s = p.settings; s.dragBox = !s.dragBox; p.setSettings(s); }));
 		auto row = [](const Glyph* g, const char* label, std::function<bool(Player&)> act) {
 			MoreItem it;
@@ -627,20 +627,20 @@ namespace bp
 			it.lit = u->slideshow;
 			m.rows.push_back(it);
 		}
-		m.rows.push_back(row(&G_INFO, "Info", [u](Player&) {
+		m.rows.push_back(row(&G_INFO, "정보", [u](Player&) {
 			u->page = Page::Info;
 			u->cursor = u->scroll = 0;
 			u->infoAt = 0;	// read at once
 			return false;
 		}));
-		m.rows.push_back(row(&G_FOLDER, "Show in folder", [u](Player& p) { u->showAfterLeave = p.currentPath(); return true; }));
+		m.rows.push_back(row(&G_FOLDER, "폴더에서 보기", [u](Player& p) { u->showAfterLeave = p.currentPath(); return true; }));
 		if (!isNetPath(p.currentPath()))
 		{
 			// the file's own rows, as Files' More has them (the clipboard's flow is Files': the viewer leaves for the
 			// photo's folder; Delete asks first, then the viewer closes)
-			m.rows.push_back(row(&G_PAGE, "Copy\xE2\x80\xA6", [u](Player& pl) { u->browse->photoFileOp(CTX_F_COPY, pl.currentPath(), pl); return true; }));
-			m.rows.push_back(row(&G_MOVE, "Move\xE2\x80\xA6", [u](Player& pl) { u->browse->photoFileOp(CTX_F_MOVE, pl.currentPath(), pl); return true; }));
-			MoreItem del = row(&G_TRASH, "Delete", [u](Player& pl) { u->browse->photoFileOp(CTX_F_DELETE, pl.currentPath(), pl); return false; });
+			m.rows.push_back(row(&G_PAGE, "복사…", [u](Player& pl) { u->browse->photoFileOp(CTX_F_COPY, pl.currentPath(), pl); return true; }));
+			m.rows.push_back(row(&G_MOVE, "이동…", [u](Player& pl) { u->browse->photoFileOp(CTX_F_MOVE, pl.currentPath(), pl); return true; }));
+			MoreItem del = row(&G_TRASH, "삭제", [u](Player& pl) { u->browse->photoFileOp(CTX_F_DELETE, pl.currentPath(), pl); return false; });
 			del.danger = true;
 			m.rows.push_back(del);
 		}
@@ -760,7 +760,7 @@ namespace bp
 		int tabCount(const Player& p) const { return hasChapters(p) ? 2 : 1; }
 		std::vector<std::string> labels(const Player& p) const
 		{
-			std::vector<std::string> out{"Up next"};
+			std::vector<std::string> out{"다음 재생"};
 			if (hasChapters(p)) out.push_back("Chapters " + std::to_string(p.chapters.size()));
 			return out;
 		}
@@ -782,7 +782,7 @@ namespace bp
 		int rowCount(const Player& p) const { return sections(p).rows(); }
 		int shown(const Player& p) const { return std::min(std::max(1, rowCount(p)), lay::LIST_ROWS); }
 		static constexpr const char* HEADING_ON = "Autoplay \xC2\xB7 songs picked for you", *HEADING_OFF = "Songs picked for you";
-		static std::string headingAction(const Player& p) { return p.settings.keepPlaying ? "Turn off" : "Turn on"; }
+		static std::string headingAction(const Player& p) { return p.settings.keepPlaying ? "끄기" : "켜기"; }
 		// Keep playing on or off (the heading's chip, X): the setting; what it added stays in the list
 		void toggleKeepPlaying(Player& p)
 		{
@@ -831,7 +831,7 @@ namespace bp
 			h.repeatGlyph = {right, cy - 8, 16, 16};
 			h.repeatArea = {right + 22, cy - 20, segW, 40};
 			right -= 12;
-			int labelW = ui.kit->textW("Shuffle", F_I12);
+			int labelW = ui.kit->textW("무작위 재생", F_I12);
 			int swW = 16 + 6 + labelW + 7 + 40;
 			right -= swW;
 			h.shuffleGlyph = {right, cy - 8, 16, 16};
@@ -883,7 +883,7 @@ namespace bp
 				{
 					MoreItem play;
 					play.glyph = &G_PLAY;
-					play.label = "Play from here";
+					play.label = "여기부터 재생";
 					play.act = [this, i](Player& p) { choose(i, p); return false; };
 					m.rows.push_back(play);
 				}
@@ -1058,10 +1058,10 @@ namespace bp
 			const Settings& st = p.settings;
 			int cy = s.head.y + s.head.h / 2;
 			ui.drawGlyphMid(G_SHUFFLE, h.shuffleGlyph.x + 8, cy, DIM_ON);
-			ui.drawTextMid("Shuffle", F_I12, DIM_ON, h.shuffleLabel.x, cy, h.shuffleLabel.w);
+			ui.drawTextMid("무작위 재생", F_I12, DIM_ON, h.shuffleLabel.x, cy, h.shuffleLabel.w);
 			k.toggle(h.toggleX, cy, st.shuffle);
 			ui.drawGlyphMid(G_LOOP, h.repeatGlyph.x + 8, cy, DIM_ON);
-			k.segment(h.repeatArea, {"Off", "All", "One"}, std::clamp(st.loop, 0, LOOPS - 1));
+			k.segment(h.repeatArea, {"끔", "전체", "One"}, std::clamp(st.loop, 0, LOOPS - 1));
 
 			// the rows: Up next (its own order under Shuffle) or every chapter with its start, each row's look made
 			// from a copy of what it shows (the list may draw a row after this draw)
@@ -1109,7 +1109,7 @@ namespace bp
 				if (now)
 				{
 					row.glyph = drives ? &G_QR : paused ? &G_PAUSE : &G_PLAY;
-					row.pill = drives ? "Browser" : paused ? "Paused" : "Now";
+					row.pill = drives ? "브라우저" : paused ? "일시 정지" : "지금";
 					row.tone = drives || paused ? Kit::Pill::Fact : Kit::Pill::Live;
 				}
 				else row.lead = std::to_string(i + 1);
@@ -1121,11 +1121,11 @@ namespace bp
 			rows.draw(ui, v, nr, rowOf, [sc](int r) { return sc.isHead(r); });
 			ui.drawScrollBar(s.rowsY, shown(p) * lay::LIST_ROW, rows.first(), shown(p), nr);
 
-			std::vector<Hint> hints{{"UP/DOWN", "Move"}, {"LEFT/RIGHT", "Page"}, {"A", "Play from here"}};
-			if (tab == 0) hints.push_back({"X", "More"});
-			if (hasChapters(p)) hints.push_back({"L/R", "Tab"});
-			if (tab == 1) hints.push_back({"L2/R2", "Chapter"});
-			hints.push_back({"Y/B", "Close"});
+			std::vector<Hint> hints{{"UP/DOWN", "이동"}, {"LEFT/RIGHT", "페이지"}, {"A", "여기부터 재생"}};
+			if (tab == 0) hints.push_back({"X", "더 보기"});
+			if (hasChapters(p)) hints.push_back({"L/R", "탭"});
+			if (tab == 1) hints.push_back({"L2/R2", "챕터"});
+			hints.push_back({"Y/B", "닫기"});
 			k.hints(hints);
 		}
 
@@ -1163,7 +1163,7 @@ namespace bp
 	{
 		std::function<void()> closeParent;	// SELECT closes the whole sheet (Picture under this page)
 		int cursor = 0, slideRow = -1;
-		static constexpr const char* NAMES[4] = {"Brightness", "Contrast", "Saturation", "Gamma"};
+		static constexpr const char* NAMES[4] = {"밝기", "대비", "채도", "감마"};
 		AdjustSheet(Ui& u, std::function<void()> parent) : Overlay(u), closeParent(std::move(parent)) {}
 		const char* name() const override { return "adjust"; }
 		static std::string valueText(const Player& p, int i)
@@ -1236,7 +1236,7 @@ namespace bp
 			int cy = s.head.y + s.head.h / 2;
 			ui.drawGlyphMid(G_LEFT, backRect(s).x + 22, cy, ACCENT);
 			ui.drawTextMid("Adjust", F_P20, ACCENT, backRect(s).x + 52, cy, 260);
-			ui.drawTextMid("Picture", F_I12, DIM, s.head.x + s.head.w, cy, 0, 1);
+			ui.drawTextMid("화면", F_I12, DIM, s.head.x + s.head.w, cy, 0, 1);
 			for (int i = 0; i < 4; i++)
 			{
 				Rect r = rowRect(s, i);
@@ -1257,7 +1257,7 @@ namespace bp
 					ui.fillRound({std::min(mid, ex), track.y, std::abs(ex - mid), track.h}, i == cursor ? ACCENT : PRESSED, 3);
 				ui.fill({mid, track.y - 3, 1, track.h + 6}, DIM_ON);
 			}
-			k.hints({{"UP/DOWN", "Choose"}, {"LEFT/RIGHT", "Adjust"}, {"A", "To 0"}, {"X", "Reset all"}, {"B", "Picture"}});
+			k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "Adjust"}, {"A", "To 0"}, {"X", "모두 초기화"}, {"B", "화면"}});
 		}
 		std::string signature(const Player& p) const override
 		{
@@ -1296,7 +1296,7 @@ namespace bp
 		}
 		const char* name() const override { return "view"; }
 
-		static std::vector<std::string> labels() { return {"Subtitles", "Audio", "Picture", "Speed"}; }
+		static std::vector<std::string> labels() { return {"자막", "오디오", "화면", "배속"}; }
 		static const Glyph* glyphFor(int t)
 		{
 			static const Glyph* G[TABS] = {&G_CC, &G_SPEAKER, &G_PICTURE, &G_SPEED};
@@ -1311,7 +1311,7 @@ namespace bp
 				std::vector<Row> out;
 				for (double s : speedChoices())
 					out.push_back({(int64_t)std::lround(s * 100), speedLabel(s), std::fabs(p.speed - s) < 1e-6,
-						std::fabs(s - 1) < 1e-6 ? "Normal" : ""});
+						std::fabs(s - 1) < 1e-6 ? "보통" : ""});
 				return out;
 			}
 			int keep = ui.tracksTab;
@@ -1462,10 +1462,10 @@ namespace bp
 			rows.draw(ui, v, n, rowOf);
 			ui.drawScrollBar(s.rowsY, shown(p) * lay::LIST_ROW, rows.first(), shown(p), n);
 
-			std::vector<Hint> hints{{"UP/DOWN", "Move"}};
-			if (n > shown(p)) hints.push_back({"LEFT/RIGHT", "Page"});
-			hints.push_back({"A", tab == TAB_SPEED ? "Set" : "Choose"});
-			hints.push_back({"SELECT/B", "Close"});
+			std::vector<Hint> hints{{"UP/DOWN", "이동"}};
+			if (n > shown(p)) hints.push_back({"LEFT/RIGHT", "페이지"});
+			hints.push_back({"A", tab == TAB_SPEED ? "설정" : "선택"});
+			hints.push_back({"SELECT/B", "닫기"});
 			k.hints(hints);
 		}
 
@@ -1514,7 +1514,7 @@ namespace bp
 		}
 		const char* name() const override { return "songview"; }
 
-		static std::vector<std::string> labels() { return {"Display", "Equalizer", "Effects", "Speed"}; }
+		static std::vector<std::string> labels() { return {"Display", "이퀄라이저", "Effects", "배속"}; }
 		static const Glyph* glyphFor(int t, const Player& p)
 		{
 			switch (t)
@@ -1620,7 +1620,7 @@ namespace bp
 			{
 				double s = speedChoices()[i];
 				l.name = speedLabel(s);
-				l.note = std::fabs(s - 1) < 1e-6 ? "Normal" : "";
+				l.note = std::fabs(s - 1) < 1e-6 ? "보통" : "";
 				l.on = std::fabs(p.speed - s) < 1e-6;
 			}
 			else if (eqMode == EQ_OPTIONS)
@@ -1629,7 +1629,7 @@ namespace bp
 				int what = i >= 0 && i < (int)o.size() ? o[i] : Sound::EQO_CANCEL;
 				l.name = what == Sound::EQO_LIST ? "All presets..." : what == Sound::EQO_SAVE_TO ? "Save to " + quoted(p.settings.eqOrigin)
 					: what == Sound::EQO_SAVE_AS ? "Save as new preset..." : what == Sound::EQO_RENAME ? "Rename..." : what == Sound::EQO_DELETE ? "Delete..."
-					: what == Sound::EQO_RESET ? "Reset to " + quoted(p.settings.eqOrigin) : "Cancel";
+					: what == Sound::EQO_RESET ? "Reset to " + quoted(p.settings.eqOrigin) : "취소";
 				l.off = what == Sound::EQO_CANCEL;
 			}
 			else if (eqMode == EQ_LIST)
@@ -1645,7 +1645,7 @@ namespace bp
 			}
 			else if (eqMode == EQ_DELETE)
 			{
-				l.name = i == 0 ? "Delete" : "Cancel";
+				l.name = i == 0 ? "삭제" : "취소";
 				l.off = i != 0;
 			}
 			return l;
@@ -2026,12 +2026,12 @@ namespace bp
 			ui.drawTextMid(preset, F_P16, on ? TEXT : DIM, e.name.x + e.name.w / 2, cy, e.name.w - 2 * e.prevArrow.w - 8, 2);
 			k.caps("R2", e.nextCap.x, cy, ACCENT, SURFACE);
 			// On / Off on Y, then Save on A
-			ui.drawTextMid(on ? "On" : "Off", F_I12, on ? TEXT : DIM, e.onLabelX, cy, 24, 1);
+			ui.drawTextMid(on ? "켬" : "끔", F_I12, on ? TEXT : DIM, e.onLabelX, cy, 24, 1);
 			k.caps("Y", e.onCapX, cy, ACCENT, SURFACE);
 			k.toggle(e.toggleX, cy, on);
 			Kit::Key save;
 			save.glyph = &G_CHECK;
-			save.label = !custom ? "Saved" : ui.sound->eqOriginIsUser(p) ? "Save" : "Save as";
+			save.label = !custom ? "저장됨" : ui.sound->eqOriginIsUser(p) ? "저장" : "Save as";
 			save.key = "A";
 			save.off = !custom;
 			k.key(e.save, save);
@@ -2119,15 +2119,15 @@ namespace bp
 			{
 				Kit::Row row;
 				row.font = F_P16;
-				row.name = "Ambient mode";
-				row.note = p.settings.matchAlbumArt ? "On" : "Off";
+				row.name = "분위기 모드";
+				row.note = p.settings.matchAlbumArt ? "켬" : "끔";
 				row.focused = cursor == DISPLAY_FOOT;
 				row.pressed = press == P_TILE && pressAt == DISPLAY_FOOT;
 				row.radio = true;
 				row.radioOn = p.settings.matchAlbumArt;
 				k.row(d.foot, row);
 			}
-			k.hints({{"D-PAD", "Move"}, {"A", "Set"}, {"SELECT", "Next mode"}, {"B", "Close"}});
+			k.hints({{"D-PAD", "이동"}, {"A", "설정"}, {"SELECT", "Next mode"}, {"B", "닫기"}});
 		}
 
 		void draw(const Player& p) override
@@ -2144,7 +2144,7 @@ namespace bp
 			if (tab == TAB_EQ && eqMode == EQ_MAIN)
 			{
 				drawEq(p, s);
-				k.hints({{"LEFT/RIGHT", "Band"}, {"UP/DOWN", "Level"}, {"L2/R2", "Preset"}, {"X", "Options"}, {"B", "Close"}});
+				k.hints({{"LEFT/RIGHT", "Band"}, {"UP/DOWN", "Level"}, {"L2/R2", "Preset"}, {"X", "옵션"}, {"B", "닫기"}});
 				return;
 			}
 			// the rows: Show and its style row, the effects, the speeds; the equalizer's dialogs as rows too
@@ -2173,15 +2173,15 @@ namespace bp
 			rows.settleOn(rowsKind(), cursor, v, n, 0);
 			rows.draw(ui, v, n, rowOf);
 			ui.drawScrollBar(s.rowsY, shownN * lay::LIST_ROW, rows.first(), shownN, n);
-			if (eqMode == EQ_LIST) k.hints({{"UP/DOWN", "Move"}, {"A", "Choose"}, {"B", "Back"}});
-			else if (eqMode == EQ_DELETE) k.hints({{"UP/DOWN", "Move"}, {"A", "Choose"}, {"B", "Cancel"}});
-			else if (eqMode == EQ_OPTIONS) k.hints({{"UP/DOWN", "Move"}, {"A", "Choose"}, {"B", "Back"}});
+			if (eqMode == EQ_LIST) k.hints({{"UP/DOWN", "이동"}, {"A", "선택"}, {"B", "뒤로"}});
+			else if (eqMode == EQ_DELETE) k.hints({{"UP/DOWN", "이동"}, {"A", "선택"}, {"B", "취소"}});
+			else if (eqMode == EQ_OPTIONS) k.hints({{"UP/DOWN", "이동"}, {"A", "선택"}, {"B", "뒤로"}});
 			else
 			{
-				std::vector<Hint> hints{{"UP/DOWN", "Move"}};
-				if (n > shownN) hints.push_back({"LEFT/RIGHT", "Page"});
-				hints.push_back({"A", "Choose"});
-				hints.push_back({"SELECT/B", "Close"});
+				std::vector<Hint> hints{{"UP/DOWN", "이동"}};
+				if (n > shownN) hints.push_back({"LEFT/RIGHT", "페이지"});
+				hints.push_back({"A", "선택"});
+				hints.push_back({"SELECT/B", "닫기"});
 				k.hints(hints);
 			}
 		}
@@ -2308,12 +2308,12 @@ namespace bp
 				row.focused = scroll + i == cursor;
 				row.pressed = scroll + i == pressed;
 				// where it plays now says so; the handheld says what comes with it
-				if (at) row.pill = !hh && sh.pageWaits() ? "Waiting for a tap there" : (hh ? !p.paused : sh.session().playing) ? "Playing now" : hh ? "Paused here" : "Paused there";
+				if (at) row.pill = !hh && sh.pageWaits() ? "Waiting for a tap there" : (hh ? !p.paused : sh.session().playing) ? "재생 중" : hh ? "Paused here" : "Paused there";
 				else if (hh) row.note = "Equalizer, effects, visualizer";
 				k.row(s.row(i), row);
 			}
 			ui.drawScrollBar(s.rowsY, s.spec.rows * lay::SHEET_ROW, scroll, SHOWN, n);
-			k.hints({{"UP/DOWN", "Move"}, {"A", "Play there"}, {"B", "Back"}});
+			k.hints({{"UP/DOWN", "이동"}, {"A", "Play there"}, {"B", "뒤로"}});
 		}
 		std::string signature(const Player& p) const override
 		{
@@ -2331,10 +2331,10 @@ namespace bp
 	{
 		if (!p.settings.buttonHotkeys) return {{"", "Button hotkeys are off: the keys on this screen do it all"}};
 		if (ui.pageDrives(p))
-			return {{"A", ui.pagePlaying() ? "Pause there" : "Play there"}, {"Hold A", "Play here"}, {"L/R", "Step"}, {"X/SELECT", "More"}, {"B", "Back"}};
-		std::vector<Hint> out{{"LEFT/RIGHT", "Seek"}, {"UP/DOWN", "Volume"}, {"X/SELECT", "More"}, {"Y", "List"}};
-		if (chapters) out.push_back({"L2/R2", "Chapter"});
-		out.push_back({"B", "Back"});
+			return {{"A", ui.pagePlaying() ? "Pause there" : "Play there"}, {"Hold A", "Play here"}, {"L/R", "Step"}, {"X/SELECT", "더 보기"}, {"B", "뒤로"}};
+		std::vector<Hint> out{{"LEFT/RIGHT", "Seek"}, {"UP/DOWN", "음량"}, {"X/SELECT", "더 보기"}, {"Y", "목록"}};
+		if (chapters) out.push_back({"L2/R2", "챕터"});
+		out.push_back({"B", "뒤로"});
 		return out;
 	}
 
@@ -2394,7 +2394,7 @@ namespace bp
 		}
 		else if (p.loading())
 		{
-			state = "Loading" + std::string(SDL_GetTicks() / 400 % 4, '.');
+			state = "로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.');
 			stInk = DIM_ON;
 		}
 		else if (ui.predicting(p))
@@ -2406,13 +2406,13 @@ namespace bp
 		else if (p.paused)
 		{
 			stMark = &G_PAUSE;
-			state = "Paused";
+			state = "일시 정지";
 			stInk = DIM_ON;
 		}
 		else
 		{
 			stMark = &G_PLAY;
-			state = "Playing";
+			state = "재생 중";
 		}
 		if (!hotkeys) state += " \xC2\xB7 buttons off";
 		Kit::Header head;
@@ -2493,9 +2493,9 @@ namespace bp
 			Kit::Transport t[5];
 			t[0].glyph = &G_PREV; t[0].label = "Prev"; t[0].key = capOf("L");	// never dimmed: it can always go back to the start
 			t[1].glyph = &G_REW; t[1].label = "5 s"; t[1].key = capOf("LEFT");
-			t[2].glyph = still ? &G_PLAY_BIG : &G_PAUSE_BIG; t[2].label = still ? "Play" : "Pause"; t[2].key = capOf("A");
+			t[2].glyph = still ? &G_PLAY_BIG : &G_PAUSE_BIG; t[2].label = still ? "재생" : "일시 정지"; t[2].key = capOf("A");
 			t[2].primary = true;
-			if (err && p.errorNet) { t[2].glyph = &G_REFRESH; t[2].label = "Retry"; }
+			if (err && p.errorNet) { t[2].glyph = &G_REFRESH; t[2].label = "다시 시도"; }
 			if (drives)
 			{
 				// the hold that plays it here, the key filling as it goes
@@ -2503,7 +2503,7 @@ namespace bp
 				if (ui.playHoldAt) t[2].hold = std::min(1.0, (now - ui.playHoldAt) / (double)PLAY_HOLD_MS);
 			}
 			t[3].glyph = &G_FF; t[3].label = "10 s"; t[3].key = capOf("RIGHT");
-			t[4].glyph = &G_NEXT; t[4].label = "Next"; t[4].key = capOf("R");
+			t[4].glyph = &G_NEXT; t[4].label = "다음"; t[4].key = capOf("R");
 			for (int i = 0; i < 5; i++)
 			{
 				t[i].off = !usable(T_PREV + i, p);
@@ -2517,17 +2517,17 @@ namespace bp
 			Uint32 now = SDL_GetTicks();
 			bool liked = ui.likedNow(p), added = ui.addFlashUntil && now < ui.addFlashUntil;
 			Kit::Key keys[4];
-			keys[0].glyph = liked ? &G_HEART : &G_HEART_O; keys[0].label = liked ? "Liked" : "Like"; keys[0].key = hasL3() ? capOf("L3") : "";
+			keys[0].glyph = liked ? &G_HEART : &G_HEART_O; keys[0].label = liked ? "좋아요" : "좋아요"; keys[0].key = hasL3() ? capOf("L3") : "";
 			keys[0].lit = liked;
 			// Add to playlist: no button of its own; a check for a moment once it's added
-			keys[1].glyph = added ? &G_CHECK : &G_PLUS; keys[1].label = "Playlist"; keys[1].lit = added;
+			keys[1].glyph = added ? &G_CHECK : &G_PLUS; keys[1].label = "재생 목록"; keys[1].lit = added;
 			// Sleep: the sleep timer's sheet (no button of its own: X, then its tile). While one runs it reads what is
 			// left, in yellow with the dot (away from normal)
 			bool sleeping = ui.sleep->running();
-			keys[2].glyph = &G_CLOCK; keys[2].label = sleeping ? ui.sleep->label() : "Sleep"; keys[2].lit = sleeping;
+			keys[2].glyph = &G_CLOCK; keys[2].label = sleeping ? ui.sleep->label() : "절전"; keys[2].lit = sleeping;
 			// Stop: the row's fourth, at the right edge, in plain ink (More's red tile stays). It stops everywhere,
 			// the place kept: no cap, since no button does it on this screen
-			keys[3].glyph = &G_STOP; keys[3].label = "Stop";
+			keys[3].glyph = &G_STOP; keys[3].label = "정지";
 			for (int i = 0; i < 4; i++)
 			{
 				keys[i].off = !usable(T_LIKE + i, p);
@@ -2549,7 +2549,7 @@ namespace bp
 		{
 			NextUp nx = nextUp(p);
 			Kit::Line line;
-			line.label = "Next";
+			line.label = "다음";
 			line.pressed = pressed == T_NEXTLINE;
 			if (nx.round)
 			{

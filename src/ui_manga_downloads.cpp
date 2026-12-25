@@ -32,7 +32,7 @@ namespace bp
 
 	namespace
 	{
-		const char* const MDL_NAMES[4] = {"This chapter", "Next 5 unread", "All unread", "Choose chapters\xE2\x80\xA6"};
+		const char* const MDL_NAMES[4] = {"현재 챕터", "Next 5 unread", "All unread", "Choose chapters\xE2\x80\xA6"};
 		constexpr int MDL_CHOOSE_ROWS = 7;
 
 		std::string dlChapterName(const MangaChapter& c)
@@ -44,7 +44,7 @@ namespace bp
 				snprintf(buf, sizeof buf, "Chapter %g", c.number);
 				return buf;
 			}
-			return "Chapter";
+			return "챕터";
 		}
 
 		// a chapter the card holds is this one of the source's list: the number is the download's own (ComicInfo's),
@@ -342,12 +342,12 @@ namespace bp
 		switch (m.kind)
 		{
 		case MangaDlMark::Running:
-			text = m.total > 0 ? std::to_string(m.done) + "/" + std::to_string(m.total) : "Downloading\xE2\x80\xA6";
+			text = m.total > 0 ? std::to_string(m.done) + "/" + std::to_string(m.total) : "다운로드 중…";
 			ink = ACCENT;
 			break;
-		case MangaDlMark::Queued: text = "Queued"; break;
-		case MangaDlMark::Paused: text = "Paused"; break;
-		case MangaDlMark::Failed: text = "Failed"; ink = DANGER; break;
+		case MangaDlMark::Queued: text = "대기 중"; break;
+		case MangaDlMark::Paused: text = "일시 정지"; break;
+		case MangaDlMark::Failed: text = "실패"; ink = DANGER; break;
 		case MangaDlMark::OnCard:
 			// an icon, not words: the row's reading progress keeps its place beside it
 			ui.drawGlyphMid(G_DOWNLOAD, right - 10, cy, at ? ACCENT : DIM, 1);
@@ -576,7 +576,7 @@ namespace bp
 			for (auto& s : mdlCard) if (s.path == cardPath) series = &s;
 			if ((!queueId.empty() && !it) || (!cardPath.empty() && !series)) return m;
 			m.glyph = &G_DOWNLOAD;
-			m.title = it ? it->chapterTitle : series ? series->name : std::string("Downloads");
+			m.title = it ? it->chapterTitle : series ? series->name : std::string("다운로드");
 			auto cursorTo = [this](const std::string& qid, const std::string& path) {
 				mangaDlItemsRead();
 				int q = (int)mdlItems.size(), off = q + (q > 0 ? 1 : 0);
@@ -586,7 +586,7 @@ namespace bp
 			if (it)
 			{
 				bool paused = it->state == DlItem::Paused;
-				m.rows.push_back({paused ? &G_PLAY : &G_PAUSE, paused ? "Resume" : "Pause", "", "Y", [this, cursorTo, queueId, cardPath](Player& p) {
+				m.rows.push_back({paused ? &G_PLAY : &G_PAUSE, paused ? "이어보기" : "일시 정지", "", "Y", [this, cursorTo, queueId, cardPath](Player& p) {
 					cursorTo(queueId, "");
 					mangaDlKeyBase(Button::X, p);
 					return false;
@@ -620,7 +620,7 @@ namespace bp
 			if (q > 0)
 			{
 				bool paused = mangaNet && mangaNet->started() && mangaNet->queue().allPaused();
-				m.rows.push_back({paused ? &G_PLAY : &G_PAUSE, paused ? "Resume all" : "Pause all", "", "", [this](Player& p) {
+				m.rows.push_back({paused ? &G_PLAY : &G_PAUSE, paused ? "모두 계속" : "모두 정지", "", "", [this](Player& p) {
 					mangaDlItemsRead();
 					mdlCursor = (int)mdlItems.size();
 					mangaDlKeyBase(Button::X, p);
@@ -630,7 +630,7 @@ namespace bp
 			if (int failed = mangaDlFailedCount())
 			{
 				// trying again comes first: clearing loses the pages already fetched (#24)
-				m.rows.push_back({&G_DOWNLOAD, "Retry failed", std::to_string(failed), "", [this](Player& p) {
+				m.rows.push_back({&G_DOWNLOAD, "재시도 실패", std::to_string(failed), "", [this](Player& p) {
 					mangaDlQueuedOsd(p, mangaDlRetryFailed(false), 0);
 					return false;
 				}});
@@ -679,7 +679,7 @@ namespace bp
 						else if (mdlCardCursor >= (int)mdlCard[mdlCardAt].chapters.size())
 							mdlCardCursor = std::max(0, (int)mdlCard[mdlCardAt].chapters.size() - 1);
 					}
-					else ui.alert("Couldn\xE2\x80\x99t delete the chapter", "Is the card read only?");
+					else ui.alert("Couldn\xE2\x80\x99t delete the chapter", "SD 카드가 읽기 전용인가요?");
 				}
 				else
 				{
@@ -724,7 +724,7 @@ namespace bp
 					if (it.state == DlItem::Paused) mangaNet->queue().resume(it.id);
 					else if (it.state == DlItem::Failed)
 					{
-						if (!mangaDlRetryItem(it)) p.osd("Download it again from its series page", 2200);
+						if (!mangaDlRetryItem(it)) p.osd("작품 페이지에서 다시 다운로드하세요", 2200);
 					}
 					else if (mangaNet->downloader().status().runningId == it.id) mangaNet->downloader().cancel(it.id);
 					else mangaNet->queue().pause(it.id);
@@ -780,7 +780,7 @@ namespace bp
 					if (it.state == DlItem::Paused) mangaNet->queue().resume(it.id);
 					else if (it.state == DlItem::Failed)
 					{
-						if (!mangaDlRetryItem(it)) p.osd("Download it again from its series page", 2200);
+						if (!mangaDlRetryItem(it)) p.osd("작품 페이지에서 다시 다운로드하세요", 2200);
 					}
 					else if (mangaNet->downloader().status().runningId == it.id) mangaNet->downloader().cancel(it.id);
 					else mangaNet->queue().pause(it.id);
@@ -815,7 +815,7 @@ namespace bp
 					// (the folder only goes when nothing of the card's own is left in it)
 					if (rmdir(s.path.c_str()) != 0) deleted.erase(deleted.begin());
 					if (gone) p.osd("Deleted " + s.name, 1800);
-					else ui.alert("Couldn\xE2\x80\x99t delete the series", "Is the card read only?");
+					else ui.alert("Couldn\xE2\x80\x99t delete the series", "SD 카드가 읽기 전용인가요?");
 					mdlDeletePath.clear();
 					mdlDeleteAt = 0;
 					mangaDlEnsureCard(true);
@@ -956,7 +956,7 @@ namespace bp
 	{
 		if (mangaSrcChapters.empty())
 		{
-			p.osd("No chapters to download", 1800);
+			p.osd("다운로드할 챕터 없음", 1800);
 			return;
 		}
 		mangaDlEnsureCard(true);
@@ -1140,7 +1140,7 @@ namespace bp
 		std::string pausedPart = std::to_string(paused) + (paused == 1 ? " is" : " are");
 		if (added)
 		{
-			std::string t = added == 1 ? "Download queued" : std::to_string(added) + " chapters queued";
+			std::string t = added == 1 ? "다운로드 대기 중" : std::to_string(added) + " chapters queued";
 			if (paused) t += " \xC2\xB7 " + std::to_string(paused) + " stay" + (paused == 1 ? "s" : "") + " paused";
 			p.osd(t, paused ? 2600 : 1800);
 		}
@@ -1314,7 +1314,7 @@ namespace bp
 		if (r.serial == mdlImageSerial)
 		{
 			mdlImageSerial = 0;
-			if (!r.ok) { mangaDlAskFinish(false, r.error.empty() ? "A page didn\xE2\x80\x99t come" : r.error); return; }
+			if (!r.ok) { mangaDlAskFinish(false, r.error.empty() ? "페이지를 불러오지 못했습니다" : r.error); return; }
 			if (mdlAskImageAt < (int)mdlAskUrls.size()) mdlAskUrls[mdlAskImageAt] = r.imageUrl;
 			mdlAskImageAt++;
 			if (mdlAskImageAt < (int)mdlAskPages.size())
@@ -1481,16 +1481,16 @@ namespace bp
 			MangaDlMark m = mangaDlMarkFor(mangaSrcId, mangaSeriesId, mangaSrcChapters[i]);
 			switch (m.kind)
 			{
-			case MangaDlMark::Running: r.note = m.total > 0 ? std::to_string(m.done) + "/" + std::to_string(m.total) : "Downloading\xE2\x80\xA6"; break;
-			case MangaDlMark::Queued: r.note = "Queued"; break;
-			case MangaDlMark::Paused: r.note = "Paused"; break;
-			case MangaDlMark::Failed: r.note = "Failed"; r.danger = true; break;
-			case MangaDlMark::OnCard: r.note = "On card"; break;
+			case MangaDlMark::Running: r.note = m.total > 0 ? std::to_string(m.done) + "/" + std::to_string(m.total) : "다운로드 중…"; break;
+			case MangaDlMark::Queued: r.note = "대기 중"; break;
+			case MangaDlMark::Paused: r.note = "일시 정지"; break;
+			case MangaDlMark::Failed: r.note = "실패"; r.danger = true; break;
+			case MangaDlMark::OnCard: r.note = "SD 카드"; break;
 			default: break;
 			}
 			return r;
 		});
-		k.hints({{"A", "Select"}, {"Y", "Download"}, {"B", "Back"}});
+		k.hints({{"A", "선택"}, {"Y", "다운로드"}, {"B", "뒤로"}});
 	}
 
 	Ui::MoreSpec Ui::Manga::mangaDlMenuSpec()
@@ -1498,7 +1498,7 @@ namespace bp
 		MoreSpec m;
 		if (mdlSheet != MDLS_MENU) return m;
 		m.glyph = &G_DOWNLOAD;
-		m.title = "Download";
+		m.title = "다운로드";
 		// the card's room, and what a page of this source costs (the card's pages and bytes say)
 		uint64_t avg = 0, cardBytes = 0, cardPages = 0;
 		for (const auto& s : mdlCard)
@@ -1520,7 +1520,7 @@ namespace bp
 		{
 			MoreItem it;
 			it.glyph = &G_DOWNLOAD;
-			it.label = "Retry failed";
+			it.label = "재시도 실패";
 			it.note = std::to_string(failed);
 			it.act = [this](Player& p) {
 				int n = mangaDlRetryFailed(true);
@@ -1559,7 +1559,7 @@ namespace bp
 					if (pages > 0 && avg) rowBytes += (uint64_t)pages * avg;
 					else rowUnknown++;
 				}
-				if (one.empty()) it.note = "None";
+				if (one.empty()) it.note = "없음";
 				else if (rowBytes) it.note = "~" + formatBytes((long long)rowBytes);
 				else it.note = "size unknown";
 				if (rowUnknown && rowBytes) it.note += " +" + std::to_string(rowUnknown);
@@ -1587,16 +1587,16 @@ namespace bp
 			bool removable = it.state == DlItem::Failed || it.state == DlItem::Waiting;
 			m.glyph = &G_DOWNLOAD;
 			m.name = (it.seriesTitle.empty() ? it.seriesId : it.seriesTitle) + " \xC2\xB7 " + it.chapterTitle;
-			std::string state = it.state == DlItem::Paused ? "Paused"
+			std::string state = it.state == DlItem::Paused ? "일시 정지"
 				: it.state == DlItem::Failed ? dlFailedText(it.error, MangaJava::isSourceId(it.source))
-				: it.state == DlItem::Running ? "Downloading" : "Queued";
+				: it.state == DlItem::Running ? "다운로드 중" : "대기 중";
 			// (no pages yet: its page list never came, and Retry asks for it again)
 			m.second = total == 0 ? state : std::to_string(it.done) + " / " + std::to_string(total) + " pages \xC2\xB7 " + state;
 			m.bar = total > 0 ? it.done / (double)total : 0;
 			m.barBad = it.state == DlItem::Failed;
 			// the row's key: Y pauses or resumes it (a failed one tries again); Remove is in X · More
 			(void)removable;
-			m.keyLabel = it.state == DlItem::Paused ? "Resume" : it.state == DlItem::Failed ? "Retry" : "Pause";
+			m.keyLabel = it.state == DlItem::Paused ? "이어보기" : it.state == DlItem::Failed ? "다시 시도" : "일시 정지";
 			m.keyCap = "Y";
 			return m;
 		}
@@ -1604,7 +1604,7 @@ namespace bp
 		{
 			bool paused = mangaNet && mangaNet->started() && mangaNet->queue().allPaused();
 			m.glyph = paused ? &G_PLAY : &G_PAUSE;
-			m.name = paused ? "Resume all" : "Pause all";
+			m.name = paused ? "모두 계속" : "모두 정지";
 			m.note = mangaDlFailedCount() ? "Retry failed is in X \xC2\xB7 More" : paused ? "all paused" : "one at a time";
 			return m;
 		}
@@ -1641,7 +1641,7 @@ namespace bp
 
 	void Ui::Manga::drawMangaDownloads(const Player& p)
 	{
-		tabCrumb = "Downloads";
+		tabCrumb = "다운로드";
 		if (mdlCardOpen) { drawMangaDlCardSeries(p); return; }
 		mangaDlEnsureCard();
 		mangaDlAskPump();
@@ -1656,7 +1656,7 @@ namespace bp
 		if (q == 0 && c == 0)
 		{
 			drawMangaTabEmpty(p, G_DOWNLOAD, "Nothing downloaded yet", "R2 on a source\xE2\x80\x99s series page downloads it to read offline.");
-			ui.drawHints({{"B", "Back"}});
+			ui.drawHints({{"B", "뒤로"}});
 			return;
 		}
 		int off = q + (q > 0 ? 1 : 0), total = off + c;
@@ -1665,9 +1665,9 @@ namespace bp
 		mangaRows(mlDl, p, total, mdlScroll, mdlCursor, [this](int i) { return mangaDlRowAt(i); });
 		// the spec's keys: Y pause / resume, X More (Remove, Pause all, Clear failed, Delete from the card: asked there)
 		bool paused = mangaNet && mangaNet->started() && mangaNet->queue().allPaused();
-		if (mdlCursor < q) ui.drawHints({{"Y", "Pause / resume"}, {"X", "More"}, {"B", "Back"}});
-		else if (q > 0 && mdlCursor == q) ui.drawHints({{"A", paused ? "Resume all" : "Pause all"}, {"X", "More"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Open"}, {"X", "More"}, {"B", "Back"}});
+		if (mdlCursor < q) ui.drawHints({{"Y", "Pause / resume"}, {"X", "더 보기"}, {"B", "뒤로"}});
+		else if (q > 0 && mdlCursor == q) ui.drawHints({{"A", paused ? "모두 계속" : "모두 정지"}, {"X", "더 보기"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "열기"}, {"X", "더 보기"}, {"B", "뒤로"}});
 	}
 
 	void Ui::Manga::drawMangaDlCardSeries(const Player& p)
@@ -1688,7 +1688,7 @@ namespace bp
 		if (mdlCardCursor >= n) mdlCardCursor = std::max(0, n - 1);
 		mangaRows(mlDlCard, p, n, mdlCardScroll, mdlCardCursor, [this](int i) { return mangaDlCardRowAt(i); });
 		if (mdlDeleteAt) ui.drawFooterText("Press X again to delete it", ACCENT);
-		else ui.drawHints({{"A", "Read"}, {"X", "Delete"}, {"B", "Back"}});
+		else ui.drawHints({{"A", "읽기"}, {"X", "삭제"}, {"B", "뒤로"}});
 	}
 
 	// ---- signature() ----

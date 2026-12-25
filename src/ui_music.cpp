@@ -421,7 +421,7 @@ namespace bp
 		auto list = drawSongs(songPaths(), {}, RANDOM_SONGS, ((uint64_t)rd() << 32) ^ rd());
 		fprintf(stderr, "music: play random, %zu songs\n", list.size());
 		if (list.empty()) { p.osd("No songs in the library yet", 2000); return; }
-		play(list, 0, "Random", false, p);
+		play(list, 0, "무작위", false, p);
 	}
 
 	std::vector<PlaylistEntry> Ui::Music::albumEntries(int album) const
@@ -481,7 +481,7 @@ namespace bp
 		std::vector<std::string> paths;
 		for (uint32_t si : snap->albums[album].songs) paths.push_back(snap->songs[si].path);
 		if (paths.empty()) return;
-		play(paths, fromSong, "Album \xC2\xB7 " + wordOr(*snap, snap->albums[album].name, "Unknown album"), shuffle, p);
+		play(paths, fromSong, "Album \xC2\xB7 " + wordOr(*snap, snap->albums[album].name, "알 수 없는 앨범"), shuffle, p);
 	}
 
 	int Ui::Music::albumNamed(const std::string& name, const std::string& song) const
@@ -490,7 +490,7 @@ namespace bp
 		if (!snap) return -2;
 		for (int a = 0; a < (int)snap->albums.size(); a++)
 		{
-			if (wordOr(*snap, snap->albums[a].name, "Unknown album") != name) continue;
+			if (wordOr(*snap, snap->albums[a].name, "알 수 없는 앨범") != name) continue;
 			for (uint32_t si : snap->albums[a].songs)
 				if (snap->songs[si].path == song) return a;
 		}
@@ -502,7 +502,7 @@ namespace bp
 		auto snap = snapshot();
 		if (!snap) return -2;
 		for (int a = 0; a < (int)snap->artists.size(); a++)
-			if (wordOr(*snap, snap->artists[a].name, "Unknown artist") == name) return a;
+			if (wordOr(*snap, snap->artists[a].name, "알 수 없는 아티스트") == name) return a;
 		return -1;
 	}
 
@@ -514,7 +514,7 @@ namespace bp
 		if (songs.empty()) return;
 		std::vector<std::string> paths;
 		for (auto& e : songs) paths.push_back(e.path);
-		play(paths, fromSong, "Artist \xC2\xB7 " + wordOr(*snap, snap->artists[artist].name, "Unknown artist"),
+		play(paths, fromSong, "Artist \xC2\xB7 " + wordOr(*snap, snap->artists[artist].name, "알 수 없는 아티스트"),
 			shuffle, p);
 	}
 
@@ -546,7 +546,7 @@ namespace bp
 			artists = (int)snap->artists.size();
 		}
 		if (ui.browse->playlists->plStore) playlists = (int)ui.browse->playlists->plStore->list().size();
-		return {{"Albums", albums}, {"Artists", artists}, {"Playlists", playlists}, {"Folders", -1}};
+		return {{"앨범", albums}, {"아티스트", artists}, {"재생 목록", playlists}, {"폴더", -1}};
 	}
 
 	void Ui::Music::accentFirst(Kit::Empty& e, const std::vector<std::string>& lines, const char* word) const
@@ -565,15 +565,15 @@ namespace bp
 
 	std::vector<Ui::Hint> Ui::Music::hintList(const Player&) const
 	{
-		if (albumAt >= 0) return {{"A", "Play"}, {"Y", "Shuffle"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Keys, songs"}, {"X", "More"}, {"B", ui.search->visiting() ? "Results" : "Albums"}};
-		if (artistAt >= 0) return {{"A", "Play / open"}, {"Y", "Shuffle"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Albums, songs"}, {"X", "More"}, {"B", ui.search->visiting() ? "Results" : "Artists"}};
+		if (albumAt >= 0) return {{"A", "재생"}, {"Y", "무작위 재생"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Keys, songs"}, {"X", "더 보기"}, {"B", ui.search->visiting() ? "검색 결과" : "앨범"}};
+		if (artistAt >= 0) return {{"A", "재생 / 열기"}, {"Y", "무작위 재생"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Albums, songs"}, {"X", "더 보기"}, {"B", ui.search->visiting() ? "검색 결과" : "아티스트"}};
 		if (snapshot() && folderEmpty(*snapshot()))
-			return {{"A", "Browse Files"}, {"Y", "Web dashboard"}, {"L/R", "View"}, {"B", ui.search->visiting() ? "Results" : "Up"}};
+			return {{"A", "파일 탐색"}, {"Y", "웹 대시보드"}, {"L/R", "보기"}, {"B", ui.search->visiting() ? "검색 결과" : "위로"}};
 		if (view == V_FOLDERS)
-			return {{"A", "Open"}, {"Y", "Random"}, {"X", "More"}, {"L/R", "View"}, {"B", ui.search->visiting() ? "Results" : folderAt.empty() ? "Home" : "Up"}};
+			return {{"A", "열기"}, {"Y", "무작위"}, {"X", "더 보기"}, {"L/R", "보기"}, {"B", ui.search->visiting() ? "검색 결과" : folderAt.empty() ? "홈" : "위로"}};
 		// the views (the mock-up's music-albums and music-artists)
 		// (L3 Search left out for Y Random: six didn't fit, and the rail shows Search's own key)
-		return {{"A", "Open"}, {"Y", "Random"}, {"X", "More"}, {"L/R", "View"}, {"B", "Quit"}};
+		return {{"A", "열기"}, {"Y", "무작위"}, {"X", "더 보기"}, {"L/R", "보기"}, {"B", "종료"}};
 	}
 
 	Ui::ShellHead Ui::Music::head(const Player& p) const
@@ -586,8 +586,8 @@ namespace bp
 		if (snap && albumAt >= 0 && albumAt < (int)snap->albums.size())
 		{
 			const MediaAlbum& a = snap->albums[albumAt];
-			h.title = wordOr(*snap, a.name, "Unknown album");
-			h.crumb = wordOr(*snap, a.albumArtist, "Unknown artist");
+			h.title = wordOr(*snap, a.name, "알 수 없는 앨범");
+			h.crumb = wordOr(*snap, a.albumArtist, "알 수 없는 아티스트");
 			std::string counts = std::to_string(a.songs.size()) + (a.songs.size() == 1 ? " song" : " songs");
 			int videos = 0;
 			double total = 0;
@@ -608,19 +608,19 @@ namespace bp
 		if (snap && artistAt >= 0 && artistAt < (int)snap->artists.size())
 		{
 			const MediaArtist& a = snap->artists[artistAt];
-			h.title = wordOr(*snap, a.name, "Unknown artist");
+			h.title = wordOr(*snap, a.name, "알 수 없는 아티스트");
 			h.crumb = "Artist \xC2\xB7 " + std::to_string(a.albums.size()) + (a.albums.size() == 1 ? " album" : " albums") +
 				" \xC2\xB7 " + std::to_string(a.songs) + (a.songs == 1 ? " song" : " songs");
 			return h;
 		}
-		h.title = "Music";
+		h.title = "음악";
 		h.more = false;		// the empty page's keys are its own; the reading one has nothing to ask More of
 		if (!snap || generation() == 0)
 		{
 			// the first read's live line, as the mock-up draws it (music-reading): where from is known at once,
 			// how far is the pass's own counter ("From Music on both cards · 41 albums so far" — the songs are
 			// what the walk counts, so they are what the line says)
-			h.crumb = "Reading the cards";
+			h.crumb = "SD 카드 읽는 중";
 			if (ui.indexWorker)
 			{
 				auto pr = ui.indexWorker->progress();
@@ -628,7 +628,7 @@ namespace bp
 				{
 					MediaFolders mf = mediaFolders();
 					std::string from = mediaFromWords(mf.music);
-					h.crumb = (from.empty() ? std::string("Reading the cards") : "From " + from) + " \xC2\xB7 " +
+					h.crumb = (from.empty() ? std::string("SD 카드 읽는 중") : "From " + from) + " \xC2\xB7 " +
 						std::to_string(pr.songs) + (pr.songs == 1 ? " song so far" : " songs so far");
 				}
 			}
@@ -701,7 +701,7 @@ namespace bp
 		ui.openMore([this, songPath, songTitle, album, artist, folder](const Player& pl) {
 			MoreSpec m;
 			auto snap = this->snapshot();
-			if (!snap) { m.title = "Music"; return m; }
+			if (!snap) { m.title = "음악"; return m; }
 			std::vector<PlaylistEntry> entries;
 			std::string name, note;
 			if (!songPath.empty())
@@ -712,13 +712,13 @@ namespace bp
 			else if (album >= 0 && album < (int)snap->albums.size())
 			{
 				entries = albumEntries(album);
-				name = wordOr(*snap, snap->albums[album].name, "Unknown album");
+				name = wordOr(*snap, snap->albums[album].name, "알 수 없는 앨범");
 				note = std::to_string(entries.size()) + (entries.size() == 1 ? " song" : " songs");
 			}
 			else if (artist >= 0 && artist < (int)snap->artists.size())
 			{
 				entries = artistEntries(artist);
-				name = wordOr(*snap, snap->artists[artist].name, "Unknown artist");
+				name = wordOr(*snap, snap->artists[artist].name, "알 수 없는 아티스트");
 				note = std::to_string(entries.size()) + (entries.size() == 1 ? " song" : " songs");
 			}
 			if (songPath.empty() && !folder.empty())
@@ -727,7 +727,7 @@ namespace bp
 				name = baseName(folder);
 				note = std::to_string(entries.size()) + (entries.size() == 1 ? " song" : " songs");
 			}
-			if (name.empty()) { m.title = "Music"; return m; }
+			if (name.empty()) { m.title = "음악"; return m; }
 			m.glyph = !songPath.empty() || folder.empty() ? &G_NOTE : &G_FOLDER;
 			m.title = name;
 			m.note = note;
@@ -745,19 +745,19 @@ namespace bp
 			};
 			// these very entries into a playlist (a new one starts from the album's or the artist's name)
 			if (!entries.empty() && ui.browse->playlists->plStore)
-				m.rows.push_back(row(&G_PLUS, "Add to playlist\xE2\x80\xA6", note,
+				m.rows.push_back(row(&G_PLUS, "재생 목록에 추가…", note,
 					[this, entries, name](Player& p) { ui.browse->playlists->openPickerEntries(entries, name, p); return false; }));
 			bool likable = !songPath.empty() && ui.browse->playlists->plStore && PlaylistStore::likable(songPath);
 			bool liked = likable && ui.browse->playlists->plStore->isLiked(songPath);
 			if (likable)
-				m.rows.push_back(row(liked ? &G_HEART : &G_HEART_O, liked ? "Unlike" : "Like", "",
+				m.rows.push_back(row(liked ? &G_HEART : &G_HEART_O, liked ? "좋아요 취소" : "좋아요", "",
 					[this, songPath, songTitle, liked](Player& p) {
 						bool was = ui.browse->playlists->plStore && ui.browse->playlists->plStore->isLiked(songPath);
 						if (ui.setLikedPath(p, songPath, songTitle, -1, !was) != was) ui.likeCard(p, !was, songTitle);
 						return false;
 					}, liked, true));
 			if (!entries.empty())
-				m.rows.push_back(row(&G_FOLDER, "Show in Files", "",
+				m.rows.push_back(row(&G_FOLDER, "파일에서 보기", "",
 					[this, path = !songPath.empty() || folder.empty() ? entries.front().path : folder](Player& p) {
 						ui.showInFiles(path, p);
 						return false;
@@ -1033,7 +1033,7 @@ namespace bp
 					else if (t == T_KEY + 1) playAlbum(albumAt, 0, true, p);
 					else if (t == T_KEY + 2)
 						ui.browse->playlists->openPickerEntries(albumEntries(albumAt),
-							wordOr(*snap, snap->albums[albumAt].name, "Unknown album"), p);
+							wordOr(*snap, snap->albums[albumAt].name, "알 수 없는 앨범"), p);
 				}
 				else if (artistAt >= 0 && artistAt < (int)snap->artists.size())
 				{
@@ -1041,7 +1041,7 @@ namespace bp
 					else if (t == T_KEY + 1) playArtist(artistAt, 0, true, p);
 					else if (t == T_KEY + 2)
 						ui.browse->playlists->openPickerEntries(artistEntries(artistAt),
-							wordOr(*snap, snap->artists[artistAt].name, "Unknown artist"), p);
+							wordOr(*snap, snap->artists[artistAt].name, "알 수 없는 아티스트"), p);
 				}
 				return false;
 			}
@@ -1188,7 +1188,7 @@ namespace bp
 		if (!reading && snap && albumAt >= 0 && albumAt < (int)snap->albums.size())
 		{
 			const MediaAlbum& a = snap->albums[albumAt];
-			const std::string name = wordOr(*snap, a.name, "Unknown album");
+			const std::string name = wordOr(*snap, a.name, "알 수 없는 앨범");
 			lay::PageHead h = lay::pageHead(inner, 2, 3);
 			Kit::PageHead v;
 			if (!a.songs.empty())
@@ -1210,7 +1210,7 @@ namespace bp
 				if (!year && s.year) year = s.year;
 			}
 			if (videos) counts += ", " + std::to_string(videos) + (videos == 1 ? " a video" : " videos");
-			v.lines = {wordOr(*snap, a.albumArtist, "Unknown artist") + (year ? " \xC2\xB7 " + std::to_string(year) : ""),
+			v.lines = {wordOr(*snap, a.albumArtist, "알 수 없는 아티스트") + (year ? " \xC2\xB7 " + std::to_string(year) : ""),
 				counts + (total > 0 ? " \xC2\xB7 " + formatTime(total) : "")};
 			v.focused = keyFocus;
 			v.pressed = touch >= T_KEY && touch < T_KEY + 3 && !touchMoved ? touch - T_KEY : -1;
@@ -1253,7 +1253,7 @@ namespace bp
 		if (!reading && snap && artistAt >= 0 && artistAt < (int)snap->artists.size())
 		{
 			const MediaArtist& a = snap->artists[artistAt];
-			const std::string name = wordOr(*snap, a.name, "Unknown artist");
+			const std::string name = wordOr(*snap, a.name, "알 수 없는 아티스트");
 			std::vector<uint32_t> albums = artistAlbumsByYear(artistAt);
 			std::vector<PlaylistEntry> songs = artistEntries(artistAt);
 			lay::PageHead h = lay::pageHead(inner, 1, 3);
@@ -1288,7 +1288,7 @@ namespace bp
 				for (int j = 0; j < per; j++)
 				{
 					const MediaAlbum& al = snap->albums[albums[albumScroll + j]];
-					const std::string an = wordOr(*snap, al.name, "Unknown album");
+					const std::string an = wordOr(*snap, al.name, "알 수 없는 앨범");
 					Kit::Album cell;
 					if (!al.songs.empty())
 					{
@@ -1324,7 +1324,7 @@ namespace bp
 				m.glyph = &G_NOTE;
 				m.name = e.title;
 				m.note = e.duration > 0 ? formatTime(e.duration) : "";
-				if (plays(e.path)) { m.pill = "Now"; m.tone = Kit::Pill::Live; }
+				if (plays(e.path)) { m.pill = "지금"; m.tone = Kit::Pill::Live; }
 				m.heart = store && store->isLiked(e.path);
 				m.focused = i == focus;
 				m.pressed = i == pressed;
@@ -1358,12 +1358,12 @@ namespace bp
 			emptyKey[1] = e.key[1];
 			Kit::Empty v;
 			v.glyph = &G_NOTE;
-			v.title = "No music here yet";
+			v.title = "음악이 없습니다";
 			v.lines = lines;
-			accentFirst(v, lines, "Music");
-			v.key1 = "Browse Files";
+			accentFirst(v, lines, "음악");
+			v.key1 = "파일 탐색";
 			v.glyph1 = &G_FOLDER;
-			v.key2 = "Web dashboard";
+			v.key2 = "웹 대시보드";
 			v.glyph2 = &G_QR;
 			v.pressed1 = touch == T_EMPTY1 && !touchMoved;
 			v.pressed2 = touch == T_EMPTY2 && !touchMoved;
@@ -1382,9 +1382,9 @@ namespace bp
 			v.title = "This folder is empty";
 			v.lines = lines;
 			accentFirst(v, lines, folderName(folderShown(*snap)).c_str());
-			v.key1 = "Browse Files";
+			v.key1 = "파일 탐색";
 			v.glyph1 = &G_FOLDER;
-			v.key2 = "Web dashboard";
+			v.key2 = "웹 대시보드";
 			v.glyph2 = &G_QR;
 			v.pressed1 = touch == T_EMPTY1 && !touchMoved;
 			v.pressed2 = touch == T_EMPTY2 && !touchMoved;
@@ -1438,7 +1438,7 @@ namespace bp
 				else
 				{
 					m.note = songLength(*snap, snap->songs[r.song]);
-					if (plays(r.path)) { m.pill = "Now"; m.tone = Kit::Pill::Live; }
+					if (plays(r.path)) { m.pill = "지금"; m.tone = Kit::Pill::Live; }
 					m.heart = store && store->isLiked(r.path);
 				}
 				m.focused = i == focus;
@@ -1465,7 +1465,7 @@ namespace bp
 			int n = (int)snap->albums.size();
 			auto cellOf = [=, focus = cursor](int i) {
 				const MediaAlbum& a = snap->albums[i];
-				const std::string name = wordOr(*snap, a.name, "Unknown album");
+				const std::string name = wordOr(*snap, a.name, "알 수 없는 앨범");
 				Kit::Album cell;
 				if (!a.songs.empty())
 				{
@@ -1474,7 +1474,7 @@ namespace bp
 				}
 				cell.artKey = name;
 				cell.title = name;
-				cell.artist = wordOr(*snap, a.albumArtist, "Unknown artist");
+				cell.artist = wordOr(*snap, a.albumArtist, "알 수 없는 아티스트");
 				bool here = false;
 				for (uint32_t si : a.songs)
 					if (plays(snap->songs[si].path)) { here = true; break; }
@@ -1515,7 +1515,7 @@ namespace bp
 		auto artistOf = [=, focus = cursor, pressed = touchMoved ? -1 : touch - T_ARTIST](int i) {
 			const MediaArtist& a = snap->artists[i];
 			Kit::Artist row;
-			row.name = wordOr(*snap, a.name, "Unknown artist");
+			row.name = wordOr(*snap, a.name, "알 수 없는 아티스트");
 			row.second = std::to_string(a.albums.size()) + (a.albums.size() == 1 ? " album" : " albums") + " \xC2\xB7 " +
 				std::to_string(a.songs) + (a.songs == 1 ? " song" : " songs");
 			row.focused = i == focus;

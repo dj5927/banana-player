@@ -1,47 +1,47 @@
-  {
-   "id": "bananaplayer",
-   "name": "Banana Player",
-   "tile": "Banana Player",
-   "kind": "app",
-   "developer": "tonywei92",
-   "genre": "Media",
-   "players": "1",
-   "releasedate": "20261107T000000",
-   "accent": "#8a6a10",
-   "summary": "Videos and music on both screens: the picture on top, touch controls below.",
-   "description": "A video and music player made for the two screens: the picture plays on the top screen, and the bottom one has the controls, by button or touch (seek, scrub with a finger, speed from 0.5x to 2.5x, Fit, Fill or Stretch). Plays MP4, MKV, WebM, AVI and more, with subtitles (in the file or beside it, in many languages) and audio tracks, and music (MP3, FLAC, OGG, WAV and more) with its album art, a visualizer or both, looping one song or a whole folder. A file list finds what's on both cards; a folder plays as a playlist, and each file comes back where you left it, with its audio track and subtitles. Touch lock, the bottom screen off, pause when the lid closes, and F + L2 for a screenshot. Put videos and music anywhere on the card (a videos folder in roms gets its own shortcut); its settings and places stay in the card's home/.config/banana-player, also when the app is removed. Decoding is done by the CPU: up to 720p plays smoothly. Made by tonywei92 (free software, MIT); the Store follows its releases.",
-   "icon": "apps/bananaplayer/icon.png",
-   "screenshots": [
-    "apps/bananaplayer/screen.png"
-   ],
-   "devices": [
+{
+  "id": "bananaplayer_kr",
+  "name": "바나나플레이어",
+  "tile": "바나나플레이어",
+  "kind": "app",
+  "developer": "tonywei92 / dj5927 (한글판)",
+  "genre": "Media",
+  "players": "1",
+  "releasedate": "20261107T000000",
+  "accent": "#8a6a10",
+  "summary": "두 화면으로 영상, 음악, 책을 즐기는 한글 미디어 플레이어.",
+  "description": "바나나플레이어 한글판. 영상과 음악, TXT/EPUB/PDF 및 만화 읽기를 지원합니다. 리디바탕과 나눔고딕 및 사용자 글꼴을 선택할 수 있습니다. 원본과 별도 설치 및 업데이트되며 설정은 home/.config/banana-player_kr에 저장됩니다. 원본: tonywei92, MIT.",
+  "icon": "apps/bananaplayer_kr/icon.png",
+  "screenshots": [
+    "apps/bananaplayer_kr/screen.png"
+  ],
+  "devices": [
     "rgds",
     "rgds-plus"
-   ],
-   "release": {
-    "github": "tonywei92/banana-player",
+  ],
+  "release": {
+    "github": "dj5927/banana-player",
     "tag_prefix": "v",
-    "asset": "BananaPlayer-{version}-aarch64.zip"
-   },
-   "package": {
-    "root": "BananaPlayer",
-    "dest": "/storage/.config/rocknixds/bananaplayer",
-    "check": "bin/banana-player",
+    "asset": "BananaPlayer_kr-{version}-aarch64.zip"
+  },
+  "package": {
+    "root": "BananaPlayer_kr",
+    "dest": "/storage/.config/rocknixds/bananaplayer_kr",
+    "check": "bin/banana-player_kr",
     "executable": [
-     "launch.sh",
-     "bin/banana-player"
+      "launch.sh",
+      "bin/banana-player_kr"
     ],
     "version_file": "VERSION",
     "version_match": "([0-9][0-9.]*)"
-   },
-   "menu": {
-    "system": "bananaplayer",
-    "folder": "/storage/.config/rocknixds/apps/bananaplayer",
-    "entry": "BananaPlayer.sh",
+  },
+  "menu": {
+    "system": "bananaplayer_kr",
+    "folder": "/storage/.config/rocknixds/apps/bananaplayer_kr",
+    "entry": "바나나플레이어.sh",
     "launch": "launch.sh",
     "ports": false,
     "media": {
-     "image": "share/banana-player/bananaplayer-tile.png"
+      "image": "share/banana-player_kr/bananaplayer-tile.png"
     }
-   }
   }
+}

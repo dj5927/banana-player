@@ -135,13 +135,13 @@ namespace bp
 			// Pixelify Sans, else Fusion Pixel (CJK, at a multiple of its 12 pixels as on the bottom panel), Noto Sans
 			std::vector<FontRun> runs(Face f, float units, const std::string& s) const
 			{
-				static const char* FALLBACKS[] = {FONT_CJK, "NotoSansThai.ttf", "NotoSansArabic.ttf", "NotoSansHebrew.ttf",
+				static const char* FALLBACKS[] = {FONT_KR, FONT_CJK, "NotoSansThai.ttf", "NotoSansArabic.ttf", "NotoSansHebrew.ttf",
 					"NotoSansDevanagari.ttf"};
 				const int pt = std::max(6, (int)std::lround(units * k));
 				const int cjkPt = std::max(12, (int)std::lround(units * k / 12.0f) * 12);
-				auto fallback = [&](size_t i) { return fileFont(fonts, FALLBACKS[i], i == 0 ? cjkPt : pt); };
+				auto fallback = [&](size_t i) { return fileFont(fonts, FALLBACKS[i], i == 1 ? cjkPt : pt); };
 				TTF_Font* ja = hasKana(s) ? fileFont(fonts, FONT_JA_FORMS, cjkPt) : nullptr;
-				return fontRuns(s, font(f, units), sizeof FALLBACKS / sizeof FALLBACKS[0], fallback, fallback(0), ja);
+				return fontRuns(s, font(f, units), sizeof FALLBACKS / sizeof FALLBACKS[0], fallback, fallback(1), ja);
 			}
 			int textW(Face f, float units, const std::string& s) const
 			{

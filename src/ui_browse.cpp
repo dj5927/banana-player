@@ -167,7 +167,7 @@ namespace bp
 		else if (page == Page::Music) music->showPlaying(lastPlayed);
 		else if (page == Page::Videos) videos->showPlaying(lastPlayed, p);
 		fprintf(stderr, "ui: back from the player to %s\n",
-			page == Page::Browse ? (browse->atHome() ? "Home" : browse->browseDir.empty() ? "Files" : browse->browseDir.c_str()) : "a page");
+			page == Page::Browse ? (browse->atHome() ? "홈" : browse->browseDir.empty() ? "파일" : browse->browseDir.c_str()) : "a page");
 	}
 
 	void Ui::showBrowser(Player& p, const std::string& lastPlayed, const PlaySource& from, int index)
@@ -335,12 +335,12 @@ namespace bp
 		{
 			// the saved playlists, by name
 			// Liked first, then the user's by name, then New playlist
-			if (!playlists->plStore) add(-1, "Playlists aren't available", "", "");
+			if (!playlists->plStore) add(-1, "재생 목록을 사용할 수 없습니다", "", "");
 			else
 			{
 				for (auto& pl : playlists->plStore->list())
-					add(PL_ROW, pl.name, pl.file, pl.builtin && !pl.count ? "Empty" : std::to_string(pl.count) + (pl.count == 1 ? " item" : " items"));
-				add(PL_NEW, "New playlist", "", "");
+					add(PL_ROW, pl.name, pl.file, pl.builtin && !pl.count ? "비어 있음" : std::to_string(pl.count) + (pl.count == 1 ? " item" : " items"));
+				add(PL_NEW, "새 재생 목록", "", "");
 			}
 		}
 		else if (isPlDir(dir))
@@ -371,7 +371,7 @@ namespace bp
 				std::string start = "/" + sv.share + (sv.share.empty() || sv.folder.empty() ? "" : "/" + sv.folder);
 				add(4, serverName(sv), makeNetPath(sv.id, start), std::string(netTypeLabel(sv.type)) + "  " + sv.host);
 			}
-			if (browseRows.empty()) add(-1, "No connections yet", "", "");
+			if (browseRows.empty()) add(-1, "연결이 없습니다", "", "");
 		}
 		else if (isNetPath(dir))
 		{
@@ -379,8 +379,8 @@ namespace bp
 			NetPath np;
 			parseNetPath(dir, np);
 			const NetServer* sv = ui.netStore ? ui.netStore->find(np.server) : nullptr;
-			if (!sv) add(-1, "This connection is gone", "", "");
-			else if (!ui.netWorker) add(-1, "No network support in this build", "", "");
+			if (!sv) add(-1, "연결이 사라졌습니다", "", "");
+			else if (!ui.netWorker) add(-1, "이 빌드는 네트워크를 지원하지 않습니다", "", "");
 			else
 			{
 				netLoading = true;
@@ -426,7 +426,7 @@ namespace bp
 				}
 				add(2, baseName(it.path), it.path, it.net ? fileNote(at(it.path), -1) : localNote(it.path));
 			}
-			if (homeView->recent.empty()) add(-1, "Nothing played yet", "", "");
+			if (homeView->recent.empty()) add(-1, "재생 기록이 없습니다", "", "");
 		}
 		else
 		{
@@ -435,7 +435,7 @@ namespace bp
 				add(e.dir ? 1 : 2, e.name, e.path, e.dir ? (isHiddenFolder(e.path) ? "hidden" : "") : localNote(e.path));
 			if (!ok) add(-1, "This folder can't be opened", "", "");
 		}
-		if (browseRows.empty() && !isPlDir(dir) && dir != HOMEDIR) add(-1, "Nothing to play here", "", "");
+		if (browseRows.empty() && !isPlDir(dir) && dir != HOMEDIR) add(-1, "재생할 파일이 없습니다", "", "");
 		auto it = placeIn.find(dir);
 		ui.cursor = it == placeIn.end() ? firstCursor() : std::min(it->second.first, (int)browseRows.size() - 1);
 		ui.scroll = it == placeIn.end() ? listFirst() : it->second.second;
@@ -507,7 +507,7 @@ namespace bp
 		{
 			// Test connection's answer (the form's row, a connection's menu); an older test's is nothing
 			if (l->serial != browse->testSerial) return;
-			browse->testText = l->result.ok() ? "It works" : netErrorText(l->result.error, "The server");
+			browse->testText = l->result.ok() ? "연결 성공" : netErrorText(l->result.error, "The server");
 			ctxStatus = browse->testText;
 			if (browse->browseDir == FORMDIR) browse->formRows();
 			browse->browseVersion++;
@@ -539,7 +539,7 @@ namespace bp
 		if (!l->result.ok())
 		{
 			add(-1, netErrorText(l->result.error, sv ? sv->host : "the server"), "", "");
-			add(6, "Try again", l->dir, "");
+			add(6, "다시 시도", l->dir, "");
 		}
 		else
 		{
@@ -555,7 +555,7 @@ namespace bp
 				std::string note = !e.dir && r && r->position >= 0 && !isAudioFile(e.name) ? "at " + formatTime(r->position) : "";
 				add(e.dir ? 1 : 2, e.name, path, e.dir ? note : fileNote(note, e.size));
 			}
-		if (browse->browseRows.empty()) add(-1, "Nothing to play here", "", "");
+		if (browse->browseRows.empty()) add(-1, "재생할 파일이 없습니다", "", "");
 		auto it = browse->placeIn.find(l->dir);
 		cursor = it == browse->placeIn.end() ? browse->firstCursor() : it->second.first;
 		scroll = it == browse->placeIn.end() ? browse->listFirst() : it->second.second;
@@ -658,7 +658,7 @@ namespace bp
 		if (browse->atHome())
 		{
 			if (browse->homeView->homeZone == Home::HOME_GRID) return SECTION_NAMES[browse->homeView->homeGrid];
-			return browse->homeView->homeStrip < browse->homeView->stripCards() ? browse->homeView->recent[browse->homeView->homeStrip].path : "All recent";
+			return browse->homeView->homeStrip < browse->homeView->stripCards() ? browse->homeView->recent[browse->homeView->homeStrip].path : "전체 최근 항목";
 		}
 		if (cursor < 0) return browse->upRow() ? ".." : "";
 		return cursor < (int)browse->browsePaths.size() ? browse->browsePaths[cursor] : "";
@@ -879,7 +879,7 @@ namespace bp
 				if (!ctxArmed) { ctxArmed = true; return; }
 				ctxOpen = false;
 				p.clearHistory();
-				p.osd("Recent cleared");
+				p.osd("최근 기록 삭제됨");
 				browse->homeView->goHome(Home::HOME_GRID, 0, p);
 				return;
 			}
@@ -961,7 +961,7 @@ namespace bp
 			case CTX_R_REMOVE:
 			{
 				p.removeFromHistory(path);
-				p.osd("Removed from Recent");
+				p.osd("최근 항목에서 삭제됨");
 				// (the list again: Home keeps its place, the card after it in its slot)
 				int c = cursor, s = scroll;
 				browse->enterFolder(browse->browseDir, p);
@@ -988,7 +988,7 @@ namespace bp
 				struct stat st;
 				if (!isNetPath(e) && stat(e.c_str(), &st) != 0) gone.insert((int)i);
 			}
-			if (gone.empty()) { ctxOpen = false; p.osd("Nothing is missing"); return; }
+			if (gone.empty()) { ctxOpen = false; p.osd("누락된 항목 없음"); return; }
 			if (!ctxArmed) { ctxArmed = true; ctxMissing = (int)gone.size(); return; }
 			ctxOpen = false;
 			auto remap = removeEntries(browse->playlists->plCur.entries, gone);
@@ -1086,7 +1086,7 @@ namespace bp
 		{
 			// the menu stays up, the answer under its title
 			browse->startTest(*sv, netStore->password(*sv));
-			ctxStatus = "Testing...";
+			ctxStatus = "테스트 중...";
 			return;
 		}
 		if (what == CTX_DELETE && sv)
@@ -1118,7 +1118,7 @@ namespace bp
 			FILE* f = fopen(marker.c_str(), "w");
 			ok = f && fclose(f) == 0;
 		}
-		if (!ok) alert("Couldn\xE2\x80\x99t change the folder", "Is the card read only?");
+		if (!ok) alert("Couldn\xE2\x80\x99t change the folder", "SD 카드가 읽기 전용인가요?");
 		int c = cursor, s = scroll;
 		browse->enterFolder(browse->browseDir, p);	// again: it's gone from the list, or marked
 		cursor = c;
@@ -1175,8 +1175,8 @@ namespace bp
 	std::string Ui::Browse::browseWhere() const
 	{
 		// where it is: "Videos / Show / Season 1" (from the first page's place it's in), "MY-PC / Media / Movies"
-		std::string where = browseDir.empty() ? "Your cards" : browseDir == RECENT ? "Recent"
-			: browseDir == NETROOT ? "Your connections" : browseDir == FORMDIR ? (formId.empty() ? "Add connection" : "Edit connection")
+		std::string where = browseDir.empty() ? "SD 카드" : browseDir == RECENT ? "최근"
+			: browseDir == NETROOT ? "Your connections" : browseDir == FORMDIR ? (formId.empty() ? "연결 추가" : "연결 편집")
 			: browseDir == FINDNET ? "On your network" : browseDir == PLROOT ? "Your playlists"
 			: isPlDir(browseDir) ? "Playlists/" + playlists->plCur.name : browseDir;
 		if (isNetPath(browseDir) || (!browseDir.empty() && !pseudoDir(browseDir))) return ui.whereOf(browseDir);
@@ -1207,7 +1207,7 @@ namespace bp
 	lay::TabPage Ui::Browse::browseTabPage() const
 	{
 		Kit& k = *ui.kit;
-		return lay::tabPage(lay::shell().body, {k.tabW("Files"), k.tabW("Network")}, k.tabCapW("L/R"));
+		return lay::tabPage(lay::shell().body, {k.tabW("파일"), k.tabW("네트워크")}, k.tabCapW("L/R"));
 	}
 
 	lay::Box Ui::Browse::tabsBody() const
@@ -1221,7 +1221,7 @@ namespace bp
 	void Ui::Browse::drawBrowseTabs()
 	{
 		if (!tabsOn()) return;
-		ui.kit->tabs(browseTabPage().strip.area, {"Files", "Network"}, browseDir == NETROOT ? 1 : 0, "L/R", BG, browseTabPressed);
+		ui.kit->tabs(browseTabPage().strip.area, {"파일", "네트워크"}, browseDir == NETROOT ? 1 : 0, "L/R", BG, browseTabPressed);
 	}
 
 	bool Ui::Browse::tabsPointer(const Pointer& pt, int x, int y, Player& p)
@@ -1257,7 +1257,7 @@ namespace bp
 
 	std::string Ui::Browse::filesTitle() const
 	{
-		if (browseDir.empty()) return "Files";
+		if (browseDir.empty()) return "파일";
 		for (auto& r : ui.roots)
 			if (r.path == browseDir) return r.label;
 		return baseName(browseDir);
@@ -1363,7 +1363,7 @@ namespace bp
 		placeFillFor = key;
 		placeFillRead = snap != nullptr;
 		const std::string in = storage.path + "/";
-		KindUse videos{"Videos", "video", "videos"}, songs{"Music", "song", "songs"}, books{"Books", "book", "books"};
+		KindUse videos{"동영상", "video", "videos"}, songs{"음악", "song", "songs"}, books{"책", "book", "books"};
 		auto add = [&](KindUse& k, const std::string& path, uint64_t bytes) {
 			if (path.compare(0, in.size(), in) != 0) return;
 			k.bytes += bytes;
@@ -1417,7 +1417,7 @@ namespace bp
 		if (mount.readOnly) where += std::string(MID) + "Read-only";
 		out.label = folder ? "Folder on " + on->label : "Storage";
 		out.text = where;
-		out.keys = {{"A", "Open"}, {"X", "More"}};
+		out.keys = {{"A", "열기"}, {"X", "더 보기"}};
 		if (!room.known)
 		{
 			out.key = "place|?|" + place->path + "|" + where;
@@ -1470,24 +1470,24 @@ namespace bp
 
 	std::vector<Ui::Hint> Ui::Browse::filesHints(const Player& p) const
 	{
-		if (addMode()) return {{"A", "Tick"}, {"SELECT", "All / none"}, {"Y", "Add"}, {"X", "Cancel"}, {"B", "Up"}};
-		if (pickMode()) return {{"A", "Open"}, {"Y", "Add this folder"}, {"X", "Cancel"}, {"B", "Up"}};
+		if (addMode()) return {{"A", "체크"}, {"SELECT", "All / none"}, {"Y", "추가"}, {"X", "취소"}, {"B", "위로"}};
+		if (pickMode()) return {{"A", "열기"}, {"Y", "Add this folder"}, {"X", "취소"}, {"B", "위로"}};
 		if (fileSel)
-			return {{"A", "Tick"}, {"SELECT", "All / none"}, {"X", "More"}, {"B", "Done"}};
+			return {{"A", "체크"}, {"SELECT", "All / none"}, {"X", "더 보기"}, {"B", "완료"}};
 		if (clipOp != CLIP_NONE)
-			return {{"SELECT", "Put it here"}, {"X", "Cancel"}, {"A", "Open"}, {"B", "Up"}};
+			return {{"SELECT", "Put it here"}, {"X", "취소"}, {"A", "열기"}, {"B", "위로"}};
 		if (filesEmpty())
 		{
-			if (browseDir.empty()) return {{"L/R", "Tab"}, {"L2/R2", "Sections"}};
-			if (filesEmptyKeys() == 1) return {{"A/B", "Go up"}, {"X", "More"}, {"L2/R2", "Sections"}};
-			return {{"A/B", "Go up"}, {"Y", "Send files"}, {"X", "More"}, {"L2/R2", "Sections"}};
+			if (browseDir.empty()) return {{"L/R", "탭"}, {"L2/R2", "메뉴"}};
+			if (filesEmptyKeys() == 1) return {{"A/B", "상위 폴더"}, {"X", "더 보기"}, {"L2/R2", "메뉴"}};
+			return {{"A/B", "상위 폴더"}, {"Y", "Send files"}, {"X", "더 보기"}, {"L2/R2", "메뉴"}};
 		}
-		std::vector<Hint> h = {{"A", "Play / open"}, {"B", browseDir.empty() ? "Home" : "Up"}, {"X", "More"}, {"Y", "Select"}};
+		std::vector<Hint> h = {{"A", "재생 / 열기"}, {"B", browseDir.empty() ? "홈" : "위로"}, {"X", "더 보기"}, {"Y", "선택"}};
 		// the rail's Now playing key is the touch; SELECT its key (files-playing)
-		if (ui.nowPlayable(p)) h.push_back({"SELECT", "Now playing"});
-		else h.push_back({"LEFT/RIGHT", "Page"});
-		if (browseDir.empty()) h.push_back({"L/R", "Tab"});
-		h.push_back({"L2/R2", "Sections"});
+		if (ui.nowPlayable(p)) h.push_back({"SELECT", "재생 중"});
+		else h.push_back({"LEFT/RIGHT", "페이지"});
+		if (browseDir.empty()) h.push_back({"L/R", "탭"});
+		h.push_back({"L2/R2", "메뉴"});
 		return h;
 	}
 
@@ -1554,7 +1554,7 @@ namespace bp
 		int noteW = 0;
 		if (int kind = ui.rowChip(i))
 		{
-			static const char* WORDS[] = {"", "Playing", "Paused", "In browser", "Stopped"};
+			static const char* WORDS[] = {"", "재생 중", "일시 정지", "브라우저에서", "재생 정지"};
 			Kit::Pill tone = kind == 1 || kind == 3 ? Kit::Pill::Live : Kit::Pill::Fact;
 			int w = k.pill(right, cy, WORDS[std::clamp(kind, 0, 4)], tone);
 			right -= w + 9;
@@ -1726,7 +1726,7 @@ namespace bp
 	{
 		// a folder that can't be shown: a card gone, a connection gone or without support (not "Nothing to play here")
 		if (browseRows.empty() || browseRows[0].id >= 0) return false;
-		if (isNetPath(browseDir)) return browseRows[0].label != "Nothing to play here";
+		if (isNetPath(browseDir)) return browseRows[0].label != "재생할 파일이 없습니다";
 		return browseRows[0].label == "This folder can't be opened";
 	}
 
@@ -1744,10 +1744,10 @@ namespace bp
 		// a connection's first listing: the loader, as every wait on the kit
 		if (netLoading && isNetPath(browseDir))
 		{
-			ui.drawLoader(f.rows.x + f.rows.w / 2, f.rows.y + f.rows.h / 2, "Loading\xE2\x80\xA6");
+			ui.drawLoader(f.rows.x + f.rows.w / 2, f.rows.y + f.rows.h / 2, "로딩 중…");
 			return;
 		}
-		std::string title = !browseRows.empty() ? browseRows[0].label : "Nothing to play here";
+		std::string title = !browseRows.empty() ? browseRows[0].label : "재생할 파일이 없습니다";
 		std::string line = broken ? (isNetPath(browseDir) ? "Go up to try another folder." : "Is the card still in?")
 			: folder ? "No videos, music or photos in this folder." : "No cards or folders to show.";
 		int keys = filesEmptyKeys();
@@ -1758,7 +1758,7 @@ namespace bp
 		e.lines = {line};
 		if (keys)
 		{
-			e.key1 = "Go up";
+			e.key1 = "상위 폴더";
 			e.glyph1 = &G_BACK;
 		}
 		if (keys == 2)
@@ -1805,10 +1805,10 @@ namespace bp
 				if (isVideoFile(path) || isAudioFile(path)) media++;
 			bool ro = filesReadOnly(), any = fileSelCount() > 0;
 			Kit::BarKey keys[4] = {
-				{&G_PLUS, "Playlist", "", Kit::Tone::Normal, filesPressed == 100, !any || !media},
-				{&G_PAGE, "Copy", "", Kit::Tone::Normal, filesPressed == 101, !any},
-				{&G_MOVE, "Move", "", Kit::Tone::Normal, filesPressed == 102, !any || ro},
-				{&G_TRASH, "Delete", "", Kit::Tone::Danger, filesPressed == 103, !any || ro},
+				{&G_PLUS, "재생 목록", "", Kit::Tone::Normal, filesPressed == 100, !any || !media},
+				{&G_PAGE, "복사", "", Kit::Tone::Normal, filesPressed == 101, !any},
+				{&G_MOVE, "이동", "", Kit::Tone::Normal, filesPressed == 102, !any || ro},
+				{&G_TRASH, "삭제", "", Kit::Tone::Danger, filesPressed == 103, !any || ro},
 			};
 			ui.kit->selectBar(f.bar, keys);
 		}
@@ -1828,16 +1828,16 @@ namespace bp
 		{
 			int ticked = 0, files = pl.selFolderFiles(ticked);
 			bool dropping = pl.dropArmed && SDL_GetTicks() - pl.dropArmed < QUIT_WINDOW_MS;
-			keys[0] = {&G_BOX_ON, files && ticked == files ? "None" : "All", "", Kit::Tone::Normal, filesPressed == 100, !addBarOn(0)};
-			keys[1] = {dropping ? nullptr : &G_CROSS, dropping ? "Again: drop " + std::to_string(n) : std::string("Cancel"), "",
+			keys[0] = {&G_BOX_ON, files && ticked == files ? "없음" : "전체", "", Kit::Tone::Normal, filesPressed == 100, !addBarOn(0)};
+			keys[1] = {dropping ? nullptr : &G_CROSS, dropping ? "Again: drop " + std::to_string(n) : std::string("취소"), "",
 				Kit::Tone::Normal, filesPressed == 101, false};
-			keys[2] = {&G_PLUS, pl.selDest.empty() ? std::string("Add to\xE2\x80\xA6") : "Add " + std::to_string(n), "", Kit::Tone::Normal,
+			keys[2] = {&G_PLUS, pl.selDest.empty() ? std::string("추가…") : "Add " + std::to_string(n), "", Kit::Tone::Normal,
 				filesPressed == 102, !addBarOn(2)};
 			keys[2].primary = n > 0;
 		}
 		else
 		{
-			keys[0] = {&G_CROSS, "Cancel", "", Kit::Tone::Normal, filesPressed == 100, false};
+			keys[0] = {&G_CROSS, "취소", "", Kit::Tone::Normal, filesPressed == 100, false};
 			keys[1] = {&G_FOLDER, "Add this folder", "", Kit::Tone::Normal, filesPressed == 101, !addBarOn(1)};
 			keys[1].primary = true;
 		}
@@ -1980,7 +1980,7 @@ namespace bp
 	{
 		if (what == 3)
 		{
-			if (filesReadOnly()) { p.osd("This folder is read only"); return; }
+			if (filesReadOnly()) { p.osd("읽기 전용 폴더입니다"); return; }
 			filesDeleteAsk(fileSelOrder, p);
 			return;
 		}
@@ -2008,18 +2008,18 @@ namespace bp
 		}
 		if ((what == 1 || what == 2) && fileSelCount())
 		{
-			if (what == 2 && filesReadOnly()) { p.osd("This folder is read only"); return; }
+			if (what == 2 && filesReadOnly()) { p.osd("읽기 전용 폴더입니다"); return; }
 			// a server's folder the account can't write to: Copy out of it, not Move
 			if (what == 2 && netReadOnlySaid(browseDir, p)) return;
 			if (what == 2)
 				for (auto& path : fileSelOrder)
 					if (p.playing() && (p.currentPath() == path || p.currentPath().rfind(path + "/", 0) == 0))
 					{
-						ui.alert("It\xE2\x80\x99s playing", "Stop it first, then try again.");
+						ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요.");
 						return;
 					}
 			filesClipStart(what == 1 ? CLIP_COPY : CLIP_MOVE, p);
-			p.osd(std::string(what == 1 ? "Copy" : "Move") + ": open the folder it goes in, then SELECT", 2500);
+			p.osd(std::string(what == 1 ? "복사" : "이동") + ": open the folder it goes in, then SELECT", 2500);
 		}
 	}
 
@@ -2034,11 +2034,11 @@ namespace bp
 			m.title = title;
 			m.note = std::to_string(paths.size()) + (paths.size() == 1 ? " file" : " files");
 			auto row = [](MoreItem it) { return it; };
-			m.rows.push_back(row({&G_PLUS, "Add to playlist\xE2\x80\xA6", "", "", [this](Player& p) { filesSelAct(0, p); return false; }}));
-			m.rows.push_back(row({&G_PAGE, "Copy\xE2\x80\xA6", "", "", [this](Player& p) { filesSelAct(1, p); return false; }}));
-			m.rows.push_back(row({&G_MOVE, "Move\xE2\x80\xA6", ro ? "This folder is read only" : "", "", [this](Player& p) { filesSelAct(2, p); return false; }, false, ro}));
-			m.rows.push_back(row({&G_TRASH, "Delete", ro ? "This folder is read only" : "Asks first", "", [this](Player& p) { filesSelAct(3, p); return false; }, true, ro}));
-			MoreItem info{&G_INFO, "Info", "", "", [this](Player& p) { if (ui.cursor >= 0 && ui.cursor < (int)browsePaths.size()) ui.openFileInfo(browsePaths[ui.cursor], "", {}, &p); return false; }};
+			m.rows.push_back(row({&G_PLUS, "재생 목록에 추가…", "", "", [this](Player& p) { filesSelAct(0, p); return false; }}));
+			m.rows.push_back(row({&G_PAGE, "복사…", "", "", [this](Player& p) { filesSelAct(1, p); return false; }}));
+			m.rows.push_back(row({&G_MOVE, "이동…", ro ? "읽기 전용 폴더입니다" : "", "", [this](Player& p) { filesSelAct(2, p); return false; }, false, ro}));
+			m.rows.push_back(row({&G_TRASH, "삭제", ro ? "읽기 전용 폴더입니다" : "Asks first", "", [this](Player& p) { filesSelAct(3, p); return false; }, true, ro}));
+			MoreItem info{&G_INFO, "정보", "", "", [this](Player& p) { if (ui.cursor >= 0 && ui.cursor < (int)browsePaths.size()) ui.openFileInfo(browsePaths[ui.cursor], "", {}, &p); return false; }};
 			m.rows.push_back(info);
 			return m;
 		});
@@ -2064,7 +2064,7 @@ namespace bp
 		std::vector<std::string> paths;
 		for (auto& e : listFolder(dir, ok, p.settings.showHiddenFolders))
 			if (!e.dir && isMediaFile(e.path)) paths.push_back(e.path);
-		if (!ok || paths.empty()) { p.osd("Nothing to play here"); return; }
+		if (!ok || paths.empty()) { p.osd("재생할 파일이 없습니다"); return; }
 		int index = 0;
 		if (shuffle)
 		{
@@ -2090,7 +2090,7 @@ namespace bp
 			FILE* f = fopen(marker.c_str(), "w");
 			ok = f && fclose(f) == 0;
 		}
-		if (!ok) { ui.alert("Couldn\xE2\x80\x99t change the folder", "Is the card read only?"); return; }
+		if (!ok) { ui.alert("Couldn\xE2\x80\x99t change the folder", "SD 카드가 읽기 전용인가요?"); return; }
 		filesRefresh(p);
 	}
 
@@ -2141,7 +2141,7 @@ namespace bp
 				return i;
 			};
 			if (id == 2 && media)
-				left.push_back(item(&G_PLAY, "Play from the start", "", [this, path](Player& p) {
+				left.push_back(item(&G_PLAY, "처음부터 재생", "", [this, path](Player& p) {
 					if (p.playing() && p.currentPath() == path)
 					{
 						p.seekFraction(0);
@@ -2164,21 +2164,21 @@ namespace bp
 					return false;
 				}));
 			if (doc)
-				left.push_back(item(&G_FILE, "Open", "", [this, path](Player& p) { ui.openFile(path, p); return false; }));
+				left.push_back(item(&G_FILE, "열기", "", [this, path](Player& p) { ui.openFile(path, p); return false; }));
 			if (id == 1 && onRow)
-				left.push_back(item(&G_FOLDER, "Open", "", [this, path](Player& p) {
+				left.push_back(item(&G_FOLDER, "열기", "", [this, path](Player& p) {
 					if (isNetPath(path)) { ui.browse->netSelect.clear(); enterFolder(path, p); }
 					else { setSection(TAB_LOCAL); enterFolder(path, p); }
 					p.setLastFolder(path);
 					return false;
 				}));
 			if (onRow && id == 2 && (isVideoFile(path) || isAudioFile(path)) && playlists->plStore)
-				left.push_back(item(&G_PLUS, "Add to playlist\xE2\x80\xA6", "", [this, path, label](Player& p) {
+				left.push_back(item(&G_PLUS, "재생 목록에 추가…", "", [this, path, label](Player& p) {
 					playlists->openAddOne(path, label, -1, p);
 					return false;
 				}));
 			if (likable)
-				left.push_back(item(liked ? &G_HEART : &G_HEART_O, liked ? "Unlike" : "Like", "", [this, path, label, liked](Player& p) {
+				left.push_back(item(liked ? &G_HEART : &G_HEART_O, liked ? "좋아요 취소" : "좋아요", "", [this, path, label, liked](Player& p) {
 					bool was = playlists->plStore && playlists->plStore->isLiked(path);
 					if (ui.setLikedPath(p, path, label, -1, !was) != was) ui.likeCard(p, !was, label);
 					return false;
@@ -2189,22 +2189,22 @@ namespace bp
 				left.push_back(item(&G_NOTE, "Go to artist", "Comes with Music", nullptr, false, true));
 			}
 			if (id == 2)
-				left.push_back(item(&G_FOLDER, "Show in folder", "", [this, path](Player& p) { ui.showInFolder(path, p); return false; }));
+				left.push_back(item(&G_FOLDER, "폴더에서 보기", "", [this, path](Player& p) { ui.showInFolder(path, p); return false; }));
 			if (onRow)
-				left.push_back(item(&G_INFO, "Info", "", [this, path](Player& p) { ui.openFileInfo(path, "", {}, &p); return false; }));
+				left.push_back(item(&G_INFO, "정보", "", [this, path](Player& p) { ui.openFileInfo(path, "", {}, &p); return false; }));
 			if (ops)
 			{
-				left.push_back(item(&G_PAGE, "Copy\xE2\x80\xA6", "", [this, path](Player& p) { fileOpsAct(CTX_F_COPY, path, p); return false; }));
-				left.push_back(item(&G_MOVE, "Move\xE2\x80\xA6", ro ? "This folder is read only" : "", [this, path](Player& p) { fileOpsAct(CTX_F_MOVE, path, p); return false; }, false, ro));
-				left.push_back(item(&G_PENCIL, "Rename\xE2\x80\xA6", ro ? "This folder is read only" : "", [this, path](Player& p) { fileOpsAct(CTX_F_RENAME, path, p); return false; }, false, ro));
-				left.push_back(item(&G_TRASH, "Delete", ro ? "This folder is read only" : "", [this, path](Player& p) {
+				left.push_back(item(&G_PAGE, "복사…", "", [this, path](Player& p) { fileOpsAct(CTX_F_COPY, path, p); return false; }));
+				left.push_back(item(&G_MOVE, "이동…", ro ? "읽기 전용 폴더입니다" : "", [this, path](Player& p) { fileOpsAct(CTX_F_MOVE, path, p); return false; }, false, ro));
+				left.push_back(item(&G_PENCIL, "이름 변경…", ro ? "읽기 전용 폴더입니다" : "", [this, path](Player& p) { fileOpsAct(CTX_F_RENAME, path, p); return false; }, false, ro));
+				left.push_back(item(&G_TRASH, "삭제", ro ? "읽기 전용 폴더입니다" : "", [this, path](Player& p) {
 					std::vector<std::string> one{path};
 					filesDeleteAsk(one, p);
 					return false;
 				}, true, ro));
 			}
 			// this folder's own
-			if (!fileSel) right.push_back(item(&G_BOX, "Select files", "", [this](Player& p) { filesSelStart(p); return false; }, false, false, false, false, "Y"));
+			if (!fileSel) right.push_back(item(&G_BOX, "파일 선택", "", [this](Player& p) { filesSelStart(p); return false; }, false, false, false, false, "Y"));
 			int n = 0;
 			if (dir == browseDir)
 			{
@@ -2224,11 +2224,11 @@ namespace bp
 			}
 			if (playlists->plStore && !dir.empty() && !pseudoDir(dir))
 				right.push_back(item(&G_PLUS, "Add folder to playlist\xE2\x80\xA6", "", [this, dir](Player& p) { playlists->openPicker(dir, p); return false; }));
-			right.push_back(item(&G_REFRESH, "Refresh", "", [this](Player& p) { filesRefresh(p); return false; }));
+			right.push_back(item(&G_REFRESH, "새로 고침", "", [this](Player& p) { filesRefresh(p); return false; }));
 			if (!dir.empty() && !pseudoDir(dir))
-				right.push_back(item(&G_EYE, isHiddenFolder(dir) ? "Show folder" : "Hide folder", "",
+				right.push_back(item(&G_EYE, isHiddenFolder(dir) ? "Show folder" : "폴더 숨기기", "",
 					[this, dir](Player& p) { filesToggleHidden(dir, p); return false; }, false, ro));
-			right.push_back(item(&G_EYE, "Show hidden folders", pl.settings.showHiddenFolders ? "On" : "Off",
+			right.push_back(item(&G_EYE, "숨긴 폴더 표시", pl.settings.showHiddenFolders ? "켬" : "끔",
 				[this](Player& p) { filesToggleShowHidden(p); return false; }));
 			int max = std::max(left.size(), right.size());
 			for (int i = 0; i < max; i++)
@@ -2472,7 +2472,7 @@ namespace bp
 			lay::EmptyState e = lay::emptyState(l.body, 2, 2);
 			Kit::Empty empty;
 			empty.glyph = &G_NETWORK;
-			empty.title = "No connections yet";
+			empty.title = "연결이 없습니다";
 			empty.lines = {"Find the computers sharing files on your Wi-Fi.", "Or add one by its address."};
 			empty.key1 = "Find nearby";
 			empty.key2 = "Add by address";
@@ -2517,7 +2517,7 @@ namespace bp
 			row.under = BG;
 			k.row(r, row);
 		};
-		foot(l.find, G_SEARCH, "Find on the network", "computers sharing files nearby", 0);
+		foot(l.find, G_SEARCH, "네트워크 검색", "computers sharing files nearby", 0);
 		foot(l.add, G_PLUS, "Add connection\xE2\x80\xA6", "by its address, or FTP", 1);
 	}
 

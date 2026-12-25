@@ -25,30 +25,30 @@ namespace bp
 		{
 			switch (f)
 			{
-			case FORM_NAME: return "Name";
-			case FORM_HOST: return "Server";
-			case FORM_PORT: return "Port";
-			case FORM_SHARE: return "Share";
-			case FORM_FOLDER: return "Folder";
-			case FORM_USER: return "User";
-			case FORM_PASS: return "Password";
+			case FORM_NAME: return "이름";
+			case FORM_HOST: return "서버";
+			case FORM_PORT: return "포트";
+			case FORM_SHARE: return "공유";
+			case FORM_FOLDER: return "폴더";
+			case FORM_USER: return "사용자";
+			case FORM_PASS: return "비밀번호";
 			case EQ_NAME: return "Preset name";
 			case PL_NAME: return "Playlist name";
 			case FILE_NAME: return "New name";
-			case FIND_FIELD: return "Find";
+			case FIND_FIELD: return "찾기";
 			case SRC_URL_FIELD: return "Repository URL";
 			case SRC_SEARCH_FIELD: return "Search sources";
-			case MANGA_SEARCH_FIELD: return "Search";
-			case MANGA_FILTER_FIELD: return "Filter";
+			case MANGA_SEARCH_FIELD: return "검색";
+			case MANGA_FILTER_FIELD: return "필터";
 			case MGSRV_NAME_FIELD: return "Server name";
 			case MGSRV_URL_FIELD: return "Server address";
-			case MGSRV_USER_FIELD: return "User";
-			case MGSRV_PASS_FIELD: return "Password";
+			case MGSRV_USER_FIELD: return "사용자";
+			case MGSRV_PASS_FIELD: return "비밀번호";
 			case CAT_ADDR_FIELD: return "Catalog address";
 			case CAT_NAME_FIELD: return "Catalog name";
-			case CAT_USER_FIELD: return "User";
-			case CAT_PASS_FIELD: return "Password";
-			case CAT_SEARCH_FIELD: return "Search this catalog";
+			case CAT_USER_FIELD: return "사용자";
+			case CAT_PASS_FIELD: return "비밀번호";
+			case CAT_SEARCH_FIELD: return "카탈로그 검색";
 			default: return "";
 			}
 		}
@@ -270,6 +270,6 @@ namespace bp
 		v.pressed = kbPressed;
 		kit->keyboard(l, v);
 		// the kit's hint bar: what the bottom row's caps don't already say (Shift, 123, Space and Clear carry theirs)
-		kit->hints({{"A", "Type"}, {"B", kbEdit.text.empty() ? "Close" : "Delete"}, {"L/R", "Move"}, {"START", "Done"}});
+		kit->hints({{"A", "유형"}, {"B", kbEdit.text.empty() ? "닫기" : "삭제"}, {"L/R", "이동"}, {"START", "완료"}});
 	}
 }

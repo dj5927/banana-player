@@ -276,27 +276,27 @@ namespace bp
 				out.label = "Connection";
 				out.title = "Media on NAS";
 				out.text = "A shared folder on your Wi-Fi. Opened from Network, it lists like any folder on the card.";
-				out.rows = {{"Kind", "SMB"}, {"Address", "nas.local / media"}, {"Last opened", "Today"}};
-				out.keys = {{"A", "Open"}, {"Y", "Edit"}, {"X", "More"}};
+				out.rows = {{"종류", "SMB"}, {"주소", "nas.local / media"}, {"Last opened", "오늘"}};
+				out.keys = {{"A", "열기"}, {"Y", "편집"}, {"X", "더 보기"}};
 			}
 			else if (galleryNew == 3)
 			{
 				out.welcome = true;
-				out.label = "Welcome";
-				out.title = "Banana Player";
+				out.label = "환영합니다";
+				out.title = "바나나플레이어";
 				out.text = "Videos, music, photos and books from your cards, on two screens.";
 				out.rows = {{"1. Play what is on the card", "Files lists every folder."}, {"2. Send files from your phone", "Web dashboard: scan the code."},
 					{"3. Play from a computer", "Network finds shared folders."}};
-				out.keys = {{"L/R", "Sections"}, {"START", "Settings"}, {"F", "Quick settings"}};
+				out.keys = {{"L/R", "메뉴"}, {"START", "설정"}, {"F", "빠른 설정"}};
 			}
 			else
 			{
 				out.cover = true;
-				out.label = "Book";
+				out.label = "책";
 				out.title = "Alice's Adventures in Wonderland";
 				out.text = "Lewis Carroll. Twelve chapters, read to chapter one.";
-				out.rows = {{"Progress", "7%"}, {"Opened", "Today"}};
-				out.keys = {{"A", "Read"}, {"X", "More"}};
+				out.rows = {{"진행률", "7%"}, {"Opened", "오늘"}};
+				out.keys = {{"A", "읽기"}, {"X", "더 보기"}};
 			}
 			return true;
 		}
@@ -310,23 +310,23 @@ namespace bp
 		Kit& k = *kit;
 		// the rail at the left: Books open, Manga marked (it would stop what plays)
 		lay::Rail r = lay::rail(6);
-		std::vector<KitNew::RailItem> secs = {{&G_HOME, "Home"}, {&G_FOLDER, "Files"}, {&G_PLAYLIST, "Playlists"}, {&G_BOOK, "Books"},
-			{&G_COMIC, "Manga", true}, {&G_NETWORK, "Network"}};
-		KitNew::rail(k, r, secs, {&G_GEAR, "Settings"}, 3);
+		std::vector<KitNew::RailItem> secs = {{&G_HOME, "홈"}, {&G_FOLDER, "파일"}, {&G_PLAYLIST, "재생 목록"}, {&G_BOOK, "책"},
+			{&G_COMIC, "만화", true}, {&G_NETWORK, "네트워크"}};
+		KitNew::rail(k, r, secs, {&G_GEAR, "설정"}, 3);
 		// away from normal: a chip at its normal and away, a key that carries its state, the pills
 		const int x0 = 92, col = 100;
 		drawTextMid("AWAY FROM NORMAL", F_I11B, DIM, x0, 22, 210);
-		lay::Away sp0 = lay::away("Speed", "1\xC3\x97", "1\xC3\x97"), sp1 = lay::away("Speed", "1.5\xC3\x97", "1\xC3\x97");
+		lay::Away sp0 = lay::away("배속", "1\xC3\x97", "1\xC3\x97"), sp1 = lay::away("배속", "1.5\xC3\x97", "1\xC3\x97");
 		Kit::Chip c0, c1;
 		c0.glyph = c1.glyph = &G_SPEED;
-		c0.label = c1.label = "Speed";
+		c0.label = c1.label = "배속";
 		c0.value = "1\xC3\x97";
 		c1.value = "1.5\xC3\x97";
 		c0.away = sp0.tone != lay::AwayTone::Normal;
 		c1.away = sp1.tone != lay::AwayTone::Normal;
 		k.chip({x0, 38, col, 52}, c0);
 		k.chip({x0 + col + 8, 38, col, 52}, c1);
-		lay::Away l0 = lay::away("Light", "Off", "Off"), l1 = lay::away("Light", "Warm", "Off");
+		lay::Away l0 = lay::away("밝게", "끔", "끔"), l1 = lay::away("밝게", "따뜻하게", "끔");
 		Kit::Key k0, k1;
 		k0.glyph = k1.glyph = &G_SUN;
 		k0.label = l0.words;
@@ -336,7 +336,7 @@ namespace bp
 		k.key(kr0, k0);
 		k.key(kr1, k1);
 		KitNew::awayDot(k, kr1, l1.tone);
-		lay::Away vol = lay::awayLevel("Volume", 140, 100, 120);
+		lay::Away vol = lay::awayLevel("음량", 140, 100, 120);
 		int px = k.pill(x0 + 60, 182, "1.5\xC3\x97", Kit::Pill::Live);
 		(void)px;
 		k.pill(x0 + 130, 182, vol.words, vol.tone == lay::AwayTone::Danger ? Kit::Pill::Bad : Kit::Pill::Live);
@@ -349,13 +349,13 @@ namespace bp
 		bs.value = "7%";
 		bs.note = "Chapter 1 of 12";
 		bs.share = 0.07;
-		bs.keys[0] = {&G_CHAPTERS, "Contents", "Y", ""};
-		bs.keys[1] = {&G_PAGE, "Text", "SELECT", ""};
-		bs.keys[2] = {&G_SUN, "Light", "", "Warm \xC2\xB7 \xE2\x88\x92" "30%"};
-		bs.keys[3] = {&G_SEARCH, "Find", "L3", ""};
-		bs.leave = "Back to scrolling";
+		bs.keys[0] = {&G_CHAPTERS, "목차", "Y", ""};
+		bs.keys[1] = {&G_PAGE, "텍스트", "SELECT", ""};
+		bs.keys[2] = {&G_SUN, "밝게", "", "Warm \xC2\xB7 \xE2\x88\x92" "30%"};
+		bs.keys[3] = {&G_SEARCH, "찾기", "L3", ""};
+		bs.leave = "스크롤로 돌아가기";
 		bs.leaveKey = "B";
-		bs.hints = {{"LEFT/RIGHT", "Turn"}, {"A", "Next"}, {"START", "Close"}};
+		bs.hints = {{"LEFT/RIGHT", "넘기기"}, {"A", "다음"}, {"START", "닫기"}};
 		bs.topLeft = false;
 		bs.veil = false;
 		KitNew::bookBar(k, lay::bookBar(), bs);

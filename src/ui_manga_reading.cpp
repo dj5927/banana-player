@@ -74,7 +74,7 @@ namespace bp
 		{
 			if (row == ROW_FIT && strip()) return "Fits the width";
 			if (row == ROW_HINGE && book()) return "";
-			if (row == ROW_HINGE && !st().fullscreen) return "Fullscreen only";
+			if (row == ROW_HINGE && !st().fullscreen) return "전체 화면 전용";
 			if (row == ROW_HINGE && !strip()) return "Vertical scroll only";
 			return "";
 		}
@@ -172,12 +172,12 @@ namespace bp
 			lay::ListSheet s = layout();
 			Kit::SheetHead head;
 			head.glyph = &G_EYE;
-			head.title = "View";
+			head.title = "보기";
 			// (a Vertical scroll in Book: the row says "(paged)", this line that nothing was lost)
 			std::string modeNote = mangaModeNote(modeSet(), st().book);
 			head.note = modeNote.empty() ? "Kept for this series" : modeNote;
 			k.sheet(s, head);
-			static const char* FITS[MANGA_FITS] = {"Page", "Width", "Fill"};
+			static const char* FITS[MANGA_FITS] = {"페이지", "너비", "채우기"};
 			int fit = p.settings.mangaFit >= 0 && p.settings.mangaFit < MANGA_FITS ? p.settings.mangaFit : 0;
 			std::vector<int> r = rows();
 			if (std::find(r.begin(), r.end(), cursor) == r.end()) cursor = ROW_LAYOUT;
@@ -190,10 +190,10 @@ namespace bp
 					// its label, the three ways to hold the comic as chips
 					Kit::Row row;
 					row.font = F_P16;
-					row.name = "Layout";
+					row.name = "레이아웃";
 					row.focused = cursor == ROW_LAYOUT;
 					k.row(box, row);
-					k.segment(lay::viewChoices(box), {"One screen", "Fullscreen", "Book"}, manga().mangaViewNow());
+					k.segment(lay::viewChoices(box), {"한 화면", "전체 화면", "책"}, manga().mangaViewNow());
 					continue;
 				}
 				Kit::SettingRow sr;
@@ -202,24 +202,24 @@ namespace bp
 				sr.off = !off.empty();
 				switch (id)
 				{
-				case ROW_HOLD: sr.label = "Hold"; sr.value = hold() == MANGA_BOOK_RIGHT ? "Top screen right" : "Top screen left"; break;
-				case ROW_MODE: sr.label = "Reading mode"; sr.value = mangaModeLabel(modeSet(), st().book); break;
-				case ROW_FIT: sr.label = "Page fit"; sr.value = FITS[fit]; break;
-				case ROW_ZOOM: sr.label = "Zoom"; sr.value = std::to_string(st().zoomPct > 0 ? st().zoomPct : 100) + "%"; break;
-				case ROW_HINGE: sr.label = "Hinge gap"; sr.value = std::to_string(p.settings.mangaHinge) + " px"; break;
+				case ROW_HOLD: sr.label = "들고 보는 방향"; sr.value = hold() == MANGA_BOOK_RIGHT ? "상단 화면 오른쪽" : "상단 화면 왼쪽"; break;
+				case ROW_MODE: sr.label = "읽기 모드"; sr.value = mangaModeLabel(modeSet(), st().book); break;
+				case ROW_FIT: sr.label = "페이지 맞춤"; sr.value = FITS[fit]; break;
+				case ROW_ZOOM: sr.label = "확대"; sr.value = std::to_string(st().zoomPct > 0 ? st().zoomPct : 100) + "%"; break;
+				case ROW_HINGE: sr.label = "힌지 간격"; sr.value = std::to_string(p.settings.mangaHinge) + " px"; break;
 				case ROW_TAG:
 				{
-					static const char* TAGS[MANGA_TAGS] = {"Hide", "On turn", "Always"};
+					static const char* TAGS[MANGA_TAGS] = {"숨기기", "페이지 넘길 때", "항상"};
 					sr.label = "Chapter and page";
 					sr.value = TAGS[std::clamp(p.settings.mangaBookTag, 0, MANGA_TAGS - 1)];
 					break;
 				}
-				case ROW_SWAP: sr.label = "Swap Left / Right"; sr.value = p.settings.mangaSwapLR ? "On" : "Off"; break;
+				case ROW_SWAP: sr.label = "Swap Left / Right"; sr.value = p.settings.mangaSwapLR ? "켬" : "끔"; break;
 				case ROW_LIGHT:
 				{
 					std::string note = ui.lightNote(p);
-					sr.label = "Light & filter";
-					sr.value = note.empty() ? "Off" : note;
+					sr.label = "밝기 및 필터";
+					sr.value = note.empty() ? "끔" : note;
 					sr.action = true;
 					break;
 				}
@@ -228,7 +228,7 @@ namespace bp
 				if (sr.off) sr.value = off;
 				k.settingRow(box, sr);
 			}
-			k.hints(s.hints, {{"UP/DOWN", "Choose"}, {"LEFT/RIGHT", "Change"}, {"START/B", "Close"}});
+			k.hints(s.hints, {{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"START/B", "닫기"}});
 		}
 		std::string signature(const Player& p) const override
 		{
@@ -290,7 +290,7 @@ namespace bp
 		const MangaSrcRow* row = mangaSrcRowFor(full);
 		if (!row) { p.osd("Its source isn\xE2\x80\x99t installed now", 2000); return; }
 		int added = mangaDlQueueChapters(full, row->file, sid, mangaTitle(sid), {mangaReadSrcChapters[mangaReadChapterIndex()]});
-		ui.pageReader->topNote = {added ? "Download queued" : "Already here or queued", "", 1800};
+		ui.pageReader->topNote = {added ? "다운로드 대기 중" : "Already here or queued", "", 1800};
 	}
 
 	void Ui::Manga::mangaReadInfo()
@@ -299,18 +299,18 @@ namespace bp
 		const std::string& sid = ui.pageReader->mangaReadSeriesId;
 		const std::string& cid = ui.pageReader->mangaReadChapterId;
 		InfoGroup g;
-		g.title = "This chapter";
+		g.title = "현재 챕터";
 		std::string series = mangaTitle(sid);
-		if (!series.empty()) g.rows.push_back({"Series", series});
-		g.rows.push_back({"Chapter", ui.pageReader->mangaReadChapterTitle});
+		if (!series.empty()) g.rows.push_back({"작품", series});
+		g.rows.push_back({"챕터", ui.pageReader->mangaReadChapterTitle});
 		int ci = mangaReadChapterIndex(), total = mangaReadChapterTotal();
 		if (ci >= 0 && total > 0) g.rows.push_back({"In the series", std::to_string(ci + 1) + " of " + std::to_string(total)});
-		if (st.pages > 0) g.rows.push_back({"Page", std::to_string(st.page + 1) + " of " + std::to_string(st.pages)});
-		g.rows.push_back({"Bookmarks", std::to_string(mangaMarksHere().size())});
-		g.rows.push_back({"Read", mangaReadIsRead() ? "Yes" : "Not yet"});
+		if (st.pages > 0) g.rows.push_back({"페이지", std::to_string(st.page + 1) + " of " + std::to_string(st.pages)});
+		g.rows.push_back({"책갈피", std::to_string(mangaMarksHere().size())});
+		g.rows.push_back({"읽기", mangaReadIsRead() ? "예" : "Not yet"});
 		std::string from = mangaSourceLabel(sid);
-		if (!from.empty()) g.rows.push_back({"Source", from});
-		else if (!isSourceId(sid) && !isServerId(sid)) g.rows.push_back({"On", cid});
+		if (!from.empty()) g.rows.push_back({"소스", from});
+		else if (!isSourceId(sid) && !isServerId(sid)) g.rows.push_back({"켬", cid});
 		ui.openInfoGroups(series.empty() ? ui.pageReader->mangaReadChapterTitle : series, {g});
 	}
 
@@ -342,23 +342,23 @@ namespace bp
 			MoreItem mark;
 			mark.glyph = &G_BOOKMARK;
 			mark.lit = mangaPageMarked();
-			mark.label = mark.lit ? "Remove this bookmark" : "Bookmark this page";
+			mark.label = mark.lit ? "이 책갈피 삭제" : "현재 페이지에 책갈피";
 			mark.note = "page " + std::to_string(st.page + 1);
 			mark.act = [this](Player& p) { mangaBookmarkToggle(p); return false; };
 			m.rows = {read, get, mark};
 			// the series and the app, at the right
 			MoreItem info;
 			info.glyph = &G_INFO;
-			info.label = "Info";
+			info.label = "정보";
 			info.act = [this](Player&) { mangaReadInfo(); return false; };
 			MoreItem chapters;
 			chapters.glyph = &G_BLOCKS;
-			chapters.label = "Chapters";
+			chapters.label = "챕터";
 			chapters.key = "B";
 			chapters.act = [this](Player&) { mangaCloseReader(); return false; };
 			MoreItem settings;
 			settings.glyph = &G_GEAR;
-			settings.label = "Manga settings";
+			settings.label = "만화 설정";
 			settings.act = [this](Player&) { openMangaSettings(); return false; };	// (B there comes back to the page)
 			ui.moreTwoColumns(m, {info, chapters, settings});
 			return m;
@@ -388,8 +388,8 @@ namespace bp
 		mangaSave();
 		// said over the page on the top panel (the reader's own note: mpv's is under the pages)
 		std::string page = "Page " + std::to_string(st.page + 1);
-		if (on) ui.pageReader->topNote = {page + " bookmarked", "Y \xC2\xB7 Pages lists the bookmarks", 2400};
-		else if (had) ui.pageReader->topNote = {"Bookmark removed", page, 1500};
+		if (on) ui.pageReader->topNote = {page + " bookmarked", "Y · 페이지 목록에서 책갈피 확인", 2400};
+		else if (had) ui.pageReader->topNote = {"책갈피 삭제됨", page, 1500};
 		else ui.pageReader->topNote = {"No room for another bookmark", "This chapter has " + std::to_string(MangaStore::MAX_MARKS), 2200};
 	}
 

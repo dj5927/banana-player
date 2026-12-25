@@ -22,7 +22,7 @@
 namespace bp
 {
 	// the viewer's look (Settings: the Text viewer's rows)
-	constexpr int TXT_FONT_SERIF = 0, TXT_FONT_SANS = 1, TXT_FONT_MONO = 2, TXT_FONT_PIXEL = 3, TXT_FONT_CJK = 4, TXT_FONTS = 5;
+	constexpr int TXT_FONT_SERIF = 0, TXT_FONT_SANS = 1, TXT_FONT_MONO = 2, TXT_FONT_PIXEL = 3, TXT_FONT_CJK = 4, TXT_FONT_RIDI = 5, TXT_FONT_NANUM = 6, TXT_FONT_CUSTOM = 7, TXT_FONTS = 8;
 	constexpr int TXT_SIZES = 5;	// small … extra large
 	constexpr int TXT_SPACINGS = 3, TXT_MARGINS = 3;	// tight, normal, loose; narrow, normal, wide
 	constexpr int TXT_THEME_DARK = 0, TXT_THEME_LIGHT = 1, TXT_THEME_SEPIA = 2, TXT_THEME_BLACK = 3, TXT_THEMES = 4;
@@ -45,7 +45,7 @@ namespace bp
 			}
 		};
 		// once, with the top window's context current
-		bool init(bool gles, const std::string& fontsDir);
+		bool init(bool gles, const std::string& fontsDir, const std::string& stateDir = {});
 		// a source at a place (a block id kept from before; 0: its start), in a view of w x h pixels
 		bool open(std::unique_ptr<TextSource> src, uint64_t place, int w, int h, const Style& st);
 		void close();
@@ -152,7 +152,8 @@ namespace bp
 
 		PageRenderer pr;
 		bool ready = false;
-		std::string fontsDir, err;
+		std::string fontsDir, userFontsDir, customFont, err;
+		std::vector<std::string> userFonts;
 		std::unique_ptr<TextSource> src;
 		Style style;
 		int viewW = 0, viewH = 0, margin = 0, colW = 0, lineH = 0, ascent = 0;

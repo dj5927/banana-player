@@ -323,7 +323,7 @@ namespace bp
 		void alertSheet(const lay::AlertSheet& l, const AlertSpec& a, const std::vector<std::string>& lines);
 		struct ConfirmSpec
 		{
-			std::string title, text, safe = "Cancel", action = "OK", foot;
+			std::string title, text, safe = "취소", action = "OK", foot;
 			// a third key (the update question's "Not until tomorrow", a failed update's "Details"): the three go
 			// across the sheet in this order (safe, action, third). B stays the action, as with two
 			std::string third, thirdKey;
@@ -342,7 +342,7 @@ namespace bp
 			double share = -1;	// -1: the amount isn't known (no bar)
 			const Glyph* glyph = nullptr;	// the job's icon; none: the spinner
 			int tick = 0;	// the spinner's step
-			std::string key = "Cancel", cap = "B";
+			std::string key = "취소", cap = "B";
 			std::string key2, cap2;	// a second key beside it (the update's Stop), when the job has one ("" none)
 			int pressed2 = -1;
 			bool pressed = false;

@@ -145,7 +145,7 @@ namespace bp
 			mangaNetDir.clear();
 			mangaNetBackDir.clear();
 			mangaNetRows.clear();
-			mangaNetError = "This connection is gone";
+			mangaNetError = "연결이 사라졌습니다";
 			return;
 		}
 		mangaNetServerId = sv->id;
@@ -166,18 +166,18 @@ namespace bp
 		const NetServer* sv = ui.netStore ? ui.netStore->find(mangaNetServerId) : nullptr;
 		if (!sv)
 		{
-			mangaNetError = "This connection is gone";
+			mangaNetError = "연결이 사라졌습니다";
 			return;
 		}
 		if (!mangaNet)
 		{
-			mangaNetError = "The reader\xE2\x80\x99s network side is off";
+			mangaNetError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		mangaNet->start();
 		if (!mangaNet->started())
 		{
-			mangaNetError = "The reader\xE2\x80\x99s network side is off";
+			mangaNetError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		MangaWorker::Job job;
@@ -192,7 +192,7 @@ namespace bp
 		if (!mangaNetSerial)
 		{
 			mangaNetLoading = false;
-			mangaNetError = "Couldn\xE2\x80\x99t ask the server";
+			mangaNetError = "서버에 연결할 수 없습니다";
 		}
 	}
 
@@ -206,18 +206,18 @@ namespace bp
 		const NetServer* sv = ui.netStore ? ui.netStore->find(mangaNetServerId) : nullptr;
 		if (!sv)
 		{
-			mangaNetError = "This connection is gone";
+			mangaNetError = "연결이 사라졌습니다";
 			return;
 		}
 		if (!mangaNet)
 		{
-			mangaNetError = "The reader\xE2\x80\x99s network side is off";
+			mangaNetError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		mangaNet->start();
 		if (!mangaNet->started())
 		{
-			mangaNetError = "The reader\xE2\x80\x99s network side is off";
+			mangaNetError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		MangaWorker::Job job;
@@ -232,7 +232,7 @@ namespace bp
 		if (!mangaNetSerial)
 		{
 			mangaNetLoading = false;
-			mangaNetError = "Couldn\xE2\x80\x99t ask the server";
+			mangaNetError = "서버에 연결할 수 없습니다";
 		}
 	}
 
@@ -343,13 +343,13 @@ namespace bp
 		const NetServer* sv = ui.netStore ? ui.netStore->find(mangaNetServerId) : nullptr;
 		if (!sv || !mangaNet)
 		{
-			mangaNetError = "This connection is gone";
+			mangaNetError = "연결이 사라졌습니다";
 			return;
 		}
 		mangaNet->start();
 		if (!mangaNet->started())
 		{
-			mangaNetError = "The reader\xE2\x80\x99s network side is off";
+			mangaNetError = "뷰어의 네트워크 기능이 꺼져 있습니다";
 			return;
 		}
 		MangaWorker::Job job;
@@ -366,7 +366,7 @@ namespace bp
 		if (!mangaNetFetchSerial)
 		{
 			mangaNetLoading = false;
-			mangaNetError = "Couldn\xE2\x80\x99t ask the server";
+			mangaNetError = "서버에 연결할 수 없습니다";
 		}
 	}
 
@@ -647,8 +647,8 @@ namespace bp
 			const NetMangaChapter& c = mangaNetChapters[i];
 			const ChapterProgress* pr = mangaStore ? mangaStore->progress(c.path) : nullptr;
 			m.dot = true;	// (a chapter's row as the other series pages draw it: no icon)
-			m.name = c.title.empty() ? "Chapter" : c.title;
-			if (pr && pr->read) { m.note = "Read"; m.off = true; }
+			m.name = c.title.empty() ? "챕터" : c.title;
+			if (pr && pr->read) { m.note = "읽기"; m.off = true; }
 			else if (pr && (pr->pages > 0 || pr->page > 0))
 				m.note = "p. " + std::to_string(pr->page + 1) + (pr->pages > 0 ? "/" + std::to_string(pr->pages) : "");
 			return m;
@@ -657,7 +657,7 @@ namespace bp
 		const MangaNetRow& row = mangaNetRows[i];
 		m.glyph = row.dir ? &G_FOLDER : &G_COMIC;
 		m.name = row.name;
-		m.note = row.dir ? "Folder" : "Archive";
+		m.note = row.dir ? "폴더" : "Archive";
 		return m;
 	}
 
@@ -672,22 +672,22 @@ namespace bp
 		else
 		{
 			const NetServer* sv = ui.netStore ? ui.netStore->find(mangaNetServerId) : nullptr;
-			tabCrumb = sv ? serverName(*sv) : "Network";
+			tabCrumb = sv ? serverName(*sv) : "네트워크";
 			std::string path = netDecode(mangaNetDir);
 			if (!path.empty()) tabCrumb += " \xC2\xB7 " + path;
 		}
 		if (mangaNetCursor >= n) mangaNetCursor = n - 1;
 		if (mangaNetCursor < 0 && n) mangaNetCursor = 0;
 		if (!mangaNetError.empty() && n == 0) drawMangaTabEmpty(p, G_NETWORK, "Couldn\xE2\x80\x99t read it", mangaNetError);
-		else if (mangaNetLoading && n == 0) drawMangaTabEmpty(p, G_NETWORK, "Loading\xE2\x80\xA6", "Reading the folder on the network.");
-		else if (n == 0) drawMangaTabEmpty(p, G_FOLDER, series ? "No chapters" : "Nothing here", "No folders or archives of pictures.");
+		else if (mangaNetLoading && n == 0) drawMangaTabEmpty(p, G_NETWORK, "로딩 중…", "Reading the folder on the network.");
+		else if (n == 0) drawMangaTabEmpty(p, G_FOLDER, series ? "챕터가 없습니다" : "항목이 없습니다", "No folders or archives of pictures.");
 		else
 		{
 			mangaRows(mlNet, p, n, mangaNetScroll, mangaNetCursor, [this](int i) { return mangaNetRowAt(i); });
 			if (!mangaNetError.empty()) tabCrumb = mangaNetError;
-			else if (mangaNetLoading) tabCrumb = series ? "Fetching the chapter\xE2\x80\xA6" : "Loading\xE2\x80\xA6";
+			else if (mangaNetLoading) tabCrumb = series ? "Fetching the chapter\xE2\x80\xA6" : "로딩 중…";
 		}
-		if (series) ui.drawHints({{"A", "Read"}, {"X", "Read \xC2\xB7 hold: more"}, {"B", "Back"}});
-		else ui.drawHints({{"A", "Open"}, {"B", "Back"}});
+		if (series) ui.drawHints({{"A", "읽기"}, {"X", "읽기 · 길게 누르면 더 보기"}, {"B", "뒤로"}});
+		else ui.drawHints({{"A", "열기"}, {"B", "뒤로"}});
 	}
 }

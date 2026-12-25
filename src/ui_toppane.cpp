@@ -77,26 +77,26 @@ namespace bp
 		double secs = m && m->duration > 0 ? m->duration : -1;
 		if (secs <= 0) cachedDuration(path, secs);
 		if (e && e->position >= 0)
-			out.label = "Video" + std::string(MID) + "left at " + formatTime(e->position) +
+			out.label = "영상" + std::string(MID) + "left at " + formatTime(e->position) +
 				(secs > 0 ? " of " + formatTime(secs) : "");
-		else if (e && e->duration > 0) out.label = "Video" + std::string(MID) + "watched";
-		else out.label = "Video" + std::string(MID) + "not played yet";
+		else if (e && e->duration > 0) out.label = "영상" + std::string(MID) + "watched";
+		else out.label = "영상" + std::string(MID) + "not played yet";
 		out.title = name;
 		std::string length = m ? videoLengthLabel(*m) : "";
 		if (length.empty() && secs > 0) length = formatTime(secs);
 		auto row = [&](const char* k, const std::string& v) { if (!v.empty()) out.rows.push_back({k, v}); };
-		row("Length", length);
-		row("Size", size > 0 ? formatBytes(size) : "");
+		row("길이", length);
+		row("크기", size > 0 ? formatBytes(size) : "");
 		if (m)
 		{
-			row("Picture", videoPictureLabel(*m));
-			row("Changed", rowDay(mtime));
-			row("Audio", videoAudioLabel(*m));
-			row("Subtitles", videoSubsLabel(*m));
+			row("화면", videoPictureLabel(*m));
+			row("변경됨", rowDay(mtime));
+			row("오디오", videoAudioLabel(*m));
+			row("자막", videoSubsLabel(*m));
 		}
-		else row("Changed", rowDay(mtime));
-		row("In", baseName(parentFolder(path)));
-		out.keys = {{"A", e && e->position >= 0 ? "Resume" : "Play"}, {"X", "More"}};
+		else row("변경됨", rowDay(mtime));
+		row("포함", baseName(parentFolder(path)));
+		out.keys = {{"A", e && e->position >= 0 ? "이어보기" : "재생"}, {"X", "더 보기"}};
 		// composed again when what it shows changes: the frame landing, the facts, the place
 		out.key = "vid|" + path + "|" + out.label + (out.heroArt ? "|f" : "");
 		for (auto& r : out.rows) out.key += "|" + r.second;
@@ -117,7 +117,7 @@ namespace bp
 		{
 			std::vector<int> rows = settingsPage->settingRows();
 			out.key = "set|" + std::to_string(setGroup) + "|" + std::to_string(cursor);
-			out.label = std::string("Settings") + (setGroup >= 0 ? CRUMB + std::string(GROUP_NAMES[setGroup]) : "");
+			out.label = std::string("설정") + (setGroup >= 0 ? CRUMB + std::string(GROUP_NAMES[setGroup]) : "");
 			if (setGroup >= 0 && cursor >= 0 && cursor < (int)rows.size())
 			{
 				const SettingDef* d = rowDef(rows[cursor]);
@@ -126,35 +126,35 @@ namespace bp
 			}
 			else
 			{
-				out.title = setGroup >= 0 ? GROUP_NAMES[setGroup] : "Settings";
+				out.title = setGroup >= 0 ? GROUP_NAMES[setGroup] : "설정";
 				out.text = "Open a group to see what each setting does here.";
 			}
-			keys({{"Left/Right", "Change"}, {"B", "Back"}});
+			keys({{"Left/Right", "변경"}, {"B", "뒤로"}});
 			return true;
 		}
 		if (page == Page::Search && search)
 		{
 			out.key = "search|" + search->query;
-			out.label = "Search library";
-			out.title = search->query.empty() ? "Search" : "\xE2\x80\x9C" + search->query + "\xE2\x80\x9D";
+			out.label = "라이브러리 검색";
+			out.title = search->query.empty() ? "검색" : "\xE2\x80\x9C" + search->query + "\xE2\x80\x9D";
 			out.text = search->query.empty() ? "Find a song, a video or a book in your library by its name." : "Music, Videos and Books: L / R choose a kind.";
-			keys({{"B", "Close"}});
+			keys({{"B", "닫기"}});
 			return true;
 		}
 		if (page == Page::ExtSection || page == Page::Extensions)
 		{
 			out.key = std::string("ext|") + (page == Page::Extensions ? "m" : "s");
-			out.label = "Extensions";
-			out.title = page == Page::Extensions ? "Manage extensions" : "Extensions";
+			out.label = "확장 기능";
+			out.title = page == Page::Extensions ? "확장 기능 관리" : "확장 기능";
 			out.text = "An extension adds to Banana Player. Nothing of one shows or runs until you turn it on.";
-			keys({{"A", "Open"}, {"B", "Back"}});
+			keys({{"A", "열기"}, {"B", "뒤로"}});
 			return true;
 		}
 		if (page == Page::Videos && videos)
 		{
 			auto snap = videos->snapshot();
 			const auto& rows = videos->rowsFor(p);
-			out.label = "Videos";
+			out.label = "동영상";
 			std::string from = snap ? videos->fromLine(*snap) : "";
 			if (videos->cursor >= 0 && videos->cursor < (int)rows.size())
 			{
@@ -165,24 +165,24 @@ namespace bp
 					return true;
 				}
 				out.key = "vid|" + r.path;
-				out.label = "Folder";
+				out.label = "폴더";
 				out.title = r.name;
 				out.rows = {{"Holds", plural(r.videos, "video", "videos")}};
-				out.rows.push_back({"In", baseName(r.path.substr(0, r.path.rfind('/')))});
+				out.rows.push_back({"포함", baseName(r.path.substr(0, r.path.rfind('/')))});
 				out.text = from;
-				keys({{"A", "Open"}, {"X", "More"}});
+				keys({{"A", "열기"}, {"X", "더 보기"}});
 				return true;
 			}
 			out.key = "vid|" + from;
-			out.title = "Videos";
+			out.title = "동영상";
 			out.text = from.empty() ? "Put videos in a folder named Videos or Movies on a card." : from;
 			return true;
 		}
 		if (page == Page::Music && music)
 		{
 			auto snap = music->snapshot();
-			out.label = "Music";
-			out.title = "Music";
+			out.label = "음악";
+			out.title = "음악";
 			if (snap)
 			{
 				std::string from = mediaFromWords(snap->musicFolders);
@@ -197,23 +197,23 @@ namespace bp
 					// the album's art: its first song's (the picture in the file, else the cover beside it)
 					std::string song = a.songs.empty() ? "" : snap->songs[a.songs.front()].path;
 					out.coverArt = mediaArt->paneCover(song, false);
-					out.label = "Album";
+					out.label = "앨범";
 					out.title = snap->at(a.name);
 					out.text = a.albumArtist ? snap->at(a.albumArtist) : "";
-					out.rows = {{"Songs", std::to_string(a.songs.size())}};
+					out.rows = {{"곡", std::to_string(a.songs.size())}};
 					out.key = "alb|" + std::to_string(ai) + "|" + out.title + (out.coverArt ? "|art" : "");
-					keys({{"A", "Open"}, {"X", "More"}});
+					keys({{"A", "열기"}, {"X", "더 보기"}});
 					return true;
 				}
 				int ri = music->artistAt >= 0 ? music->artistAt : music->view == 1 ? music->cursor : -1;
 				if (ri >= 0 && ri < (int)snap->artists.size())
 				{
 					const MediaArtist& ar = snap->artists[ri];
-					out.label = "Artist";
+					out.label = "아티스트";
 					out.title = snap->at(ar.name);
-					out.rows = {{"Albums", std::to_string(ar.albums.size())}, {"Songs", std::to_string(ar.songs)}};
+					out.rows = {{"앨범", std::to_string(ar.albums.size())}, {"곡", std::to_string(ar.songs)}};
 					out.key = "art|" + std::to_string(ri) + "|" + out.title;
-					keys({{"A", "Open"}, {"X", "More"}});
+					keys({{"A", "열기"}, {"X", "더 보기"}});
 					return true;
 				}
 			}
@@ -229,18 +229,18 @@ namespace bp
 			{
 				out.cover = true;
 				out.coverArt = mediaArt->paneCover(b->path, true);
-				out.label = "Book";
+				out.label = "책";
 				if (!out.coverArt) { out.genTitle = b->name; out.genFmt = b->path; }
 				out.title = b->name;
-				if (b->progress >= 0) out.rows = {{"Progress", std::to_string((int)(b->progress * 100 + 0.5)) + "%"}};
+				if (b->progress >= 0) out.rows = {{"진행률", std::to_string((int)(b->progress * 100 + 0.5)) + "%"}};
 				out.text = upper(baseName(b->path).substr(baseName(b->path).rfind('.') == std::string::npos ? 0 : baseName(b->path).rfind('.') + 1));
 				out.key = "book|" + b->path + (out.coverArt ? "|art" : "");
-				keys({{"A", "Read"}, {"X", "More"}});
+				keys({{"A", "읽기"}, {"X", "더 보기"}});
 				return true;
 			}
 			out.key = "books|" + books->fromWords;
-			out.label = "Books";
-			out.title = "Books";
+			out.label = "책";
+			out.title = "책";
 			out.text = books->fromWords.empty() ? "Put books in a folder named Books on a card." : "From " + books->fromWords + MID + plural(books->shelf.size(), "book", "books");
 			return true;
 		}
@@ -253,33 +253,33 @@ namespace bp
 				{
 					out.key = "welcome";
 					out.welcome = true;
-					out.label = "Welcome";
-					out.title = "Banana Player";
+					out.label = "환영합니다";
+					out.title = "바나나플레이어";
 					out.text = "Videos, music, photos and books from your cards, on two screens.";
 					out.rows = {{"1. Play what is on the card", "Files lists every folder."},
 						{"2. Send files from your phone", "Web dashboard: scan the code, then upload."},
 						{"3. Play from a computer", "Network finds shared folders on your Wi-Fi."}};
-					keys({{"L2/R2", "Sections"}, {"START", "Settings"}, {"F", "Quick settings"}});
+					keys({{"L2/R2", "메뉴"}, {"START", "설정"}, {"F", "빠른 설정"}});
 					return true;
 				}
-				out.label = "Home";
+				out.label = "홈";
 				if (h.homeZone == Home::HOME_CARDS && h.homeStrip >= 0 && h.homeStrip < h.stripCards())
 				{
 					const auto& r = h.recent[h.homeStrip];
 					out.key = "home|" + r.path + "|" + r.at;
-					out.label = "Recent";
+					out.label = "최근";
 					out.title = r.name;
 					out.text = r.sub;
-					out.rows = {{"Where", r.where}};
+					out.rows = {{"위치", r.where}};
 					if (!r.at.empty()) out.rows.push_back({"Left at", r.at});
-					keys({{"A", "Play"}, {"X", "More"}, {"L3", "Search"}});
+					keys({{"A", "재생"}, {"X", "더 보기"}, {"L3", "검색"}});
 					return true;
 				}
 				out.key = "home|" + std::to_string(h.stripCards());
-				out.title = "Banana Player";
+				out.title = "바나나플레이어";
 				out.text = "What you played is under Recent. The sections are in the rail, one L or R away.";
-				out.rows = {{"Recent", std::to_string(h.stripCards())}};
-				keys({{"L2/R2", "Sections"}, {"L3", "Search"}});
+				out.rows = {{"최근", std::to_string(h.stripCards())}};
+				keys({{"L2/R2", "메뉴"}, {"L3", "검색"}});
 				return true;
 			}
 			// Files' first page: the storage under the cursor (its room, what fills it)
@@ -293,22 +293,22 @@ namespace bp
 				std::string name = baseName(sel);
 				out.title = name;
 				struct stat st;
-				if (!folder && !pseudoDir(sel) && !isNetPath(sel) && stat(sel.c_str(), &st) == 0) out.rows.push_back({"Size", formatBytes(st.st_size)});
-				out.rows.insert(out.rows.begin(), {"Kind", folder ? "Folder" : upper(name.rfind('.') == std::string::npos ? "File" : name.substr(name.rfind('.') + 1))});
-				out.rows.push_back({"In", browse->filesCrumb()});
-				keys({{"A", folder ? "Open" : "Play"}, {"X", "More"}, {"Y", "Select"}});
+				if (!folder && !pseudoDir(sel) && !isNetPath(sel) && stat(sel.c_str(), &st) == 0) out.rows.push_back({"크기", formatBytes(st.st_size)});
+				out.rows.insert(out.rows.begin(), {"종류", folder ? "폴더" : upper(name.rfind('.') == std::string::npos ? "파일" : name.substr(name.rfind('.') + 1))});
+				out.rows.push_back({"포함", browse->filesCrumb()});
+				keys({{"A", folder ? "열기" : "재생"}, {"X", "더 보기"}, {"Y", "선택"}});
 				return true;
 			}
 			out.key = "browse|" + browse->browseDir + "|" + sel;
 			out.title = sel.empty() || sel == ".." ? browse->filesTitle() : baseName(sel);
 			out.text = browse->filesCrumb();
-			keys({{"A", "Open"}, {"B", "Back"}});
+			keys({{"A", "열기"}, {"B", "뒤로"}});
 			return true;
 		}
 		// every other page (Info, About, the Web page, Manga's): the plain pane
 		out.key = "idle";
-		out.label = "Banana Player";
-		out.title = "Nothing playing";
+		out.label = "바나나플레이어";
+		out.title = "재생 중인 항목 없음";
 		out.text = "Pick a video or a song on the bottom screen.";
 		return true;
 	}

@@ -10,7 +10,7 @@ import { Icon } from './icons.js';
 
 /* ================= down screen: the handheld closed, off, asleep or out of reach ================= */
 const DOWN = {
-	quit: ['Banana Player was closed on your handheld', 'Open Banana Player on your handheld. This page reconnects by itself.'],
+	quit: ['바나나플레이어 was closed on your handheld', 'Open 바나나플레이어 on your handheld. This page reconnects by itself.'],
 	off: ['The dashboard is off', 'It was turned off on the handheld. This page comes back by itself when it is on again.'],
 	sleep: ['Your handheld is asleep', 'Open its lid to carry on. This page reconnects by itself.'],
 	sleeptimer: ['The handheld is asleep (sleep timer)', 'Its sleep timer ran out: what played is paused where it was. Wake the handheld to carry on.'],
@@ -45,7 +45,7 @@ export function ElsewhereScreen() {
 	return html`<main class="down" aria-labelledby="else-t"><div class="downbox">
 		<div class="zz"><${HandheldArt} mode="off" /></div>
 		<div class="kicker">Already open</div>
-		<h1 id="else-t" tabindex="-1" ref=${ref}>Banana Player is open in another tab</h1>
+		<h1 id="else-t" tabindex="-1" ref=${ref}>바나나플레이어 is open in another tab</h1>
 		<p class="down-sub">Only one tab at a time can be connected to your handheld. Switch here? The other tab steps aside.</p>
 		${B.meta && B.parkedPlaying && html`<div class="box surface down-card"><span class="tile"><${Art} seed=${B.meta.p} kind=${B.meta.kind} /></span><div class="grow"><div class="t">${B.meta.title}</div><div class="dim" style="font-size:13px">Was playing here · stopped at <span class="num">${fmtTime(B.parked)}</span></div></div></div>`}
 		${uploading() && html`<p class="down-status" role="status" aria-live="polite">Finishing ${left} upload${left === 1 ? '' : 's'} here first</p>`}

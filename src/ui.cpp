@@ -78,7 +78,7 @@ namespace bp
 		}
 		// the web dashboard's PIN, big (a font of its own: the three sizes are the page's text)
 		pinFont = TTF_OpenFont(path.c_str(), (int)std::lround(56 * sy));
-		static const char* FALLBACKS[] = {FONT_CJK, "NotoSansThai.ttf",
+		static const char* FALLBACKS[] = {FONT_KR, FONT_CJK, "NotoSansThai.ttf",
 			"NotoSansArabic.ttf", "NotoSansHebrew.ttf", "NotoSansDevanagari.ttf"};
 		for (const char* name : FALLBACKS)
 		{
@@ -87,7 +87,7 @@ namespace bp
 			{
 				// Fusion Pixel is a 12-pixel font: at whole multiples of 12 its pixels stay square
 				int px = (int)std::lround(SIZES[i] * sy);
-				if (name == FALLBACKS[0]) px = std::max(12, (int)std::lround(SIZES[i] * sy / 12.0) * 12);
+				if (std::string(name) == FONT_CJK) px = std::max(12, (int)std::lround(SIZES[i] * sy / 12.0) * 12);
 				f[i] = TTF_OpenFont((fontsDir + "/" + name).c_str(), px);
 			}
 			if (f[0] && f[1] && f[2]) { fallbacks.push_back(f); fallbackFiles.push_back(name); }
