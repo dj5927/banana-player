@@ -367,7 +367,14 @@ else python3 /src/packaging/icon/make-icon.py "$OUT/media/box/바나나플레이
 
 echo "bundled libraries:"; ls "$B/lib" | sed 's/^/  /'
 du -sh "$B"
-cd "$OUT" && rm -f /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip && zip -qr /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip "바나나플레이어.sh" BananaPlayer_kr media
+# Python's ZIP writer explicitly marks every non-ASCII filename as UTF-8 (EFS).
+# The ARM64 container's Info-ZIP archive failed the exact Korean filename gate.
+cd "$OUT"
+# There are no intended symlinks (all runtime libraries were copied via cp -L).
+# Fail rather than silently package an unexpected link target.
+[ -z "$(find BananaPlayer_kr media -type l -print -quit)" ] || { echo "unexpected symlink in bundle" >&2; exit 1; }
+rm -f /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip
+python3 -m zipfile -c /src/dist/BananaPlayer_kr-$VERSION-aarch64.zip "바나나플레이어.sh" BananaPlayer_kr media
 cp "$MANIFEST" /src/dist/THIRD-PARTY-PACKAGES.tsv
 cp "$B/share/banana-player_kr/PINNED-SOURCES.tsv" /src/dist/PINNED-SOURCES.tsv
 echo "done: dist/ports/ and dist/BananaPlayer_kr-$VERSION-aarch64.zip"
