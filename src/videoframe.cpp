@@ -1,3 +1,4 @@
+#include "rgba_scale.h"
 #include "videoframe.h"
 #include <algorithm>
 #include <chrono>
@@ -102,13 +103,11 @@ namespace bp
 			if (w <= 0 || h <= 0 || sw <= 0 || sh <= 0) return out;
 			SwsContext* sws = sws_getContext(sw, sh, fmt, w, h, AV_PIX_FMT_RGBA, SWS_AREA, nullptr, nullptr, nullptr);
 			if (!sws) return out;
-			out.w = w;
-			out.h = h;
-			out.rgba.assign((size_t)w * h * 4, 255);
-			uint8_t* dst[4] = {out.rgba.data()};
-			int dstStride[4] = {w * 4};
-			sws_scale(sws, src, stride, 0, sh, dst, dstStride);
+			bool ok = false;
+			try { ok = scaleRgbaTight(sws, src, stride, sh, w, h, out.rgba); }
+			catch (const std::bad_alloc&) { out.error = "out of memory"; }
 			sws_freeContext(sws);
+			if (ok) { out.w = w; out.h = h; }
 			return out;
 		}
 

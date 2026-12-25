@@ -1,4 +1,5 @@
 #include "pagedecode.h"
+#include "rgba_scale.h"
 #include "pagebook.h"
 #include <algorithm>
 #include <climits>
@@ -470,21 +471,15 @@ namespace bp
 
 			try
 			{
-				// 255 rather than 0: a format without alpha must read as opaque, and swscale fills RGB over it
-				out.rgba.assign((size_t)w * (size_t)h * 4, 255);
+				if (!scaleRgbaTight(sws, src, srcStride, out.srcH, w, h, out.rgba))
+				{
+					out.error = "scaling failed";
+					return out;
+				}
 			}
 			catch (const std::bad_alloc&)
 			{
 				out.error = "out of memory";
-				return out;
-			}
-			uint8_t* dst[4] = {out.rgba.data(), nullptr, nullptr, nullptr};
-			int dstStride[4] = {w * 4, 0, 0, 0};
-			int lines = sws_scale(sws, src, srcStride, 0, out.srcH, dst, dstStride);
-			if (lines != h)
-			{
-				out.rgba.clear();
-				out.error = "scaling failed";
 				return out;
 			}
 			out.w = w;
@@ -725,22 +720,19 @@ namespace bp
 		// the band alone through the scaler (its edge rows repeat at the cut: under a pixel's difference at a seam)
 		UniqueSws sws(sws_getContext(sw, got, AV_PIX_FMT_RGBA, w, h, AV_PIX_FMT_RGBA, SWS_AREA, nullptr, nullptr, nullptr));
 		if (!sws) return fail("unsupported pixel format");
+		const uint8_t* src[4] = {px.data(), nullptr, nullptr, nullptr};
+		int srcStride[4] = {sw * 4, 0, 0, 0};
 		try
 		{
-			out.rgba.assign((size_t)w * (size_t)h * 4, 255);
+			if (!scaleRgbaTight(sws.get(), src, srcStride, got, w, h, out.rgba))
+			{
+				out.error = "scaling failed";
+				return out;
+			}
 		}
 		catch (const std::bad_alloc&)
 		{
-			return fail("out of memory");
-		}
-		const uint8_t* s[4] = {px.data(), nullptr, nullptr, nullptr};
-		int sStride[4] = {sw * 4, 0, 0, 0};
-		uint8_t* d[4] = {out.rgba.data(), nullptr, nullptr, nullptr};
-		int dStride[4] = {w * 4, 0, 0, 0};
-		if (sws_scale(sws.get(), s, sStride, 0, got, d, dStride) != h)
-		{
-			out.rgba.clear();
-			out.error = "scaling failed";
+			out.error = "out of memory";
 			return out;
 		}
 		out.w = w;

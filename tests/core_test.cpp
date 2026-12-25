@@ -71,6 +71,7 @@ extern "C"
 #include "catalogs.h"
 #include "paged.h"
 #include "pagedecode.h"
+#include "rgba_scale_test.h"
 #include "pagecache.h"
 #include "readerfetchplan.h"
 #include "secret.h"
@@ -445,11 +446,13 @@ static void testMediaIndex()
 		setenv("BP_INDEX", C.c_str(), 1);
 		MediaFolders f = mediaFolders();
 		CHECK_EQ(f.music.size(), (size_t)2);
-		CHECK_EQ(f.music[0], C + "/Music");
-		CHECK_EQ(f.music[1], C + "/Musics");
+		// readdir() order is filesystem-specific; the contract is that all
+		// matching folders are returned and the same-named file is excluded.
+		CHECK_EQ(std::count(f.music.begin(), f.music.end(), C + "/Music"), 1);
+		CHECK_EQ(std::count(f.music.begin(), f.music.end(), C + "/Musics"), 1);
 		CHECK_EQ(f.videos.size(), (size_t)2);
-		CHECK_EQ(f.videos[0], C + "/Videos");
-		CHECK_EQ(f.videos[1], C + "/MOVIES");
+		CHECK_EQ(std::count(f.videos.begin(), f.videos.end(), C + "/Videos"), 1);
+		CHECK_EQ(std::count(f.videos.begin(), f.videos.end(), C + "/MOVIES"), 1);
 		// without BP_INDEX the browser's own test roots stand in
 		setenv("BP_INDEX", "", 1);
 		setenv("BP_BROWSE", C.c_str(), 1);
@@ -17980,6 +17983,7 @@ int main()
 	testMangaLocal();
 	testMangaNetFolders();
 	testComicInfo();
+	CHECK_EQ(rgbaScaleRegression(), true);
 	testPageDecode();
 	testBands();
 	testCbz();
