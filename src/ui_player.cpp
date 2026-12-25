@@ -165,7 +165,7 @@ namespace bp
 			// the Show mode in its short forms on the chip only (the style is named on View › Display and in
 			// Settings); a choice, not a state away from normal: never yellow
 			int show = std::clamp(st.musicShow, 0, SHOWS - 1);
-			add(C_TOP, showGlyph(show, st.visualizer), "Display", SHOW_SHORT[show], false);
+			add(C_TOP, showGlyph(show, st.visualizer), "표시", SHOW_SHORT[show], false);
 		}
 		add(C_SPEED, &G_SPEED, "배속", speedLabel(p.speed), std::fabs(p.speed - 1) > 1e-6);
 		// Repeat is its own state (Off / All / One): the chip steps it in place; a song's fourth chip is Shuffle
@@ -538,7 +538,7 @@ namespace bp
 			else self->lock(p);
 			return false;
 		}));
-		m.tiles.push_back(item(&G_MOON, "Screen off", [u](Player&) { u->panel.set(false); return false; }));
+		m.tiles.push_back(item(&G_MOON, "화면 끄기", [u](Player&) { u->panel.set(false); return false; }));
 		// the sleep timer: its sheet (what is left, in yellow, while one runs)
 		m.tiles.push_back(item(&G_CLOCK, ui.sleep->running() ? ui.sleep->label() : "취침 타이머", [u](Player&) { u->sleep->openSheet(); return false; }));
 		m.tiles.back().lit = ui.sleep->running();
@@ -1061,7 +1061,7 @@ namespace bp
 			ui.drawTextMid("무작위 재생", F_I12, DIM_ON, h.shuffleLabel.x, cy, h.shuffleLabel.w);
 			k.toggle(h.toggleX, cy, st.shuffle);
 			ui.drawGlyphMid(G_LOOP, h.repeatGlyph.x + 8, cy, DIM_ON);
-			k.segment(h.repeatArea, {"끔", "전체", "One"}, std::clamp(st.loop, 0, LOOPS - 1));
+			k.segment(h.repeatArea, {"끔", "전체", "하나"}, std::clamp(st.loop, 0, LOOPS - 1));
 
 			// the rows: Up next (its own order under Shuffle) or every chapter with its start, each row's look made
 			// from a copy of what it shows (the list may draw a row after this draw)
@@ -1235,7 +1235,7 @@ namespace bp
 			k.sheetBack(s.box, s.grab);
 			int cy = s.head.y + s.head.h / 2;
 			ui.drawGlyphMid(G_LEFT, backRect(s).x + 22, cy, ACCENT);
-			ui.drawTextMid("Adjust", F_P20, ACCENT, backRect(s).x + 52, cy, 260);
+			ui.drawTextMid("조정", F_P20, ACCENT, backRect(s).x + 52, cy, 260);
 			ui.drawTextMid("화면", F_I12, DIM, s.head.x + s.head.w, cy, 0, 1);
 			for (int i = 0; i < 4; i++)
 			{
@@ -1257,7 +1257,7 @@ namespace bp
 					ui.fillRound({std::min(mid, ex), track.y, std::abs(ex - mid), track.h}, i == cursor ? ACCENT : PRESSED, 3);
 				ui.fill({mid, track.y - 3, 1, track.h + 6}, DIM_ON);
 			}
-			k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "Adjust"}, {"A", "To 0"}, {"X", "모두 초기화"}, {"B", "화면"}});
+			k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "조정"}, {"A", "To 0"}, {"X", "모두 초기화"}, {"B", "화면"}});
 		}
 		std::string signature(const Player& p) const override
 		{
@@ -1514,7 +1514,7 @@ namespace bp
 		}
 		const char* name() const override { return "songview"; }
 
-		static std::vector<std::string> labels() { return {"Display", "이퀄라이저", "Effects", "배속"}; }
+		static std::vector<std::string> labels() { return {"표시", "이퀄라이저", "Effects", "배속"}; }
 		static const Glyph* glyphFor(int t, const Player& p)
 		{
 			switch (t)
@@ -2018,7 +2018,7 @@ namespace bp
 			bool on = st.eqOn, custom = ui.sound->eqCustom(p);
 			std::string preset = custom ? CUSTOM_NAME : st.eqPreset;
 			int cy = e.cy;
-			ui.drawTextMid("Preset", F_I12, DIM, e.body.x, cy, 46);
+			ui.drawTextMid("프리셋", F_I12, DIM, e.body.x, cy, 46);
 			k.caps("L2", e.prevCap.x, cy, ACCENT, SURFACE);
 			// ‹ name ›: the stepper's arrows, as every other stepper (and the old Sound page) has them
 			ui.drawGlyphMid(G_LEFT, e.prevArrow.x + e.prevArrow.w / 2, cy, on ? TEXT : DIM);
@@ -2144,7 +2144,7 @@ namespace bp
 			if (tab == TAB_EQ && eqMode == EQ_MAIN)
 			{
 				drawEq(p, s);
-				k.hints({{"LEFT/RIGHT", "Band"}, {"UP/DOWN", "Level"}, {"L2/R2", "Preset"}, {"X", "옵션"}, {"B", "닫기"}});
+				k.hints({{"LEFT/RIGHT", "Band"}, {"UP/DOWN", "Level"}, {"L2/R2", "프리셋"}, {"X", "옵션"}, {"B", "닫기"}});
 				return;
 			}
 			// the rows: Show and its style row, the effects, the speeds; the equalizer's dialogs as rows too
@@ -2313,7 +2313,7 @@ namespace bp
 				k.row(s.row(i), row);
 			}
 			ui.drawScrollBar(s.rowsY, s.spec.rows * lay::SHEET_ROW, scroll, SHOWN, n);
-			k.hints({{"UP/DOWN", "이동"}, {"A", "Play there"}, {"B", "뒤로"}});
+			k.hints({{"UP/DOWN", "이동"}, {"A", "여기서 재생"}, {"B", "뒤로"}});
 		}
 		std::string signature(const Player& p) const override
 		{
@@ -2331,7 +2331,7 @@ namespace bp
 	{
 		if (!p.settings.buttonHotkeys) return {{"", "Button hotkeys are off: the keys on this screen do it all"}};
 		if (ui.pageDrives(p))
-			return {{"A", ui.pagePlaying() ? "Pause there" : "Play there"}, {"Hold A", "Play here"}, {"L/R", "Step"}, {"X/SELECT", "더 보기"}, {"B", "뒤로"}};
+			return {{"A", ui.pagePlaying() ? "Pause there" : "여기서 재생"}, {"Hold A", "Play here"}, {"L/R", "Step"}, {"X/SELECT", "더 보기"}, {"B", "뒤로"}};
 		std::vector<Hint> out{{"LEFT/RIGHT", "Seek"}, {"UP/DOWN", "음량"}, {"X/SELECT", "더 보기"}, {"Y", "목록"}};
 		if (chapters) out.push_back({"L2/R2", "챕터"});
 		out.push_back({"B", "뒤로"});
@@ -2418,7 +2418,7 @@ namespace bp
 		Kit::Header head;
 		head.crumb = crumb(p, head.mark);
 		head.crumbEnd = p.source().kind != SourceKind::Playlist;
-		head.title = !p.title.empty() ? p.title : err ? name : "Opening...";
+		head.title = !p.title.empty() ? p.title : err ? name : "여는 중...";
 		head.marquee = !p.title.empty();
 		head.titleFor = [&](int room) { return ui.playingTitle(p, head.title, F_P28, room); };
 		head.state = state;
@@ -2491,7 +2491,7 @@ namespace bp
 			// a page plays it: the page's play and pause (a hold plays here)
 			bool still = err || (ui.pageDrives(p) ? !ui.pagePlaying() : p.paused);
 			Kit::Transport t[5];
-			t[0].glyph = &G_PREV; t[0].label = "Prev"; t[0].key = capOf("L");	// never dimmed: it can always go back to the start
+			t[0].glyph = &G_PREV; t[0].label = "이전"; t[0].key = capOf("L");	// never dimmed: it can always go back to the start
 			t[1].glyph = &G_REW; t[1].label = "5 s"; t[1].key = capOf("LEFT");
 			t[2].glyph = still ? &G_PLAY_BIG : &G_PAUSE_BIG; t[2].label = still ? "재생" : "일시 정지"; t[2].key = capOf("A");
 			t[2].primary = true;
@@ -2499,7 +2499,7 @@ namespace bp
 			if (drives)
 			{
 				// the hold that plays it here, the key filling as it goes
-				t[2].third = ui.playHoldAt ? "Keep holding..." : "Hold: play it here";
+				t[2].third = ui.playHoldAt ? "계속 누르세요..." : "Hold: play it here";
 				if (ui.playHoldAt) t[2].hold = std::min(1.0, (now - ui.playHoldAt) / (double)PLAY_HOLD_MS);
 			}
 			t[3].glyph = &G_FF; t[3].label = "10 s"; t[3].key = capOf("RIGHT");

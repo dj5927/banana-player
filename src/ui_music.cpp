@@ -257,7 +257,7 @@ namespace bp
 			if (i == row) index = (int)paths.size();
 			paths.push_back((*rows)[i].path);
 		}
-		play(paths, index, "Folder \xC2\xB7 " + baseName(folderShown(*snap)), false, p);
+		play(paths, index, "폴더 · " + baseName(folderShown(*snap)), false, p);
 	}
 
 	// ---- the list shown ----
@@ -514,7 +514,7 @@ namespace bp
 		if (songs.empty()) return;
 		std::vector<std::string> paths;
 		for (auto& e : songs) paths.push_back(e.path);
-		play(paths, fromSong, "Artist \xC2\xB7 " + wordOr(*snap, snap->artists[artist].name, "알 수 없는 아티스트"),
+		play(paths, fromSong, "아티스트 · " + wordOr(*snap, snap->artists[artist].name, "알 수 없는 아티스트"),
 			shuffle, p);
 	}
 
@@ -566,7 +566,7 @@ namespace bp
 	std::vector<Ui::Hint> Ui::Music::hintList(const Player&) const
 	{
 		if (albumAt >= 0) return {{"A", "재생"}, {"Y", "무작위 재생"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Keys, songs"}, {"X", "더 보기"}, {"B", ui.search->visiting() ? "검색 결과" : "앨범"}};
-		if (artistAt >= 0) return {{"A", "재생 / 열기"}, {"Y", "무작위 재생"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "Albums, songs"}, {"X", "더 보기"}, {"B", ui.search->visiting() ? "검색 결과" : "아티스트"}};
+		if (artistAt >= 0) return {{"A", "재생 / 열기"}, {"Y", "무작위 재생"}, {"\xE2\x96\xB2/\xE2\x96\xBC", "앨범, 음악"}, {"X", "더 보기"}, {"B", ui.search->visiting() ? "검색 결과" : "아티스트"}};
 		if (snapshot() && folderEmpty(*snapshot()))
 			return {{"A", "파일 탐색"}, {"Y", "웹 대시보드"}, {"L/R", "보기"}, {"B", ui.search->visiting() ? "검색 결과" : "위로"}};
 		if (view == V_FOLDERS)
@@ -609,7 +609,7 @@ namespace bp
 		{
 			const MediaArtist& a = snap->artists[artistAt];
 			h.title = wordOr(*snap, a.name, "알 수 없는 아티스트");
-			h.crumb = "Artist \xC2\xB7 " + std::to_string(a.albums.size()) + (a.albums.size() == 1 ? " album" : " albums") +
+			h.crumb = "아티스트 · " + std::to_string(a.albums.size()) + (a.albums.size() == 1 ? " album" : " albums") +
 				" \xC2\xB7 " + std::to_string(a.songs) + (a.songs == 1 ? " song" : " songs");
 			return h;
 		}
@@ -1313,11 +1313,11 @@ namespace bp
 				// the songs' line under the strip, when the room for it is there
 				int below = strip.y + strip.h + lay::SP12;
 				if (!songs.empty() && below + lay::LINE_H <= inner.y + inner.h)
-					caps("Songs \xC2\xB7 " + std::to_string(songs.size()), {inner.x, below, inner.w, lay::LINE_H});
+					caps("음악 · " + std::to_string(songs.size()), {inner.x, below, inner.w, lay::LINE_H});
 				return;
 			}
 			// their songs (▼ from the albums): a smooth list under their line
-			caps("Songs \xC2\xB7 " + std::to_string(songs.size()), {inner.x, h.content.y, inner.w, lay::LINE_H});
+			caps("음악 · " + std::to_string(songs.size()), {inner.x, h.content.y, inner.w, lay::LINE_H});
 			auto song = [=, focus = rowCursor, pressed = touchMoved ? -1 : touch - T_SONG](int i) {
 				const PlaylistEntry& e = songs[i];
 				Kit::Media m;

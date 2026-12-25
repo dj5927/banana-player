@@ -165,7 +165,7 @@ namespace bp
 		}
 		if (!st.have)
 		{
-			out.error = st.error.empty() ? "The source didn't answer" : st.error;
+			out.error = st.error.empty() ? "소스 응답 없음" : st.error;
 			return false;
 		}
 
@@ -213,7 +213,7 @@ namespace bp
 			st.askedAt = SDL_GetTicks();
 			if (!r.ok)
 			{
-				st.error = r.error.empty() ? "The source didn't answer" : r.error;
+				st.error = r.error.empty() ? "소스 응답 없음" : r.error;
 				if (!st.have) st.chapters.clear();
 				return true;
 			}

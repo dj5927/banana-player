@@ -337,7 +337,7 @@ namespace bp
 		std::string dest = mangaNetCachePath(c);
 		if (dest.empty())
 		{
-			mangaNetError = "No state folder for the chapter";
+			mangaNetError = "챕터 저장 폴더가 없습니다";
 			return;
 		}
 		const NetServer* sv = ui.netStore ? ui.netStore->find(mangaNetServerId) : nullptr;
@@ -426,7 +426,7 @@ namespace bp
 			if (ui.page != Page::MangaSeries || mangaNetView != MNF_SERIES) return true;
 			if (!r.ok || r.netFile.empty())
 			{
-				mangaNetError = r.error.empty() ? "The chapter didn\xE2\x80\x99t come" : r.error;
+				mangaNetError = r.error.empty() ? "챕터를 받지 못했습니다" : r.error;
 				return true;
 			}
 			mangaNetChapterReady(r.netFile, p);
@@ -444,7 +444,7 @@ namespace bp
 		}
 		if (!r.ok)
 		{
-			mangaNetError = r.error.empty() ? "The server didn\xE2\x80\x99t answer" : r.error;
+			mangaNetError = r.error.empty() ? "서버 응답 없음" : r.error;
 			return true;
 		}
 		// a folder laid out as a series opens its page; one that isn't stays a folder to browse
@@ -657,7 +657,7 @@ namespace bp
 		const MangaNetRow& row = mangaNetRows[i];
 		m.glyph = row.dir ? &G_FOLDER : &G_COMIC;
 		m.name = row.name;
-		m.note = row.dir ? "폴더" : "Archive";
+		m.note = row.dir ? "폴더" : "압축 파일";
 		return m;
 	}
 
@@ -678,14 +678,14 @@ namespace bp
 		}
 		if (mangaNetCursor >= n) mangaNetCursor = n - 1;
 		if (mangaNetCursor < 0 && n) mangaNetCursor = 0;
-		if (!mangaNetError.empty() && n == 0) drawMangaTabEmpty(p, G_NETWORK, "Couldn\xE2\x80\x99t read it", mangaNetError);
-		else if (mangaNetLoading && n == 0) drawMangaTabEmpty(p, G_NETWORK, "로딩 중…", "Reading the folder on the network.");
-		else if (n == 0) drawMangaTabEmpty(p, G_FOLDER, series ? "챕터가 없습니다" : "항목이 없습니다", "No folders or archives of pictures.");
+		if (!mangaNetError.empty() && n == 0) drawMangaTabEmpty(p, G_NETWORK, "읽을 수 없습니다", mangaNetError);
+		else if (mangaNetLoading && n == 0) drawMangaTabEmpty(p, G_NETWORK, "로딩 중…", "네트워크 폴더를 읽는 중입니다.");
+		else if (n == 0) drawMangaTabEmpty(p, G_FOLDER, series ? "챕터가 없습니다" : "항목이 없습니다", "사진 폴더 또는 압축 파일이 없습니다.");
 		else
 		{
 			mangaRows(mlNet, p, n, mangaNetScroll, mangaNetCursor, [this](int i) { return mangaNetRowAt(i); });
 			if (!mangaNetError.empty()) tabCrumb = mangaNetError;
-			else if (mangaNetLoading) tabCrumb = series ? "Fetching the chapter\xE2\x80\xA6" : "로딩 중…";
+			else if (mangaNetLoading) tabCrumb = series ? "챕터 불러오는 중…" : "로딩 중…";
 		}
 		if (series) ui.drawHints({{"A", "읽기"}, {"X", "읽기 · 길게 누르면 더 보기"}, {"B", "뒤로"}});
 		else ui.drawHints({{"A", "열기"}, {"B", "뒤로"}});

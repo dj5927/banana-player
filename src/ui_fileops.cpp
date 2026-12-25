@@ -194,7 +194,7 @@ namespace bp
 					uint64_t room = (uint64_t)vs.f_bavail * vs.f_frsize, margin = 64ull << 20;
 					if (total + margin > room)
 					{
-						fail("Not enough room: it needs " + sizeText(total) + ", " + sizeText(room > margin ? room - margin : 0) + " is free");
+						fail("저장 공간이 부족합니다. 필요 공간: " + sizeText(total) + ", " + sizeText(room > margin ? room - margin : 0) + " is free");
 						j->finished = true;
 						return;
 					}
@@ -223,7 +223,7 @@ namespace bp
 					});
 					if (r != 0)
 					{
-						err = r == ECANCELED ? "Cancelled: nothing was changed" : std::string("It couldn't be copied: ") + strerror(r);
+						err = r == ECANCELED ? "취소됨: 변경 사항 없음" : std::string("It couldn't be copied: ") + strerror(r);
 						break;
 					}
 					made.push_back(target);
@@ -236,7 +236,7 @@ namespace bp
 					for (const std::string& target : made) removeTree(target);
 					std::lock_guard<std::mutex> l(j->m);
 					j->moved.clear();
-					if (err.empty()) fail("Cancelled: nothing was changed");
+					if (err.empty()) fail("취소됨: 변경 사항 없음");
 					else fail(err);
 				}
 				else if (j->op == Ui::CLIP_MOVE)
@@ -259,7 +259,7 @@ namespace bp
 			TreeInfo info;
 			if (!scanTree(j->src, info))
 			{
-				fail(info.bad.empty() ? "It can't be read" : "\"" + info.bad + "\" in it can't be copied (a link, or unreadable)");
+				fail(info.bad.empty() ? "읽을 수 없습니다" : "\"" + info.bad + "\" in it can't be copied (a link, or unreadable)");
 				j->finished = true;
 				return;
 			}
@@ -271,7 +271,7 @@ namespace bp
 				uint64_t room = (uint64_t)vs.f_bavail * vs.f_frsize, margin = 64ull << 20;
 				if (info.bytes + margin > room)
 				{
-					fail("Not enough room: it needs " + sizeText(info.bytes) + ", " + sizeText(room > margin ? room - margin : 0) + " is free");
+					fail("저장 공간이 부족합니다. 필요 공간: " + sizeText(info.bytes) + ", " + sizeText(room > margin ? room - margin : 0) + " is free");
 					j->finished = true;
 					return;
 				}
@@ -281,7 +281,7 @@ namespace bp
 			struct statfs fs;
 			if (info.biggest >= (4ull << 30) && statfs(j->dest.c_str(), &fs) == 0 && fs.f_type == 0x4d44 /* MSDOS_SUPER_MAGIC */)
 			{
-				fail("That card (FAT) can't hold a file of 4 GB or more");
+				fail("FAT 형식의 SD 카드는 4GB 이상 파일을 저장할 수 없습니다");
 				j->finished = true;
 				return;
 			}
@@ -297,7 +297,7 @@ namespace bp
 				}
 				return !j->cancel.load();
 			});
-			if (r == ECANCELED) fail("Cancelled: nothing was changed");
+			if (r == ECANCELED) fail("취소됨: 변경 사항 없음");
 			else if (r != 0) fail(std::string("It couldn't be copied: ") + strerror(r));
 			else if (j->op == Ui::CLIP_MOVE) removeTree(j->src);	// (the copy is on the card first)
 			(void)folder;
@@ -325,7 +325,7 @@ namespace bp
 	bool Ui::Browse::netReadOnlySaid(const std::string& path, Player& p)
 	{
 		if (!isNetPath(path) || netWritable) return false;
-		ui.alert("읽기 전용 폴더입니다", "This account can\xE2\x80\x99t change anything in this network folder: you can copy from it, not into it.");
+		ui.alert("읽기 전용 폴더입니다", "이 계정은 네트워크 폴더에 쓰기 권한이 없습니다. 파일을 가져올 수만 있습니다.");
 		return true;
 	}
 
@@ -361,7 +361,7 @@ namespace bp
 			j->srcEnds.push_back(e);
 			j->names.push_back(isNetPath(s) ? netBaseName(s) : nameOf(s));
 		}
-		if (gone) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network."); return; }
+		if (gone) { ui.alert("연결이 사라졌습니다", "삭제되었습니다. 네트워크에서 다시 추가하세요."); return; }
 		ui.fileJob = j;
 		ui.fileJobPressed = -1;
 		fprintf(stderr, "files: network group %s %zu files -> %s\n", op == CLIP_COPY ? "copy" : "move", srcs.size(), dest.c_str());
@@ -378,7 +378,7 @@ namespace bp
 		j->src = src;
 		j->dest = dest;
 		j->name = name;
-		if (!end(src, j->srcEnd) || (!dest.empty() && !end(dest, j->destEnd))) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network.");; return; }
+		if (!end(src, j->srcEnd) || (!dest.empty() && !end(dest, j->destEnd))) { ui.alert("연결이 사라졌습니다", "삭제되었습니다. 네트워크에서 다시 추가하세요.");; return; }
 		ui.fileJob = j;
 		ui.fileJobPressed = -1;
 		fprintf(stderr, "files: network job %d %s -> %s/%s\n", op, src.c_str(), dest.c_str(), name.c_str());
@@ -403,7 +403,7 @@ namespace bp
 			ui.openFile(local, p);
 			return;
 		}
-		if (ui.stateDirPath.empty()) { ui.alert("Can\xE2\x80\x99t open it", "There\xE2\x80\x99s no folder on the card to copy it to.");; return; }
+		if (ui.stateDirPath.empty()) { ui.alert("열 수 없습니다", "SD 카드에 복사할 폴더가 없습니다.");; return; }
 		removeTree(dir);
 		mkdir(root.c_str(), 0755);
 		mkdir(dir.c_str(), 0755);
@@ -475,12 +475,12 @@ namespace bp
 		std::string dir = net ? netParent(fileRenamePath) : parentFolder(fileRenamePath);
 		if (name.empty() || name == "." || name == ".." || name.find('/') != std::string::npos)
 		{
-			fileNameNote = "Type a name (no /)";
+			fileNameNote = "이름 입력 (/ 제외)";
 			return;
 		}
 		if (name[0] == '.')
 		{
-			fileNameNote = "A name starting with a dot would be hidden";
+			fileNameNote = "마침표로 시작하는 이름은 숨김 처리됩니다";
 			return;
 		}
 		if (name == (net ? netBaseName(fileRenamePath) : nameOf(fileRenamePath)))
@@ -493,7 +493,7 @@ namespace bp
 		if (net)
 		{
 			for (const std::string& o : browsePaths)
-				if (o == netJoin(dir, name)) { fileNameNote = "Something here already has that name"; return; }
+				if (o == netJoin(dir, name)) { fileNameNote = "같은 이름의 항목이 이미 있습니다"; return; }
 			ui.kbOpen = false;
 			ui.kbPressed = -1;
 			fileNameNote.clear();
@@ -505,7 +505,7 @@ namespace bp
 		if (r == 0) ui.pathMoved(fileRenamePath, dir + "/" + name, p);
 		if (r == EEXIST)
 		{
-			fileNameNote = "Something here already has that name";
+			fileNameNote = "같은 이름의 항목이 이미 있습니다";
 			return;
 		}
 		if (r != 0)
@@ -540,7 +540,7 @@ namespace bp
 			clipOp = CLIP_NONE;
 			clipPath.clear();
 			clipPaths.clear();
-			p.osd("Let go", 1000);
+			p.osd("놓기", 1000);
 			return true;
 		}
 		return false;
@@ -565,24 +565,24 @@ namespace bp
 		std::vector<std::string> srcs = clipPaths.empty() ? std::vector<std::string>{clipPath} : clipPaths;
 		if (srcs.empty() || srcs.front().empty()) return;
 		auto letGo = [this] { clipOp = CLIP_NONE; clipPath.clear(); clipPaths.clear(); };
-		if (cardOut(dest)) { ui.alert("The second card is out", "Put it back in, then try again.");; return; }
+		if (cardOut(dest)) { ui.alert("두 번째 SD 카드가 분리되었습니다", "다시 삽입한 후 시도하세요.");; return; }
 		bool group = srcs.size() > 1;
 		// (a group is one folder's, so all on a card or all on one server; a server to a server goes one by one too)
 		// a move of what is already here is nothing; the others still go
 		if (clipOp == CLIP_MOVE)
 			srcs.erase(std::remove_if(srcs.begin(), srcs.end(), [&](const std::string& s) { return parentFolder(s) == dest || (isNetPath(s) && netParent(s) == dest); }), srcs.end());
-		if (srcs.empty()) { p.osd("It's already here", 1500); letGo(); return; }
+		if (srcs.empty()) { p.osd("이미 여기에 있습니다", 1500); letGo(); return; }
 		for (const std::string& src : srcs)
 		{
 			bool folder = isDirPath(src);
 			struct stat st;
 			if (!isNetPath(src) && lstat(src.c_str(), &st) != 0)
 			{
-				ui.alert("It isn\xE2\x80\x99t there any more", "It was moved or deleted meanwhile.");
+				ui.alert("항목이 더 이상 없습니다", "이미 이동되었거나 삭제되었습니다.");
 				letGo();
 				return;
 			}
-			if (folder && (dest == src || dest.rfind(src + "/", 0) == 0)) { ui.alert("Can\xE2\x80\x99t put it there", "A folder can\xE2\x80\x99t go into itself.");; return; }
+			if (folder && (dest == src || dest.rfind(src + "/", 0) == 0)) { ui.alert("해당 위치에 놓을 수 없습니다", "폴더를 자기 자신 안으로 이동할 수 없습니다.");; return; }
 			if (clipOp == CLIP_MOVE && p.playing() && (p.currentPath() == src || p.currentPath().rfind(src + "/", 0) == 0))
 			{
 				ui.alert("현재 재생 중입니다", "재생을 중지하고 다시 시도하세요.");
@@ -607,7 +607,7 @@ namespace bp
 		j->dest = dest;
 		j->srcs = group ? srcs : std::vector<std::string>();
 		j->name = freeName(dest, nameOf(src), folder);	// (a copy in its own folder: "name (2)")
-		if (j->name.empty()) { ui.alert("Can\xE2\x80\x99t put it here", "There\xE2\x80\x99s no free name for it in this folder.");; return; }
+		if (j->name.empty()) { ui.alert("여기에 놓을 수 없습니다", "이 폴더에 사용 가능한 이름이 없습니다.");; return; }
 		letGo();
 		ui.fileJob = j;
 		ui.fileJobPressed = -1;
@@ -634,13 +634,13 @@ namespace bp
 			if (j->op == JOB_FETCH)
 			{
 				if (err.empty()) openFile(j->openAfter, p);
-				else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd("취소됨", 1200);
-				else alert("Couldn\xE2\x80\x99t open it", err);
+				else if ((err.rfind("취소됨", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd("취소됨", 1200);
+				else alert("열지 못했습니다", err);
 				return;
 			}
 			std::string renamed = j->op == JOB_RENAME ? netJoin(j->dest, j->newName) : "";
 			if (err.empty() && j->op == JOB_RENAME) pathMoved(j->src, renamed, p);
-			if (!err.empty()) alert(j->op == JOB_RENAME ? "Couldn\xE2\x80\x99t rename it" : "삭제하지 못했습니다", err);
+			if (!err.empty()) alert(j->op == JOB_RENAME ? "이름 변경 실패" : "삭제하지 못했습니다", err);
 			else p.osd(j->op == JOB_RENAME ? "Renamed to \"" + j->newName + "\"" : "Deleted \"" + j->name + "\"", 2500);
 			if (page == Page::Browse && isNetPath(browse->browseDir))
 			{
@@ -665,8 +665,8 @@ namespace bp
 				for (auto& m : moved) pathMoved(m.first, m.second, p);
 			fprintf(stderr, "files: %s %zu files: %s\n", copy ? "copy" : "move", j->srcs.size(), err.empty() ? "done" : err.c_str());
 			if (err.empty()) p.osd(std::string(copy ? "Copied " : "Moved ") + std::to_string(moved.size()) + (moved.size() == 1 ? " file" : " files"), 2500);
-			else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
-			else alert(copy ? "Couldn\xE2\x80\x99t copy them" : "Couldn\xE2\x80\x99t move them", err);
+			else if ((err.rfind("취소됨", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
+			else alert(copy ? "복사하지 못했습니다" : "이동하지 못했습니다", err);
 			if (page == Page::Browse && browse->browseDir == j->dest)
 			{
 				std::string landed = moved.empty() ? std::string() : moved.front().second;
@@ -682,8 +682,8 @@ namespace bp
 		std::string landed = isNetPath(j->dest) ? netJoin(j->dest, j->name) : j->dest + "/" + j->name;
 		if (!copy && err.empty()) pathMoved(j->src, landed, p);
 		if (err.empty()) p.osd(std::string(copy ? "Copied \"" : "Moved \"") + j->name + "\"", 2500);
-		else if ((err.rfind("Cancelled", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
-		else alert(copy ? "Couldn\xE2\x80\x99t copy it" : "Couldn\xE2\x80\x99t move it", err);
+		else if ((err.rfind("취소됨", 0) == 0 || err.rfind("취소됨", 0) == 0)) p.osd(err, 2000);
+		else alert(copy ? "복사 실패" : "이동 실패", err);
 		// the folder listed again, the cursor on what came
 		if (page == Page::Browse && browse->browseDir == j->dest)
 		{
@@ -725,14 +725,14 @@ namespace bp
 			jname = j.name;
 			cur = j.current;
 		}
-		const char* verb = j.op == JOB_RENAME ? "Renaming" : j.op == JOB_DELETE ? "Deleting" : j.op == JOB_FETCH ? "여는 중" : copy ? "복사 중" : "Moving";
+		const char* verb = j.op == JOB_RENAME ? "이름 변경 중" : j.op == JOB_DELETE ? "삭제 중" : j.op == JOB_FETCH ? "여는 중" : copy ? "복사 중" : "이동 중";
 		std::string title = verb;
 		if ((j.op == CLIP_COPY || j.op == CLIP_MOVE) && !j.dest.empty()) title += " to " + (isNetPath(j.dest) ? std::string("the server") : baseName(j.dest));
 		if (!j.srcs.empty()) title += " \xC2\xB7 " + std::to_string(j.srcs.size()) + (j.srcs.size() == 1 ? " file" : " files");
 		uint64_t done = j.done, total = j.total;
 		double share = total ? std::min(1.0, done / (double)total) : -1;
 		std::string left = total ? sizeText(done) + " of " + sizeText(total) + " \xC2\xB7 " + std::to_string((int)std::lround(share * 100)) + "%"
-			: j.op == JOB_RENAME || j.op == JOB_DELETE ? "Asking the server\xE2\x80\xA6" : "Measuring\xE2\x80\xA6";
+			: j.op == JOB_RENAME || j.op == JOB_DELETE ? "서버 요청 중…" : "크기 확인 중…";
 		if (j.op == JOB_FETCH)
 		{
 			const NetServer& sv = j.srcEnd.server;
@@ -747,7 +747,7 @@ namespace bp
 		b.share = share;
 		b.glyph = j.op == JOB_RENAME ? &G_PENCIL : j.op == JOB_DELETE ? &G_TRASH : j.op == JOB_FETCH ? &G_DOWNLOAD : copy ? &G_PAGE : &G_MOVE;
 		b.tick = (int)(SDL_GetTicks() / 110 % 8);
-		b.key = j.cancel ? "Stopping\xE2\x80\xA6" : "취소";
+		b.key = j.cancel ? "중지 중…" : "취소";
 		b.cap = "B";
 		b.pressed = fileJobPressed == 0;
 		kit->busySheet(lay::busySheet(), b);
@@ -804,7 +804,7 @@ namespace bp
 		{
 			uint64_t bytes = 0;
 			for (const std::string& path : paths) bytes += (uint64_t)std::max<long long>(0, fileSize(path));
-			std::string s = paths.size() == 1 ? "It is removed from the card for good." : "They are removed from the card for good.";
+			std::string s = paths.size() == 1 ? "SD 카드에서 영구 삭제됩니다." : "SD 카드에서 영구 삭제됩니다.";
 			if (bytes > 0) s += " " + sizeText(bytes) + ".";
 			s += " This can\xE2\x80\x99t be undone.";
 			return s;
@@ -835,7 +835,7 @@ namespace bp
 			if (done == (int)paths.size())
 				p.osd("Deleted " + std::to_string(done) + (done == 1 ? " file" : " files"), 2000);
 			else if (done == 0) ui.alert("삭제하지 못했습니다", "SD 카드가 읽기 전용인가요?");
-			else ui.alert("Not all of it was deleted", std::to_string(done) + " of " + std::to_string(paths.size()) + " were removed.");
+			else ui.alert("일부 항목을 삭제하지 못했습니다", std::to_string(done) + " of " + std::to_string(paths.size()) + " were removed.");
 		}
 		bool key(Button b, Player& p) override
 		{
@@ -1071,7 +1071,7 @@ namespace bp
 			if (!folder && browse->netSizes[path] >= 0) file.rows.push_back({"크기", sizeText((uint64_t)browse->netSizes[path])});
 			for (auto& e : extra) file.rows.push_back(e);
 			file.rows.push_back({"위치", whereOf(netParent(path))});
-			file.rows.push_back({"Access", browse->netWritable ? "Read and write" : "Read only (for this account)"});
+			file.rows.push_back({"권한", browse->netWritable ? "읽기 및 쓰기" : "읽기 전용 (이 계정)"});
 			NetPath np;
 			if (parseNetPath(path, np)) file.rows.push_back({"경로", np.path});
 			infoGroups.push_back(std::move(file));
@@ -1090,7 +1090,7 @@ namespace bp
 		if (!folder && kind == "파일" && dot != std::string::npos && dot > 0) kind += " (." + name.substr(dot + 1) + ")";
 		file.rows.push_back({"이름", name});
 		file.rows.push_back({"종류", kind});
-		if (!there) file.rows.push_back({"크기", "It isn't there any more"});
+		if (!there) file.rows.push_back({"크기", "더 이상 존재하지 않습니다"});
 		else if (folder)
 		{
 			// (everything in it counted; a big folder takes a moment, on the card)
@@ -1111,7 +1111,7 @@ namespace bp
 			time_t mt = st.st_mtime;
 			localtime_r(&mt, &tmv);
 			strftime(when, sizeof when, "%d %b %Y, %H:%M", &tmv);
-			file.rows.push_back({"Modified", when});
+			file.rows.push_back({"수정일", when});
 		}
 		file.rows.push_back({"경로", path});
 		infoGroups.push_back(std::move(file));

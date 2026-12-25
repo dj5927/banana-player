@@ -7,7 +7,3 @@ tools/viz-bench/gbench-arm
 
 # OpenCode settings are per machine (they hold personal allows): never committed
 opencode.json
-
-# Verified Korean font binaries (downloaded from original publishers at build time)
-/assets/fonts/RIDIBatang.otf
-/assets/fonts/NanumGothic-Regular.ttf

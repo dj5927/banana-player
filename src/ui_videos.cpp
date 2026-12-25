@@ -646,7 +646,7 @@ namespace bp
 				emptyKey[1] = e.key[1];
 				Kit::Empty v;
 				v.glyph = &G_FILM;
-				v.title = "No videos here yet";
+				v.title = "동영상이 없습니다";
 				v.lines = lines;
 				accentFirst(v, lines, "동영상");
 				accentFirst(v, lines, "Movies");

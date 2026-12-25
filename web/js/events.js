@@ -31,7 +31,7 @@ export function applyTheme(id, bg) {
 	if (id === 'yellow') delete root.dataset.theme; else root.dataset.theme = id;
 	const meta = document.querySelector('meta[name="theme-color"]');
 	if (meta && bg) meta.setAttribute('content', bg);
-	try { localStorage.setItem('bp-theme', id + ' ' + (bg || '')); } catch (e) {}
+	try { localStorage.setItem('bp_kr-theme', id + ' ' + (bg || '')); } catch (e) {}
 }
 export function applySnap(s) {
 	const prev = store.snap;

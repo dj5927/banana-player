@@ -273,10 +273,10 @@ namespace bp
 			out.key = "gallery:" + std::to_string(galleryNew);
 			if (galleryNew == 1)
 			{
-				out.label = "Connection";
-				out.title = "Media on NAS";
-				out.text = "A shared folder on your Wi-Fi. Opened from Network, it lists like any folder on the card.";
-				out.rows = {{"종류", "SMB"}, {"주소", "nas.local / media"}, {"Last opened", "오늘"}};
+				out.label = "연결";
+				out.title = "NAS 미디어";
+				out.text = "Wi-Fi의 공유 폴더입니다. 네트워크에서 열면 SD 카드 폴더처럼 탐색할 수 있습니다.";
+				out.rows = {{"종류", "SMB"}, {"주소", "nas.local / media"}, {"최근 열기", "오늘"}};
 				out.keys = {{"A", "열기"}, {"Y", "편집"}, {"X", "더 보기"}};
 			}
 			else if (galleryNew == 3)
@@ -284,9 +284,9 @@ namespace bp
 				out.welcome = true;
 				out.label = "환영합니다";
 				out.title = "바나나플레이어";
-				out.text = "Videos, music, photos and books from your cards, on two screens.";
-				out.rows = {{"1. Play what is on the card", "Files lists every folder."}, {"2. Send files from your phone", "Web dashboard: scan the code."},
-					{"3. Play from a computer", "Network finds shared folders."}};
+				out.text = "두 화면으로 SD 카드의 영상, 음악, 사진, 책을 즐기세요.";
+				out.rows = {{"1. Play what is on the card", "파일에서 모든 폴더를 볼 수 있습니다."}, {"2. Send files from your phone", "웹 대시보드: 코드 스캔"},
+					{"3. Play from a computer", "네트워크에서 공유 폴더를 검색합니다."}};
 				out.keys = {{"L/R", "메뉴"}, {"START", "설정"}, {"F", "빠른 설정"}};
 			}
 			else
@@ -295,7 +295,7 @@ namespace bp
 				out.label = "책";
 				out.title = "Alice's Adventures in Wonderland";
 				out.text = "Lewis Carroll. Twelve chapters, read to chapter one.";
-				out.rows = {{"진행률", "7%"}, {"Opened", "오늘"}};
+				out.rows = {{"진행률", "7%"}, {"열었음", "오늘"}};
 				out.keys = {{"A", "읽기"}, {"X", "더 보기"}};
 			}
 			return true;
@@ -342,7 +342,7 @@ namespace bp
 		k.pill(x0 + 130, 182, vol.words, vol.tone == lay::AwayTone::Danger ? Kit::Pill::Bad : Kit::Pill::Live);
 		drawTextMid("SECTION RAIL \xC2\xB7 BOOK BAR", F_I11B, DIM, x0, 214, 210);
 		drawTextMid("L / R step, round; tap opens", F_I12, DIM_ON, x0, 236, 210);
-		drawTextMid("Held sideways, top screen right", F_I12, DIM_ON, x0, 256, 210);
+		drawTextMid("가로로 돌려 상단 화면을 오른쪽에", F_I12, DIM_ON, x0, 256, 210);
 		// the Book bar, top screen on the right: the sheet along the panel's right edge
 		KitNew::BookSpec bs;
 		bs.title = "Alice\xE2\x80\x99s Adventures in Wonderland";

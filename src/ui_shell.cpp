@@ -231,7 +231,7 @@ namespace bp
 			// starts nothing; A opens a row, B goes Home, L/R step the sections, L3 is Search. START is Settings
 			// everywhere: no hint bar repeats it
 			h.title = "확장 기능";
-			h.crumb = p.settings.mangaOn ? "1 on" : "None on";
+			h.crumb = p.settings.mangaOn ? "1 on" : "켜진 항목 없음";
 			h.back = false;
 			h.more = false;
 			h.hints = p.settings.mangaOn
@@ -252,7 +252,7 @@ namespace bp
 			{
 				int prev = (ui.setGroup + GROUPS - 1) % GROUPS, next = (ui.setGroup + 1) % GROUPS;
 				static const char* const SHORT_GROUP[] = {"재생", "자막", "음악", "사진", "독서", "파일",
-					"전원", "Web", "업데이트", "앱 정보"};
+					"전원", "웹", "업데이트", "앱 정보"};
 				std::string prevName = SHORT_GROUP[prev], nextName = SHORT_GROUP[next];
 				Kit& k = *ui.kit;
 				h.rightW = k.capsW("L") + 6 + k.textW(prevName, F_I12) + 14 + k.textW(nextName, F_I12) + 6 + k.capsW("R");
@@ -330,13 +330,13 @@ namespace bp
 			// Network is a tab of Files: its crumb names Files first
 			std::string files = std::string("파일") + DOT + "네트워크";
 			h.crumb = dir == NETROOT ? files + " \xC2\xB7 " + (servers ? std::to_string(servers) + (servers == 1 ? " connection" : " connections")
-				: std::string("No connections")) : files;
+				: std::string("연결 없음")) : files;
 			h.more = dir == NETROOT;
 			if (dir == NETROOT && b.emptyAction())
 				h.hints = {{"A", "네트워크 검색"}, {"Y", "연결 추가"}, {"B", "홈"}, {"L/R", "탭"}, {"L2/R2", "메뉴"}};
 			else if (dir == NETROOT) h.hints = {{"A", "열기"}, {"X", "더 보기"}, {"Y", "추가"}, {"B", "홈"}, {"L/R", "탭"}, {"L2/R2", "메뉴"}};
 			else if (dir == FORMDIR) h.hints = {{"A", "편집"}, {"LEFT/RIGHT", "변경"}, {"Y", "테스트"}, {"START", "저장"}, {"B", "취소"}};
-			else if (dir == FINDNET) h.hints = {{"A", "Add this one"}, {"B", "뒤로"}};
+			else if (dir == FINDNET) h.hints = {{"A", "이 항목 추가"}, {"B", "뒤로"}};
 			else h.hints = {{"A", "열기"}, {"X", "더 보기"}, {"Y", "선택"}, {"B", "위로"}, {"L2/R2", "메뉴"}};
 		}
 		else

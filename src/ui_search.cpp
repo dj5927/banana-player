@@ -420,7 +420,7 @@ namespace bp
 			if (!ui.mediaIndex || ui.mediaIndex->generation() == 0) return "SD 카드 읽는 중";
 			auto snap = ui.mediaIndex->snapshot();
 			size_t n = snap ? snap->songs.size() + snap->videos.size() : 0;
-			return "Music, Videos and Books \xC2\xB7 " + std::to_string(n) + " names";
+			return "음악, 영상, 책 · " + std::to_string(n) + " names";
 		}
 		if (query.empty()) return recent.empty() ? std::string("Music, Videos and Books") : std::string("최근 검색");
 		rebuild(p);
@@ -702,7 +702,7 @@ namespace bp
 			{
 				auto snap = ui.mediaIndex->snapshot();
 				size_t n = snap ? snap->songs.size() + snap->videos.size() : 0;
-				v.note = "Music, Videos and Books \xC2\xB7 " + std::to_string(n) + " names";
+				v.note = "음악, 영상, 책 · " + std::to_string(n) + " names";
 			}
 			v.keys(pad, edit.text.empty());
 			v.cursor = kbCursor;

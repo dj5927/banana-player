@@ -123,7 +123,7 @@ namespace bp
 				}
 				else
 				{
-					it.sub = pages ? std::to_string((int)d->duration) + " pages" : "Not started";
+					it.sub = pages ? std::to_string((int)d->duration) + " pages" : "시작 전";
 					it.frac = 0;
 				}
 				std::string w = ui.whereOf(parentFolder(path));
@@ -144,7 +144,7 @@ namespace bp
 			}
 			else
 			{
-				it.sub = len > 0 ? "Played \xC2\xB7 " + formatTime(len) : "Played";
+				it.sub = len > 0 ? "Played \xC2\xB7 " + formatTime(len) : "재생됨";
 				it.frac = 1;
 			}
 			// where it is: the server, or the place on the cards ("Videos", "This card")
@@ -252,7 +252,7 @@ namespace bp
 					counted = true;
 				}
 			}
-			tileSubs[TAB_LOCAL] = parts.empty() ? "No folders" : join(parts);
+			tileSubs[TAB_LOCAL] = parts.empty() ? "폴더가 없습니다" : join(parts);
 			size_t n = ui.browse->playlists->plStore ? ui.browse->playlists->plStore->addTargets().size() : 0;
 			tileSubs[TAB_PLAYLISTS] = !ui.browse->playlists->plStore ? "사용할 수 없음" : n == 0 ? "좋아요"
 				: "Liked \xC2\xB7 " + std::to_string(n) + (n == 1 ? " playlist" : " playlists");
@@ -428,7 +428,7 @@ namespace bp
 			w = w.substr(0, w.find(" / "));
 			if (!w.empty()) c.note += " \xC2\xB7 " + w;
 			c.stopped = !mangaStopped.empty() && mangaStopped == e.path;
-			c.label = c.stopped ? "Stopped for Manga" : "계속";
+			c.label = c.stopped ? "만화 읽기를 위해 정지됨" : "계속";
 			c.key = "이어보기";
 			return c;
 		};
@@ -463,7 +463,7 @@ namespace bp
 		{
 			c.missing = subject->missing;
 			c.note = subject->missing;
-			c.label = "Last played";
+			c.label = "마지막 재생";
 			c.key.clear();
 			c.frac = 0;
 		}
@@ -556,7 +556,7 @@ namespace bp
 			if (ctx.addedAt >= 0 && i >= ctx.addedAt) out.added.push_back(q);
 		}
 		if (out.index < 0) out.index = playingRow(out.paths, -1, path);
-		if (out.index < 0) out.why = "Its list is gone";
+		if (out.index < 0) out.why = "목록이 사라졌습니다";
 		return true;
 	}
 
@@ -568,7 +568,7 @@ namespace bp
 		out = ListPick();
 		out.kind = RecentContext::MUSIC_FOLDER;
 		out.folder = folder;
-		out.title = "Folder \xC2\xB7 " + baseName(folder);
+		out.title = "폴더 · " + baseName(folder);
 		out.paths = m.folderSongs(folder);
 		out.index = playingRow(out.paths, -1, path);
 		return out.index >= 0;
@@ -623,7 +623,7 @@ namespace bp
 			if (it.gone) gone.push_back(it.path);
 		int n = p.removeFromHistory(gone);
 		fprintf(stderr, "recent: clear missing took out %d\n", n);
-		p.osd(n ? "Removed " + std::to_string(n) + (n == 1 ? " missing file from Recent" : " missing files from Recent") : "Nothing missing in Recent");
+		p.osd(n ? "Removed " + std::to_string(n) + (n == 1 ? " missing file from Recent" : " missing files from Recent") : "최근 항목에 누락 없음");
 		ui.browse->enterFolder(ui.browse->browseDir, p);
 		if (ui.browse->browseDir == HOMEDIR) homeStrip = std::max(0, std::min(homeStrip, (int)recent.size()));
 	}
@@ -1042,14 +1042,14 @@ namespace bp
 	std::vector<std::string> Ui::Home::emptyText(const Player& p) const
 	{
 		return p.settings.keepHistory
-			? std::vector<std::string>{"What you play shows up here, so you can carry on.", "Folders named Videos, Music and Books fill those sections by themselves; or send files from a phone."}
-			: std::vector<std::string>{"What you play isn't kept, so there is nothing here to carry on from.", "Turn the history on in Settings \xE2\x80\xBA Files & history."};
+			? std::vector<std::string>{"재생한 항목이 여기에 표시되어 이어볼 수 있습니다.", "Videos, Music, Books 폴더를 자동 분류합니다. 휴대폰에서 파일을 전송할 수도 있습니다."}
+			: std::vector<std::string>{"재생 기록을 저장하지 않아 이어볼 항목이 없습니다.", "설정의 파일 및 기록에서 기록 저장을 켜세요."};
 	}
 
 	std::vector<std::string> Ui::Home::recentEmptyText(const Player& p) const
 	{
-		return p.settings.keepHistory ? std::vector<std::string>{"What you play shows up here, so you can carry on."}
-			: std::vector<std::string>{"Play history is off (Settings \xE2\x80\xBA Files & history)."};
+		return p.settings.keepHistory ? std::vector<std::string>{"재생한 항목이 여기에 표시되어 이어볼 수 있습니다."}
+			: std::vector<std::string>{"재생 기록 저장이 꺼져 있습니다. (설정 › 파일 및 기록)"};
 	}
 
 	std::vector<std::string> Ui::Home::wrapEmpty(const std::vector<std::string>& text) const
@@ -1118,7 +1118,7 @@ namespace bp
 			// home-first: nothing played yet (or the history off): what goes here and the two quickest ways to start
 			Kit::Empty e;
 			e.glyph = &G_HOME;
-			e.title = p.settings.keepHistory ? "재생 기록이 없습니다" : "Play history is off";
+			e.title = p.settings.keepHistory ? "재생 기록이 없습니다" : "재생 기록 저장 꺼짐";
 			e.lines = wrapEmpty(emptyText(p));
 			lay::EmptyState es = lay::emptyState(sh.body, (int)e.lines.size(), 2);
 			e.key1 = "파일 탐색";
@@ -1233,7 +1233,7 @@ namespace bp
 		if (hp.shortcuts > 0)
 		{
 			bool liked = ui.browse->playlists->plStore && ui.browse->playlists->plStore->likedCount() > 0;
-			const char* names[3] = {liked ? "Shuffle Liked" : "파일 탐색", "웹 대시보드", "전체 최근 항목"};
+			const char* names[3] = {liked ? "좋아요 목록 무작위 재생" : "파일 탐색", "웹 대시보드", "전체 최근 항목"};
 			const Glyph* glyphs[3] = {liked ? &G_HEART_S : &G_CARD, &G_QR, &G_CLOCK};
 			for (int i = 0; i < hp.shortcuts; i++)
 			{
@@ -1490,7 +1490,7 @@ namespace bp
 		{
 			MoreItem i;
 			i.glyph = &G_MINUS;
-			i.label = "Clear missing";
+			i.label = "누락 항목 지우기";
 			i.note = std::to_string(gone);
 			i.act = [this](Player& pl) { clearMissing(pl); return false; };
 			right.push_back(i);
@@ -1499,7 +1499,7 @@ namespace bp
 			bool armed = clearArmedAt && SDL_GetTicks() < clearArmedAt;
 			MoreItem i;
 			i.glyph = &G_TRASH;
-			i.label = "Clear recent\xE2\x80\xA6";
+			i.label = "최근 기록 삭제…";
 			i.note = armed ? "한 번 더 누르기" : "";
 			i.danger = armed;
 			i.stay = true;
@@ -1535,7 +1535,7 @@ namespace bp
 			MoreItem i;
 			i.glyph = &G_GRID;
 			i.label = "콘솔 UI";
-			i.note = "A main menu; every page the whole width";
+			i.note = "메인 메뉴 및 전체 너비 표시";
 			i.act = [](Player& pl) {
 				Settings st = pl.settings;
 				st.consoleUi = true;
@@ -1576,13 +1576,13 @@ namespace bp
 			std::string n = netBaseName(path);
 			if (isComicName(n) && !p.settings.mangaOn) { alert("만화 뷰어가 필요합니다", "확장 기능에서 만화 뷰어를 켜면 CBZ와 CBR을 읽을 수 있습니다."); return; }
 			if (isDocumentName(n) || isComicName(n)) { browse->netOpenCopy(path, p); return; }
-			alert("Can\xE2\x80\x99t open this file", "\"" + n + "\" isn\xE2\x80\x99t a video, song, photo, book or document the player can open.");
+			alert("이 파일을 열 수 없습니다", "\"" + n + "\" isn\xE2\x80\x99t a video, song, photo, book or document the player can open.");
 			return;
 		}
 		// a file of the cards nothing here opens: said, not handed to the player
 		if (!isNetPath(path) && !isMediaFile(path))
 		{
-			alert("Can\xE2\x80\x99t open this file", "\"" + baseName(path) + "\" isn\xE2\x80\x99t a video, song, photo, book or document the player can open.");
+			alert("이 파일을 열 수 없습니다", "\"" + baseName(path) + "\" isn\xE2\x80\x99t a video, song, photo, book or document the player can open.");
 			return;
 		}
 		// what plays: back to it, never from its start

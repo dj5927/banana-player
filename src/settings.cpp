@@ -594,27 +594,27 @@ namespace bp
 		static const int VOLUME_TOPS[] = {100, 120, 150};
 		static const std::vector<SettingDef> table = {
 			D::choice("music-show", &Settings::musicShow, SHOW_IDS, SHOWS)
-				.page(SG_MUSIC, 10, "음악 화면 표시", "What the top screen shows while a song plays (the Display chip, on the player or in More, while playing).").shownAs(SHOW_LABELS).stepped(true),
+				.page(SG_MUSIC, 10, "음악 화면 표시", "음악 재생 중 상단 화면에 표시할 내용을 선택합니다. 재생 화면의 표시 버튼 또는 더 보기에서도 변경할 수 있습니다.").shownAs(SHOW_LABELS).stepped(true),
 			D::flag("match-album-art", &Settings::matchAlbumArt)
-				.page(SG_MUSIC, 15, "분위기 모드", "A song's art, blurred and tinted by the theme's own ground, lies behind the player and the top screen. Every key, chip and word keeps the theme's colours; a grey or clashing art falls back to the plain ground."),
+				.page(SG_MUSIC, 15, "분위기 모드", "앨범 아트를 흐리게 처리해 재생 화면과 상단 화면의 배경에 표시합니다. 테마에 맞지 않는 이미지는 기본 배경으로 표시합니다."),
 			D::flag("keep-playing", &Settings::keepPlaying)
-				.page(SG_MUSIC, 17, "자동 재생", "Music you start from the Music pages (an album, an artist, a folder, Play random) or Search plays on past its last song: 10 more songs from your library are added to Up next, under \"Picked for you\". Not for playlists, or with Repeat on."),
+				.page(SG_MUSIC, 17, "자동 재생", "음악 또는 검색에서 재생한 목록이 끝나면 라이브러리의 추천곡 10개를 이어 재생합니다. 재생 목록이나 반복 재생에는 적용되지 않습니다."),
 			D::choice("visualizer", &Settings::visualizer, VIS_IDS, VISUALIZERS)
-				.page(SG_MUSIC, 20, "시각화 스타일", "Which visualizer is drawn: fifteen styles, from Peaks to Dance line (the Display chip, on the player or in More, while playing).")
+				.page(SG_MUSIC, 20, "시각화 스타일", "15가지 음악 시각화 스타일 중 하나를 선택합니다. 재생 화면에서도 변경할 수 있습니다.")
 				.shownAs(VIS_LABELS).stepped(true, stepVisualizer).afterRead(readVisualizer),
 			D::ints("visualizer-fps", &Settings::vizFps, VIZ_FPS, 3)
-				.page(SG_MUSIC, 30, "시각화 프레임률", "How smoothly the visualizers move: 60 is smoothest, 30 lightest on the battery.")
+				.page(SG_MUSIC, 30, "시각화 프레임률", "시각화 프레임률입니다. 60은 가장 부드럽고 30은 배터리를 아낍니다.")
 				.shownAs(nullptr, " fps"),
 			D::range("manga-filter", &Settings::mangaFilter, 0, 3),
 			D::range("read-dim", &Settings::readDim, 0, 80, 10).stepped(false, nullptr, 10),
 			D::ints("volume-max", &Settings::volumeMax, VOLUME_TOPS, 3)
-				.page(SG_PLAYBACK, 40, "최대 음량", "How far the volume keys go: past 100% the player turns the sound up itself (louder than the handheld's own top, a little rougher on loud parts). Over 120% can damage your hearing and the speakers.")
+				.page(SG_PLAYBACK, 40, "최대 음량", "음량 키의 최대 값입니다. 100% 이상은 소프트웨어 증폭으로 큰 소리에서 왜곡될 수 있습니다. 120%를 넘으면 청력과 스피커에 손상을 줄 수 있습니다.")
 				.shownAs(nullptr, "%"),
 			D::choice("loop", &Settings::loop, LOOP_IDS, LOOPS),
 			D::choice("manga-mode", &Settings::mangaMode, MANGA_MODE_IDS, MANGA_MODES)
-				.page(SG_MANGA, 10, "읽기 모드", "How a series opens until you pick one for it (X while reading).").shownAs(MODE_NAMES).stepped(true),
+				.page(SG_MANGA, 10, "읽기 모드", "작품을 처음 열 때의 기본 읽기 모드를 정합니다. 독서 중 X에서 변경할 수 있습니다.").shownAs(MODE_NAMES).stepped(true),
 			D::choice("manga-fit", &Settings::mangaFit, MANGA_FIT_IDS, MANGA_FITS)
-				.page(SG_MANGA, 20, "페이지 맞춤", "Width: a page as wide as the screen, read down with RIGHT a screenful at a time.").shownAs(FIT_NAMES).stepped(true),
+				.page(SG_MANGA, 20, "페이지 맞춤", "너비 맞춤: 화면 너비로 페이지를 표시합니다. 오른쪽 키로 한 화면씩 내려 읽습니다.").shownAs(FIT_NAMES).stepped(true),
 			// the document viewers' choices, also listed in Settings › Reading (a book's own Text sheet keeps them too)
 			D::choice("text-font", &Settings::txtFont, TXT_FONT_IDS, 8)
 				.page(SG_READING, 10, "글꼴", "TXT 또는 EPUB 본문 글꼴을 선택합니다.").shownAs(TXT_FONT_LABELS).stepped(true),
@@ -625,7 +625,7 @@ namespace bp
 			D::choice("text-margins", &Settings::txtMargins, TXT_MARGIN_IDS, 3)
 				.page(SG_READING, 40, "여백", "본문 양쪽의 여백을 조정합니다.").shownAs(TXT_MARGIN_LABELS).stepped(true),
 			D::choice("text-theme", &Settings::txtTheme, TXT_THEME_IDS, TXT_PAGES)
-				.page(SG_READING, 50, "색상", "The page's colours. Match theme: the Light page with the Light theme, Black with High contrast, else Dark. Or dark, light, sepia or black whatever the theme.").shownAs(TXT_THEME_LABELS).stepped(true),
+				.page(SG_READING, 50, "색상", "책 페이지 색상을 설정합니다. 테마에 맞추거나 어두움, 밝음, 세피아, 검정을 직접 선택합니다.").shownAs(TXT_THEME_LABELS).stepped(true),
 			D::choice("text-filter", &Settings::txtFilter, DOC_FILTER_IDS, 4),
 			D::choice("pdf-filter", &Settings::pdfFilter, DOC_FILTER_IDS, 4),
 			D::choice("text-view", &Settings::txtBook, TXT_VIEW_IDS, 3)
@@ -634,120 +634,120 @@ namespace bp
 			D::flag("pdf-view", &Settings::pdfStrip, "page", "strip")
 				.page(SG_READING, 80, "PDF 보기 방식", "한 페이지 또는 연속 스크롤 방식을 선택합니다.").shownAs(PDF_VIEW_LABELS),
 			D::flag("comic-view", &Settings::comicStrip, "page", "strip")
-				.page(SG_READING, 81, "만화 보기 방식", "Strip: the pages one after another, read down (the default). Single page: one at a time.").shownAs(PDF_VIEW_LABELS),
+				.page(SG_READING, 81, "만화 보기 방식", "연속 스크롤은 페이지를 이어 보여 줍니다. 한 페이지 모드는 한 장씩 표시합니다.").shownAs(PDF_VIEW_LABELS),
 			D::ints("manga-preload", &Settings::mangaPreload, MANGA_PRELOADS, MANGA_PRELOAD_COUNT)
-				.page(SG_MANGA, 60, "미리 불러오기", "More: smoother on a slow server, more data.").shownAs(nullptr, " pages").stepped(true).digitsOnly(),
+				.page(SG_MANGA, 60, "미리 불러오기", "더 많이 미리 불러오면 느린 서버에서도 부드럽지만 데이터를 더 사용합니다.").shownAs(nullptr, " pages").stepped(true).digitsOnly(),
 			// 0 to 200 in steps of 4 (a value a file kept from before may sit off the step: it snaps onto one on the page)
 			D::range("manga-hinge", &Settings::mangaHinge, 0, 200)
-				.page(SG_MANGA, 40, "힌지 간격", "The part of the page hidden under the hinge in fullscreen, so pictures line up across the gap (Book's wide pages run on across it). Measure on your handheld.")
+				.page(SG_MANGA, 40, "힌지 간격", "두 화면을 이어 표시할 때 힌지 아래에 가려지는 부분입니다. 기기에 맞게 간격을 조정하세요.")
 				.shownAs(nullptr, " px").stepped(false, nullptr, 4).ignoreBlank(),
 			D::flag("manga-spread", &Settings::mangaSpread)
-				.page(SG_MANGA, 45, "넓은 페이지를 두 화면에 표시", "In Book, a double page is cut down the middle, half on each screen. Off: it shows whole on one."),
+				.page(SG_MANGA, 45, "넓은 페이지를 두 화면에 표시", "책 모드에서 넓은 페이지를 중앙으로 나눠 두 화면에 각각 표시합니다. 끄면 한 화면에 모두 표시합니다."),
 			D::choice("manga-book-tag", &Settings::mangaBookTag, MANGA_TAG_IDS, MANGA_TAGS)
-				.page(SG_MANGA, 46, "챕터 및 페이지 표시", "The \u201cCh. 1 \u00b7 3\u20134 / 6\u201d tag beside the pages. On turn: a few seconds as pages load or turn, then it fades. Always: it stays.").shownAs(TAG_NAMES).stepped(true),
+				.page(SG_MANGA, 46, "챕터 및 페이지 표시", "페이지 옆의 챕터와 페이지 번호 표시입니다. 페이지 넘김 시 잠시 표시하거나 항상 표시할 수 있습니다.").shownAs(TAG_NAMES).stepped(true),
 			D::flag("manga-turn-anim", &Settings::mangaTurnAnim)
-				.page(SG_MANGA, 47, "페이지 넘김 애니메이션", "In Book, a turn slides the pages across both screens. Quick turns in a row are never slowed by it. Off: the pages change at once."),
+				.page(SG_MANGA, 47, "페이지 넘김 애니메이션", "책 모드에서 페이지가 양쪽 화면으로 미끄러지며 넘어갑니다. 끄면 즉시 전환합니다."),
 			D::choice("manga-cache", &Settings::mangaCacheSize, MANGA_CACHE_IDS, MANGA_CACHES)
-				.page(SG_MANGA, 70, "페이지 캐시", "Pages kept on the card to read again without downloading. Covers: 50 MB more.").shownAs(CACHE_NAMES).stepped(true),
+				.page(SG_MANGA, 70, "페이지 캐시", "다시 다운로드하지 않고 읽을 수 있도록 SD 카드에 캐시할 페이지 용량입니다. 표지에 50MB가 추가됩니다.").shownAs(CACHE_NAMES).stepped(true),
 			D::flag("remember-position", &Settings::rememberPosition)
-				.page(SG_PLAYBACK, 10, "재생 위치 기억", "A video opens where you stopped. Songs always start at the beginning."),
+				.page(SG_PLAYBACK, 10, "재생 위치 기억", "영상을 마지막 재생 위치에서 엽니다. 음악은 항상 처음부터 재생됩니다."),
 			D::flag("remember-audio", &Settings::rememberAudio)
-				.page(SG_PLAYBACK, 20, "오디오 트랙 기억", "Keeps each file's audio track. A new file starts in the language you chose last."),
+				.page(SG_PLAYBACK, 20, "오디오 트랙 기억", "파일별 오디오 트랙을 기억합니다. 새 파일은 마지막으로 선택한 언어로 재생합니다."),
 			D::flag("remember-subtitles", &Settings::rememberSubs)
-				.page(SG_PLAYBACK, 30, "자막 설정 기억", "Keeps each file's subtitles. A new file starts in the language you chose last."),
+				.page(SG_PLAYBACK, 30, "자막 설정 기억", "파일별 자막을 기억합니다. 새 파일은 마지막으로 선택한 언어로 시작합니다."),
 			D::flag("remember-folder", &Settings::rememberFolder)
-				.page(SG_FILES, 10, "마지막 폴더 기억", "The file list opens where you last were."),
+				.page(SG_FILES, 10, "마지막 폴더 기억", "마지막으로 탐색한 폴더를 엽니다."),
 			D::flag("keep-history", &Settings::keepHistory)
-				.page(SG_FILES, 30, "재생 기록 저장", "Keeps Recent. Turning it off also deletes the history."),
+				.page(SG_FILES, 30, "재생 기록 저장", "최근 재생 기록을 저장합니다. 끄면 기록도 삭제됩니다."),
 			D::flag("keep-network-history", &Settings::keepNetHistory)
-				.page(SG_FILES, 40, "최근에 네트워크 파일 표시", "Files played from a network folder go in Recent too. Off: they're left out, and the ones there now go."),
+				.page(SG_FILES, 40, "최근에 네트워크 파일 표시", "네트워크 폴더에서 재생한 파일도 최근 항목에 표시합니다. 끄면 기존 네트워크 기록도 제거됩니다."),
 			D::flag("button-hotkeys", &Settings::buttonHotkeys)
-				.page(SG_PLAYBACK, 50, "버튼 단축키", "Off: the buttons can't pause, skip or close while something plays (touch still can)."),
+				.page(SG_PLAYBACK, 50, "버튼 단축키", "끄면 재생 중 물리 버튼으로 일시 정지, 건너뛰기, 닫기를 할 수 없습니다. 터치는 계속 사용할 수 있습니다."),
 			D::flag("show-hidden-folders", &Settings::showHiddenFolders)
-				.page(SG_FILES, 20, "숨긴 폴더 표시", "Shows the folders you've hidden (X on a folder), so you can unhide them."),
+				.page(SG_FILES, 20, "숨긴 폴더 표시", "숨긴 폴더(X 메뉴)를 표시하고 숨기기를 해제할 수 있게 합니다."),
 			D::flag("battery-percent", &Settings::batteryPercent)
-				.page(SG_SCREEN, 120, "배터리 잔량 표시", "Shows the battery's percent beside its icon."),
+				.page(SG_SCREEN, 120, "배터리 잔량 표시", "배터리 아이콘 옆에 잔량을 백분율로 표시합니다."),
 			D::flag("scroll-titles", &Settings::scrollTitles)
-				.page(SG_SCREEN, 125, "긴 제목 스크롤", "A title too long for its place moves along after a moment, twice, then rests at its start. Off: it is cut with \u201c\u2026\u201d."),
+				.page(SG_SCREEN, 125, "긴 제목 스크롤", "긴 제목은 잠시 뒤 두 번 스크롤됩니다. 끄면 말줄임표로 생략됩니다."),
 			D::flag("keep-photo-zoom", &Settings::keepPhotoZoom)
-				.page(SG_PHOTOS, 10, "사진 확대 배율 유지", "The next photo opens at the same zoom and place. Off: each opens whole."),
+				.page(SG_PHOTOS, 10, "사진 확대 배율 유지", "다음 사진을 같은 확대 배율과 위치로 엽니다. 끄면 전체 사진으로 열립니다."),
 			D::flag("check-updates", &Settings::checkUpdates)
-				.page(SG_UPDATES, 10, "자동 업데이트 확인", "Looks for a new version a few seconds after the start (Wi-Fi needed)."),
+				.page(SG_UPDATES, 10, "자동 업데이트 확인", "앱 시작 몇 초 후 최신 버전을 확인합니다. Wi-Fi 연결이 필요합니다."),
 			D::flag("same-brightness", &Settings::sameBrightness)
-				.page(SG_SCREEN, 30, "두 화면 동일 설정", "One brightness for both screens. Off: each its own."),
+				.page(SG_SCREEN, 30, "두 화면 동일 설정", "두 화면의 밝기를 동일하게 조절합니다. 끄면 각각 조절합니다."),
 			D::flag("shuffle", &Settings::shuffle),	// (no row: the play mode, as loop)
 			D::flag("manga-reader", &Settings::mangaOn),
 			D::flag("manga-intro-shown", &Settings::mangaIntroShown),
 			D::flag("manga-engine-offered", &Settings::mangaEngineOffered),	// (no row: said once, on entering Manga)
 			D::flag("manga-ask-video", &Settings::mangaAskVideo, "stop", "ask")
-				.page(SG_MANGA, 20, "만화와 동영상", "Ask: opening Manga while a video plays asks first, and the video stops only when you say so (the same question as the Extensions page's Manga row). Stop: the video stops at once and Manga opens. A song or a photo never asks.").shownAs(SHOWN_ASK_VIDEO, ""),
+				.page(SG_MANGA, 20, "만화와 동영상", "영상 재생 중 만화를 열 때 동영상을 중지할지 묻거나 즉시 중지할 수 있습니다. 음악이나 사진은 묻지 않습니다.").shownAs(SHOWN_ASK_VIDEO, ""),
 			D::flag("manga-swap-lr", &Settings::mangaSwapLR)
-				.page(SG_MANGA, 30, "좌우 전환", "Off: RIGHT is always forward. On: LEFT is forward (to match a right-to-left book)."),
+				.page(SG_MANGA, 30, "좌우 전환", "끄면 오른쪽 키가 다음 페이지, 켜면 왼쪽 키가 다음 페이지입니다."),
 			D::flag("manga-adult", &Settings::mangaAdult)
-				.page(SG_MANGA, 100, "성인용 소스", "Sources a repository marks as adult.").shownAs(SHOWN_ADULT),
+				.page(SG_MANGA, 100, "성인용 소스", "저장소에서 성인용으로 표시한 소스를 제어합니다.").shownAs(SHOWN_ADULT),
 			D::flag("manga-history", &Settings::mangaHistory)
-				.page(SG_MANGA, 110, "읽기 기록", "Off clears it."),
+				.page(SG_MANGA, 110, "읽기 기록", "끄면 기록도 지워집니다."),
 			D::flag("manga-recent", &Settings::mangaRecent),	// (kept, not shown: the reader stays off Home)
 			D::flag("manga-full-seen", &Settings::mangaFullSeen),
 			D::flag("manga-open-full", &Settings::mangaOpenFull)
-				.page(SG_MANGA, 50, "전체 화면으로 열기", "A chapter opens on both screens. SELECT leaves."),
+				.page(SG_MANGA, 50, "전체 화면으로 열기", "챕터를 두 화면으로 엽니다. SELECT로 종료합니다."),
 			D::flag("manga-secure-dns", &Settings::mangaSecureDns)
-				.page(SG_MANGA, 120, "보안 DNS", "Looks up sites through Cloudflare over HTTPS (one.one.one.one), past a network that blocks them.").shownAs(SHOWN_DNS),
+				.page(SG_MANGA, 120, "보안 DNS", "Cloudflare의 HTTPS DNS를 사용하여 사이트 주소를 조회합니다.").shownAs(SHOWN_DNS),
 			// (the ids and names are theme.cpp's table: a theme added there is a value here)
 			D::choice("theme", &Settings::theme, theme::themeIds(), theme::themeCount())
-				.page(SG_SCREEN, 5, "테마", "The app's colours, on both screens and on the Web dashboard. Every theme but High contrast is drawn Clean: the page has no edges, and the keys stay keys. High contrast is Classic. Videos, pictures, album art, subtitles and a book's page keep their own.")
+				.page(SG_SCREEN, 5, "테마", "양쪽 화면과 웹 대시보드의 앱 색상을 설정합니다. 영상, 그림, 앨범 아트, 자막, 책의 본문은 자체 색상을 유지합니다.")
 				.shownAs(theme::themeNames()).stepped(true),
 			D::flag("layout", &Settings::consoleUi, "normal", "console")
-				.page(SG_SCREEN, 6, "콘솔 UI", "Console UI: the app opens on a main menu of big tiles, every page uses the whole screen, START opens the menu from anywhere and L2 / R2 step the sections. Normal: the sections are a rail at the left, START opens Settings.")
+				.page(SG_SCREEN, 6, "콘솔 UI", "콘솔 UI는 큰 타일 메인 메뉴이며 START로 열고 L2/R2로 영역을 바꿉니다. 기본 UI는 왼쪽 메뉴가 있으며 START로 설정을 엽니다.")
 				.shownAs(SHOWN_LAYOUT),
 			D::flag("layout-asked", &Settings::layoutAsked),	// (no row: the first launch's layout question was answered)
 			D::choice("clock", &Settings::clock, CLOCK_IDS, CLOCKS)
-				.page(SG_SCREEN, 130, "시계", "The time in the top corner of this screen").shownAs(CLOCK_NAMES).stepped(true),
+				.page(SG_SCREEN, 130, "시계", "상단 모서리에 시간을 표시합니다.").shownAs(CLOCK_NAMES).stepped(true),
 			// (not round: Never at one end, 5 minutes at the other)
 			D::choice("screen-off", &Settings::screenOffAfter, SCREEN_OFF_IDS, SCREEN_OFFS)
-				.page(SG_SCREEN, 40, "화면 끄기 (음악)", "While a song plays, this screen goes dark after that long untouched. A touch brings it back.").shownAs(SCREEN_OFF_LABELS),
+				.page(SG_SCREEN, 40, "화면 끄기 (음악)", "음악 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.").shownAs(SCREEN_OFF_LABELS),
 			D::choice("top-screen-off", &Settings::topScreenOff, SCREEN_OFF_IDS, SCREEN_OFFS)
-				.page(SG_SCREEN, 52, "상단 화면 끄기 (음악)", "While a song plays, the top screen goes black after that long without a press or touch. Any press or touch, or the next song, brings it back. Never keeps it lit.").shownAs(SCREEN_OFF_LABELS),
+				.page(SG_SCREEN, 52, "상단 화면 끄기 (음악)", "음악 재생 중 지정 시간 동안 조작하지 않으면 상단 화면을 끕니다. 버튼, 터치 또는 다음 곡으로 다시 켜집니다.").shownAs(SCREEN_OFF_LABELS),
 			D::flag("dim-before-off", &Settings::dimBeforeOff)
-				.page(SG_SCREEN, 55, "화면 끄기 전 어둡게", "For the last 5 seconds of Screen off's timer this screen dims smoothly to a third of its brightness, as a phone does before it turns off. A press or a touch then only brings it back. Turned off by hand: no warning."),
+				.page(SG_SCREEN, 55, "화면 끄기 전 어둡게", "화면 꺼짐 5초 전 밝기를 서서히 3분의 1로 줄입니다. 버튼 또는 터치하면 화면이 돌아옵니다."),
 			D::flag("stay-awake-jobs", &Settings::stayAwakeJobs)
-				.page(SG_SCREEN, 128, "복사 및 다운로드 중 절전 방지", "A copy, a move, a chapter download or an update keeps the handheld from sleeping on its own until it is done. Off: it may sleep in the middle."),
+				.page(SG_SCREEN, 128, "복사 및 다운로드 중 절전 방지", "파일 복사, 이동, 챕터 다운로드 또는 업데이트가 완료될 때까지 자동 절전을 방지합니다."),
 			D::choice("read-screen-off", &Settings::readScreenOff, SCREEN_OFF_IDS, SCREEN_OFFS)
-				.page(SG_READING, 89, "책 모드 화면 끄기", "Held sideways in Book, both pages dim for the last 5 seconds and then turn off after that long untouched, music playing or not. A touch or any button brings them back.").shownAs(SCREEN_OFF_LABELS),
+				.page(SG_READING, 89, "책 모드 화면 끄기", "책 모드에서 지정 시간 동안 조작하지 않으면 양쪽 화면을 서서히 어둡게 하고 끕니다. 버튼이나 터치로 다시 켭니다.").shownAs(SCREEN_OFF_LABELS),
 			D::choice("read-dim-after", &Settings::readDimAfter, SCREEN_OFF_IDS, SCREEN_OFFS)
-				.page(SG_READING, 90, "독서 중 조작 화면 어둡게", "While a book, a comic or a document is open, this screen dims after that long untouched. A touch brings it back, and is still a page turn.").shownAs(SCREEN_OFF_LABELS),
+				.page(SG_READING, 90, "독서 중 조작 화면 어둡게", "독서 중 지정 시간 동안 조작하지 않으면 이 화면을 어둡게 합니다. 터치하면 다시 밝아지며 페이지도 넘어갑니다.").shownAs(SCREEN_OFF_LABELS),
 			PICTURE_LOOKS_ENABLED ? D::choice("picture-look", &Settings::pictureLook, LOOK_IDS, PICTURE_LOOKS)
-				.page(SG_PLAYBACK, 35, "화면 조정", "A look on every video: Sharpen, Soften, Scanlines, S-Video or Retro. The Picture chip on a video chooses it too, with its strength, or for that video only. Songs and photos are left as they are. Drawn by the GPU.").shownAs(LOOK_LABELS).stepped(true)
+				.page(SG_PLAYBACK, 35, "화면 조정", "모든 영상에 선명도, 부드럽게, 스캔라인, S-Video 또는 레트로 효과를 적용합니다. 영상별 효과 강도 조절도 가능합니다.").shownAs(LOOK_LABELS).stepped(true)
 				: D::choice("picture-look", &Settings::pictureLook, LOOK_IDS, PICTURE_LOOKS),	// (no .page: no row while the looks are off, the saved value kept)
 			D::custom("look-strength", readLookStrength, writeLookStrength),
 			D::custom("video-adjust", readVideoAdjust, writeVideoAdjust),
 			D::choice("screen-off-video", &Settings::screenOffVideo, SCREEN_OFF_IDS, SCREEN_OFFS)
-				.page(SG_SCREEN, 50, "화면 끄기 (영상)", "While a video plays, this screen goes dark after that long untouched. A touch brings it back.").shownAs(SCREEN_OFF_LABELS),
+				.page(SG_SCREEN, 50, "화면 끄기 (영상)", "영상 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.").shownAs(SCREEN_OFF_LABELS),
 			D::flag("lid-close", &Settings::lidKeepPlaying, "pause", "keep-playing")
-				.page(SG_SCREEN, 70, "뚜껑 닫기 동작", "Pause: closing the lid pauses and the handheld sleeps. Keep playing: a song or a video goes on with both screens off, and the handheld does not sleep while the lid is shut and something is loaded. Volume and Power still work.")
+				.page(SG_SCREEN, 70, "뚜껑 닫기 동작", "일시 정지: 뚜껑을 닫으면 재생을 중지하고 절전합니다. 계속 재생: 화면을 끄고 음악 또는 영상을 계속 재생합니다.")
 				.shownAs(SHOWN_LID),
 			D::flag("sleep-timer-end", &Settings::sleepTimerPause, "sleep", "pause")
-				.page(SG_SCREEN, 92, "취침 타이머 종료 시", "What the sleep timer does at its end. Sleep: it pauses, both screens turn off and the handheld sleeps. Pause: it pauses and the screens turn off; the handheld stays awake.")
+				.page(SG_SCREEN, 92, "취침 타이머 종료 시", "취침 타이머 종료 동작입니다. 절전 또는 재생만 일시 정지하고 화면을 끄는 모드를 선택합니다.")
 				.shownAs(SHOWN_SLEEP_END),
 			D::ints("sleep-snooze", &Settings::sleepSnooze, SLEEP_SNOOZES, 4)
-				.page(SG_SCREEN, 93, "취침 타이머 연장", "How much longer it plays when you press A in the sleep timer's last minute.")
+				.page(SG_SCREEN, 93, "취침 타이머 연장", "취침 타이머 종료 1분 전에 A를 눌렀을 때 연장되는 시간입니다.")
 				.shownAs(nullptr, " min"),
 			D::choice("lid-power", &Settings::lidPower, LID_POWER_IDS, LID_POWERS)
-				.page(SG_SCREEN, 75, "뚜껑 닫힘: 전원 키", "With the lid shut. Play / pause: a press of the power key plays or pauses; hold it 2 s to sleep. Sleep: a press sleeps the handheld, as with the lid open.")
+				.page(SG_SCREEN, 75, "뚜껑 닫힘: 전원 키", "뚜껑 닫힘 상태에서 전원 키로 재생·일시 정지하거나 절전할 수 있습니다.")
 				.shownAs(LID_POWER_LABELS).stepped(true),
 			D::choice("lid-volume", &Settings::lidVolume, LID_VOLUME_IDS, LID_VOLUMES)
-				.page(SG_SCREEN, 76, "뚜껑 닫힘: 음량 키", "With the lid shut, a press of a volume key is volume. Volume and skip: holding one for 0.6 s goes to the next (+) or the previous (-). Volume only: holding does what it does with the lid open.")
+				.page(SG_SCREEN, 76, "뚜껑 닫힘: 음량 키", "뚜껑 닫힘 상태에서 음량 키를 0.6초 길게 눌러 곡을 넘기거나 음량만 조절합니다.")
 				.shownAs(LID_VOLUME_LABELS).stepped(true),
 			D::choice("lid-shoulder", &Settings::lidShoulder, LID_SHOULDER_IDS, LID_SHOULDERS)
-				.page(SG_SCREEN, 80, "뚜껑 닫힘: 숄더 키", "What L, R, L2 and R2 do while the lid is shut and something plays. Ignored: they do nothing. Hold: they act when held for 0.6 s. As usual: they act at once.")
+				.page(SG_SCREEN, 80, "뚜껑 닫힘: 숄더 키", "뚜껑 닫힘 상태에서 L/R/L2/R2 키의 동작을 무시, 0.6초 길게 누르기, 기본 동작 중에서 선택합니다.")
 				.shownAs(LID_SHOULDER_LABELS).stepped(true),
 			D::choice("lid-incognito", &Settings::lidIncognito, LID_INCOGNITO_IDS, LID_INCOGNITOS)
-				.page(SG_SCREEN, 90, "시크릿 모드에서 절전 또는 닫기", "What happens while incognito is on when the lid closes or the handheld goes to sleep. Close all: what plays stops, books and photos close, Home shows, and incognito is off.")
+				.page(SG_SCREEN, 90, "시크릿 모드에서 절전 또는 닫기", "시크릿 모드에서 뚜껑 닫기 또는 절전 시 동작입니다. 모두 닫기는 재생을 중지하고 책과 사진을 닫아 홈으로 돌아갑니다.")
 				.shownAs(LID_INCOGNITO_LABELS).stepped(true),
 			D::flag("pan-area", &Settings::panRight, "left", "right")
-				.page(SG_PHOTOS, 20, "이동 영역", "Which side the pan area (the small photo) is on.").shownAs(SHOWN_PAN),
+				.page(SG_PHOTOS, 20, "이동 영역", "작은 사진의 이동 영역을 어느 쪽에 표시할지 정합니다.").shownAs(SHOWN_PAN),
 			D::flag("pan-drag", &Settings::dragBox, "photo", "box")
-				.page(SG_PHOTOS, 30, "드래그 동작", "The box: a drag moves the frame over the small photo. The photo: a drag moves the photo, as on a phone.").shownAs(SHOWN_DRAG),
+				.page(SG_PHOTOS, 30, "드래그 동작", "드래그로 작은 사진의 프레임 또는 사진 자체를 이동합니다.").shownAs(SHOWN_DRAG),
 			D::flag("eq", &Settings::eqOn, "off", "on"),
 			D::text("eq-preset", &Settings::eqPreset),
 			D::text("manga-langs", &Settings::mangaLangs),

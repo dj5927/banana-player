@@ -253,7 +253,7 @@ namespace bp
 
 	void Ui::Manga::mangaSourcesAddOpen(Player& p)
 	{
-		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add repositories", "저장할 폴더가 없습니다.");; return; }
+		if (!mangaNet || !mangaNet->started()) { ui.alert("저장소를 추가할 수 없습니다", "저장할 폴더가 없습니다.");; return; }
 		// the keyboard has no URL page of its own, so its letters page types a URL (its symbols page has / : .); the
 		// field is prefilled, the caret after it: a host goes on the end
 		ui.openKeyboard(SRC_URL_FIELD, "https://");
@@ -316,18 +316,18 @@ namespace bp
 			std::string url = mstPendingUrl;
 			mstPendingUrl.clear();
 			mstLocal++;
-			if (!mangaNet || !mangaNet->started()) ui.alert("Can\xE2\x80\x99t add repositories", "저장할 폴더가 없습니다.");
+			if (!mangaNet || !mangaNet->started()) ui.alert("저장소를 추가할 수 없습니다", "저장할 폴더가 없습니다.");
 			else if (MangaJava::isRepoUrl(url)) mangaJavaAddRepo(url, p);
 			else
 			{
 				std::string error;
-				if (!mangaNet->repos().addRepo(url, error)) ui.alert("The repository wasn\xE2\x80\x99t added", error);
+				if (!mangaNet->repos().addRepo(url, error)) ui.alert("저장소를 추가하지 못했습니다", error);
 				else
 				{
 					// its first index says Added: a load after a Refresh is silent
 					mstAdding.insert(url);
 					mangaNet->repos().save();
-					p.osd("Adding repository\xE2\x80\xA6", 1500);
+					p.osd("저장소 추가 중…", 1500);
 				}
 			}
 		}
@@ -350,7 +350,7 @@ namespace bp
 				std::string name = e.repo;
 				for (auto& r : repos.repos())
 					if (r.url == e.repo) { name = r.name.empty() ? r.url : r.name; break; }
-				ui.alert("The repository wasn\xE2\x80\x99t added", name + ": " + mstRepoError[e.repo]);
+				ui.alert("저장소를 추가하지 못했습니다", name + ": " + mstRepoError[e.repo]);
 				break;
 			}
 			case MangaRepos::Event::Installed:
@@ -559,9 +559,9 @@ namespace bp
 			{
 				repos.save();
 				mstRepoError.erase(url);
-				p.osd(alsoSources ? "Removed the repository and its sources" : "Removed the repository", 2500);
+				p.osd(alsoSources ? "Removed the repository and its sources" : "저장소 삭제됨", 2500);
 			}
-			else ui.alert("Couldn\xE2\x80\x99t remove the repository", "SD 카드가 읽기 전용인가요?");
+			else ui.alert("저장소를 삭제하지 못했습니다", "SD 카드가 읽기 전용인가요?");
 			mangaSourcesCloseModal();
 			return;
 		}
@@ -600,7 +600,7 @@ namespace bp
 		}
 		if (!s->updateAvailable)
 		{
-			p.osd("Already up to date", 1500);
+			p.osd("이미 최신 버전입니다", 1500);
 			return;
 		}
 		if (mstInstalling.count(s->fullId)) return;
@@ -679,7 +679,7 @@ namespace bp
 			m.name = a.name.empty() ? a.id : a.name;
 			m.second = (a.lang.empty() ? "" : upper(a.lang) + " \xC2\xB7 ") + (a.version.empty() ? "version unknown" : a.version) +
 				(a.adult ? " \xC2\xB7 18+" : "");
-			if (mstInstalling.count(a.fullId)) { m.pill = "Installing\xE2\x80\xA6"; m.pillLive = true; }
+			if (mstInstalling.count(a.fullId)) { m.pill = "설치 중…"; m.pillLive = true; }
 			else m.note = a.repoName;
 			return m;
 		}
@@ -884,7 +884,7 @@ namespace bp
 		if (mstAvMenu != 1) return m;
 		m.title = "필터";
 		const Glyph* G[3] = {&G_REFRESH, &G_WEB, &G_EYE};
-		const char* LABELS[3] = {"새로 고침", "Languages", "Installed only"};
+		const char* LABELS[3] = {"새로 고침", "언어", "Installed only"};
 		for (int i = 0; i < 3; i++)
 		{
 			MoreItem it;
@@ -1017,7 +1017,7 @@ namespace bp
 		if (mstAvMenu != 2) return;
 		Kit& k = *ui.kit;
 		lay::ListSheet sh = mangaAvLangSheet();
-		k.sheet(sh, {&G_WEB, "Languages", "", false});
+		k.sheet(sh, {&G_WEB, "언어", "", false});
 		auto chosen = splitLangs(p.settings.mangaLangs);
 		int n = (int)mstAvLangs.size() + 1;
 		mangaSheetRows(mlSrcAv, sh, n, MST_AV_SHOWN, mstAvScroll, mstAvCursor, [this, &chosen](int at) {

@@ -154,7 +154,7 @@ namespace bp
 		struct stat st;
 		return stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode) ? (long long)st.st_size : -1;
 	}
-	inline const char* LOOP_SHORT[LOOPS] = {"끔", "전체", "One"};		// Loop as a chip's value
+	inline const char* LOOP_SHORT[LOOPS] = {"끔", "전체", "하나"};		// Loop as a chip's value
 	// (the retired and dropped styles' ids: their replacements' glyphs, Peaks' for the dropped; nothing shows them)
 	inline const Ui::Glyph* const VIS_GLYPHS[VISUALIZERS] = {&G_VIS_BARS, &G_VIS_WAVES, &G_VIS_SPECTRUM, &G_VIS_MIRROR, &G_VIS_PEAKS,
 		&G_VIS_PEAKS_BANANA, &G_VIS_FADERS, &G_VIS_LED, &G_VIS_SYNTHWAVE, &G_VIS_BANANA, &G_VIS_CITY, &G_VIS_SCOPE, &G_VIS_HEART,
@@ -172,7 +172,7 @@ namespace bp
 	// chip is 115 wide and "Album art only" does not fit one line)
 	inline const char* SHOW_SHORT[] = {"Art", "Art + viz", "Visualizer", "없음"};
 	// the effects' short names (the song's line, Settings' value), and what each is (the Effects tab)
-	inline const char* FX_SHORT[SOUNDFX_COUNT] = {"없음", "Room", "Hall", "Church", "Cave", "넓게", "Phones"};
+	inline const char* FX_SHORT[SOUNDFX_COUNT] = {"없음", "여유 공간", "Hall", "Church", "Cave", "넓게", "Phones"};
 	inline const char* FX_ABOUT[SOUNDFX_COUNT] = {"Just the music", "A small, lively room", "A big hall, a long warm tail",
 		"Stone walls, a very long tail", "Rock walls and echoes", "Wider than the speakers", "Less tiring in headphones"};
 	inline const char* CUSTOM_NAME = "Custom";	// an edited curve, not saved (eqPreset "")

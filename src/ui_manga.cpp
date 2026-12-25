@@ -844,7 +844,7 @@ namespace bp
 			{
 				// gone from the cards (or a card that's out, or a book Files now opens): said, not a silent A
 				if (cp.seriesId.rfind("local:", 0) == 0)
-					mangaNotice(!s ? "It\xE2\x80\x99s not on a card now" : "That chapter isn\xE2\x80\x99t there now", 2000);
+					mangaNotice(!s ? "SD 카드에 해당 항목이 없습니다" : "That chapter isn\xE2\x80\x99t there now", 2000);
 				return;
 			}
 			mangaSeriesFrom = 2;
@@ -1089,7 +1089,7 @@ namespace bp
 				if (mhisCursor < 0 || mhisCursor >= n) break;
 				const ChapterProgress& cp = mangaHistory[mhisCursor];
 				std::string gone = mangaHisGone(cp);
-				if (!gone.empty()) { mangaNotice(gone == "source removed" ? "Its source isn\xE2\x80\x99t installed now" : "It\xE2\x80\x99s not on a card now", 2000); break; }
+				if (!gone.empty()) { mangaNotice(gone == "source removed" ? "현재 소스가 설치되어 있지 않습니다" : "SD 카드에 해당 항목이 없습니다", 2000); break; }
 				if (isServerId(cp.seriesId)) mangaServerSeriesOpenFromId(cp.seriesId, p);
 				else openMangaSeries(cp.seriesId, 2, p);
 				break;
@@ -2709,7 +2709,7 @@ namespace bp
 		int n = (int)mangaLib.size();
 		if (n == 0)
 		{
-			if (mangaScanning) drawMangaTabEmpty(p, G_BOOK, mangaReadingLine(), "The series on your card show up here in a moment.");
+			if (mangaScanning) drawMangaTabEmpty(p, G_BOOK, mangaReadingLine(), "잠시 후 SD 카드의 작품이 표시됩니다.");
 			else drawMangaTabEmpty(p, G_BOOK, "Your library is empty",
 				"Put CBZ files (or CBR, PDF) or folders of pictures in a Manga folder on your card, or add series from Browse.");
 			return;
@@ -2986,7 +2986,7 @@ namespace bp
 			tabCrumb = "이 기기에서";
 			if (n == 0 && mangaScanning)
 			{
-				drawMangaTabEmpty(p, G_FOLDER, mangaReadingLine(), "The series on your card show up here in a moment.");
+				drawMangaTabEmpty(p, G_FOLDER, mangaReadingLine(), "잠시 후 SD 카드의 작품이 표시됩니다.");
 				ui.drawHints({{"B", "뒤로"}});
 				return;
 			}
@@ -2998,7 +2998,7 @@ namespace bp
 			}
 			if (mListCursor >= n) mListCursor = n - 1;
 			// the card's series as the kit's rows: their kind, their name, how many chapters
-			tabCrumb = "On this handheld \xC2\xB7 " + mangaLocalFolder();
+			tabCrumb = "이 기기에서 · " + mangaLocalFolder();
 			mlLocal.refresh = [this](Player&) { mangaScan(); };
 			mangaRows(mlLocal, p, n, mListScroll, mListCursor, [this](int i) { return mangaLocalRowAt(i); });
 			// while the card is read the header says so (the list may still change); its keys work meanwhile
@@ -3049,7 +3049,7 @@ namespace bp
 		// its chapter files still being read (their order may change): said, and asked for if nothing asked yet
 		bool filling = !seriesKnown(*s);
 		if (filling) mangaLocalWantFill(mangaSeriesId);
-		tabCrumb = "On this handheld \xC2\xB7 " + std::to_string(n) + (n == 1 ? " chapter" : " chapters") + " \xC2\xB7 " +
+		tabCrumb = "이 기기에서 · " + std::to_string(n) + (n == 1 ? " chapter" : " chapters") + " \xC2\xB7 " +
 			std::to_string(unread) + " unread" + (filling ? " \xC2\xB7 Reading the chapters\xE2\x80\xA6" : "");
 		// Resume: the first started-but-unread chapter, else the first unread, else the first
 		std::vector<MangaChapterMark> marks;

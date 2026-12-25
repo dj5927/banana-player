@@ -255,8 +255,8 @@ namespace bp
 					out.welcome = true;
 					out.label = "환영합니다";
 					out.title = "바나나플레이어";
-					out.text = "Videos, music, photos and books from your cards, on two screens.";
-					out.rows = {{"1. Play what is on the card", "Files lists every folder."},
+					out.text = "두 화면으로 SD 카드의 영상, 음악, 사진, 책을 즐기세요.";
+					out.rows = {{"1. Play what is on the card", "파일에서 모든 폴더를 볼 수 있습니다."},
 						{"2. Send files from your phone", "Web dashboard: scan the code, then upload."},
 						{"3. Play from a computer", "Network finds shared folders on your Wi-Fi."}};
 					keys({{"L2/R2", "메뉴"}, {"START", "설정"}, {"F", "빠른 설정"}});

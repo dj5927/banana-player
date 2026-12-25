@@ -288,7 +288,7 @@ namespace bp
 		std::string full, key;
 		splitSourceId(sid, full, key);
 		const MangaSrcRow* row = mangaSrcRowFor(full);
-		if (!row) { p.osd("Its source isn\xE2\x80\x99t installed now", 2000); return; }
+		if (!row) { p.osd("현재 소스가 설치되어 있지 않습니다", 2000); return; }
 		int added = mangaDlQueueChapters(full, row->file, sid, mangaTitle(sid), {mangaReadSrcChapters[mangaReadChapterIndex()]});
 		ui.pageReader->topNote = {added ? "다운로드 대기 중" : "Already here or queued", "", 1800};
 	}

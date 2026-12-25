@@ -81,7 +81,7 @@ namespace bp
 	{
 		// the handheld the output (the Session's SetOutput: here at the page's place, with its tracks) and playing
 		SessionHost::get().takeOver();
-		p.osd("Playing on the handheld");
+		p.osd("기기에서 재생 중");
 	}
 
 	void Ui::release(Button b, Player& p)
@@ -241,7 +241,7 @@ namespace bp
 		// (the photo viewer's keys are drawn with drawBox, not the kit's key: Classic whatever the style, rule 7)
 		Kit::ClassicHere classic;
 		std::string name = p.currentPath().substr(p.currentPath().rfind('/') + 1);
-		drawHeader(!p.title.empty() ? p.title : !p.error.empty() ? name : "Opening...", p);
+		drawHeader(!p.title.empty() ? p.title : !p.error.empty() ? name : "여는 중...", p);
 		Rect pan = panRect(p);
 		fill(pan, SCREEN);
 		PhotoScale sc = p.photoScaleNow();
@@ -293,7 +293,7 @@ namespace bp
 
 		bool hints = p.settings.buttonHotkeys;
 		struct { const char* label; const char* hint; bool off; } btns[PHOTO_BTNS] = {
-			{"Prev", "L", p.index() == 0},
+			{"이전", "L", p.index() == 0},
 			{"다음", "R", p.index() + 1 >= p.count()},
 			{"Zoom -", "DOWN", v.zoom <= 1.001},
 			{"Zoom +", "UP", v.zoom >= MAX_ZOOM - 0.001},

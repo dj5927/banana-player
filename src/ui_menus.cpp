@@ -1064,7 +1064,7 @@ namespace bp
 				on = incognito;
 				// while it's on, what the lid or a sleep does
 				if (incognito && p.settings.lidIncognito != LID_INCOGNITO_NOTHING)
-					note = p.settings.lidIncognito == LID_INCOGNITO_QUIT ? "Lid or sleep: quits" : "Lid or sleep: closes all";
+					note = p.settings.lidIncognito == LID_INCOGNITO_QUIT ? "Lid or sleep: quits" : "뚜껑 닫기 또는 절전: 모두 닫기";
 			}
 			bool down = pressedBtn == 302 + i * 4;
 			k.flat(r, Kit::off(down ? PRESSED : k.cardFill(SURFACE), off), theme::R_TILE,
@@ -1112,10 +1112,10 @@ namespace bp
 	{
 		switch (updater->state())
 		{
-		case Updater::State::Available: return {"Update now", "나중에", "Not until tomorrow"};
-		case Updater::State::Downloading: return {"숨기기", "Stop the download"};
+		case Updater::State::Available: return {"지금 업데이트", "나중에", "내일까지 알리지 않기"};
+		case Updater::State::Downloading: return {"숨기기", "다운로드 중지"};
 		case Updater::State::Ready: return {"나중에", "지금 다시 시작"};
-		default: return {"다시 시도", "닫기", "Details"};
+		default: return {"다시 시도", "닫기", "상세 정보"};
 		}
 	}
 
@@ -1223,9 +1223,9 @@ namespace bp
 			lay::ConfirmSheet l = lay::confirmSheet(2, false, true);
 			Kit::ConfirmSpec c;
 			c.title = "바나나플레이어 " + updater->available() + " 새 버전이 나왔습니다";
-			c.safe = "Update now";
+			c.safe = "지금 업데이트";
 			c.action = "나중에";
-			c.third = "Not until tomorrow";
+			c.third = "내일까지 알리지 않기";
 			c.focus = std::clamp(popupCursor, 0, 2);
 			c.pressed = pressedBtn >= 200 ? pressedBtn - 200 : -1;
 			std::vector<std::string> lines = wrapText("You have " + updater->current() + ". Downloads the new version, then Restart now.",
@@ -1247,7 +1247,7 @@ namespace bp
 			b.cap = "B";
 			b.primary = true;
 			b.pressed = popupCursor == 0;
-			b.key2 = "Stop the download";
+			b.key2 = "다운로드 중지";
 			b.cap2 = "Y";
 			b.pressed2 = popupCursor == 1 ? 1 : 0;
 			k.busySheet(l, b);
@@ -1274,7 +1274,7 @@ namespace bp
 		c.titleDanger = true;
 		c.safe = "다시 시도";
 		c.action = "닫기";
-		c.third = "Details";
+		c.third = "상세 정보";
 		c.thirdKey = "Y";
 		c.focus = std::clamp(popupCursor, 0, 2);
 		c.pressed = pressedBtn >= 200 ? pressedBtn - 200 : -1;
@@ -1296,7 +1296,7 @@ namespace bp
 		// its title: the connection, the folder Hide is for, else the place it's over
 		const NetServer* sv = netStore && !ctxServer.empty() ? netStore->find(ctxServer) : nullptr;
 		std::string name = !ctxTitle.empty() ? ctxTitle : sv ? serverName(*sv) : !ctxPath.empty() ? baseName(ctxPath)
-			: browse->browseDir.empty() ? std::string("SD 카드") : browse->browseDir == NETROOT ? std::string("Your connections")
+			: browse->browseDir.empty() ? std::string("SD 카드") : browse->browseDir == NETROOT ? std::string("연결 목록")
 			: browse->browseDir == RECENT ? std::string("최근")
 			: isNetPath(browse->browseDir) && netBaseName(browse->browseDir).empty() ? std::string("Shares")
 			: isNetPath(browse->browseDir) ? netBaseName(browse->browseDir) : baseName(browse->browseDir);
@@ -1341,7 +1341,7 @@ namespace bp
 				: it == CTX_EDIT ? "연결 편집" : it == CTX_TEST ? "연결 테스트"
 				: armed ? "Press again to delete" : it == CTX_DELETE ? "Delete connection" : it == CTX_PL_DELETE ? "Delete playlist"
 				: it == CTX_PL_NEW ? "새 재생 목록…" : it == CTX_PL_PLAY ? (isPlDir(browse->browseDir) ? "모두 재생" : "재생")
-				: it == CTX_PL_SHUFFLE ? "Shuffle play" : it == CTX_PL_RENAME ? "이름 변경…" : it == CTX_PL_DEDUP ? "Remove duplicates" : it == CTX_PL_MISSING ? "누락 항목 제거"
+				: it == CTX_PL_SHUFFLE ? "무작위 재생" : it == CTX_PL_RENAME ? "이름 변경…" : it == CTX_PL_DEDUP ? "Remove duplicates" : it == CTX_PL_MISSING ? "누락 항목 제거"
 				: it == CTX_PL_HERE ? "여기부터 재생" : it == CTX_PL_REMOVE ? (inLiked ? "좋아요 취소" : "Remove from playlist") : it == CTX_PL_SHOW ? "폴더에서 보기"
 				: it == CTX_PL_ADD_FILES ? "파일 추가…" : it == CTX_PL_ADD_FOLDER ? "폴더 추가…"
 				: it == CTX_PL_SELECT ? "선택" : it == CTX_PL_MOVE ? "이동" : it == CTX_SELECT_FILES ? "파일 선택"
@@ -1764,7 +1764,7 @@ namespace bp
 		if (c.tab == cur) return;
 		fprintf(stderr, "ui: play on %s\n", c.tab.empty() ? "the handheld" : c.tab.c_str());
 		sh.sendTo(c.tab.empty() ? handheldOut() : browserOut(c.tab));
-		if (c.tab.empty()) p.osd(sh.session().playing ? "Playing on the handheld" : "On the handheld");
+		if (c.tab.empty()) p.osd(sh.session().playing ? "기기에서 재생 중" : "On the handheld");
 	}
 
 	bool Ui::setLikedNow(Player& p, bool on)

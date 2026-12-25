@@ -112,20 +112,20 @@ namespace bp
 		notesAt = now;
 		std::vector<std::string> n(lay::MENU_TILES);
 		const Home& home = *ui.browse->homeView;
-		n[0] = !p.settings.keepHistory ? "History is off" : home.recent.empty() ? "Nothing yet" : count(home.recent.size(), "item", "items");
+		n[0] = !p.settings.keepHistory ? "기록 저장이 꺼져 있습니다" : home.recent.empty() ? "아직 항목이 없습니다" : count(home.recent.size(), "item", "items");
 		size_t cards = 0;
 		for (auto& r : ui.places()) cards += r.card;
 		n[1] = cards ? count(cards, "card", "cards") : count(ui.places().size(), "place", "places");
 		auto snap = ui.mediaIndex ? ui.mediaIndex->snapshot() : nullptr;
 		size_t lists = ui.browse->playlists->plStore ? ui.browse->playlists->plStore->list().size() : 0;
 		n[2] = snap && !snap->songs.empty() ? count(snap->songs.size(), "song", "songs") + " \xC2\xB7 " + count(lists, "list", "lists")
-			: "No songs yet";
-		n[3] = snap && !snap->videos.empty() ? count(snap->videos.size(), "video", "videos") : "No videos yet";
+			: "음악이 없습니다";
+		n[3] = snap && !snap->videos.empty() ? count(snap->videos.size(), "video", "videos") : "영상이 없습니다";
 		ui.books->build();
 		n[4] = !ui.books->shelf.empty() ? count(ui.books->shelf.size(), "book", "books") : "책이 없습니다";
-		n[5] = p.settings.mangaOn ? "만화 뷰어" : "None on";
-		n[6] = std::string("Theme: ") + theme::themeNames()[std::clamp(p.settings.theme, 0, theme::themeCount() - 1)];
-		n[7] = "Songs, videos and books";
+		n[5] = p.settings.mangaOn ? "만화 뷰어" : "켜진 항목 없음";
+		n[6] = std::string("테마: ") + theme::themeNames()[std::clamp(p.settings.theme, 0, theme::themeCount() - 1)];
+		n[7] = "음악, 영상, 책";
 		notes = std::move(n);
 	}
 
@@ -209,7 +209,7 @@ namespace bp
 			m.rows.push_back(row(&G_SUN, "빠른 설정", "", [this](Player& pl) { ui.toggleQuick(pl); return false; }));
 			// (the dashboard has no tile: its page is here, in Quick settings and in About)
 			m.rows.push_back(row(&G_QR, "웹 대시보드", "", [this](Player&) { ui.openWeb(); return false; }));
-			m.rows.push_back(row(&G_HOME, "Back to Normal", "The rail at the left; START opens Settings", [](Player& pl) {
+			m.rows.push_back(row(&G_HOME, "기본 UI로 돌아가기", "왼쪽 사이드 메뉴, START로 설정 열기", [](Player& pl) {
 				Settings st = pl.settings;
 				st.consoleUi = false;
 				pl.setSettings(st);
@@ -236,7 +236,7 @@ namespace bp
 		h.push_back({"X", "더 보기"});
 		if (ui.nowPlayable(p) && focus != lay::MENU_AT_TOP) h.push_back({"SELECT", "플레이어"});
 		if (back.set) h.push_back({"START", "뒤로"});
-		h.push_back({"F", "Quick"});
+		h.push_back({"F", "빠르게"});
 		return h;
 	}
 
@@ -281,9 +281,9 @@ namespace bp
 		{
 			// an empty library (or the history off): one key to Files
 			card.kind = &G_FOLDER;
-			card.label = "Start here";
+			card.label = "여기서 시작";
 			card.title = "재생 기록이 없습니다";
-			card.note = "Your videos, songs and books are in Files.";
+			card.note = "파일에서 영상, 음악, 책을 열 수 있습니다.";
 			card.key = "파일 열기";
 		}
 		k.continueCard(lay::continueCard(box), card);
@@ -331,7 +331,7 @@ namespace bp
 		{
 			Home::Continue c = ui.browse->homeView->continueOf(p);
 			out.title = c.shown ? c.title : "재생 기록이 없습니다";
-			out.text = c.shown ? c.note : "Copy videos, songs and books onto a card, or open the Web dashboard to send them from a computer.";
+			out.text = c.shown ? c.note : "SD 카드에 영상, 음악과 책을 복사하거나 웹 대시보드를 통해 PC에서 전송하세요.";
 			out.keys = {{"A", c.shown ? (c.key.empty() ? "열기" : c.key) : "파일 열기"}, {"START", "메인 메뉴"}};
 		}
 		else

@@ -1,3 +1,5 @@
+# [바나나플레이어 (한글판) — 설치 및 글꼴 안내](README-KR.md)
+
 <p align="center">
   <img src="docs/img/banner.png" width="100%" alt="Banana Player: video and music for BananaOS, on the Anbernic RG DS and RG DS Plus">
 </p>

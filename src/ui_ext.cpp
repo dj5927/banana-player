@@ -225,7 +225,7 @@ namespace bp
 			// one on; its one key is A, and its Rect is the one the touch tests
 			lay::ExtEmpty e = lay::extEmpty(body);
 			ui.drawGlyphMid(G_BLOCKS, e.icon.x + e.icon.w / 2, e.icon.y + e.icon.h / 2, DIM, 6);
-			ui.drawTextMid("No extensions are on", 1, TEXT, e.title.x + e.title.w / 2, e.title.y + e.title.h / 2, e.title.w, 2);
+			ui.drawTextMid("활성화된 확장 기능이 없습니다", 1, TEXT, e.title.x + e.title.w / 2, e.title.y + e.title.h / 2, e.title.w, 2);
 			auto lines = ui.wrapText("An extension adds to Banana Player, like the Manga reader. Nothing of one shows or runs "
 				"until you turn it on.", F_I12, e.lines.w, 2);
 			for (size_t i = 0; i < lines.size(); i++)
@@ -247,14 +247,14 @@ namespace bp
 		row.name = "만화 뷰어";
 		// what is in it once the reader has been opened (the store read); else what the extension is. Unread counts
 		// aren't cheap without each series' chapters, so the line names the series and the downloads only.
-		row.second = "Comics and manga from files, servers and sources";
+		row.second = "파일, 서버, 소스의 만화 보기";
 		if (mangaStore && !mangaStore->library().empty())
 		{
 			int series = (int)mangaStore->library().size(), dl = mangaDlQueueCount();
 			row.second = std::to_string(series) + " series" +
 				(dl ? " \xC2\xB7 " + std::to_string(dl) + " downloading" : "");
 		}
-		row.pill = videoPlays(p) ? "Stops the video" : "";
+		row.pill = videoPlays(p) ? "영상 재생을 중지합니다" : "";
 		row.tone = Kit::Pill::Bad;
 		row.trail = Kit::Trail::Chevron;
 		row.focused = extPageCursor == 0;
@@ -265,7 +265,7 @@ namespace bp
 		manage.under = BG;
 		manage.glyph = &G_GEAR;
 		manage.name = "확장 기능 관리";
-		manage.note = "On / off \xC2\xB7 their settings";
+		manage.note = "켜기/끄기 · 설정";
 		manage.trail = Kit::Trail::Chevron;
 		manage.focused = extPageCursor == 1;
 		manage.pressed = extPagePressed == 1;
@@ -273,7 +273,7 @@ namespace bp
 		// the line under them: what arriving costs (nothing), or who keeps playing and what would stop it
 		std::string note = videoPlays(p)
 			? videoName(p) + " keeps playing while you are here. Only opening Manga stops it, and it asks first."
-			: "Coming here starts nothing. An extension runs only once you open it.";
+			: "확장 기능은 직접 열 때만 실행됩니다.";
 		std::vector<std::string> lines = ui.wrapText(note, F_I12, page.area.w - 24, 2);
 		int y = page.manage.y + page.manage.h + 12;
 		for (auto& line : lines)
@@ -364,21 +364,21 @@ namespace bp
 		row.under = BG;
 		row.mark = [this](lay::Box m) { drawMangaIcon(m); };
 		row.name = "만화 뷰어";
-		row.second = "Comics and manga from files, servers and sources";
+		row.second = "파일, 서버, 소스의 만화 보기";
 		row.trail = on ? Kit::Trail::SwitchOn : Kit::Trail::SwitchOff;
 		row.focused = true;
 		row.pressed = extPressed == EXT_ROW;
 		k.row(page.row[0], row);
 		// what on and off do, and that the settings are the extension's own (X here, X · More in Manga)
-		std::string note = on ? "On: it is a row of Extensions, in the rail. X opens its settings."
-			: "Off: its row is gone from Extensions and nothing of it runs. Nothing is deleted.";
+		std::string note = on ? "켜면 확장 기능 메뉴에 나타납니다. X로 설정을 엽니다."
+			: "끄면 메뉴에서 사라지고 실행되지 않습니다. 삭제되지는 않습니다.";
 		int y = page.row[0].y + page.row[0].h + lay::SP12;
 		for (auto& line : ui.wrapText(note, F_I12, page.area.w - 24, 2))
 		{
 			ui.drawTextMid(line, F_I12, DIM, page.area.x + 12, y, page.area.w - 24);
 			y += 18;
 		}
-		ui.drawTextMid("More extensions come with later versions.", F_I12, DIM, page.area.x + 12, y + 8, page.area.w - 24);
+		ui.drawTextMid("향후 버전에 확장 기능이 추가됩니다.", F_I12, DIM, page.area.x + 12, y + 8, page.area.w - 24);
 		// the first-time note: over the frame, at full size
 		if (extSheet) later([this, &p] { drawExtSheet(p); });
 	}
@@ -390,7 +390,7 @@ namespace bp
 		ui.fill({0, 0, W, H}, sdl(theme::BG, (Uint8)(255 * theme::VEIL_SHEET / 100)));	// (the veil: BG, as a sheet's)
 		ui.drawBox(extSheetBox(), SURFACE, R_DIALOG);
 		drawMangaIcon({88, 108, 40, 40});
-		ui.drawTextMid("Manga reader is on", 1, TEXT, 136, 128, 420);
+		ui.drawTextMid("만화 뷰어 켜짐", 1, TEXT, 136, 128, 420);
 		ui.drawTextMid("It reads from your files and servers, and from", 0, TEXT, 92, 174, 456);
 		ui.drawTextMid("sources in repositories you add.", 0, TEXT, 92, 196, 456);
 		ui.drawTextMid("Repositories are added by you. Banana Player", 0, DIM, 92, 232, 456);
@@ -400,7 +400,7 @@ namespace bp
 			Rect b = extSheetBtn(i);
 			bool at = extSheetCursor == i;
 			ui.drawBox(b, extPressed == EXT_OPEN + i ? PRESSED : at ? ACCENT : BUTTON, R_BUTTON, at);
-			ui.drawTextMid(i ? "완료" : "Open Manga", 1, at ? ON_ACCENT : TEXT, b.x + b.w / 2, b.y + b.h / 2, b.w - 16, 2);
+			ui.drawTextMid(i ? "완료" : "만화 열기", 1, at ? ON_ACCENT : TEXT, b.x + b.w / 2, b.y + b.h / 2, b.w - 16, 2);
 		}
 		ui.drawHints({{"A", "선택"}, {"LEFT/RIGHT", "이동"}, {"B", "완료"}});
 	}
@@ -427,7 +427,7 @@ namespace bp
 
 		std::vector<std::string> lines() const
 		{
-			std::vector<std::string> out = ui.kit->sheetText(std::string(go ? "A comic" : "만화") + " needs the memory the video is using, so the two can\xE2\x80\x99t run together.");
+			std::vector<std::string> out = ui.kit->sheetText(std::string(go ? "만화" : "만화") + " needs the memory the video is using, so the two can\xE2\x80\x99t run together.");
 			for (auto& l : ui.kit->sheetText(title + " stops at " + at + " and waits in Continue on Home. Music and photos are not affected."))
 				out.push_back(l);
 			return out;
@@ -469,11 +469,11 @@ namespace bp
 		{
 			Kit::ConfirmSpec c;
 			c.title = "Stop the video to open " + what + "?";
-			c.safe = "Stay";
+			c.safe = "유지";
 			c.action = "Stop video & open " + (go ? std::string("comic") : what);
 			c.danger = true;	// (red ink: the video stops)
 			c.focus = cursor;
-			c.foot = "Don\xE2\x80\x99t ask again: stop the video without asking";
+			c.foot = "다시 묻지 않고 영상 재생 중지";
 			c.footOn = dontAsk;
 			c.footKey = "Y";
 			ui.kit->confirmSheet(sheet(), c, lines());

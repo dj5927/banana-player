@@ -184,7 +184,7 @@ namespace bp
 		sleepOff(t);
 		if (!was) return;
 		fprintf(stderr, "sleep timer: off\n");
-		if (withNote) note("Sleep timer off", "");
+		if (withNote) note("취침 타이머 끔", "");
 	}
 
 	void Ui::Sleep::stopped()
@@ -317,7 +317,7 @@ namespace bp
 	void Ui::Sleep::drawCard()
 	{
 		// put up again only when its words change (once a second)
-		std::string line1 = t.kind == SleepKind::ItemEnd ? "Sleeping after this " + word() + " \xC2\xB7 " + label() : "Sleeping in " + label();
+		std::string line1 = t.kind == SleepKind::ItemEnd ? "재생 후 절전: " + word() + " \xC2\xB7 " + label() : "절전까지 " + label();
 		if (line1 == cardText) return;
 		cardText = line1;
 		std::string snooze = std::to_string(pl().settings.sleepSnooze) + " more min";
@@ -341,7 +341,7 @@ namespace bp
 		ui.panel.set(true);
 		ui.topPanel.set(true);
 		fprintf(stderr, "sleep timer: a key in its dark: the screens back%s; it stays paused\n", due ? ", the sleep called off" : "");
-		note("Paused by the sleep timer", "A plays", 24 * 3600 * 1000);
+		note("취침 타이머로 재생이 중지되었습니다", "A · 재생", 24 * 3600 * 1000);
 		noteKept = true;
 		return true;
 	}
@@ -361,7 +361,7 @@ namespace bp
 		if (!mine) return;
 		ui.panel.set(true);
 		ui.topPanel.set(true);
-		note("Paused by the sleep timer", "A plays", 24 * 3600 * 1000);
+		note("취침 타이머로 재생이 중지되었습니다", "A · 재생", 24 * 3600 * 1000);
 		noteKept = true;
 	}
 
@@ -445,7 +445,7 @@ namespace bp
 			Sleep& s = *ui.sleep;
 			std::string note = !s.running() ? "끔" : s.t.kind == SleepKind::ItemEnd ? "This " + s.word() : s.label() + " left";
 			k.sheet(l.sheet, {&G_CLOCK, "취침 타이머", note});
-			ui.drawTextMid("Pause after", F_I12, DIM_ON, l.label.x, l.label.y + l.label.h / 2);
+			ui.drawTextMid("이후 일시 정지", F_I12, DIM_ON, l.label.x, l.label.y + l.label.h / 2);
 			int on = inUse();
 			for (int i = 0; i < lay::SLEEP_TILES; i++)
 			{
@@ -457,7 +457,7 @@ namespace bp
 				c.font = F_P14;
 				k.choiceTile(l.tile[i], c);
 			}
-			ui.drawTextMid("The last minute fades the volume. Then it pauses, and the handheld sleeps.", F_I12, DIM, l.foot.x,
+			ui.drawTextMid("종료 1분 전부터 음량이 줄고 이후 일시 정지 및 절전됩니다.", F_I12, DIM, l.foot.x,
 				l.foot.y + l.foot.h / 2, l.foot.w);
 			std::vector<Hint> hints{{"A", "설정"}};
 			if (s.running()) hints.push_back({"X", std::to_string(ui.sleep->player->settings.sleepSnooze) + " more min"});
@@ -520,8 +520,8 @@ namespace bp
 			k.flat(l.card, SURFACE, R_BUTTON, ACCENT);
 			ui.drawGlyphMid(G_CLOCK, l.icon.x + l.icon.w / 2, l.icon.y + l.icon.h / 2, ACCENT, 2);
 			int cy = l.line.y + l.line.h / 2;
-			std::string words = s.t.kind == SleepKind::ItemEnd ? "Sleeping after this " + s.word() + " \xC2\xB7 " + s.label()
-				: "Sleeping in " + s.label();
+			std::string words = s.t.kind == SleepKind::ItemEnd ? "재생 후 절전: " + s.word() + " \xC2\xB7 " + s.label()
+				: "절전까지 " + s.label();
 			ui.drawTextMid(words, F_P16, ACCENT, l.line.x, cy, l.line.w);
 			// the note on the right, where it fits: what the minute is doing
 			std::string why = s.t.listEnded ? "the list has ended" : s.t.kind == SleepKind::Minutes && !SessionHost::get().pageIsOutput()

@@ -812,7 +812,7 @@ namespace bp
 		int cx = key.x + key.w / 2;
 		// (its two lines on a plate of their own: the veil lets the keys under them show through)
 		ui.fillRound({cx - 250, key.y + key.h + 8, 500, 64}, BG, R_TILE);
-		ui.drawTextMid(held > 0 ? "Keep holding..." : "Touch is locked", F_P20, ACCENT, cx, key.y + key.h + 26, W - 32, 2);
+		ui.drawTextMid(held > 0 ? "계속 누르세요..." : "Touch is locked", F_P20, ACCENT, cx, key.y + key.h + 26, W - 32, 2);
 		ui.drawTextMid("Hold the lock 1 s to unlock \xC2\xB7 the buttons still work", F_I14, DIM_ON, cx, key.y + key.h + 54, W - 32, 2);
 	}
 

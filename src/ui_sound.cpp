@@ -204,8 +204,8 @@ namespace bp
 		case EqNameError::Empty: eqNameNote = "이름 입력"; break;
 		case EqNameError::TooLong: eqNameNote = "24 characters at most"; break;
 		case EqNameError::Builtin: eqNameNote = quoted(name) + " is a built-in name"; break;
-		case EqNameError::Taken: eqNameNote = "You have one called " + quoted(name); break;
-		default: eqNameNote = "That name can't be used"; break;
+		case EqNameError::Taken: eqNameNote = "이미 같은 이름이 있습니다: " + quoted(name); break;
+		default: eqNameNote = "사용할 수 없는 이름입니다"; break;
 		}
 		ui.kbActiveAt = SDL_GetTicks();
 	}

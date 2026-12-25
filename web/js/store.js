@@ -3,14 +3,14 @@ import { useState, useLayoutEffect, useRef } from '../vendor/htm-preact-standalo
 // this tab's own id, kept across its reloads (sessionStorage is per tab): the server swaps this tab's old live stream
 // for the new one at once
 // this tab's id, kept across its reloads (sessionStorage). A duplicated tab copies sessionStorage, id and all, while
-// the original is still open: 'bpTabLive' says so (set while the page shows, cleared as it goes away; a reload clears
+// the original is still open: 'bpKrTabLive' says so (set while the page shows, cleared as it goes away; a reload clears
 // it first), and the copy takes an id of its own, or the two would act as one output
 export const TAB_ID = (() => {
 	const fresh = () => Math.random().toString(36).slice(2, 10);
 	try {
-		let t = sessionStorage.getItem('bpTab');
-		if (!t || sessionStorage.getItem('bpTabLive') === '1') { t = fresh(); sessionStorage.setItem('bpTab', t); }
-		const live = v => { try { sessionStorage.setItem('bpTabLive', v); } catch (e) {} };
+		let t = sessionStorage.getItem('bpKrTab');
+		if (!t || sessionStorage.getItem('bpKrTabLive') === '1') { t = fresh(); sessionStorage.setItem('bpKrTab', t); }
+		const live = v => { try { sessionStorage.setItem('bpKrTabLive', v); } catch (e) {} };
 		live('1');
 		addEventListener('pagehide', () => live('0'));
 		addEventListener('pageshow', () => live('1'));
@@ -69,8 +69,8 @@ export function useStore() {
 	useLayoutEffect(() => { const f = () => n(x => x + 1); listeners.add(f); if (version !== seen.current) f(); return () => listeners.delete(f); }, []);
 	return store;
 }
-export function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-export function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+export function lsGet(k) { try { return localStorage.getItem("bp_kr:"+k); } catch (e) { return null; } }
+export function lsSet(k, v) { try { localStorage.setItem("bp_kr:"+k, v); } catch (e) {} }
 
 /* ================= routes: #/home (also #/, and #/recent, where Recent used to be), #/playing, #/files/<vpath>, #/playlists[/<id>], #/videos, #/music, #/books, #/manga[/<sub>] (the history bookkeeping is in router.js) ================= */
 export function parseRoute() {

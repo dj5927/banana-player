@@ -52,7 +52,7 @@ namespace bp
 			ui.browse->browseRows.push_back({id, label, false, note});
 			ui.browse->browsePaths.push_back(path);
 		};
-		if (!plLoaded) { add(-1, "This playlist can't be opened", "", ""); return; }
+		if (!plLoaded) { add(-1, "재생 목록을 열 수 없습니다", "", ""); return; }
 		if (plCur.entries.empty()) { add(-1, quoted(plCur.name) + " is empty", "", ""); return; }
 		// no stat of every item here (a long list on a slow card): whether it's there is found as its row shows
 		for (auto& e : plCur.entries)
@@ -150,7 +150,7 @@ namespace bp
 	{
 		if (!plDirty) return;
 		plDirty = false;
-		if (!plStore || !plStore->save(plCur)) ui.alert("Couldn\xE2\x80\x99t save the playlist", "Is the card full or read only?");
+		if (!plStore || !plStore->save(plCur)) ui.alert("재생 목록을 저장하지 못했습니다", "SD 카드의 공간이 부족하거나 읽기 전용인가요?");
 	}
 
 	void Ui::Playlists::plTellPlayer(const Playlist& pl, const std::vector<int>& remap, Player& p)
@@ -461,7 +461,7 @@ namespace bp
 			lay::EmptyState es = lay::emptyState(l.area, 1, 0);
 			Kit::Empty e;
 			e.glyph = &G_PLAYLIST;
-			e.title = "This playlist can't be opened";
+			e.title = "재생 목록을 열 수 없습니다";
 			e.lines = {"Was it deleted?"};
 			k.emptyState(es, e);
 			return;
@@ -982,11 +982,11 @@ namespace bp
 		switch (e)
 		{
 		// (the store says Empty also when the file couldn't be written)
-		case PlNameError::Empty: plNameNote = name.empty() ? "이름 입력" : "Couldn't save the playlist"; break;
+		case PlNameError::Empty: plNameNote = name.empty() ? "이름 입력" : "재생 목록을 저장하지 못했습니다"; break;
 		case PlNameError::TooLong: plNameNote = "40 characters at most"; break;
 		case PlNameError::BadChar: plNameNote = "A name can't have / in it"; break;
-		case PlNameError::Taken: plNameNote = "You have one called " + quoted(taken); break;
-		default: plNameNote = "That name can't be used"; break;
+		case PlNameError::Taken: plNameNote = "이미 같은 이름이 있습니다: " + quoted(taken); break;
+		default: plNameNote = "사용할 수 없는 이름입니다"; break;
 		}
 		ui.kbActiveAt = SDL_GetTicks();
 	}
@@ -1594,7 +1594,7 @@ namespace bp
 				// never listed: listed now (a moment; the busy dialog can cancel it), added when it comes
 				NetPath np;
 				const NetServer* sv = ui.netStore && parseNetPath(dir, np) ? ui.netStore->find(np.server) : nullptr;
-				if (!sv || !ui.netWorker) { ui.alert("연결이 사라졌습니다", "It was deleted. Add it again in Network."); return; }
+				if (!sv || !ui.netWorker) { ui.alert("연결이 사라졌습니다", "삭제되었습니다. 네트워크에서 다시 추가하세요."); return; }
 				addPending = {dir, dest, ++addSerial, back};
 				ui.netWorker->list(addSerial, *sv, ui.netStore->password(*sv), dir);
 				return;
@@ -1606,7 +1606,7 @@ namespace bp
 			bool ok;
 			for (auto& e : listFolder(dir, ok, true))
 				if (!e.dir) names.push_back(e.name);
-			if (!ok) { ui.alert("Can\xE2\x80\x99t open this folder", "Is the card still in?"); return; }
+			if (!ok) { ui.alert("Can\xE2\x80\x99t open this folder", "SD 카드가 연결되어 있나요?"); return; }
 		}
 		int photos = 0;
 		auto add = folderEntries(dir, names, photos);
@@ -1628,13 +1628,13 @@ namespace bp
 		int skipped = 0;
 		plFlush(p);
 		if (ui.plIsLiked(dest)) { ui.alert("Liked fills itself", "Use the Like button (the heart) to add to Liked."); return false; }
-		if (!plStore || !plStore->load(dest, pl, skipped)) { ui.alert("Couldn\xE2\x80\x99t read the playlist", "Its file may be damaged, or the card read only."); return false; }
+		if (!plStore || !plStore->load(dest, pl, skipped)) { ui.alert("재생 목록을 읽지 못했습니다", "파일이 손상되었거나 SD 카드가 읽기 전용일 수 있습니다."); return false; }
 		int before = (int)pl.entries.size(), dropped = 0;
 		bool again = !pickerOne.empty() && plStore->containsPath(dest, pickerOne);
 		auto remap = addEntries(pl.entries, add, -1, PL_MAX_ENTRIES, dropped);
 		int added = (int)add.size() - dropped;
 		if (added <= 0) { ui.alert("The playlist is full", quoted(pl.name) + " has " + std::to_string(PL_MAX_ENTRIES) + " items, as many as a playlist holds."); return false; }
-		if (!plStore->save(pl)) { ui.alert("Couldn\xE2\x80\x99t save the playlist", "Is the card full or read only?"); return false; }
+		if (!plStore->save(pl)) { ui.alert("재생 목록을 저장하지 못했습니다", "SD 카드의 공간이 부족하거나 읽기 전용인가요?"); return false; }
 		plTellPlayer(pl, remap, p);
 		std::string note = "Added " + std::to_string(added) + " to " + quoted(pl.name) + photoNote;
 		if (dropped) note += " \xC2\xB7 Playlist is full, " + std::to_string(dropped) + " left out";

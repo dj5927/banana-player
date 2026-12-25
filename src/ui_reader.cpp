@@ -74,7 +74,7 @@ namespace bp
 		key.key = "A";
 		key.tone = Kit::Tone::Primary;
 		ui.kit->key(r, key);
-		ui.drawTextMid("A page didn\xE2\x80\x99t load", F_I12, full ? TEXT : DIM, W / 2, r.y + r.h + 18, 0, 2);
+		ui.drawTextMid("페이지 로딩 실패", F_I12, full ? TEXT : DIM, W / 2, r.y + r.h + 18, 0, 2);
 	}
 
 	void Ui::PageReader::mfFree()
@@ -527,8 +527,8 @@ namespace bp
 			// Bookmarks with none: where one is made
 			Rect v = ps.view;
 			ui.drawGlyphMid(G_BOOKMARK, v.x + v.w / 2, v.y + v.h / 2 - 34, DIM, 2);
-			ui.drawTextMid("No bookmarks in this one yet", F_P16, TEXT, v.x + v.w / 2, v.y + v.h / 2 + 4, v.w, 2);
-			ui.drawTextMid("While reading: X \xC2\xB7 More, then Bookmark this page", F_I12, DIM, v.x + v.w / 2, v.y + v.h / 2 + 30, v.w, 2);
+			ui.drawTextMid("아직 책갈피가 없습니다", F_P16, TEXT, v.x + v.w / 2, v.y + v.h / 2 + 4, v.w, 2);
+			ui.drawTextMid("독서 중 X · 더 보기에서 현재 페이지 책갈피 추가", F_I12, DIM, v.x + v.w / 2, v.y + v.h / 2 + 30, v.w, 2);
 			k.hints({{"L/R", "탭"}, {"Y/B", "닫기"}});
 			return;
 		}
@@ -617,7 +617,7 @@ namespace bp
 			if (old->second.tex) SDL_DestroyTexture(old->second.tex);
 			mpTex.erase(old);
 		}
-		k.hints({{"D-PAD", "이동"}, {"A", "이동"}, {"L2/R2", "A screenful"}, {"L/R", "탭"}, {"Y/B", "닫기"}});
+		k.hints({{"D-PAD", "이동"}, {"A", "이동"}, {"L2/R2", "한 화면"}, {"L/R", "탭"}, {"Y/B", "닫기"}});
 	}
 
 	void Ui::PageReader::FollowList::follow(Rect view, int rowH, int n, int cols, int& scroll, int* cursor)

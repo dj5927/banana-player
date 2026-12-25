@@ -59,7 +59,7 @@ raw -X POST -d pin=$PIN "$BASE/api/login"; status_is "login without X-BP" 403
 raw -X POST -H 'X-BP: 1' -H 'Origin: http://evil.example' -d pin=$PIN "$BASE/api/login"; status_is "login with a foreign Origin" 403
 raw -H 'Host: example.com' "$BASE/api/state"; status_is "Host that isn't an IP" 403
 raw -X POST -H 'X-BP: 1' -H "Origin: $BASE" -d pin=$PIN -c "$JAR" "$BASE/api/login"; status_is "login: right PIN, own Origin" 200
-grep -q bp_s "$JAR"; check "login sets bp_s" $?
+grep -q bp_kr_s "$JAR"; check "login sets bp_kr_s" $?
 grep -qi httponly "$JAR"; check "cookie is HttpOnly" $?
 curl -s -i -b "$JAR" "$BASE/api/state" | tr -d '\r' | grep -qi '^cache-control: no-store'; check "state is no-store" $?
 

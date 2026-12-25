@@ -15,7 +15,7 @@
 - 리디바탕: [리디주식회사](https://ridicorp.com/ridibatang/), SIL OFL 1.1
 - 나눔고딕: [Google Fonts/Nanum Gothic](https://github.com/google/fonts/tree/133ccbee9a8b408eb71f31a36ccb9116f5c695ad/ofl/nanumgothic), SIL OFL 1.1
 
-`tools/fetch-kr-fonts.sh`가 원본 파일 및 SHA-256을 검증하고 빌드에 포함합니다.
+`tools/fetch-kr-fonts.sh`가 저장소에 포함된 변경하지 않은 원본 파일의 SHA-256을 검증합니다. 리디바탕은 공식 배포와 동일한 바이트의 [고정 미러](https://github.com/koreafonts/fonts/tree/a862a201131e63141db66458dbbf85a6697cbce4/RIDIBatang)로도 검증했습니다.
 설치 시 또는 앱 실행 시 다운로드하지 않습니다. 라이선스 전문은 assets/fonts/licenses/와 설치 패키지에 포함됩니다.
 
 ## 관리

@@ -472,7 +472,7 @@ namespace bp
 		if (!p.next())
 		{
 			slideshow = false;
-			p.osd("End of the slideshow", 2000);
+			p.osd("슬라이드쇼 종료", 2000);
 		}
 	}
 

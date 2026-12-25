@@ -70,10 +70,10 @@ namespace bp
 
 		std::string answerError(const MangaFetch::Result& r)
 		{
-			if (!r.error.empty()) return "The server didn\u2019t answer";
+			if (!r.error.empty()) return "서버 응답 없음";
 			if (r.status == 401 || r.status == 403) return "The server refused the sign-in";
 			if (r.status == 404) return "Nothing answered at that address";
-			if (r.status == 0) return "The server didn\u2019t answer";
+			if (r.status == 0) return "서버 응답 없음";
 			return "The server answered HTTP " + std::to_string(r.status);
 		}
 
@@ -901,7 +901,7 @@ namespace bp
 		{
 			if (!mangaSrvSerError.empty())
 			{
-				drawMangaTabEmpty(p, G_LAPTOP, "Couldn\xE2\x80\x99t read it", mangaSrvSerError + ". A: try again");
+				drawMangaTabEmpty(p, G_LAPTOP, "읽을 수 없습니다", mangaSrvSerError + ". A: try again");
 				ui.drawHints({{"A", "다시 시도"}, {"B", "뒤로"}});
 			}
 			else
@@ -970,7 +970,7 @@ namespace bp
 		if (s->kind == "komga")
 		{
 			// a Komga book's page URLs, numbered from 1 as Komga numbers them; every page carries the book's auth
-			if (c.pages <= 0) { mangaSrvSerError = "This chapter has no pages to read"; return; }
+			if (c.pages <= 0) { mangaSrvSerError = "읽을 페이지가 없는 챕터입니다"; return; }
 			for (int n = 1; n <= c.pages; n++)
 			{
 				RemoteRequest rq = remoteKomgaPage(*s, pw, c.key, n);
@@ -993,7 +993,7 @@ namespace bp
 				if (h.first == "Accept") { h.second = "image/*"; accept = true; }
 			if (!accept) headers.emplace_back("Accept", "image/*");
 		}
-		if (urls.empty()) { mangaSrvSerError = "This chapter has no pages to read"; return; }
+		if (urls.empty()) { mangaSrvSerError = "읽을 페이지가 없는 챕터입니다"; return; }
 		std::string chapterId = serverItemId(mangaSrvId, c.key);
 		int page0 = at >= 0 ? at : 0;
 		if (at < 0 && mangaStore)
@@ -1173,7 +1173,7 @@ namespace bp
 		std::string urlKey;
 		MangaServer s = mangaFormServer(mangaSrvFormKind, trimmed(mangaSrvFormName),
 			withoutUrlCredentials(trimmed(mangaSrvFormUrl)), trimmed(mangaSrvFormUser), urlKey);
-		if (!isMangaServerKind(s.kind)) { mangaSrvTestText = "Choose a kind"; return; }
+		if (!isMangaServerKind(s.kind)) { mangaSrvTestText = "유형 선택"; return; }
 		if (!isMangaServerUrl(s.url)) { mangaSrvTestText = "Type an http:// or https:// address"; return; }
 		// a typed password (Kavita's api key) is the one tried; then the address's own key, then the store's
 		std::string pw = mangaFormKavitaKey(mangaNet->servers(), mangaSrvFormId, mangaSrvFormPasswordTyped,
@@ -1201,7 +1201,7 @@ namespace bp
 			trimmed(mangaSrvFormUser), urlKey);
 		// the store takes a Kavita key out of the address itself and seals it: the address is handed over as typed
 		s.url = url;
-		if (!isMangaServerKind(s.kind)) { mangaSrvFormNote = "Choose a kind"; mangaSrvLocal++; return; }
+		if (!isMangaServerKind(s.kind)) { mangaSrvFormNote = "유형 선택"; mangaSrvLocal++; return; }
 		if (s.name.empty()) { mangaSrvFormNote = "이름 입력"; mangaSrvFormCursor = SRV_FORM_NAME; mangaSrvLocal++; return; }
 		if (s.name.size() > 40) { mangaSrvFormNote = "A name of up to 40 characters"; mangaSrvLocal++; return; }
 		if (!isMangaServerUrl(s.url))
@@ -1215,13 +1215,13 @@ namespace bp
 		if (id.empty())
 		{
 			id = store.add(s);
-			if (id.empty()) { mangaSrvFormNote = "The server wasn\xE2\x80\x99t saved"; mangaSrvLocal++; return; }
+			if (id.empty()) { mangaSrvFormNote = "서버를 저장하지 못했습니다"; mangaSrvLocal++; return; }
 			mangaSrvFormId = id;
 		}
 		else
 		{
 			s.id = id;
-			if (!store.update(s)) { mangaSrvFormNote = "The server wasn\xE2\x80\x99t saved"; mangaSrvLocal++; return; }
+			if (!store.update(s)) { mangaSrvFormNote = "서버를 저장하지 못했습니다"; mangaSrvLocal++; return; }
 		}
 		// an empty field with a key still in the address keeps that key: the address still names one
 		if (mangaSrvFormPasswordTyped && !(mangaSrvFormPassword.empty() && s.kind == "kavita" && !urlKey.empty()))
@@ -1292,7 +1292,7 @@ namespace bp
 		Rect keys = mangaSrvFormRowRect(SRV_FORM_TEST);
 		std::string line = !mangaSrvFormNote.empty() ? mangaSrvFormNote : !mangaSrvTestText.empty() ? mangaSrvTestText
 			: mangaSrvFormKind == "kavita" ? "The API key is sealed on Save and never shown again."
-			: "A password is sealed on Save and never shown again.";
+			: "저장하면 비밀번호는 암호화되어 다시 표시되지 않습니다.";
 		ui.drawTextMid(line, F_I12, !mangaSrvFormNote.empty() ? DANGER : DIM, keys.x, keys.y - 14, lay::shell().body.w - 24);
 		ui.drawHints({{"A", "변경"}, {"LEFT/RIGHT", "종류"}, {"B", "뒤로"}});
 	}

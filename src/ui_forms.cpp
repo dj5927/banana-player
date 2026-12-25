@@ -125,7 +125,7 @@ namespace bp
 		case FORM_TEST:
 		{
 			NetServer s = formServer();
-			if (s.host.empty()) { testText = "Type the server first"; formRows(); break; }
+			if (s.host.empty()) { testText = "서버를 먼저 입력하세요"; formRows(); break; }
 			const NetServer* saved = ui.netStore && !formId.empty() ? ui.netStore->find(formId) : nullptr;
 			startTest(s, formPasswordTyped ? formPassword : saved ? ui.netStore->password(*saved) : "");
 			formRows();
@@ -141,7 +141,7 @@ namespace bp
 		NetServer s = formServer();
 		if (s.host.empty())
 		{
-			formNote = "Type the server first";
+			formNote = "서버를 먼저 입력하세요";
 			formRows();
 			for (size_t i = 0; i < browseRows.size(); i++)
 				if (browseRows[i].id == FORM_HOST) ui.cursor = (int)i;

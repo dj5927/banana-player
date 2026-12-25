@@ -1641,7 +1641,7 @@ namespace bp
 			// the drag surface: the strip goes with the finger; a page that failed says so with Try again
 			ui.kit->readerSurface(l.surface, true, ui.pageReader->readerStatus.failedHere ? "" : "드래그하여 스크롤");
 			if (ui.pageReader->readerStatus.failedHere)
-				ui.drawTextMid("A page didn\xE2\x80\x99t load \xC2\xB7 A: try again", 1, DANGER, W / 2, l.surface.y + l.surface.h / 2, 560, 2);
+				ui.drawTextMid("페이지 로딩 실패 · A: 다시 시도", 1, DANGER, W / 2, l.surface.y + l.surface.h / 2, 560, 2);
 			else if (ui.pageReader->readerStatus.loading)
 				ui.drawTextMid("로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.'), 1, DIM, W / 2, l.surface.y + l.surface.h / 2 + 40, 0, 2);
 		}
@@ -1756,7 +1756,7 @@ namespace bp
 		else ui.drawTextMid(ui.pageReader->readerStatus.loading || !ui.pageReader->readerStatus.open ? "로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.') : "",
 			1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2, 0, 2);
 		if (ui.pageReader->readerStatus.failedHere)
-			ui.drawTextMid("A page didn\xE2\x80\x99t load \xC2\xB7 A: try again", F_I12, DANGER, pan.x + pan.w / 2, pan.y + pan.h - 16, pan.w - 16, 2);
+			ui.drawTextMid("페이지 로딩 실패 · A: 다시 시도", F_I12, DANGER, pan.x + pan.w / 2, pan.y + pan.h - 16, pan.w - 16, 2);
 		// how the finger works it, under the keys
 		ui.drawTextMid("Drag the box to look around.", F_I12, DIM, l.help.x, l.help.y + 10, l.help.w);
 		ui.drawTextMid("Double-tap: 200% and back.", F_I12, DIM, l.help.x, l.help.y + 30, l.help.w);

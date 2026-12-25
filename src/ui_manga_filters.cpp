@@ -422,12 +422,12 @@ namespace bp
 				{
 					int t = i < (int)v.tri.size() ? v.tri[i] : 0;
 					g = t == 1 ? &G_CHECK : t == 2 ? &G_CROSS : &G_BOX;
-					if (t == 1) note = "Include";
-					else if (t == 2) { note = "Exclude"; exclude = true; }
+					if (t == 1) note = "포함";
+					else if (t == 2) { note = "제외"; exclude = true; }
 				}
 				return put(g, d.options[i].name, note, exclude);
 			});
-			k.hints({{"A", d.type == "tri" ? "Off / In / Ex" : "확인"}, {"B", "뒤로"}});
+			k.hints({{"A", d.type == "tri" ? "끔 / 포함 / 제외" : "확인"}, {"B", "뒤로"}});
 			return;
 		}
 
@@ -438,7 +438,7 @@ namespace bp
 		k.sheet(sh, {&G_SEARCH, title, "", false});
 		mangaSheetRows(mlFilter, sh, n, MF_ROWS, f->scroll, f->cursor, [&](int i) {
 			const MFRow& row = rows[i];
-			if (row.kind == MFRowKind::Reset) return put(&G_CROSS, "초기화", "Defaults", false);
+			if (row.kind == MFRowKind::Reset) return put(&G_CROSS, "초기화", "기본값", false);
 			if (row.kind == MFRowKind::Apply) return put(&G_CHECK, "적용", "", false);
 			if (row.kind == MFRowKind::Refresh)
 			{
@@ -448,7 +448,7 @@ namespace bp
 			const MangaFilter& d = (*defs)[row.index];
 			const MangaFilterValue& v = (*levelValues)[row.index];
 			if (row.kind == MFRowKind::Direction)
-				return put(v.sortAsc ? &G_UP : &G_DOWN, "Direction", v.sortAsc ? "Ascending" : "Descending", false);
+				return put(v.sortAsc ? &G_UP : &G_DOWN, "방향", v.sortAsc ? "오름차순" : "내림차순", false);
 			return put(filterGlyph(d, v), d.name, mangaFilterSummary(d, v), false);
 		});
 		k.hints({{"A", "선택"}, {"LEFT/RIGHT", "변경"}, {"B", "뒤로"}});

@@ -127,7 +127,7 @@ namespace bp
 	std::vector<std::string> Ui::Books::tabLabels() const
 	{
 		// Catalogs carries no count: it lists places, not books
-		return {"Reading now " + std::to_string(reading.size()), "Shelf " + std::to_string(shelf.size()), "Catalogs"};
+		return {"Reading now " + std::to_string(reading.size()), "Shelf " + std::to_string(shelf.size()), "카탈로그"};
 	}
 
 	lay::BooksTabs Ui::Books::layout() const

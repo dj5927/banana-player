@@ -354,11 +354,11 @@ namespace bp
 			for (size_t i = 0; i < lines.size(); i++) ui.drawTextMid(lines[i], F_I14, DIM_ON, l.body.x, y + (int)i * 22, 560);
 			Kit::Key leave;
 			leave.glyph = &G_INCOGNITO;
-			leave.label = "Leave incognito";
+			leave.label = "시크릿 모드 종료";
 			leave.key = "Y";
 			leave.pressed = ui.pressedBtn == EMPTY_BTN;
 			k.key(l.empty, leave);
-			k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"Y", "Leave incognito"}, {"L/R", "그룹"}, {"B", "뒤로"}});
+			k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H}, {{"Y", "시크릿 모드 종료"}, {"L/R", "그룹"}, {"B", "뒤로"}});
 			return;
 		}
 		if (v != WEB_ON_VIEW)
@@ -490,7 +490,7 @@ namespace bp
 
 		Kit::Key np;
 		np.glyph = ui.pinArmed ? nullptr : &G_REFRESH;
-		np.label = ui.pinArmed ? "한 번 더 누르기" : "New PIN";
+		np.label = ui.pinArmed ? "한 번 더 누르기" : "새 PIN";
 		np.key = "Y";
 		np.tone = ui.pinArmed ? Kit::Tone::Danger : Kit::Tone::Normal;
 		np.pressed = ui.pressedBtn == WEB_NEWPIN;
@@ -502,6 +502,6 @@ namespace bp
 		off.pressed = ui.pressedBtn == WEB_OFF;
 		k.key(l.off, off);
 		k.hints({0, lay::PANEL_H - lay::HINTS_H, W, lay::HINTS_H},
-			{{"A", "On / off"}, {"Y", "New PIN"}, {"X", "끄기"}, {"L/R", "그룹"}, {"B", "뒤로"}});
+			{{"A", "On / off"}, {"Y", "새 PIN"}, {"X", "끄기"}, {"L/R", "그룹"}, {"B", "뒤로"}});
 	}
 }

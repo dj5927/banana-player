@@ -347,7 +347,7 @@ namespace bp
 			int count = mangaScanning && !mangaScanned ? (int)mangaScanCount : (int)mangaLocal.size();
 			m.glyph = &G_CARD;
 			m.name = "이 기기에서";
-			m.note = mangaScanning && !mangaScanned && count == 0 ? std::string("Reading\xE2\x80\xA6") :
+			m.note = mangaScanning && !mangaScanned && count == 0 ? std::string("읽는 중…") :
 				count == 1 ? "1 series" : std::to_string(count) + " series";
 			return m;
 		}
@@ -764,7 +764,7 @@ namespace bp
 		if (n == 0 && mangaSrcError.empty() && mangaSrcLoading)
 			ui.drawLoader(tp.content.x + tp.content.w / 2, tp.content.y + tp.content.h / 2, "로딩 중…");
 		else if (n == 0 && !mangaSrcError.empty())
-			drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "This source is behind a browser check" : "Couldn\xE2\x80\x99t load it",
+			drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "이 소스에는 브라우저 인증이 필요합니다" : "불러오지 못했습니다",
 				browserCheckText(mangaSrcError) ? "A: try again" : mangaSrcError + ". A: try again");
 		else if (n == 0 && javaStatus.empty())
 			drawMangaTabEmpty(p, G_SEARCH, mangaSrcTab == SRC_SEARCH ? (mangaSrcQuery.empty() ? "소스 검색" : "No results")
@@ -994,7 +994,7 @@ namespace bp
 				mangaSrcLoading = false;
 				if (!r.ok)
 				{
-					mangaSrcError = r.error.empty() ? "The chapter\xE2\x80\x99s pages didn\xE2\x80\x99t come" : r.error;
+					mangaSrcError = r.error.empty() ? "챕터 페이지를 받지 못했습니다" : r.error;
 					mangaSrcFailed = FAIL_PAGES;
 					continue;
 				}
@@ -1151,13 +1151,13 @@ namespace bp
 		int mid = area.y + area.h / 2;
 		if (failed)
 		{
-			ui.drawTextMid("The chapter didn\xE2\x80\x99t open", F_P20, DANGER, W / 2, mid - 14, 560, 2);
+			ui.drawTextMid("챕터를 열지 못했습니다", F_P20, DANGER, W / 2, mid - 14, 560, 2);
 			ui.drawTextMid(mangaSrcError, F_I14, TEXT, W / 2, mid + 18, 560, 2);
 			ui.kit->hints({{"A", "다시 시도"}, {"B", "뒤로"}});
 		}
 		else
 		{
-			ui.drawLoader(W / 2, mid - 10, "Getting the chapter\xE2\x80\xA6");
+			ui.drawLoader(W / 2, mid - 10, "챕터 가져오는 중…");
 			ui.drawTextMid("Asking the source for its pages", F_I12, DIM, W / 2, mid + 52, 560, 2);
 			ui.kit->hints({{"B", "뒤로"}});
 		}
@@ -1210,7 +1210,7 @@ namespace bp
 			out.danger = true;
 			out.iconRows = G_NETWORK_ROWS;
 			out.iconH = G_NETWORK.h;
-			out.title = "The chapter didn\xE2\x80\x99t open";
+			out.title = "챕터를 열지 못했습니다";
 			out.text = mangaSrcError;
 			out.keys = {{"A", "다시 시도"}};
 		}
@@ -1218,7 +1218,7 @@ namespace bp
 		{
 			int step = (int)(SDL_GetTicks() / 100 % 8);
 			out.spinner = step;
-			out.title = "Getting the chapter\xE2\x80\xA6";
+			out.title = "챕터 가져오는 중…";
 			out.text = what;
 			out.keys = {{"B", "뒤로"}};
 		}
@@ -1541,7 +1541,7 @@ namespace bp
 		mangaSrcLoading = false;
 		if (mangaSrcHadList || mangaSrcChaptersOn)
 		{
-			if (mangaSrcRefreshing) mangaNotes.push_back("Couldn\xE2\x80\x99t check for new chapters");
+			if (mangaSrcRefreshing) mangaNotes.push_back("새 챕터 확인 실패");
 			else if (!why.empty()) mangaNotes.push_back(why);
 		}
 		else
@@ -1567,7 +1567,7 @@ namespace bp
 		}
 		else if (mangaSrcHadList || mangaSrcChaptersOn)
 		{
-			mangaNotes.push_back(mangaSrcRefreshing ? "Couldn\xE2\x80\x99t check for new chapters"
+			mangaNotes.push_back(mangaSrcRefreshing ? "새 챕터 확인 실패"
 				: "Couldn\xE2\x80\x99t refresh this series");
 			mangaSrcError.clear();
 			mangaSrcFailed = FAIL_NONE;
@@ -1800,7 +1800,7 @@ namespace bp
 			mangaResumeLogged = true;
 			return;	// (the waiting state says why: drawMangaOpenWait, waitingPane)
 		case MangaWaitAct::Fail:
-			mangaOpenWaitEnd(in.engineFailed ? "The manga engine didn\xE2\x80\x99t start" : mangaSrcError);
+			mangaOpenWaitEnd(in.engineFailed ? "만화 엔진이 시작되지 않았습니다" : mangaSrcError);
 			return;
 		case MangaWaitAct::TimedOut:
 			mangaOpenWaitEnd(in.checkInFlight ? "The manga engine didn\xE2\x80\x99t answer about this series"
@@ -2171,7 +2171,7 @@ namespace bp
 		{
 			if (!mangaSrcError.empty())
 			{
-				drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "This source is behind a browser check" : "Couldn\xE2\x80\x99t load it",
+				drawMangaTabEmpty(p, G_WEB, browserCheckText(mangaSrcError) ? "이 소스에는 브라우저 인증이 필요합니다" : "불러오지 못했습니다",
 					"The list you had is kept. A: try again");
 				ui.drawHints({{"A", "다시 시도"}, {"L", "확인"}, {"B", "뒤로"}});
 			}
@@ -2367,7 +2367,7 @@ namespace bp
 		mangaLocalForget({s.path});
 		if (mListCursor >= (int)mangaLocal.size()) mListCursor = std::max(0, (int)mangaLocal.size() - 1);
 		if (mListScroll > mListCursor) mListScroll = mListCursor;
-		if (failed) ui.alert("Not all of it was deleted", "Some files of \"" + s.title + "\" couldn\xE2\x80\x99t be deleted.");
+		if (failed) ui.alert("일부 항목을 삭제하지 못했습니다", "Some files of \"" + s.title + "\" couldn\xE2\x80\x99t be deleted.");
 		else p.osd("Deleted " + s.title, 2500);
 	}
 

@@ -32,20 +32,20 @@ namespace bp
 			case FORM_FOLDER: return "폴더";
 			case FORM_USER: return "사용자";
 			case FORM_PASS: return "비밀번호";
-			case EQ_NAME: return "Preset name";
-			case PL_NAME: return "Playlist name";
-			case FILE_NAME: return "New name";
+			case EQ_NAME: return "프리셋 이름";
+			case PL_NAME: return "재생 목록 이름";
+			case FILE_NAME: return "새 이름";
 			case FIND_FIELD: return "찾기";
-			case SRC_URL_FIELD: return "Repository URL";
-			case SRC_SEARCH_FIELD: return "Search sources";
+			case SRC_URL_FIELD: return "저장소 URL";
+			case SRC_SEARCH_FIELD: return "소스 검색";
 			case MANGA_SEARCH_FIELD: return "검색";
 			case MANGA_FILTER_FIELD: return "필터";
-			case MGSRV_NAME_FIELD: return "Server name";
-			case MGSRV_URL_FIELD: return "Server address";
+			case MGSRV_NAME_FIELD: return "서버 이름";
+			case MGSRV_URL_FIELD: return "서버 주소";
 			case MGSRV_USER_FIELD: return "사용자";
 			case MGSRV_PASS_FIELD: return "비밀번호";
-			case CAT_ADDR_FIELD: return "Catalog address";
-			case CAT_NAME_FIELD: return "Catalog name";
+			case CAT_ADDR_FIELD: return "카탈로그 주소";
+			case CAT_NAME_FIELD: return "카탈로그 이름";
 			case CAT_USER_FIELD: return "사용자";
 			case CAT_PASS_FIELD: return "비밀번호";
 			case CAT_SEARCH_FIELD: return "카탈로그 검색";
@@ -262,7 +262,7 @@ namespace bp
 		else if (kbField == PL_NAME) v.note = browse->playlists->plNameNote;
 		else if (kbField == FILE_NAME) v.note = browse->fileNameNote;
 		// both kinds of repository take a plain address: a Lua one's, or an extensions' index (index.pb, index.min.json)
-		else if (kbField == SRC_URL_FIELD) v.note = "Any repository URL, including ones ending in index.pb or index.min.json";
+		else if (kbField == SRC_URL_FIELD) v.note = "index.pb 또는 index.min.json으로 끝나는 저장소 URL도 사용할 수 있습니다.";
 		// a search of the sources says how many it has found so far, as it is typed
 		else if (kbField == SRC_SEARCH_FIELD) v.note = manga->mangaAvSearchNote(kbEdit.text);
 		v.keys(kbPad, kbEdit.text.empty());

@@ -127,7 +127,7 @@ namespace bp
 		case JavaExtHost::State::Starting: return "Loading manga engine\xE2\x80\xA6 about 25 s";
 		case JavaExtHost::State::Downloading: return "Extension support is downloading";
 		case JavaExtHost::State::Failed:
-			return h.error().empty() ? "The manga engine didn\xE2\x80\x99t start" : "Manga engine: " + h.error();
+			return h.error().empty() ? "만화 엔진이 시작되지 않았습니다" : "Manga engine: " + h.error();
 		default: return "";
 		}
 	}
@@ -174,19 +174,19 @@ namespace bp
 
 	void Ui::Manga::mangaJavaAddRepo(const std::string& url, Player& p)
 	{
-		if (!mangaNet || !mangaNet->started()) { ui.alert("Can\xE2\x80\x99t add repositories", "저장할 폴더가 없습니다.");; return; }
+		if (!mangaNet || !mangaNet->started()) { ui.alert("저장소를 추가할 수 없습니다", "저장할 폴더가 없습니다.");; return; }
 		// without the engine it's kept, and sent to the engine once it runs
 		bool engine = mangaJavaInstalled();
 		if (engine) mangaJavaNeedHost();
 		std::string error;
 		if (!mangaNet->javaSources().addRepo(url, error))
 		{
-			ui.alert("The repository wasn\xE2\x80\x99t added", error);
+			ui.alert("저장소를 추가하지 못했습니다", error);
 			return;
 		}
 		mangaNet->javaSources().save();
 		mstJavaLocal++;
-		p.osd(engine ? "Adding repository\xE2\x80\xA6" : "Added. Its sources come with the manga engine", 3000);
+		p.osd(engine ? "저장소 추가 중…" : "Added. Its sources come with the manga engine", 3000);
 	}
 
 	void Ui::Manga::mangaJavaRefresh()
@@ -261,7 +261,7 @@ namespace bp
 			}
 			if (!mangaNet->javaSources().update(pkg, error))
 			{
-				ui.alert("The extension couldn\xE2\x80\x99t be updated", error);
+				ui.alert("확장 기능 업데이트 실패", error);
 				return;
 			}
 			mstJavaBusy[pkg] = "업데이트 중…";
@@ -274,7 +274,7 @@ namespace bp
 			ui.alert("The extension couldn\xE2\x80\x99t be installed", error);
 			return;
 		}
-		mstJavaBusy[pkg] = "Installing\xE2\x80\xA6";
+		mstJavaBusy[pkg] = "설치 중…";
 		mstJavaBusyAt[pkg] = SDL_GetTicks();
 		mstJavaLocal++;
 	}
@@ -746,8 +746,8 @@ namespace bp
 			if (mstJavaUninstallArmed && SDL_GetTicks() - mstJavaUninstallAt < QUIT_WINDOW_MS)
 			{
 				std::string error;
-				if (mgr.removeRepo(mstJavaModalId, error)) p.osd("Removed the repository", 2500);
-				else ui.alert("Couldn\xE2\x80\x99t remove the repository", error);
+				if (mgr.removeRepo(mstJavaModalId, error)) p.osd("저장소 삭제됨", 2500);
+				else ui.alert("저장소를 삭제하지 못했습니다", error);
 				mgr.save();
 				mangaJavaModalClose();
 				return;
@@ -781,10 +781,10 @@ namespace bp
 			mstJavaLocal++;
 			return;
 		}
-		if (!javaCanUpdate(*e)) { p.osd("Already up to date", 1500); return; }
+		if (!javaCanUpdate(*e)) { p.osd("이미 최신 버전입니다", 1500); return; }
 		if (!mgr.update(e->pkgName, error))
 		{
-			ui.alert("The extension couldn\xE2\x80\x99t be updated", error);
+			ui.alert("확장 기능 업데이트 실패", error);
 			return;
 		}
 		mstJavaBusy[e->pkgName] = "업데이트 중…";
@@ -939,7 +939,7 @@ namespace bp
 		if (!mangaJavaInstalled())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Extension support isn\xE2\x80\x99t installed";
+			mangaSrcError = "확장 기능 지원이 설치되지 않았습니다";
 			return;
 		}
 		std::string sid = MangaJava::suwayomiSourceId(mangaSrcId);
@@ -1303,7 +1303,7 @@ namespace bp
 		if (!mangaNet || !mangaNet->started() || !mangaJavaInstalled())
 		{
 			mangaSrcLoading = false;
-			mangaSrcError = "Extension support isn\xE2\x80\x99t installed";
+			mangaSrcError = "확장 기능 지원이 설치되지 않았습니다";
 			return;
 		}
 		int chapterId = std::atoi(mangaSrcPendChapters[mangaSrcPendAt].key.c_str());
@@ -1369,7 +1369,7 @@ namespace bp
 		std::string error;
 		if (!suwayomiParsePages(base, r.body, urls, error))
 		{
-			mangaSrcError = error.empty() ? "The chapter\xE2\x80\x99s pages didn\xE2\x80\x99t come" : error;
+			mangaSrcError = error.empty() ? "챕터 페이지를 받지 못했습니다" : error;
 			mangaSrcFailed = FAIL_PAGES;
 			return true;
 		}
@@ -1468,12 +1468,12 @@ namespace bp
 		std::string error;
 		if (!suwayomiParsePages(base, r.body, urls, error))
 		{
-			mangaDlAskFinish(false, error.empty() ? "A chapter\xE2\x80\x99s pages didn\xE2\x80\x99t come" : error);
+			mangaDlAskFinish(false, error.empty() ? "챕터 페이지를 받지 못했습니다" : error);
 			return true;
 		}
 		if (urls.empty())
 		{
-			mangaDlAskFinish(false, "A chapter has no pages");
+			mangaDlAskFinish(false, "챕터에 페이지가 없습니다");
 			return true;
 		}
 		mdlAskUrls = std::move(urls);

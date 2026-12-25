@@ -327,7 +327,7 @@ namespace bp
 			h.push_back({"B", c.safe});
 			if (!c.noCaps) h.push_back({"X", c.action});
 		}
-		if (!c.footKey.empty()) h.push_back({c.footKey, "Don't ask again"});
+		if (!c.footKey.empty()) h.push_back({c.footKey, "다시 묻지 않기"});
 		hints(h);
 	}
 
@@ -1294,8 +1294,8 @@ namespace bp
 			}
 			Kit::Tile a;
 			a.glyph = &G_MOON;
-			a.name = "Screen off";
-			a.note = "Lid or sleep: closes all";
+			a.name = "화면 끄기";
+			a.note = "뚜껑 닫기 또는 절전: 모두 닫기";
 			a.lit = true;
 			k.tile(lay::tileCell({16, 100, 608, 0}, 3, 3, 56, 0), a);
 			Kit::Tile b;
@@ -1423,7 +1423,7 @@ namespace bp
 		{
 			backdrop(k);
 			Kit::AlertSpec a;
-			a.title = "Couldn't save the playlist";
+			a.title = "재생 목록을 저장하지 못했습니다";
 			a.text = "The card is read-only. Put it back in the handheld, or free some space, and try again.";
 			a.danger = true;
 			a.key = "OK";
@@ -1440,7 +1440,7 @@ namespace bp
 			c.safe = "Keep them";
 			c.action = "삭제";
 			c.danger = true;
-			c.foot = "Don't ask again";
+			c.foot = "다시 묻지 않기";
 			c.focus = 0;
 			auto lines = k.sheetText(c.text);
 			k.confirmSheet(lay::confirmSheet((int)lines.size(), true), c, lines);
@@ -1779,7 +1779,7 @@ namespace bp
 			t.note = "Yellow Album \xC2\xB7 3:34";
 			t.focused = true;
 			k.trackRow(lay::trackRow({16, gy + lay::ALBUM_CELL_H + lay::SP12 + lay::LINE_H + lay::SP8, 608, lay::TRACK_ROW_H}), t);
-			k.hints({{"A", "재생"}, {"Y", "무작위 재생"}, {"DOWN", "Albums, songs"}, {"X", "더 보기"}, {"B", "아티스트"}});
+			k.hints({{"A", "재생"}, {"Y", "무작위 재생"}, {"DOWN", "앨범, 음악"}, {"X", "더 보기"}, {"B", "아티스트"}});
 		}
 
 		// Music's Playlists view (screens.js playlists): the view chips, then the rows — Liked's heart, the Now
@@ -1833,7 +1833,7 @@ namespace bp
 			k.emptyState(lay::emptyState({16, 2, 608, 238}, 3, 2), m);
 			Kit::Empty v;
 			v.glyph = &G_FILM;
-			v.title = "No videos here yet";
+			v.title = "동영상이 없습니다";
 			v.lines = {"Put your videos in a folder named Videos or",
 				"Movies on either card. They are listed here by",
 				"name, with your place in each kept."};

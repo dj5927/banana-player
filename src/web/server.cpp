@@ -33,7 +33,7 @@ namespace bp
 	{
 		const int MAX_STREAMS = 4;
 		const size_t RECENT_EVENTS = 32;
-		const char* COOKIE = "bp_s";
+		const char* COOKIE = "bp_kr_s";
 
 		thread_local WebCall* currentCall = nullptr;
 

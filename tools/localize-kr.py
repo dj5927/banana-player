@@ -2,7 +2,7 @@
 """Apply exact reviewed UI translations. IDs/filenames/media data/protocols are not translated."""
 import collections, re, json, pathlib
 root=pathlib.Path(__file__).resolve().parent.parent
-catalog=dict(line.rstrip('\n').split('\t',1) for line in (root/'tools/kr-ui.tsv').read_text().splitlines() if '\t' in line)
+catalog=dict(line.rstrip('\n').replace(r'\s',' ').split('\t',1) for line in (root/'tools/kr-ui.tsv').read_text().splitlines() if '\t' in line)
 # Lexical scan, skip comments and character literals. Translate string literals in UI
 # sources only, plus visible setting labels. Exact strings avoid translating user files.
 token=re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',re.S)
