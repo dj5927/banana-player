@@ -17,6 +17,7 @@ sd=json.loads((root/'packaging/store/catalog-entry.json').read_text())
 assert sd['id']=='bananaplayer-kr' and sd['name']=='바나나플레이어'
 assert sd['package']['root']=='BananaPlayer_kr'
 assert sd['menu']['system']=='bananaplayerkr'
+assert sd['menu']['media']['image']=='share/banana-player_kr/bananaplayer_kr-tile.png'
 assert sd['package']['dest'].endswith('/bananaplayer_kr')
 assert sd['menu']['folder'].endswith('/bananaplayer_kr')
 assert sd['release']['github']=='dj5927/banana-player'
@@ -39,6 +40,8 @@ if '--bundle' in sys.argv:
         assert z.testzip() is None
         assert '바나나플레이어.sh' in names
         assert 'media/box/바나나플레이어.png' in names
+        assert 'BananaPlayer_kr/'+sd['menu']['media']['image'] in names
+        assert 'BananaPlayer_kr/share/banana-player_kr/bananaplayer-tile.png' not in names
         for n in ('바나나플레이어.sh','media/box/바나나플레이어.png'):
             assert z.getinfo(n).flag_bits & 0x800, 'Korean path must use ZIP UTF-8 flag'
         for n in ('바나나플레이어.sh','BananaPlayer_kr/launch.sh','BananaPlayer_kr/bin/banana-player_kr'):

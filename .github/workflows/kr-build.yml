@@ -47,17 +47,32 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      # ARM64 library cache only. The application build directory is never restored.
+      # Hash the exact dependency/build-tool recipe, not the packaging/UI steps. The application
+      # build directory is never restored. The first verified cache key is reusable only if
+      # this dependency recipe matches that prior build byte-for-byte.
+      - name: Dependency cache identity
+        id: dependency-key
+        run: |
+          dep="$(sed -n '1,/^echo "== banana-player"/p' packaging/build-bundle.sh | sha256sum | cut -d' ' -f1)"
+          echo "sha=$dep" >> "$GITHUB_OUTPUT"
+          if [ "$dep" = eb4ec83b8658e63909c5ecc466a51fafc3d593b44994776c0336686d5c9d30a1 ]; then
+            echo "legacy=kr-debian12-arm64-${{ runner.os }}-${{ runner.arch }}-48920f8dda325c8736a6d02c16f7a7c54cc971b1a7f8d2487f911b35af05c1bf" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         id: dependency-cache
         with:
           path: |
             .cache/bundle/prefix
             .cache/bundle/src
-          key: kr-debian12-arm64-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packaging/build-bundle.sh') }}
+          key: kr-debian12-arm64-${{ runner.os }}-${{ runner.arch }}-${{ steps.dependency-key.outputs.sha }}
+          restore-keys: ${{ steps.dependency-key.outputs.legacy }}
       - name: Restore container ownership (dependency cache only)
-        if: steps.dependency-cache.outputs.cache-hit == 'true'
-        run: sudo chown -R root:root .cache/bundle/prefix .cache/bundle/src
+        run: |
+          for d in .cache/bundle/prefix .cache/bundle/src; do
+            if [ -d "$d" ]; then
+              sudo chown -hR root:root "$d"
+            fi
+          done
       - name: Build RG DS and RG DS Plus ARM64 package (upstream Debian 12 toolchain)
         run: bash packaging/build-bundle.sh
       - name: Make dependency cache readable by runner
@@ -65,7 +80,7 @@ jobs:
         run: |
           for d in .cache/bundle/prefix .cache/bundle/src; do
             if [ -d "$d" ]; then
-              sudo chown -R "$(id -u):$(id -g)" "$d"
+              sudo chown -hR "$(id -u):$(id -g)" "$d"
               sudo chmod -R u+rwX "$d"
             fi
           done

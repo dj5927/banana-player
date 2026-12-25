@@ -2,11 +2,15 @@
 """Mock install/update/remove via the exact pinned RGDS Store manager, no live Store or firmware changes."""
 import hashlib,json,os,pathlib,shutil,subprocess,sys,tempfile,zipfile
 up=pathlib.Path(__file__).resolve().parent.parent
-if len(sys.argv)!=3: raise SystemExit('Usage: python tools/test-kr-store-coexist.py PATCHED_STORE_SCRIPT RGDS_CATALOG_JSON')
+if len(sys.argv) not in (3,4): raise SystemExit('Usage: python tools/test-kr-store-coexist.py PATCHED_STORE_SCRIPT RGDS_CATALOG_JSON [--future-original-tile]')
+future=len(sys.argv)==4 and sys.argv[3]=='--future-original-tile'
+if len(sys.argv)==4 and not future: raise SystemExit('unknown argument')
 store_script=pathlib.Path(sys.argv[1]).resolve()
 store_catalog=pathlib.Path(sys.argv[2]).resolve()
 catalog=json.loads(store_catalog.read_text())
 original=next(a for a in catalog['apps'] if a['id']=='bananaplayer')
+# Also simulate the upstream's newer bundle basename; the Store copies only basenames.
+if future: original['menu']['media']['image']='share/banana-player/bananaplayer-tile.png'
 kr=json.loads((up/'packaging/store/catalog-entry.json').read_text())
 assert original['release']['github']=='tonywei92/banana-player'
 assert all(original['package'][k]!=kr['package'][k] for k in ('root','dest','check'))
@@ -26,7 +30,8 @@ with tempfile.TemporaryDirectory(prefix='bp-kr-store-fixture-') as tmp:
   with zipfile.ZipFile(pkg,'w') as z:
    z.writestr(r+'/'+a['package']['check'],'mock binary '+a['id'])
    z.writestr(r+'/VERSION',version+'\n');z.writestr(r+'/launch.sh','#!/bin/sh\nexit 0\n')
-   z.write(up/'packaging/store/icon.png',r+'/'+a['menu']['media']['image'])
+   if a['id']==original['id']: z.writestr(r+'/'+a['menu']['media']['image'],b'original tile marker')
+   else: z.write(up/'packaging/store/icon.png',r+'/'+a['menu']['media']['image'])
   doc=t/'api'/(a['release']['github']+'.json');doc.parent.mkdir(parents=True,exist_ok=True)
   doc.write_text(json.dumps([{'tag_name':'v'+version,'prerelease':a['id']=='bananaplayer_kr','assets':[{'name':asset,'size':pkg.stat().st_size,'digest':'sha256:'+hashlib.sha256(pkg.read_bytes()).hexdigest()}]}]))
  env=dict(os.environ,RNDS_STORE_PLATFORM='banana',RNDS_STORE_ROOT=str(root),RNDS_STORE_DEVICE='rgds-plus',RNDS_STORE_CATALOG='file://'+str(share/'catalog.json'),RNDS_STORE_MAIN_CATALOG='file://'+str(share/'catalog.json'),RNDS_STORE_API='file://'+str(t/'api')+'/{repo}.json',RNDS_STORE_DOWNLOAD='file://'+str(t/'dl')+'/{tag}/{asset}')
@@ -35,6 +40,10 @@ with tempfile.TemporaryDirectory(prefix='bp-kr-store-fixture-') as tmp:
   r=subprocess.run([sys.executable,str(share/'rocknixds-store'),*args],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);print(args,r.returncode,r.stdout[-450:]);assert r.returncode==0;return r.stdout
  assert run('refresh').strip().endswith('OK')
  for a in (original,kr):assert run('install',a['id']).strip().endswith('DONE '+version)
+ tiles=root/'data/store/tiles/images'
+ orig_image=tiles/pathlib.Path(original['menu']['media']['image']).name
+ kr_image=tiles/pathlib.Path(kr['menu']['media']['image']).name
+ assert orig_image != kr_image and orig_image.read_bytes()==b'original tile marker' and kr_image.is_file()
  for a in (original,kr):
   app=root/'data/store/apps'/a['package']['dest'].split('/')[-1]/a['package']['check']
   assert app.read_text()=='mock binary '+a['id'],app
@@ -61,6 +70,7 @@ with tempfile.TemporaryDirectory(prefix='bp-kr-store-fixture-') as tmp:
  assert (root/'data/store/apps/bananaplayer'/original['package']['check']).exists()
  assert (root/'data/store/tiles'/original['menu']['entry']).exists()
  assert (state/'reader.ttf').read_bytes()==b'userfont'
+ assert orig_image.read_bytes()==b'original tile marker'
  assert orig_port.read_text()=='untouched user port'
  assert not (root/'data/store/apps/bananaplayer_kr').exists()
  assert not (root/'data/store/tiles'/kr['menu']['entry']).exists()

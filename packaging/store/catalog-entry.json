@@ -41,7 +41,7 @@
     "launch": "launch.sh",
     "ports": false,
     "media": {
-      "image": "share/banana-player_kr/bananaplayer-tile.png"
+      "image": "share/banana-player_kr/bananaplayer_kr-tile.png"
     }
   }
 }
