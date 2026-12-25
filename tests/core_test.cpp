@@ -8674,7 +8674,8 @@ static void testSettingsTable()
 	CHECK_EQ(settingValueText(vol, s), "100%");
 	const SettingDef& pre = defs[settingIndex("manga-preload")];
 	stepSetting(pre, s, 1);
-	CHECK_EQ(settingValueText(pre, s), "6 pages");
+	CHECK_EQ(s.mangaPreload, 6);
+	CHECK_EQ(settingValueText(pre, s), "6 페이지");
 	stepSetting(pre, s, 1);
 	CHECK_EQ(s.mangaPreload, 2);	// goes round
 	const SettingDef& hinge = defs[settingIndex("manga-hinge")];
