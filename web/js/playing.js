@@ -726,7 +726,7 @@ function UpNext({ v }) {
 
 /* ---- audio and subtitles ---- */
 const SUB_COLORS = { white: '#FFFFFF', yellow: '#FFE45C', cyan: '#6EE7F2', green: '#8EF08A', pink: '#FF9BD2', grey: '#C8C8C8', black: '#000000', 'dark-grey': '#404040', 'dark-blue': '#10204A' };
-const SUB_FONTS = { inter: ['Inter', 400], 'inter-bold': ['Inter', 700], pixelify: ['"Pixelify Sans"', 400], 'fusion-pixel': ['"Pixelify Sans"', 400] };	// (Fusion Pixel is 7 MB, for CJK: the preview's Latin looks the same in Pixelify)
+const SUB_FONTS = { inter: ['Inter, "NanumGothic", sans-serif', 400], 'inter-bold': ['Inter, "NanumGothic", sans-serif', 700], pixelify: ['"Pixelify Sans", sans-serif', 400], 'fusion-pixel': ['"Pixelify Sans", sans-serif', 400], 'ridi-batang': ['"RIDIBatang", serif', 400], 'nanum-gothic': ['"NanumGothic", sans-serif', 400] };	// (Fusion Pixel is 7 MB, for CJK: the preview's Latin looks the same in Pixelify)
 const SUB_SIZES = { small: 36, medium: 46, large: 56, 'extra-large': 68 };
 const SUB_BORDERS = { none: 0, thin: 1.5, normal: 3, thick: 5 };
 
@@ -793,7 +793,7 @@ function SubStyle() {
 	const prev = `font-family:${f[0]};font-weight:${f[1]};font-size:${size.toFixed(1)}px;color:${SUB_COLORS[val('color')] || '#fff'};-webkit-text-stroke:${(bw * 2).toFixed(2)}px ${SUB_COLORS[val('border-color')] || '#000'}`;
 	return html`<div class="substyle">
 		${st.styled && html`<div class="note warn">This video's subtitles are styled (ASS): they keep their own look.</div>`}
-		<div class="sub-preview" aria-hidden="true"><span style=${prev}>Subtitles look like this</span></div>
+		<div class="sub-preview" aria-hidden="true"><span style=${prev}>자막 미리보기</span></div>
 		${(st.settings || []).map(x => html`<div class="ss-row"><div class="ss-lab" id=${'ss-' + x.key}>${x.label}</div>
 			${x.key === 'font' || x.key === 'encoding' ? html`<select class="sel" aria-labelledby=${'ss-' + x.key} value=${x.value} onChange=${e => change(x.key, e.target.value)}>${x.choices.map(c => html`<option value=${c.id}>${c.label}</option>`)}</select>`
 			: /color/.test(x.key) ? html`<div class="swatches" role="radiogroup" aria-labelledby=${'ss-' + x.key}>${x.choices.map(c => html`<button class="sw" role="radio" aria-checked=${c.id === x.value} onClick=${() => change(x.key, c.id)}><i style="background:${SUB_COLORS[c.id] || '#888'}"></i><span>${c.label}</span></button>`)}</div>`

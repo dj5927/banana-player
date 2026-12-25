@@ -238,6 +238,9 @@ cat > "$B/share/banana-player_kr/fonts.conf" <<'CONF'
 	<dir prefix="xdg">banana-player_kr/fonts</dir>
 	<alias><family>sans-serif</family><prefer><family>NanumGothic</family></prefer></alias>
 	<alias><family>serif</family><prefer><family>RIDIBatang</family></prefer></alias>
+	<!-- Keep each Latin face first; for missing Hangul, offer the intended Korean face before arbitrary CJK files. -->
+	<alias><family>Inter</family><accept><family>NanumGothic</family></accept></alias>
+	<alias><family>Pixelify Sans</family><accept><family>Fusion Pixel 12px Prop zh-Hans</family></accept></alias>
 	<cachedir prefix="xdg">banana-player_kr/fontconfig</cachedir>
 	<!-- Fusion Pixel's Japanese forms only, for the panels' own text with kana (src/fontruns.h): never a fallback
 	     libass picks for a Chinese subtitle -->

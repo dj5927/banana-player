@@ -1368,3 +1368,7 @@ input[type=range] { touch-action: pan-y; }
 	.side .sfind .field { background: var(--bg); height: 40px; font-size: 15px; }
 	.side .nav.search-nav, .search .sfind.inpage { display: none; }
 }
+
+/* Korean subtitle preview uses the exact bundled faces, even without local system fonts. */
+@font-face { font-family: "RIDIBatang"; src: url("/fonts/RIDIBatang.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "NanumGothic"; src: url("/fonts/NanumGothic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }

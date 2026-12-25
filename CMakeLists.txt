@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(banana-player VERSION 0.9.12.1 LANGUAGES C CXX)
+project(banana-player VERSION 0.9.12.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -232,6 +232,8 @@ if(BP_WEB)
 		DEPENDS ${BP_WEB_FILES} ${CMAKE_SOURCE_DIR}/cmake/EmbedWeb.cmake
 			${CMAKE_SOURCE_DIR}/assets/fonts/PixelifySans-Regular.ttf ${CMAKE_SOURCE_DIR}/assets/fonts/Inter-Regular.ttf ${CMAKE_SOURCE_DIR}/assets/fonts/Inter-Bold.ttf
 			${CMAKE_SOURCE_DIR}/assets/fonts/licenses/PixelifySans-OFL.txt ${CMAKE_SOURCE_DIR}/assets/fonts/licenses/Inter-LICENSE.txt
+			${CMAKE_SOURCE_DIR}/assets/fonts/RIDIBatang.otf ${CMAKE_SOURCE_DIR}/assets/fonts/NanumGothic-Regular.ttf
+			${CMAKE_SOURCE_DIR}/assets/fonts/licenses/RIDIBatang-OFL.txt ${CMAKE_SOURCE_DIR}/assets/fonts/licenses/NanumGothic-OFL.txt
 		COMMENT "Embedding the web dashboard"
 		VERBATIM)
 	target_sources(banana-player PRIVATE

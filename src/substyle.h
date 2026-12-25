@@ -49,7 +49,8 @@ namespace bp
 	// colours as 0xRRGGBB
 	struct SubStyleLook
 	{
-		std::string fontFile;
+		std::string fontFile, koreanFontFile;
+		bool boldFallback;
 		double size, border;
 		unsigned color, borderColor;
 	};

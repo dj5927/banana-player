@@ -1,5 +1,6 @@
 #include "ui.h"
 #include "format.h"
+#include "textdoc.h"
 #include "playlist.h"
 #include "netpath.h"
 #include "manganet.h"
@@ -33,7 +34,7 @@ namespace bp
 	namespace
 	{
 		// the strategies of the Reading rows (settings.cpp's ids, by index) and a group's short name
-		const char* const DOC_FONTS[5] = {"명조", "고딕", "고정폭", "픽셀", "CJK 픽셀"};
+		const char* const DOC_FONTS[8] = {"명조", "고딕", "고정폭", "픽셀", "CJK 픽셀", "리디바탕", "나눔고딕", "사용자 글꼴"};
 		const char* const DOC_SIZES[5] = {"작게", "중간", "크게", "더 크게", "가장 크게"};
 		const char* const DOC_THEMES[5] = {"테마에 맞춤", "어둡게", "밝게", "세피아", "검정"};
 		std::string docLabel(const char* const* labels, int count, int v)
@@ -42,7 +43,7 @@ namespace bp
 		}
 		std::string styleLikeLabel(const Settings& s)
 		{
-			return docLabel(DOC_FONTS, 5, s.txtFont) + " \xC2\xB7 " + docLabel(DOC_SIZES, 5, s.txtSize) + " \xC2\xB7 " +
+			return docLabel(DOC_FONTS, 8, s.txtFont) + " \xC2\xB7 " + docLabel(DOC_SIZES, 5, s.txtSize) + " \xC2\xB7 " +
 				docLabel(DOC_THEMES, 5, s.txtTheme);
 		}
 	}
@@ -577,18 +578,34 @@ namespace bp
 		SubStyleLook look = subStyleLook(st);
 		double toPanel = H / 720.0 * sy;
 		std::string path = ui.fontsDir + "/" + look.fontFile;
-		TTF_Font* f = TTF_OpenFont(path.c_str(), std::max(8, (int)std::lround(look.size * toPanel)));
+		int px = std::max(8, (int)std::lround(look.size * toPanel));
+		TTF_Font* f = TTF_OpenFont(path.c_str(), px);
+		const std::string sample = "자막 미리보기";
+		// SDL_ttf has no glyph fallback. Unlike the real libass subtitles, a Korean-only preview
+		// rendered directly in Inter or Pixelify shows missing-glyph boxes. Use the matching bundled
+		// Korean face whenever the selected face cannot render the entire sample.
+		auto covers = [&](TTF_Font* face) {
+			if (!face) return false;
+			for (size_t i = 0; i < sample.size();)
+				if (!TTF_GlyphIsProvided32(face, nextCodePoint(sample, i))) return false;
+			return true;
+		};
+		if (!covers(f))
+		{
+			if (f) TTF_CloseFont(f);
+			f = TTF_OpenFont((ui.fontsDir + "/" + look.koreanFontFile).c_str(), px);
+			if (f && look.boldFallback) TTF_SetFontStyle(f, TTF_STYLE_BOLD);
+		}
 		if (!f) return;
-		const char* sample = "자막 미리보기";
 		SDL_Color fg{(Uint8)(look.color >> 16), (Uint8)(look.color >> 8), (Uint8)look.color, 255};
 		SDL_Color bc{(Uint8)(look.borderColor >> 16), (Uint8)(look.borderColor >> 8), (Uint8)look.borderColor, 255};
 		int outline = look.border > 0 ? std::max(1, (int)std::lround(look.border * toPanel)) : 0;
-		SDL_Surface* text = TTF_RenderUTF8_Blended(f, sample, fg);
+		SDL_Surface* text = TTF_RenderUTF8_Blended(f, sample.c_str(), fg);
 		SDL_Surface* edge = nullptr;
 		if (outline)
 		{
 			TTF_SetFontOutline(f, outline);
-			edge = TTF_RenderUTF8_Blended(f, sample, bc);
+			edge = TTF_RenderUTF8_Blended(f, sample.c_str(), bc);
 		}
 		int cx = (int)((box.x + box.w / 2) * sx), cy = (int)((box.y + box.h / 2) * sy);
 		SDL_Rect clip{(int)(box.x * sx), (int)(box.y * sy), (int)(box.w * sx), (int)(box.h * sy)};

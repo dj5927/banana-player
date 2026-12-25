@@ -7,11 +7,14 @@
 namespace bp
 {
 	// The fonts are the ones in assets/fonts (mpv's sub-fonts-dir), named by their family. Fusion Pixel has the CJK
-	// characters; libass falls back to it for those whatever the font.
-	static const struct { const char* family; bool bold; const char* file; } FONTS[] = {
-		{"Inter", false, "Inter-Regular.ttf"}, {"Inter", true, "Inter-Bold.ttf"},
-		{"Pixelify Sans", false, "PixelifySans-Regular.ttf"},
-		{"Fusion Pixel 12px Prop zh-Hans", false, "fusion-pixel-12px-proportional-zh_hans.ttf"},
+	// characters; non-pixel choices also have a smooth Korean fallback.
+	static const struct { const char* family; bool bold; const char* file; const char* koFile; } FONTS[] = {
+		{"Inter", false, "Inter-Regular.ttf", "NanumGothic-Regular.ttf"},
+		{"Inter", true, "Inter-Bold.ttf", "NanumGothic-Regular.ttf"},
+		{"Pixelify Sans", false, "PixelifySans-Regular.ttf", "fusion-pixel-12px-proportional-zh_hans.ttf"},
+		{"Fusion Pixel 12px Prop zh-Hans", false, "fusion-pixel-12px-proportional-zh_hans.ttf", "fusion-pixel-12px-proportional-zh_hans.ttf"},
+		{"RIDIBatang", false, "RIDIBatang.otf", "RIDIBatang.otf"},
+		{"NanumGothic", false, "NanumGothic-Regular.ttf", "NanumGothic-Regular.ttf"},
 	};
 	// mpv's sizes are in pixels of a 720-line picture, whatever the panel
 	static const char* SIZES[] = {"36", "46", "56", "68"};
@@ -22,20 +25,20 @@ namespace bp
 	const std::vector<StyleSetting>& subStyleSettings()
 	{
 		static const std::vector<StyleSetting> settings = {
-			{"font", "Font", {{"inter", "Inter"}, {"inter-bold", "Inter Bold"}, {"pixelify", "Pixelify Sans"}, {"fusion-pixel", "Fusion Pixel"}}, 0},
-			{"size", "Size", {{"small", "Small"}, {"medium", "Medium"}, {"large", "Large"}, {"extra-large", "Extra large"}}, 1},
-			{"color", "Colour", {{"white", "White"}, {"yellow", "Yellow"}, {"cyan", "Cyan"}, {"green", "Green"}, {"pink", "Pink"}, {"grey", "Grey"}}, 0},
-			{"border", "Border", {{"none", "None"}, {"thin", "Thin"}, {"normal", "Normal"}, {"thick", "Thick"}}, 2},
-			{"border-color", "Border colour", {{"black", "Black"}, {"dark-grey", "Dark grey"}, {"dark-blue", "Dark blue"}}, 0},
+			{"font", "글꼴", {{"inter", "Inter"}, {"inter-bold", "Inter Bold"}, {"pixelify", "Pixelify Sans"}, {"fusion-pixel", "Fusion Pixel"}, {"ridi-batang", "리디바탕"}, {"nanum-gothic", "나눔고딕"}}, 0},
+			{"size", "크기", {{"small", "작게"}, {"medium", "중간"}, {"large", "크게"}, {"extra-large", "매우 크게"}}, 1},
+			{"color", "색상", {{"white", "흰색"}, {"yellow", "노란색"}, {"cyan", "하늘색"}, {"green", "초록색"}, {"pink", "분홍색"}, {"grey", "회색"}}, 0},
+			{"border", "테두리", {{"none", "없음"}, {"thin", "얇게"}, {"normal", "보통"}, {"thick", "두껍게"}}, 2},
+			{"border-color", "테두리 색상", {{"black", "검정"}, {"dark-grey", "짙은 회색"}, {"dark-blue", "짙은 파랑"}}, 0},
 			// (ids are their iconv names, lower case: ENCODINGS below in the same order)
-			{"encoding", "Text encoding", {{"auto", "Auto", "Auto (UTF-8, or detected)"},
+			{"encoding", "문자 인코딩", {{"auto", "자동", "자동(UTF-8 또는 자동 감지)"},
 				{"cp1250", "C. Europe 1250", "Central European (Windows-1250)"},
 				{"iso-8859-2", "C. Europe 8859-2", "Central European (ISO-8859-2)"},
 				{"cp852", "C. Europe 852", "Central European (DOS 852)"},
 				{"cp1251", "Cyrillic 1251", "Cyrillic (Windows-1251)"}, {"koi8-r", "Cyrillic KOI8-R", "Cyrillic (KOI8-R)"},
 				{"cp1253", "Greek 1253", "Greek (Windows-1253)"}, {"cp1254", "Turkish 1254", "Turkish (Windows-1254)"},
 				{"cp1257", "Baltic 1257", "Baltic (Windows-1257)"}, {"cp1255", "Hebrew 1255", "Hebrew (Windows-1255)"},
-				{"cp1256", "Arabic 1256", "Arabic (Windows-1256)"}, {"cp1252", "Western 1252", "Western (Windows-1252)"}}, 0},
+				{"cp1256", "Arabic 1256", "Arabic (Windows-1256)"}, {"cp1252", "Western 1252", "Western (Windows-1252)"}, {"cp949", "한국어 CP949", "Korean (Windows-949)"}, {"euc-kr", "한국어 EUC-KR", "Korean (EUC-KR)"}}, 0},
 		};
 		return settings;
 	}
@@ -87,7 +90,8 @@ namespace bp
 	SubStyleLook subStyleLook(const SubStyle& s)
 	{
 		auto hex = [](const char* c) { return (unsigned)strtoul(c + 1, nullptr, 16); };
-		return {FONTS[s.pick[FONT]].file, atof(SIZES[s.pick[SIZE]]), atof(BORDERS[s.pick[BORDER]]),
+		return {FONTS[s.pick[FONT]].file, FONTS[s.pick[FONT]].koFile, FONTS[s.pick[FONT]].bold,
+			atof(SIZES[s.pick[SIZE]]), atof(BORDERS[s.pick[BORDER]]),
 			hex(COLORS[s.pick[COLOR]]), hex(BORDER_COLORS[s.pick[BORDER_COLOR]])};
 	}
 

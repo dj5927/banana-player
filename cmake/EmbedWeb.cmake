@@ -21,7 +21,8 @@ endforeach()
 
 # the fonts are served from fonts/ under their own names; the licences under the names the web page links
 list(APPEND PATHS "fonts/PixelifySans-Regular.ttf" "fonts/Inter-Regular.ttf" "fonts/Inter-Bold.ttf" "fonts/OFL-Pixelify.txt" "fonts/OFL-Inter.txt"
-	"fonts/IBMPlexSans-Regular.ttf" "fonts/IBMPlexSans-SemiBold.ttf" "fonts/OFL-IBMPlexSans.txt")
+	"fonts/IBMPlexSans-Regular.ttf" "fonts/IBMPlexSans-SemiBold.ttf" "fonts/OFL-IBMPlexSans.txt"
+	"fonts/RIDIBatang.otf" "fonts/NanumGothic-Regular.ttf" "fonts/OFL-RIDIBatang.txt" "fonts/OFL-NanumGothic.txt")
 list(APPEND FILES
 	"${FONT_DIR}/PixelifySans-Regular.ttf"
 	"${FONT_DIR}/Inter-Regular.ttf"
@@ -30,7 +31,9 @@ list(APPEND FILES
 	"${FONT_DIR}/licenses/Inter-LICENSE.txt"
 	"${FONT_DIR}/IBMPlexSans-Regular.ttf"
 	"${FONT_DIR}/IBMPlexSans-SemiBold.ttf"
-	"${FONT_DIR}/licenses/IBMPlexSans-OFL.txt")
+	"${FONT_DIR}/licenses/IBMPlexSans-OFL.txt"
+	"${FONT_DIR}/RIDIBatang.otf" "${FONT_DIR}/NanumGothic-Regular.ttf"
+	"${FONT_DIR}/licenses/RIDIBatang-OFL.txt" "${FONT_DIR}/licenses/NanumGothic-OFL.txt")
 
 # the served type, by extension (the browser needs the right one for fonts and for the module scripts)
 function(bp_mime path out)
@@ -46,6 +49,8 @@ function(bp_mime path out)
 		set(mime "image/svg+xml")
 	elseif(ext STREQUAL ".ttf")
 		set(mime "font/ttf")
+	elseif(ext STREQUAL ".otf")
+		set(mime "font/otf")
 	elseif(ext STREQUAL ".woff2")
 		set(mime "font/woff2")
 	elseif(ext STREQUAL ".txt")

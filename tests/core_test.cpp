@@ -7741,13 +7741,13 @@ static void testSubStyle()
 {
 	SubStyle def;
 	CHECK_EQ(styleValueLabel(def, FONT), std::string("Inter"));
-	CHECK_EQ(styleValueLabel(def, SIZE), std::string("Medium"));
-	CHECK_EQ(styleValueLabel(def, BORDER), std::string("Normal"));
+	CHECK_EQ(styleValueLabel(def, SIZE), std::string("중간"));
+	CHECK_EQ(styleValueLabel(def, BORDER), std::string("보통"));
 
 	SubStyle s;
 	stepStyle(s, COLOR, 1);
-	stepStyle(s, FONT, -1);	// wraps to the last
-	CHECK_EQ(styleValueLabel(s, COLOR), std::string("Yellow"));
+	stepStyle(s, FONT, -3);	// wraps to Fusion Pixel; two Korean faces follow it
+	CHECK_EQ(styleValueLabel(s, COLOR), std::string("노란색"));
 	CHECK_EQ(styleValueLabel(s, FONT), std::string("Fusion Pixel"));
 
 	std::map<std::string, std::string> props;
@@ -7765,13 +7765,26 @@ static void testSubStyle()
 	CHECK_EQ(subStyleLook(s).color, 0xFFE45Cu);
 
 	CHECK_EQ(parseSubStyle(serializeSubStyle(s)) == s, true);
+	for (auto& v : std::vector<std::pair<std::string, std::string>>{
+		{"ridi-batang", "RIDIBatang"}, {"nanum-gothic", "NanumGothic"}})
+	{
+		SubStyle ko = parseSubStyle("font = " + v.first + "\n");
+		CHECK_EQ(subStyleProperties(ko).front().second, v.second);
+		CHECK_EQ(parseSubStyle(serializeSubStyle(ko)) == ko, true);
+		CHECK_EQ(subStyleLook(ko).fontFile, subStyleLook(ko).koreanFontFile);
+	}
+	CHECK_EQ(subStyleLook(def).koreanFontFile, std::string("NanumGothic-Regular.ttf"));
+	CHECK_EQ(subStyleLook(parseSubStyle("font = pixelify\n")).koreanFontFile,
+		std::string("fusion-pixel-12px-proportional-zh_hans.ttf"));
+	CHECK_EQ(subEncodingCharset(parseSubStyle("encoding = cp949\n")), std::string("CP949"));
+	CHECK_EQ(subEncodingCharset(parseSubStyle("encoding = euc-kr\n")), std::string("EUC-KR"));
 	// unknown keys and values are left out; what's missing keeps its default
 	SubStyle odd = parseSubStyle("size = huge\ncolor=cyan\nnonsense\n# comment = x\n");
-	CHECK_EQ(styleValueLabel(odd, SIZE), std::string("Medium"));
-	CHECK_EQ(styleValueLabel(odd, COLOR), std::string("Cyan"));
+	CHECK_EQ(styleValueLabel(odd, SIZE), std::string("중간"));
+	CHECK_EQ(styleValueLabel(odd, COLOR), std::string("하늘색"));
 
 	// Text encoding: Auto by default (mpv's "auto"); a code page by its iconv name, kept in subtitles.conf
-	CHECK_EQ(styleValueLabel(def, ENCODING), std::string("Auto"));
+	CHECK_EQ(styleValueLabel(def, ENCODING), std::string("자동"));
 	CHECK_EQ(subEncodingCharset(def), std::string(""));
 	props.clear();
 	for (auto& p : subStyleProperties(def)) props[p.first] = p.second;

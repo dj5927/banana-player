@@ -20,7 +20,7 @@ jobs:
       - name: Dependencies and pinned Korean fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake pkg-config libmpv-dev libsdl2-dev libsdl2-ttf-dev zlib1g-dev libssl-dev libavutil-dev libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libjpeg-dev libpng-dev libcurl4-openssl-dev libarchive-dev libuchardet-dev libegl-dev libgles-dev libdrm-dev xvfb xauth zip unzip python3-fonttools python3-pil
+          sudo apt-get install -y cmake pkg-config libmpv-dev libsdl2-dev libsdl2-ttf-dev zlib1g-dev libssl-dev libavutil-dev libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libjpeg-dev libpng-dev libcurl4-openssl-dev libarchive-dev libuchardet-dev libegl-dev libgles-dev libdrm-dev xvfb xauth zip unzip python3-fonttools python3-pil ffmpeg
           bash tools/fetch-kr-fonts.sh
       - name: Korean glyph and package isolation checks
         run: python3 tools/test-kr.py
@@ -32,6 +32,8 @@ jobs:
         run: |
           mkdir -p /tmp/bp-kr-state /tmp/bp-kr-shots
           SDL_AUDIODRIVER=dummy BP_SHOTS=/tmp/bp-kr-shots timeout 60 xvfb-run -a ./build/banana-player --windowed --state-dir /tmp/bp-kr-state --press 'shot:welcome'
+      - name: Real Korean subtitle and reader screenshots
+        run: bash tools/test-kr-render.sh build/banana-player /tmp/bp-kr-shots .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -84,6 +86,20 @@ jobs:
               sudo chmod -R u+rwX "$d"
             fi
           done
+      - name: Actual packaged ARM64 render runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb xauth libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1-mesa-dri libegl1 libgles2 python3-pil libasound2t64 libfreetype6 libfontconfig1
+      - name: Real packaged ARM64 Korean subtitle and reader screenshots
+        run: |
+          export BP_KR_APP_LIB="$PWD/dist/ports/BananaPlayer_kr/lib"
+          bash tools/test-kr-render.sh dist/ports/BananaPlayer_kr/bin/banana-player_kr /tmp/bp-kr-arm-shots dist/ports/BananaPlayer_kr/share/banana-player_kr
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: arm64-kr-render-proof
+          path: /tmp/bp-kr-arm-shots
+          if-no-files-found: warn
       - name: Verify separate package and architecture
         run: |
           python3 tools/test-kr.py --bundle
@@ -91,11 +107,14 @@ jobs:
           test -s dist/THIRD-PARTY-PACKAGES.tsv && test -s dist/PINNED-SOURCES.tsv
           cd dist
           sha256sum BananaPlayer_kr-*-aarch64.zip > SHA256SUMS
+          python3 ../tools/repack-apps.py BananaPlayer_kr-*-aarch64.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: banana-player-kr-arm64-development
           path: |
             dist/BananaPlayer_kr-*-aarch64.zip
+            dist/BananaPlayer_kr-*-Apps-SD.zip
+            dist/BananaPlayer_kr-*-Apps-SD.zip.sha256
             dist/SHA256SUMS
             dist/THIRD-PARTY-PACKAGES.tsv
             dist/PINNED-SOURCES.tsv
