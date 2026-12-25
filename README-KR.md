@@ -1,6 +1,6 @@
 # 바나나플레이어 (Banana Player KR)
 
-원본 [tonywei92/banana-player](https://github.com/tonywei92/banana-player) 0.9.12 (MIT)의 독립 한글판 포크입니다.
+원본 [tonywei92/banana-player](https://github.com/tonywei92/banana-player) 0.9.12 (MIT)의 독립 한글판 포크입니다. 첫 한글판 배포 버전은 **0.9.12.1**입니다(원본 v0.9.12 태그는 그대로 유지).
 원본 글꼴·라이선스·개발자 출처를 유지합니다. 프로젝트의 이름 및 설치 ID는 서로 충돌하지 않습니다.
 
 - 앱 이름: **바나나플레이어**

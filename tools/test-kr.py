@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify originals, coverage, names, and package coexistence, not physical handheld behavior."""
-import hashlib,json,sys,zipfile,pathlib,tempfile
+import hashlib,json,sys,zipfile,pathlib,tempfile,re
 root=pathlib.Path(__file__).resolve().parent.parent
 fonts={'RIDIBatang.otf':'f13a49c0815d254ac15e392953a0b056613dec08ceb378e54eeed14c4fda9a54','NanumGothic-Regular.ttf':'76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31'}
 for name,sha in fonts.items():
@@ -32,6 +32,8 @@ assert 'bp-kr-dashboard' in (root/'web/js/onetab.js').read_text()
 assert '8180' in (root/'src/web/server.h').read_text()
 if '--bundle' in sys.argv:
     zip_path,=list((root/'dist').glob('BananaPlayer_kr-*-aarch64.zip'))
+    expected_version=re.search(r'project\(banana-player VERSION ([0-9.]+)',(root/'CMakeLists.txt').read_text())[1]
+    assert zip_path.name == f'BananaPlayer_kr-{expected_version}-aarch64.zip'
     with zipfile.ZipFile(zip_path) as z:
         names=set(z.namelist())
         assert z.testzip() is None
@@ -54,6 +56,6 @@ if '--bundle' in sys.argv:
             assert (rootdir/'바나나플레이어.sh').is_file()
             assert (rootdir/'media/box/바나나플레이어.png').is_file()
             assert not (rootdir/'Banana Player.sh').exists()
-            assert (rootdir/'BananaPlayer_kr/VERSION').read_text().strip() in zip_path.name
+            assert (rootdir/'BananaPlayer_kr/VERSION').read_text().strip() == expected_version
 
 print('KR FONT AND PACKAGE ISOLATION PASS')

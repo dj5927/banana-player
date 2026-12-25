@@ -49,13 +49,26 @@ jobs:
           persist-credentials: false
       # ARM64 library cache only. The application build directory is never restored.
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        id: dependency-cache
         with:
           path: |
             .cache/bundle/prefix
             .cache/bundle/src
           key: kr-debian12-arm64-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packaging/build-bundle.sh') }}
+      - name: Restore container ownership (dependency cache only)
+        if: steps.dependency-cache.outputs.cache-hit == 'true'
+        run: sudo chown -R root:root .cache/bundle/prefix .cache/bundle/src
       - name: Build RG DS and RG DS Plus ARM64 package (upstream Debian 12 toolchain)
         run: bash packaging/build-bundle.sh
+      - name: Make dependency cache readable by runner
+        if: always()
+        run: |
+          for d in .cache/bundle/prefix .cache/bundle/src; do
+            if [ -d "$d" ]; then
+              sudo chown -R "$(id -u):$(id -g)" "$d"
+              sudo chmod -R u+rwX "$d"
+            fi
+          done
       - name: Verify separate package and architecture
         run: |
           python3 tools/test-kr.py --bundle
