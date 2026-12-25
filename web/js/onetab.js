@@ -9,7 +9,7 @@ import { loadExtras } from './login.js';
 // and two sets of picks. A tab just opened asks the others first; if one has the dashboard, the new one doesn't
 // connect and offers "Switch here" (then the other steps aside and offers the same). The tabs of this browser and
 // this handheld (a channel is per origin) talk over a BroadcastChannel; a browser without one keeps every tab.
-const ch = typeof BroadcastChannel === 'function' ? new BroadcastChannel('bp-dashboard') : null;
+const ch = typeof BroadcastChannel === 'function' ? new BroadcastChannel('bp-kr-dashboard') : null;
 let claimedAt = 0;
 
 // this tab is the one: the others step aside (each claim carries its time, so of two tabs opened together the later wins)

@@ -33,12 +33,12 @@ import { toast } from './js/toasts.js';
 // the tabs, as the spec draws them (docs/redesign "videos" notes: five, so a phone's tab row still fits): Playlists
 // went into Music as its third view, Videos took Playlists' place, Books joined. The player is not a tab: the small
 // player and the bar are its way in
-const NAV = [['home', 'Home', 'home', '#/home'], ['files', 'Files', 'folder', '#/files'], ['videos', 'Videos', 'film', '#/videos'],
-	['music', 'Music', 'note', '#/music'], ['books', 'Books', 'book', '#/books']];
+const NAV = [['home', '홈', 'home', '#/home'], ['files', '파일', 'folder', '#/files'], ['videos', '동영상', 'film', '#/videos'],
+	['music', '음악', 'note', '#/music'], ['books', '책', 'book', '#/books']];
 // the Manga item is shown only while the reader is on (the handheld's setting)
 function navWithManga(mangaOn) {
 	const out = NAV.slice();
-	if (mangaOn) out.push(['manga', 'Manga', 'bookmark', '#/manga']);
+	if (mangaOn) out.push(['manga', '만화', 'bookmark', '#/manga']);
 	return out;
 }
 async function loadPls() { try { set({ pls: (await get('/api/playlists', null, { quiet: true })).playlists || [] }); } catch (e) {} }
@@ -53,9 +53,9 @@ function MiniPlayer() {
 	const v = view(), slot = useVideoSlot(false); useTick(1000);
 	if (!v.has || store.route.page === 'playing' || store.selecting) return null;
 	const frac = v.duration ? Math.min(1, v.pos() / v.duration) : 0;
-	return html`<div class="mini box surface" onClick=${() => go('#/playing')} role="region" aria-label="Now playing">
+	return html`<div class="mini box surface" onClick=${() => go('#/playing')} role="region" aria-label="재생 중">
 		${vidHere(v) ? html`<div class="tile art-sm vthumb" key="v" ref=${slot}><${Art} seed=${v.path} kind="video" /></div>` : html`<div class="tile art-sm" key="a"><${Art} src=${coverUrl(v.kind === 'video' ? v.path : v.cover)} seed=${v.path} kind=${v.kind} /></div>`}
-		<div class="meta"><div class="t ell">${v.title}</div><div class="m ell">${v.finished ? html`<span class="dim">Finished</span>${v.source && v.source.title ? ' · ' + v.source.title : ''}` : v.here ? 'In this browser' : html`<span class="y">On handheld</span>`}${!v.here && bgShown() ? ' · in the background' : v.artist ? ' · ' + v.artist : ''}</div></div>
+		<div class="meta"><div class="t ell">${v.title}</div><div class="m ell">${v.finished ? html`<span class="dim">완료</span>${v.source && v.source.title ? ' · ' + v.source.title : ''}` : v.here ? 'In this browser' : html`<span class="y">게임기에서</span>`}${!v.here && bgShown() ? ' · in the background' : v.artist ? ' · ' + v.artist : ''}</div></div>
 		${likable(v) && html`<${LikeBtn} v=${v} cls="ib" />`}
 		<button class="ib play" aria-label=${v.finished ? 'Play the list again' : v.paused ? 'Play' : 'Pause'} onClick=${e => { e.stopPropagation(); ctl.toggle(); }}><${Icon} n=${v.paused ? 'play' : 'pause'} k=${2} /></button>
 		<div class="prog" aria-hidden="true"><i style=${'width:' + frac * 100 + '%'}></i></div></div>`;
@@ -64,24 +64,24 @@ function MiniPlayer() {
 function PlayerBar() {
 	const v = view(), s = store, slot = useVideoSlot(false); useTick(1000);
 	// (nothing playing: Shuffle and Loop still show and set the settings the next list plays with)
-	if (!v.has) return html`<div class="pbar idle" role="region" aria-label="Player"><span class="dim" style="font-size:14px">Nothing playing</span><div class="right">
-		<button class=${'ib opt' + (v.shuffled ? ' on' : '')} aria-label="Shuffle" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${s.reconnecting}><${Icon} n="shuffle" k=${2} /></button>
+	if (!v.has) return html`<div class="pbar idle" role="region" aria-label="플레이어"><span class="dim" style="font-size:14px">재생 중인 항목 없음</span><div class="right">
+		<button class=${'ib opt' + (v.shuffled ? ' on' : '')} aria-label="무작위 재생" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${s.reconnecting}><${Icon} n="shuffle" k=${2} /></button>
 		<button class=${'ib opt' + (v.loop !== 'no' ? ' on' : '')} aria-label=${loopName(v.loop)} title=${loopName(v.loop)} aria-pressed=${v.loop !== 'no'} onClick=${ctl.loop} disabled=${s.reconnecting}><${LoopIcon} loop=${v.loop} k=${2} /></button>
 		<${DevButton} /></div></div>`;
 	const off = s.reconnecting && !v.here, onPage = s.route.page === 'playing', fin = !!v.finished;
 	const open = () => { if (!onPage) go('#/playing'); };
-	return html`<div class="pbar" role="region" aria-label="Player">
+	return html`<div class="pbar" role="region" aria-label="플레이어">
 		<div class="pb-seek"><${Seek} view=${v} onSeek=${ctl.seek} disabled=${off || fin} /></div>
 		<div class="tx"><button class="ib" aria-label=${fin ? 'Play the last one again' : 'Previous'} onClick=${ctl.prev} disabled=${off}><${Icon} n="prev" k=${2} /></button>
 			<button class="box yellow play" aria-label=${fin ? 'Play the list again' : v.paused ? 'Play' : 'Pause'} onClick=${ctl.toggle} disabled=${off}><${Icon} n=${v.paused ? 'play' : 'pause'} k=${3} /></button>
-			<button class="ib" aria-label="Next" onClick=${ctl.next} disabled=${off || fin}><${Icon} n="next" k=${2} /></button>
-			<span class="ptime">${fin ? html`<span class="dim">Finished</span>` : html`${fmtTime(v.pos())} / ${fmtTime(v.duration)}`}</span></div>
+			<button class="ib" aria-label="다음" onClick=${ctl.next} disabled=${off || fin}><${Icon} n="next" k=${2} /></button>
+			<span class="ptime">${fin ? html`<span class="dim">완료</span>` : html`${fmtTime(v.pos())} / ${fmtTime(v.duration)}`}</span></div>
 		<div class=${'pb-now' + (onPage ? ' here' : '')}>
 			<div class="go" onClick=${open} role=${onPage ? undefined : 'link'} tabindex=${onPage ? undefined : 0} aria-label=${onPage ? undefined : 'Open the player'} onKeyDown=${e => { if (e.key === 'Enter') open(); }}>
 				${vidHere(v) && !onPage ? html`<span class="tile art-sm vthumb" key="v" ref=${slot}><${Art} seed=${v.path} kind="video" /></span>` : html`<span class="tile art-sm" key="a"><${Art} src=${coverUrl(v.kind === 'video' ? v.path : v.cover)} seed=${v.path} kind=${v.kind} /></span>`}<span class="grow"><div class="t ell">${v.title}</div><div class="m ell">${fin ? 'Finished' + (v.source && v.source.title ? ' · ' + v.source.title : '') : v.artist || targetLabel(s.target)}${!v.here && bgShown() ? ' · in the background' : ''}</div></span></div>
-			${likable(v) && html`<${LikeBtn} v=${v} cls="ib" /><button class=${'ib' + (s.addOpen ? ' open' : '')} aria-label="Add to playlist" title="Add to playlist" aria-haspopup="dialog" aria-expanded=${!!s.addOpen} onClick=${e => addToPlaylist([v.path], v.title, e.currentTarget)}><${Icon} n="pl-add" k=${2} /></button>`}</div>
+			${likable(v) && html`<${LikeBtn} v=${v} cls="ib" /><button class=${'ib' + (s.addOpen ? ' open' : '')} aria-label="재생 목록에 추가" title="재생 목록에 추가" aria-haspopup="dialog" aria-expanded=${!!s.addOpen} onClick=${e => addToPlaylist([v.path], v.title, e.currentTarget)}><${Icon} n="pl-add" k=${2} /></button>`}</div>
 		<div class="right">
-			<button class=${'ib opt' + (v.shuffled ? ' on' : '')} aria-label="Shuffle" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
+			<button class=${'ib opt' + (v.shuffled ? ' on' : '')} aria-label="무작위 재생" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
 			<button class=${'ib opt' + (v.loop !== 'no' ? ' on' : '')} aria-label=${loopName(v.loop)} title=${loopName(v.loop)} aria-pressed=${v.loop !== 'no'} onClick=${ctl.loop} disabled=${off}><${LoopIcon} loop=${v.loop} k=${2} /></button>
 			<${DevButton} />
 			<${BarVolume} />
@@ -107,7 +107,7 @@ function Toasts() {
 function HelpOverlay() {
 	const keys = [['Space', 'Play / pause'], ['← →', 'Back 5 s / forward 10 s'], ['Shift + ← →', 'Previous / next'], ['[ ]', 'Previous / next chapter'], ['L', 'Loop'], ['C', 'Subtitles on / off (a video in this browser)'], ['↑ ↓', 'Volume'], ['/', 'Find on this page, or Search library'], ['?', 'This help'], ['Esc', 'Close']];
 	const close = () => set({ help: false });
-	return html`<${Modal} title="Keyboard shortcuts" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>Close</button>`}><div class="helpkeys">${keys.map(([k, d]) => html`<kbd>${k}</kbd><span>${d}</span>`)}</div></${Modal}>`;
+	return html`<${Modal} title="Keyboard shortcuts" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>닫기</button>`}><div class="helpkeys">${keys.map(([k, d]) => html`<kbd>${k}</kbd><span>${d}</span>`)}</div></${Modal}>`;
 }
 
 // the sidebar's playlists: a shortcut, not the library (Liked, up to 5 used lately, then all of them on their page)
@@ -119,10 +119,10 @@ function SidePls() {
 	const shown = few ? rest.slice().sort((a, b) => cmpName(a.name, b.name)) : rest.filter(p => used[p.id]).sort((a, b) => used[b.id] - used[a.id]).slice(0, 5);
 	const cur = s.route.page === 'playlists' ? s.route.id : null;
 	const open = id => go('#/playlists/' + encodeURIComponent(id));
-	return html`<div class="plblock" role="group" aria-label="Playlists">
-		<div class="plhead"><span class="kicker">Playlists</span><span class="num">${list.length}</span><span class="grow"></span><button class="ib sm" aria-label="New playlist" title="New playlist" onClick=${() => newPlaylistDialog(id => open(id))}><${Icon} n="plus" k=${1} /></button></div>
-		${liked && html`<button class="plnav" aria-current=${cur === liked.id ? 'page' : undefined} onClick=${() => open(liked.id)}><span class="y"><${Icon} n="heart" k=${1} /></span>Liked</button>`}
-		${!few && shown.length > 0 && html`<div class="kicker plsub">Recently used</div>`}
+	return html`<div class="plblock" role="group" aria-label="재생 목록">
+		<div class="plhead"><span class="kicker">재생 목록</span><span class="num">${list.length}</span><span class="grow"></span><button class="ib sm" aria-label="새 재생목록" title="새 재생목록" onClick=${() => newPlaylistDialog(id => open(id))}><${Icon} n="plus" k=${1} /></button></div>
+		${liked && html`<button class="plnav" aria-current=${cur === liked.id ? 'page' : undefined} onClick=${() => open(liked.id)}><span class="y"><${Icon} n="heart" k=${1} /></span>좋아요</button>`}
+		${!few && shown.length > 0 && html`<div class="kicker plsub">최근 사용</div>`}
 		${shown.map(p => html`<button class="plnav side-pl" key=${p.id} aria-current=${cur === p.id ? 'page' : undefined} onClick=${() => open(p.id)}><${Icon} n="playlist" k=${1} /><span class="ell">${p.name}</span></button>`)}
 		${!few && html`<button class="plnav all" onClick=${() => go('#/playlists')}>All ${list.length} playlists<span class="grow"></span><${Icon} n="right" k=${1} /></button>`}</div>`;
 }
@@ -130,19 +130,19 @@ function Side({ nav }) {
 	const s = store, r = s.route, sn = s.snap, places = storages(s.roots);
 	const bat = sn && sn.battery >= 0 ? sn.battery : null, conn = !s.reconnecting;
 	const navItems = navWithManga(!!(sn && sn.mangaOn));
-	return html`<aside class="side" aria-label="Sections">
+	return html`<aside class="side" aria-label="구역">
 		<div class="logo"><img class="logo32" src="/logo.png" width="32" height="32" alt="" /><b>바나나플레이어</b></div>
 		<${SearchField} cls="inside" />
-		<button class="nav search-nav" aria-label="Search library" aria-current=${r.page === 'search' ? 'page' : undefined} onClick=${() => go('#/search')}><${Icon} n="search" k=${2} />Search</button>
-		<nav aria-label="Main" style="display:contents">${navItems.map(([k, l, ic, h]) => html`<button class="nav" aria-current=${r.page === k ? 'page' : undefined} onClick=${() => nav(k, h)}><${Icon} n=${ic} k=${2} />${l}</button>`)}</nav>
+		<button class="nav search-nav" aria-label="라이브러리 검색" aria-current=${r.page === 'search' ? 'page' : undefined} onClick=${() => go('#/search')}><${Icon} n="search" k=${2} />검색</button>
+		<nav aria-label="메인" style="display:contents">${navItems.map(([k, l, ic, h]) => html`<button class="nav" aria-current=${r.page === k ? 'page' : undefined} onClick=${() => nav(k, h)}><${Icon} n=${ic} k=${2} />${l}</button>`)}</nav>
 		<${SidePls} />
-		<div class="box surface hhcard" role="group" aria-label="Your handheld">
+		<div class="box surface hhcard" role="group" aria-label="내 게임기">
 			<div class="hrow"><span class=${'cdot' + (conn ? '' : ' off')}></span><span class="hname">${conn ? 'Handheld' : 'Reconnecting…'}</span><span class="grow"></span><${IncognitoMark} />${bat != null && html`<span class="num dim" style="font-size:13px">${bat}%</span>`}</div>
 			${places.length > 0 && html`<div class="places" role="group" aria-label="Storage">${places.map(p => html`<${Place} key=${p.path} root=${p} />`)}</div>`}
-			<button class="btn sm" onClick=${signOut}>Sign out</button>
-			<div class="lnote"><${Icon} n="lock" k=${1} />Not encrypted: home Wi-Fi only</div></div>
+			<button class="btn sm" onClick=${signOut}>로그아웃</button>
+			<div class="lnote"><${Icon} n="lock" k=${1} />암호화되지 않은 연결: 집 Wi-Fi에서만 사용</div></div>
 		<div class="hh-mini"><span class=${'cdot' + (conn ? '' : ' off')} title=${conn ? 'Handheld connected' : 'Reconnecting…'}></span><${IncognitoMark} />${bat != null && html`<span class="num">${bat}%</span>`}
-			<button class="ib" aria-label="Sign out" title="Sign out" onClick=${signOut}><${Icon} n="power" k=${2} /></button></div>
+			<button class="ib" aria-label="로그아웃" title="로그아웃" onClick=${signOut}><${Icon} n="power" k=${2} /></button></div>
 	</aside>`;
 }
 
@@ -206,14 +206,14 @@ function Shell() {
 	return html`<div class=${'shell' + (miniShown ? ' has-mini' : '') + (fabShown ? ' has-fab' : '') + (r.page === 'playing' ? ' on-playing' : '') + (full ? ' fullplayer' + (s.sheetOpen ? ' sheet-open' : '') : '')}>
 		<${Side} nav=${nav} />
 		<div class="mainwrap">
-			<main class="main" id="main">${s.updated && !s.reconnecting && html`<div class="reconnecting updated" role="status"><span>바나나플레이어 was updated</span><button class="btn sm primary" onClick=${() => location.reload()}>Reload</button></div>`}${s.reconnecting && html`<div class="reconnecting" role="status"><span class="cdot off"></span>Reconnecting to your handheld…</div>`}${page}</main>
+			<main class="main" id="main">${s.updated && !s.reconnecting && html`<div class="reconnecting updated" role="status"><span>바나나플레이어 was updated</span><button class="btn sm primary" onClick=${() => location.reload()}>다시 불러오기</button></div>`}${s.reconnecting && html`<div class="reconnecting" role="status"><span class="cdot off"></span>게임기에 다시 연결하는 중…</div>`}${page}</main>
 			<${UploadFab} />
 			<${JobFab} />
 			<${SleepWarnCard} />
 			<${Toasts} />
 		</div>
 		${!wide && html`<${MiniPlayer} />`}
-		<nav class="tabs" aria-label="Main">${navWithManga(!!(s.snap && s.snap.mangaOn)).map(([k, l, ic, h]) => html`<button aria-current=${r.page === k ? 'page' : undefined} onClick=${() => nav(k, h)}><${Icon} n=${ic} k=${2} />${l}</button>`)}</nav>
+		<nav class="tabs" aria-label="메인">${navWithManga(!!(s.snap && s.snap.mangaOn)).map(([k, l, ic, h]) => html`<button aria-current=${r.page === k ? 'page' : undefined} onClick=${() => nav(k, h)}><${Icon} n=${ic} k=${2} />${l}</button>`)}</nav>
 		${wide && html`<${PlayerBar} />`}
 		<input type="file" multiple hidden id="up-files" onChange=${upIn} />
 		<input type="file" hidden webkitdirectory id="up-dir" onChange=${upIn} />

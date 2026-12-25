@@ -47,18 +47,18 @@ function act(it) {
 const fromStart = it => it.net ? playFromStart(it, 'handheld') : playHere(t => playFromStart(it, t), it.p);
 function menu(it, anchor) {
 	const doc = isDoc(it), part = inProg(it), liked = isLiked(it.p), verb = part ? 'Resume' : 'Play';
-	const rm = { label: 'Remove from Recent', icon: 'minus', sub: it.gone ? 'It can’t open' : doc ? 'Its page is kept' : 'The place it was left at is kept', fn: () => removeRecent(it) };
+	const rm = { label: '최근에서 삭제', icon: 'minus', sub: it.gone ? 'It can’t open' : doc ? 'Its page is kept' : 'The place it was left at is kept', fn: () => removeRecent(it) };
 	const items = it.gone ? [rm] : doc ? [
 		!it.net && { label: it.started ? 'Continue here' : 'Read here', icon: 'book', sub: noteOf(it), fn: () => readHere(it) },
-		{ label: 'Open on handheld', icon: 'card', sub: it.net ? noteOf(it) : undefined, fn: () => openDoc(it) },
-		!it.net && { label: 'Show in Files', icon: 'folder', fn: () => showInFiles(it.p) }, '-', rm]
+		{ label: '게임기에서 열기', icon: 'card', sub: it.net ? noteOf(it) : undefined, fn: () => openDoc(it) },
+		!it.net && { label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(it.p) }, '-', rm]
 	: [
 		{ label: verb + ' on handheld', icon: 'card', sub: part ? 'From ' + fmtTime(it.position) : undefined, fn: () => playRecent(it, 'handheld') },
 		{ label: verb + ' in this browser', icon: 'laptop', disabled: NO_HERE || it.net, sub: it.net ? NET_WHY : NO_HERE ? NO_HERE_WHY : part ? 'From ' + fmtTime(it.position) : undefined, fn: () => playHere(() => playRecent(it, 'browser'), it.p) },
-		part && { label: 'Play from the start', icon: 'prev', fn: () => fromStart(it) }, '-',
+		part && { label: '처음부터 재생', icon: 'prev', fn: () => fromStart(it) }, '-',
 		!it.net && { label: liked ? 'Unlike' : 'Like', icon: liked ? 'heart-o' : 'heart', fn: () => setLike(it.p, !liked, 'menu') },
-		!it.net && { label: 'Add to playlist…', icon: 'pl-add', fn: () => addToPlaylist([it.p], it.title) },
-		!it.net && { label: 'Show in Files', icon: 'folder', fn: () => showInFiles(it.p) }, '-', rm];
+		!it.net && { label: '재생 목록에 추가…', icon: 'pl-add', fn: () => addToPlaylist([it.p], it.title) },
+		!it.net && { label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(it.p) }, '-', rm];
 	openSheet(it.title, GLYPH[it.kind] || 'note', items, { anchor, sub: KIND[it.kind] + ' · ' + (it.gone ? goneWhy(it) : noteOf(it)) + (it.list ? ' · from ' + it.list : ''), seed: it.p, kind: it.kind, cover: it.gone || doc ? '' : coverUrl(it.p) });
 }
 const onCtx = it => e => { if (!touchOnly) { e.preventDefault(); menu(it, { x: e.clientX, y: e.clientY }); } };
@@ -72,16 +72,16 @@ function Cover({ it, k, frac, children }) {
 		${f > 0 && html`<span class="bar" aria-hidden="true"><i style=${'width:' + (Math.min(1, f) * 100).toFixed(1) + '%'}></i></span>`}</span>`;
 }
 // what a row can't do, said on it
-const Tags = ({ it, cur, short }) => html`${cur && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />Playing</span>`}${it.gone && html`<span class="chip red tiny">${goneChip(it)}</span>`}
+const Tags = ({ it, cur, short }) => html`${cur && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />재생 중</span>`}${it.gone && html`<span class="chip red tiny">${goneChip(it)}</span>`}
 	${isDoc(it) && it.net && !it.gone && html`<span class="chip ghost tiny" title=${DOC_WHY}><${Icon} n="card" k=${1} />${short ? 'Handheld' : 'Opens on handheld'}</span>`}
-	${it.net && html`<span class="chip ghost tiny" title=${NET_WHY}><${Icon} n="network" k=${1} />Network</span>`}`;
-const Heart = ({ it }) => likable(it) && isLiked(it.p) ? html` <span class="likemark" role="img" aria-label="Liked"><${Icon} n="heart" k=${1} /></span>` : null;
+	${it.net && html`<span class="chip ghost tiny" title=${NET_WHY}><${Icon} n="network" k=${1} />네트워크</span>`}`;
+const Heart = ({ it }) => likable(it) && isLiked(it.p) ? html` <span class="likemark" role="img" aria-label="좋아요"><${Icon} n="heart" k=${1} /></span>` : null;
 
 // the video playing in this browser, live in the Now playing card while Home shows (the one <video> moves here, its
 // subtitles with it, and back to the bar's tile when Home goes: playing.js's slots); a tap opens the player
 function LiveVideo() {
 	const slot = useVideoSlot(true, 1);	// (over the bar's tile, under the player's box)
-	return html`<span class="mvideo hm-live" ref=${slot} role="button" aria-label="Open the player" onClick=${() => go('#/playing')}></span>`;
+	return html`<span class="mvideo hm-live" ref=${slot} role="button" aria-label="플레이어 열기" onClick=${() => go('#/playing')}></span>`;
 }
 
 // Continue: the newest item, large, with the one thing to do next. What plays now is the newest item, so this card
@@ -102,11 +102,11 @@ function Continue({ it, v, cur }) {
 			<div class="meta"><${Icon} n=${GLYPH[it.kind] || 'note'} k=${1} /><span class="ell">${KIND[it.kind]}${whereOf(it) ? ' · ' + whereOf(it) : ''}</span></div>
 			${cur || part ? html`<div class="prog"><span class="y">${cur ? fmtTime(pos) + (dur > 0 ? ' / ' + fmtTime(dur) : '') : noteOf(it)}</span><span class="trk" aria-hidden="true"><i style=${'width:' + (frac * 100).toFixed(1) + '%'}></i></span>${!doc && dur > 0 && html`<span class="dim">${fmtTime(dur - pos)} left</span>`}</div>`
 				: html`<div class="prog dim">${noteOf(it)}</div>`}
-			<div class="acts">${cur ? html`<button class="btn primary" onClick=${() => go('#/playing')}><${Icon} n="note" k=${2} />Open player</button>
+			<div class="acts">${cur ? html`<button class="btn primary" onClick=${() => go('#/playing')}><${Icon} n="note" k=${2} />플레이어 열기</button>
 					<button class="btn start" onClick=${ctl.toggle}><${Icon} n=${v.paused ? 'play' : 'pause'} k=${2} />${v.paused ? 'Play' : 'Pause'}</button>`
 				: html`<button class="btn primary" onClick=${() => act(it)}>${label}</button>
-					${part && !doc && html`<button class="btn start" onClick=${() => fromStart(it)}>From the start</button>`}
-					${doc && !it.net && html`<button class="btn start" onClick=${() => openDoc(it)}><${Icon} n="card" k=${2} />Open on handheld</button>`}`}
+					${part && !doc && html`<button class="btn start" onClick=${() => fromStart(it)}>처음부터</button>`}
+					${doc && !it.net && html`<button class="btn start" onClick=${() => openDoc(it)}><${Icon} n="card" k=${2} />게임기에서 열기</button>`}`}
 				${likable(it) && html`<button class=${'btn icon' + (liked ? ' liked' : '')} aria-pressed=${liked} aria-label=${liked ? 'Unlike' : 'Like'} title=${liked ? 'Liked · click to unlike' : 'Like'} onClick=${() => setLike(it.p, !liked)}><${Icon} n=${liked ? 'heart' : 'heart-o'} k=${2} /></button>`}
 				<button class="btn icon" aria-label=${'More about ' + it.title} aria-haspopup="dialog" onClick=${e => menu(it, e.currentTarget)}><${MoreDots} /></button></div>
 			${!cur && html`<div class="plays">${where}</div>`}</div></section>`;
@@ -115,7 +115,7 @@ const verbOf = it => isDoc(it) ? 'Open' : inProg(it) ? 'Resume' : 'Play';
 function Card({ it, cur }) {
 	return html`<div class=${'hm-card box surface' + (it.gone ? ' gone' : '') + (cur ? ' cur' : '')} role="listitem">
 		<button class="hit" aria-label=${verbOf(it) + ' ' + it.title} onClick=${() => cur ? go('#/playing') : act(it)} onContextMenu=${onCtx(it)}>
-			<${Cover} it=${it} k=${4}>${(it.gone || cur) && html`<span class="tl">${cur ? html`<span class="chip y tiny"><${Icon} n="play" k=${1} />Playing</span>` : html`<span class="chip red tiny">${goneChip(it)}</span>`}</span>`}${!it.gone && html`<span class="ov" aria-hidden="true"><span><${Icon} n=${isDoc(it) ? 'card' : 'play'} k=${2} /></span></span>`}</${Cover}>
+			<${Cover} it=${it} k=${4}>${(it.gone || cur) && html`<span class="tl">${cur ? html`<span class="chip y tiny"><${Icon} n="play" k=${1} />재생 중</span>` : html`<span class="chip red tiny">${goneChip(it)}</span>`}</span>`}${!it.gone && html`<span class="ov" aria-hidden="true"><span><${Icon} n=${isDoc(it) ? 'card' : 'play'} k=${2} /></span></span>`}</${Cover}>
 			<span class="body"><span class="ttl clamp2">${it.title}<${Heart} it=${it} /></span>
 				<span class="where"><${Icon} n=${GLYPH[it.kind] || 'note'} k=${1} /><span class="ell">${whereOf(it) || KIND[it.kind]}</span></span>
 				<span class="note"><span class=${inProg(it) ? 'y' : ''}>${it.gone ? goneWhy(it) : noteOf(it)}</span>${!it.gone && html`<${Tags} it=${it} short=${true} />`}</span></span></button>
@@ -137,7 +137,7 @@ const newPlaylist = () => newPlaylistDialog(id => go('#/playlists/' + encodeURIC
 function Quick() {
 	const n = store.likesCount || 0;
 	const q = (art, t, sub, fn, off) => html`<button class="hm-qa box surface" disabled=${off} onClick=${fn}><span class="tile">${art}</span><span class="grow"><div class="t">${t}</div><div class="s ell">${sub}</div></span><${Icon} n="right" k=${2} /></button>`;
-	return html`<section class="hm-sec"><div class="band"><span class="kicker">Quick actions</span><span class="rule"></span></div><div class="hm-qgrid">
+	return html`<section class="hm-sec"><div class="band"><span class="kicker">빠른 작업</span><span class="rule"></span></div><div class="hm-qgrid">
 		${q(html`<span class="liked-art gc"><${Icon} n="heart" k=${2} /></span>`, 'Shuffle Liked', n ? plural(n, 'item', 'items') + ' you hearted' : 'Tap ♥ on anything playing', () => playFromPl({ id: LIKED_ID }, store.target, true), !n)}
 		${q(html`<${Icon} n="up" k=${2} />`, 'Upload files', 'In Files: pick the folder, then upload', pickFiles)}
 		${q(html`<${Icon} n="pl-add" k=${2} />`, 'New playlist', 'Line up songs or episodes', newPlaylist)}</div></section>`;
@@ -149,33 +149,33 @@ function Starts() {
 		${s('folder', 'Browse Files', 'Everything on the handheld’s card. Tap a file and it plays.', () => go(filesHash(store.lastDir || '')))}
 		${s('up', 'Upload from this device', 'Send videos, music, books and comics over Wi-Fi. On a computer, drop them anywhere.', pickFiles)}
 		${s('playlist', 'Make a playlist', 'Line up songs or episodes. Liked collects everything you heart.', newPlaylist)}
-		${s('network', 'Network folders', 'Play from a shared folder (SMB or FTP). They play on the handheld.', null, html`<div class="hm-path"><span class="chip ghost tiny"><${Icon} n="card" k=${1} />On the handheld</span><span class="key">Network</span><${Icon} n="right" k=${1} /><span class="key">Add connection</span></div>`)}</div>`;
+		${s('network', 'Network folders', 'Play from a shared folder (SMB or FTP). They play on the handheld.', null, html`<div class="hm-path"><span class="chip ghost tiny"><${Icon} n="card" k=${1} />게임기에서</span><span class="key">네트워크</span><${Icon} n="right" k=${1} /><span class="key">연결 추가</span></div>`)}</div>`;
 }
 // the picture: the handheld's two screens and this browser, on the same Wi-Fi
 const Duo = () => html`<div class="hm-duo" aria-hidden="true"><div class="hh"><div class="scr"><${Icon} n="film" k=${2} /></div><div class="scr b"><i></i><i></i><i></i></div></div>
-	<div class="link"><span class="dd"><i></i><i></i><i></i><i></i></span>Same Wi-Fi</div>
+	<div class="link"><span class="dd"><i></i><i></i><i></i><i></i></span>같은 Wi-Fi</div>
 	<div class="br"><div class="top"><i></i><i></i><i></i></div><div class="pg"><b></b><span><i></i><i></i></span></div><div class="pg"><b class="two"></b><span><i></i><i></i></span></div></div></div>`;
 function Welcome() {
 	const h = (icon, t, s) => html`<div class="h"><${Icon} n=${icon} k=${2} /><div><div class="t">${t}</div><div class="s">${s}</div></div></div>`;
 	const g = (icon, t, s, w) => html`<div class="hm-gh"><div class="g" style=${'--w:' + w}><${Icon} n=${icon} k=${3} /></div><div><b>${t}</b>${s}</div></div>`;
-	return html`<section class="hm-welcome box surface"><div><span class="kicker y">Welcome</span><h2>Nothing played yet</h2>
+	return html`<section class="hm-welcome box surface"><div><span class="kicker y">환영합니다</span><h2>아직 재생한 항목이 없습니다</h2>
 			<p>Play a video or a song, on the handheld or from here. It will wait on this page with its place kept, ready to pick up on either one.</p>
-			<div class="acts"><button class="btn primary" onClick=${() => go(filesHash(store.lastDir || ''))}><${Icon} n="folder" k=${2} />Browse Files</button><button class="btn" onClick=${pickFiles}><${Icon} n="up" k=${2} />Upload files</button></div></div><${Duo} /></section>
-		<section class="hm-sec"><div class="band"><span class="kicker">Ways to start</span><span class="rule"></span></div><${Starts} /></section>
-		<section class="hm-sec"><div class="band"><span class="kicker">How the two work together</span><span class="rule"></span></div><div class="box surface hm-how">
-			${h('laptop', 'Two places to play', html`Pick <b>Handheld</b> in the player and this page is its remote. Pick <b>This browser</b> and the file plays right here.`)}
+			<div class="acts"><button class="btn primary" onClick=${() => go(filesHash(store.lastDir || ''))}><${Icon} n="folder" k=${2} />파일 찾아보기</button><button class="btn" onClick=${pickFiles}><${Icon} n="up" k=${2} />파일 업로드</button></div></div><${Duo} /></section>
+		<section class="hm-sec"><div class="band"><span class="kicker">시작하기</span><span class="rule"></span></div><${Starts} /></section>
+		<section class="hm-sec"><div class="band"><span class="kicker">두 기기의 연동 방식</span><span class="rule"></span></div><div class="box surface hm-how">
+			${h('laptop', 'Two places to play', html`Pick <b>게임기</b> in the player and this page is its remote. Pick <b>이 브라우저</b> and the file plays right here.`)}
 			${h('clock', 'Your place is kept', 'Stop a video on one and carry on from the same second on the other. Books keep their page.')}
 			${h('book', 'Books stay on the handheld', 'Books, PDFs and comics open on its two screens, and its own Home keeps your page.')}</div></section>
 		<section class="hm-sec"><div class="band"><span class="kicker">What shows up here</span><span class="rule"></span></div><div class="hm-ghs" aria-hidden="true">
 			${g('film', 'A video', 'left at 4:12', '42%')}${g('vis-bars', 'An album', 'track 3', '30%')}${g('note', 'A song', 'played', '0%')}</div></section>`;
 }
 // the history is off (the handheld's setting; it also empties it): why Home is bare, and where the switch is
-const HistoryOff = () => html`<div class="hm-off box surface" role="status"><span class="tile"><${Icon} n="clock" k=${2} /></span><div class="grow"><div class="bt">Play history is off</div>
+const HistoryOff = () => html`<div class="hm-off box surface" role="status"><span class="tile"><${Icon} n="clock" k=${2} /></span><div class="grow"><div class="bt">재생 기록이 꺼져 있습니다</div>
 		<div class="bs">Nothing you play or read is being kept, so there is nothing to continue from. Turn it back on from the handheld:</div>
-		<div class="hm-path"><span class="chip ghost tiny"><${Icon} n="card" k=${1} />On the handheld</span><span class="key">Settings</span><${Icon} n="right" k=${1} /><span class="key">Files</span><${Icon} n="right" k=${1} /><span class="key">Keep play history</span></div></div></div>
+		<div class="hm-path"><span class="chip ghost tiny"><${Icon} n="card" k=${1} />게임기에서</span><span class="key">설정</span><${Icon} n="right" k=${1} /><span class="key">파일</span><${Icon} n="right" k=${1} /><span class="key">재생 기록 유지</span></div></div></div>
 	<section class="hm-sec"><div class="band"><span class="kicker">Everything else works</span><span class="rule"></span></div><${Starts} /></section>`;
 
-const FILTERS = [['all', 'All'], ['video', 'Videos'], ['audio', 'Music'], ['doc', 'Books']];
+const FILTERS = [['all', '전체'], ['video', '동영상'], ['audio', '음악'], ['doc', '책']];
 export function Home() {
 	const s = useStore(), r = useRecent(), v = view(), wide = useMedia(Q_WIDE);
 	const [filter, setFilter] = useState('all'), [pref, setPref] = useState(lsGet('bpHomeView') || ''), [all, setAll] = useState(false);
@@ -195,13 +195,13 @@ export function Home() {
 		items = items.filter(it => at.has(it.p)).sort((a, b) => at.get(a.p) - at.get(b.p));
 	}
 	const has = items.length > 0;
-	const playOn = html`<div class="hm-playon"><span class="kicker">Play on</span><${DevSwitch} /></div>`;
+	const playOn = html`<div class="hm-playon"><span class="kicker">재생 기기</span><${DevSwitch} /></div>`;
 	// the smallest About: one dim line at the foot, the version, Source, Support (a plain link, a new tab; nothing
 	// loaded from it)
 	const ver = s.snap && s.snap.version;
-	const foot = html`<footer class="hm-foot">바나나플레이어${ver ? ' ' + ver : ''} · <a href="https://github.com/dj5927/banana-player" target="_blank" rel="noopener">Source</a> · <a href="https://ko-fi.com/tonysong" target="_blank" rel="noopener">Support 바나나플레이어</a></footer>`;
-	const head = html`<div class="phead hm-head"><div class="row"><h1>Home</h1>${has && wide && playOn}
-		${has && html`<button class="btn icon" aria-label="More about Recent" aria-haspopup="dialog" onClick=${e => openSheet('Recent', 'clock', [items.some(it => it.gone && !it.out) && { label: 'Clear missing', icon: 'minus', sub: plural(items.filter(it => it.gone && !it.out).length, 'file', 'files') + ' no longer on the handheld', fn: clearMissing }, { label: 'Clear Recent…', icon: 'trash', danger: true, sub: 'On the handheld too', fn: clearRecent }], { anchor: e.currentTarget, sub: plural(items.length, 'item', 'items') + ' · kept on the handheld' })}><${MoreDots} /></button>`}<${AppMenu} /></div>
+	const foot = html`<footer class="hm-foot">바나나플레이어${ver ? ' ' + ver : ''} · <a href="https://github.com/dj5927/banana-player" target="_blank" rel="noopener">소스</a> · <a href="https://ko-fi.com/tonysong" target="_blank" rel="noopener">Support 바나나플레이어</a></footer>`;
+	const head = html`<div class="phead hm-head"><div class="row"><h1>홈</h1>${has && wide && playOn}
+		${has && html`<button class="btn icon" aria-label="최근 항목 자세히" aria-haspopup="dialog" onClick=${e => openSheet('Recent', 'clock', [items.some(it => it.gone && !it.out) && { label: '누락 항목 지우기', icon: 'minus', sub: plural(items.filter(it => it.gone && !it.out).length, 'file', 'files') + ' no longer on the handheld', fn: clearMissing }, { label: 'Clear Recent…', icon: 'trash', danger: true, sub: 'On the handheld too', fn: clearRecent }], { anchor: e.currentTarget, sub: plural(items.length, 'item', 'items') + ' · kept on the handheld' })}><${MoreDots} /></button>`}<${AppMenu} /></div>
 		${has && !wide && playOn}</div>`;
 	if (r && r.error) return html`<div class="page hm">${head}<${Empty} icon="alert" title="Couldn't load Home" sub=${r.error} button="Try again" onClick=${loadRecent} />${foot}</div>`;
 	if (!r) return html`<div class="page hm">${head}${slow ? html`<${Skeleton} />` : null}${foot}</div>`;
@@ -218,10 +218,10 @@ export function Home() {
 	const pickView = k => { setPref(k); lsSet('bpHomeView', k); };
 	return html`<div class="page hm">${head}
 		<${Continue} it=${first} v=${v} cur=${!!nowIt} />
-		${rest.length > 0 && html`<section class="hm-sec"><div class="band"><span class="kicker">Recent</span><span class="num dim cnt">${rest.length}</span><span class="rule"></span>
+		${rest.length > 0 && html`<section class="hm-sec"><div class="band"><span class="kicker">최근 항목</span><span class="num dim cnt">${rest.length}</span><span class="rule"></span>
 				<div class="hm-filters" role="group" aria-label="Show">${FILTERS.map(([k, l]) => html`<button class="hm-f" aria-pressed=${filter === k} disabled=${k !== 'all' && !count(k)} onClick=${() => { setFilter(k); setAll(false); }}>${l}<span class="n num">${count(k)}</span></button>`)}</div>
-				<div class="seg" role="group" aria-label="View"><button aria-pressed=${mode === 'grid'} aria-label="Grid" title="Grid" onClick=${() => pickView('grid')}><${Icon} n="blocks" k=${1} /></button><button aria-pressed=${mode === 'list'} aria-label="List" title="List" onClick=${() => pickView('list')}><${Icon} n="playlist" k=${1} /></button></div></div>
-			${!shown.length ? html`<p class="note pad">Nothing of that kind in Recent yet.</p>`
+				<div class="seg" role="group" aria-label="보기"><button aria-pressed=${mode === 'grid'} aria-label="격자" title="격자" onClick=${() => pickView('grid')}><${Icon} n="blocks" k=${1} /></button><button aria-pressed=${mode === 'list'} aria-label="목록" title="목록" onClick=${() => pickView('list')}><${Icon} n="playlist" k=${1} /></button></div></div>
+			${!shown.length ? html`<p class="note pad">이 종류의 최근 항목은 아직 없습니다.</p>`
 				: mode === 'grid' ? html`<div class="hm-grid" role="list">${shown.map(it => html`<${Card} key=${it.p} it=${it} cur=${it.p === nowPath} />`)}</div>`
 				: html`<div class="box surface listbox"><div class="flist" role="list">${shown.map(it => html`<${Row} key=${it.p} it=${it} cur=${it.p === nowPath} />`)}</div></div>`}
 			${list.length > cap && html`<div class="hm-more"><button class="btn" onClick=${() => setAll(!all)}>${all ? 'Show fewer' : 'Show all ' + list.length}</button></div>`}</section>`}

@@ -21,10 +21,10 @@ async function pdfLib() {
 	return pdfjs;
 }
 
-const LAYOUTS = [['one', 'One'], ['two', 'Two'], ['strip', 'Strip']];
-const FITS = [['page', 'Page'], ['width', 'Width'], ['height', 'Height'], ['actual', '100%']];
-const COVERS = [['alone', 'Alone'], ['paired', 'Paired']];
-const DIRS = [['ltr', 'Left to right'], ['rtl', 'Right to left']];
+const LAYOUTS = [['one', '한 페이지'], ['two', '두 페이지'], ['strip', '연속 스크롤']];
+const FITS = [['page', '페이지'], ['width', '너비'], ['height', '높이'], ['actual', '100%']];
+const COVERS = [['alone', '단독'], ['paired', '두 페이지']];
+const DIRS = [['ltr', '왼쪽에서 오른쪽'], ['rtl', '오른쪽에서 왼쪽']];
 const ZMAX = 4, UPRIGHT = { w: 700, h: 1000 };
 const one = (list, v, d) => list.some(([k]) => k === v) ? v : d;
 // the View settings, this browser's: layout 'auto' is Two in a landscape window ≥ 1000 px, else One
@@ -91,10 +91,10 @@ function ViewSheet({ close, onChange, p, book }) {
 	const now = layoutNow(s);
 	const put = patch => { const n = Object.assign({}, s, patch); setS(n); saveSettings(n); onChange(); };
 	const seg = (list, v, fn) => html`<div class="rd-seg" role="group">${list.map(([k, l]) => html`<button class=${'btn sm' + (v === k ? ' primary' : '')} aria-pressed=${v === k} onClick=${() => fn(k)}>${l}</button>`)}</div>`;
-	return html`<${Modal} title="View" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>Done</button>`}>
+	return html`<${Modal} title="보기" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>완료</button>`}>
 		<div class="rd-set">
-			<div class="rd-lab">Pages</div>${seg(LAYOUTS, now, k => put({ layout: k }))}
-			<div class="rd-lab">Fit</div>${seg(FITS, s.fit, k => put({ fit: k }))}
+			<div class="rd-lab">페이지</div>${seg(LAYOUTS, now, k => put({ layout: k }))}
+			<div class="rd-lab">맞춤</div>${seg(FITS, s.fit, k => put({ fit: k }))}
 			<div class="rd-lab">Reads</div>${seg(DIRS, dir, k => { setDir(k); lsSet('bp-read-dir:' + p, k); onChange(); })}
 			<div class="rd-lab">Cover</div>${seg(COVERS, s.cover, k => put({ cover: k }))}
 			<p class="dim sm">Two pages only when the window is wider than it is tall. A wide page (a spread scan) is shown alone. Kept in this browser.</p></div></${Modal}>`;
@@ -104,8 +104,8 @@ function ViewSheet({ close, onChange, p, book }) {
 function Grid({ count, cur, thumb, onPick, onClose }) {
 	const box = useRef();
 	useLayoutEffect(() => { const c = box.current && box.current.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); }, []);
-	return html`<div class="rd-grid" role="dialog" aria-label="Pages">
-		<div class="rd-grid-head"><span class="grow">Pages · ${count}</span><button class="btn sm" onClick=${onClose}>Close</button></div>
+	return html`<div class="rd-grid" role="dialog" aria-label="페이지">
+		<div class="rd-grid-head"><span class="grow">Pages · ${count}</span><button class="btn sm" onClick=${onClose}>닫기</button></div>
 		<div class="rd-grid-body" ref=${box}>${Array.from({ length: count }, (_, n) => html`<button class=${'rd-th' + (n === cur ? ' cur' : '')} key=${n} aria-label=${'Page ' + (n + 1)} aria-current=${n === cur ? 'true' : undefined} onClick=${() => onPick(n)}>
 			${thumb(n)}<span class="num">${n + 1}</span></button>`)}</div></div>`;
 }
@@ -277,7 +277,7 @@ export function PagesView({ book, p, ctl, onMoved, onTap, onLayout }) {
 		},
 	};
 
-	if (fail && fail.open) return html`<div class="rd-view rd-lost"><div class="rd-box"><div class="t">This book couldn’t be opened here.</div><div class="s">${fail.why}</div></div></div>`;
+	if (fail && fail.open) return html`<div class="rd-view rd-lost"><div class="rd-box"><div class="t">이곳에서 책을 열 수 없습니다.</div><div class="s">${fail.why}</div></div></div>`;
 	const W = box.w, H = box.h;
 	// one page at a size: a comic's picture, a PDF's canvas
 	const pageEl = (n, w, h, lazy) => pdf ? (doc && html`<${PdfCanvas} doc=${doc} n=${n} w=${w} h=${h} lazy=${lazy} onFail=${lazy ? null : why => setFail({ why })} />`)
@@ -286,7 +286,7 @@ export function PagesView({ book, p, ctl, onMoved, onTap, onLayout }) {
 	const thumb = n => { const z = sizeOf(n), w = 112, h = w * z.h / z.w; return pageEl(n, w, h, true); };
 	let body;
 	if (fail) body = html`<div class="rd-box"><div class="t">This page couldn’t be read.</div><div class="s sm">${fail.why}</div>
-		<div class="rd-acts"><button class="btn primary" onClick=${e => { e.stopPropagation(); step(1); }}>Skip it</button><button class="btn" onClick=${e => { e.stopPropagation(); setFail(null); setTick(t => t + 1); }}>Try again</button></div></div>`;
+		<div class="rd-acts"><button class="btn primary" onClick=${e => { e.stopPropagation(); step(1); }}>Skip it</button><button class="btn" onClick=${e => { e.stopPropagation(); setFail(null); setTick(t => t + 1); }}>다시 시도</button></div></div>`;
 	else if (layout === 'strip') {
 		const pw = Math.min(W, 1000) * zoom;
 		body = html`<div class="rd-strip">${Array.from({ length: count }, (_, n) => { const z = sizeOf(n); return html`<div class="rd-sp" data-n=${n} key=${n}>${pageEl(n, pw, pw * z.h / z.w, Math.abs(n - page) > 1)}</div>`; })}</div>`;

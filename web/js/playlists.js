@@ -41,9 +41,9 @@ function PlaylistList() {
 	const sheet = (p, anchor) => openSheet(p.name, 'playlist', [
 		{ label: 'Play on handheld', icon: 'card', fn: () => playFromPl(p, 'handheld', false) },
 		{ label: 'Play in this browser', icon: 'laptop', disabled: NO_HERE, sub: NO_HERE ? NO_HERE_WHY : undefined, fn: () => playFromPl(p, 'browser', false) },
-		{ label: 'Shuffle play', icon: 'shuffle', fn: () => playFromPl(p, store.target, true) }, '-',
-		{ label: 'Rename…', icon: 'pencil', fn: () => nameDialog({ title: 'Rename playlist', label: 'Playlist name', initial: p.name, ok: 'Rename', select: true, submit: async n => { const m = validPlName(n, list, p.id); if (m) return m; try { await post('/api/playlists/rename', { id: p.id, name: n.trim() }); load(); return ''; } catch (e) { return e.message; } } }) },
-		{ label: 'Delete…', icon: 'trash', danger: true, fn: async () => { if (await ask('Delete ' + p.name + '?', 'Its files stay where they are.', { buttons: [{ label: 'Cancel', value: null }, { label: 'Delete', value: true, cls: 'danger' }] })) { try { await post('/api/playlists/delete', { id: p.id }); load(); } catch (e) { toast(e.message); } } } }],
+		{ label: '무작위 재생', icon: 'shuffle', fn: () => playFromPl(p, store.target, true) }, '-',
+		{ label: '이름 변경…', icon: 'pencil', fn: () => nameDialog({ title: 'Rename playlist', label: '재생 목록 이름', initial: p.name, ok: 'Rename', select: true, submit: async n => { const m = validPlName(n, list, p.id); if (m) return m; try { await post('/api/playlists/rename', { id: p.id, name: n.trim() }); load(); return ''; } catch (e) { return e.message; } } }) },
+		{ label: 'Delete…', icon: 'trash', danger: true, fn: async () => { if (await ask('Delete ' + p.name + '?', 'Its files stay where they are.', { buttons: [{ label: '취소', value: null }, { label: '삭제', value: true, cls: 'danger' }] })) { try { await post('/api/playlists/delete', { id: p.id }); load(); } catch (e) { toast(e.message); } } } }],
 		{ anchor, sub: plural(p.count, 'item', 'items'), seed: p.id + '/0', kind: 'audio' });
 	const create = () => newPlaylistDialog((id) => open(id));
 	// Liked: built in, pinned in a card of its own; played, never renamed or deleted
@@ -51,7 +51,7 @@ function PlaylistList() {
 	const likedSheet = (p, anchor) => openSheet('Liked', 'heart', [
 		{ label: 'Play on handheld', icon: 'card', disabled: !p.count, fn: () => playFromPl(p, 'handheld', false) },
 		{ label: 'Play in this browser', icon: 'laptop', disabled: NO_HERE || !p.count, sub: NO_HERE ? NO_HERE_WHY : undefined, fn: () => playFromPl(p, 'browser', false) },
-		{ label: 'Shuffle play', icon: 'shuffle', disabled: !p.count, fn: () => playFromPl(p, store.target, true) }], { anchor });
+		{ label: '무작위 재생', icon: 'shuffle', disabled: !p.count, fn: () => playFromPl(p, store.target, true) }], { anchor });
 	if (err) return html`<div class="page"><${Empty} icon="alert" title="Couldn't load playlists" sub=${err} button="Try again" onClick=${load} /></div>`;
 	const many = rest.length > 12, used = plUsed();
 	const mode = many ? (viewPref || 'list') : 'grid';
@@ -74,20 +74,20 @@ function PlaylistList() {
 			<button class="ib more" aria-label=${'More about ' + p.name} aria-haspopup="dialog" onClick=${e => sheet(p, e.currentTarget)}><${MoreDots} /></button></div>`);
 	}
 	return html`<div class="page">
-		<div class="phead"><div class="row"><h1>Playlists</h1><button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'New playlist'} title="New playlist" onClick=${create}><${Icon} n="plus" k=${2} />${wide && 'New playlist'}</button><${AppMenu} /></div>
+		<div class="phead"><div class="row"><h1>재생 목록</h1><button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'New playlist'} title="새 재생목록" onClick=${create}><${Icon} n="plus" k=${2} />${wide && 'New playlist'}</button><${AppMenu} /></div>
 			${list && html`<div class="sub"><span class="kicker">${plural(list.length, 'playlist', 'playlists')} · shared with the handheld</span></div>`}</div>
 		${liked && html`<div class="plcell liked"><button class="box surface plcard liked" onClick=${() => open(liked.id)}><span class="cv"><${PlArt} p=${liked} k=${4} /></span>
-				<span class="txt grow"><div class="kicker y">Pinned</div><div class="n">Liked</div><div class="c">${liked.count ? plural(liked.count, 'item', 'items') + ' · newest first' : 'Tap ♥ on anything playing'}</div></span></button>
+				<span class="txt grow"><div class="kicker y">Pinned</div><div class="n">좋아요</div><div class="c">${liked.count ? plural(liked.count, 'item', 'items') + ' · newest first' : 'Tap ♥ on anything playing'}</div></span></button>
 			<span class="plcell-acts"><button class="ib" aria-label="More about Liked" aria-haspopup="dialog" onClick=${e => likedSheet(liked, e.currentTarget)}><${MoreDots} /></button>
 				<button class="box yellow plplay" aria-label="Play Liked" disabled=${!liked.count} onClick=${() => playFromPl(liked, store.target, false)}><${Icon} n="play" k=${3} /></button></span></div>`}
-		${!list ? (slow ? html`<${Skeleton} />` : null) : rest.length === 0 ? html`<${Empty} icon="playlist" title="No playlists yet" sub="Make one, then add songs and videos from Files." button="New playlist" onClick=${create} />` : html`
-			${recent.length > 0 && html`<div class="band" style="margin-bottom:10px"><span class="kicker">Recently used</span><span class="rule"></span><span class="dim" style="font-size:12px">played or added to</span></div>
+		${!list ? (slow ? html`<${Skeleton} />` : null) : rest.length === 0 ? html`<${Empty} icon="playlist" title="재생 목록 없음" sub="Make one, then add songs and videos from Files." button="New playlist" onClick=${create} />` : html`
+			${recent.length > 0 && html`<div class="band" style="margin-bottom:10px"><span class="kicker">최근 사용</span><span class="rule"></span><span class="dim" style="font-size:12px">played or added to</span></div>
 				<div class="plstrip">${recent.map(card)}</div>`}
 			${many && html`<div class="pltools" ref=${tools}>
 				<label class="find"><${Icon} n="search" k=${2} /><input class="field" data-slash="1" value=${find} placeholder="Find a playlist" aria-label="Find a playlist" autocomplete="off" enterkeyhint="go"
 					onInput=${e => setFind(e.target.value)} onKeyDown=${e => { if (e.key === 'Enter' && shown[0]) open(shown[0].id); if (e.key === 'Escape') { setFind(''); e.target.blur(); } }} />${desk && html`<span class="key">/</span>`}</label>
-				<div class="seg" role="group" aria-label="Sort">${[['az', 'A–Z'], ['recent', 'Recent'], ['size', 'Size']].map(([k, l]) => html`<button aria-pressed=${sort === k} onClick=${() => pickSort(k)}>${l}</button>`)}</div>
-				<div class="seg" role="group" aria-label="View"><button aria-pressed=${mode === 'list'} aria-label="List" title="List" onClick=${() => pickView('list')}><${Icon} n="playlist" k=${2} /></button><button aria-pressed=${mode === 'grid'} aria-label="Grid" title="Grid" onClick=${() => pickView('grid')}><${Icon} n="blocks" k=${2} /></button></div></div>`}
+				<div class="seg" role="group" aria-label="정렬">${[['az', 'A–Z'], ['recent', 'Recent'], ['size', 'Size']].map(([k, l]) => html`<button aria-pressed=${sort === k} onClick=${() => pickSort(k)}>${l}</button>`)}</div>
+				<div class="seg" role="group" aria-label="보기"><button aria-pressed=${mode === 'list'} aria-label="목록" title="목록" onClick=${() => pickView('list')}><${Icon} n="playlist" k=${2} /></button><button aria-pressed=${mode === 'grid'} aria-label="격자" title="격자" onClick=${() => pickView('grid')}><${Icon} n="blocks" k=${2} /></button></div></div>`}
 			${shown.length === 0 ? html`<p class="note pad">No playlist called “${find.trim()}”</p>`
 				: mode === 'grid' ? html`<div class="plgrid">${shown.map(card)}</div>`
 				: html`<div class="box surface pllist" style=${'--tb-h:' + tbH + 'px'}>${rows}</div>`}`}</div>`;
@@ -174,47 +174,47 @@ function PlaylistView({ id }) {
 	const addFiles = () => { set({ pick: { id, name: pl.name }, sel: new Set() }); go(filesHash(store.lastDir || (store.roots && store.roots[0].path) || '')); };
 	const total = items.reduce((a, x) => a + (x.duration > 0 ? x.duration : 0), 0);
 	const menu = anchor => builtin ? openSheet(pl.name, 'heart', [{ label: 'Select…', icon: 'box', sub: 'To unlike several at once', disabled: !items.length, fn: () => setSelMode(true) }], { anchor }) : openSheet(pl.name, 'playlist', [
-		{ label: 'Add files…', icon: 'plus', fn: addFiles },
+		{ label: '파일 추가…', icon: 'plus', fn: addFiles },
 		{ label: 'Select…', icon: 'box', disabled: !items.length, fn: () => setSelMode(true) },
 		{ label: 'Remove duplicates', icon: 'refresh', fn: async () => { const before = items.length, r = await edit('dedupe', {}); if (r) { await load(false); toast(r.count != null && before - r.count > 0 ? 'Removed ' + plural(before - r.count, 'duplicate', 'duplicates') : 'No duplicates'); } } }, '-',
-		{ label: 'Rename…', icon: 'pencil', fn: () => nameDialog({ title: 'Rename playlist', label: 'Playlist name', initial: pl.name, ok: 'Rename', select: true, submit: async n => { let others = []; try { others = (await get('/api/playlists')).playlists; } catch (e) {} const m = validPlName(n, others, id); if (m) return m; try { await post('/api/playlists/rename', { id, name: n.trim() }); load(false); return ''; } catch (e) { return e.message; } } }) },
-		{ label: 'Delete…', icon: 'trash', danger: true, fn: async () => { if (await ask('Delete ' + pl.name + '?', 'Its files stay where they are.', { buttons: [{ label: 'Cancel', value: null }, { label: 'Delete', value: true, cls: 'danger' }] })) { try { await post('/api/playlists/delete', { id }); go('#/playlists'); } catch (e) { toast(e.message); } } } }], { anchor, sub: plural(items.length, 'item', 'items'), seed: id + '/0', kind: 'audio' });
+		{ label: '이름 변경…', icon: 'pencil', fn: () => nameDialog({ title: 'Rename playlist', label: '재생 목록 이름', initial: pl.name, ok: 'Rename', select: true, submit: async n => { let others = []; try { others = (await get('/api/playlists')).playlists; } catch (e) {} const m = validPlName(n, others, id); if (m) return m; try { await post('/api/playlists/rename', { id, name: n.trim() }); load(false); return ''; } catch (e) { return e.message; } } }) },
+		{ label: 'Delete…', icon: 'trash', danger: true, fn: async () => { if (await ask('Delete ' + pl.name + '?', 'Its files stay where they are.', { buttons: [{ label: '취소', value: null }, { label: '삭제', value: true, cls: 'danger' }] })) { try { await post('/api/playlists/delete', { id }); go('#/playlists'); } catch (e) { toast(e.message); } } } }], { anchor, sub: plural(items.length, 'item', 'items'), seed: id + '/0', kind: 'audio' });
 	const rowMenu = (it, i, anchor) => openSheet(it.title, GLYPH[kindOfName(it.p)] || 'note', [
-		{ label: 'Play from here', icon: 'play', disabled: it.missing, fn: () => playPlaylist(id, pl.name, items, i, false) },
+		{ label: '여기부터 재생', icon: 'play', disabled: it.missing, fn: () => playPlaylist(id, pl.name, items, i, false) },
 		{ label: 'Remove from playlist', icon: 'trash', danger: true, fn: () => remove(new Set([it.uid])) }], { anchor, seed: it.p || it.net, kind: kindOfName(it.p || it.net || '') });
-	const likedMenu = (it, i, anchor) => openSheet(it.title, GLYPH[it.kind] || 'note', it.missing ? [{ label: 'Unlike', icon: 'heart-o', sub: 'The file is gone from the card', fn: () => remove(new Set([it.uid])) }] : [
-		{ label: 'Play from here', icon: 'play', fn: () => playLiked(i) },
+	const likedMenu = (it, i, anchor) => openSheet(it.title, GLYPH[it.kind] || 'note', it.missing ? [{ label: '좋아요 취소', icon: 'heart-o', sub: 'The file is gone from the card', fn: () => remove(new Set([it.uid])) }] : [
+		{ label: '여기부터 재생', icon: 'play', fn: () => playLiked(i) },
 		{ label: 'Play in this browser', icon: 'laptop', disabled: NO_HERE || !it.p, sub: NO_HERE ? NO_HERE_WHY : it.p ? undefined : 'Network files play on the handheld only', fn: () => playPlaylist(id, pl.name, items, i, false, 'browser') }, '-',
-		{ label: 'Unlike', icon: 'heart-o', fn: () => remove(new Set([it.uid])) },
-		it.p && { label: 'Add to playlist…', icon: 'pl-add', fn: () => addToPlaylist([it.p], it.title) },
-		it.p && { label: 'Show in Files', icon: 'folder', fn: () => showInFiles(it.p) }], { anchor, seed: it.p || it.net, kind: kindOfName(it.p || it.net || '') });
+		{ label: '좋아요 취소', icon: 'heart-o', fn: () => remove(new Set([it.uid])) },
+		it.p && { label: '재생 목록에 추가…', icon: 'pl-add', fn: () => addToPlaylist([it.p], it.title) },
+		it.p && { label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(it.p) }], { anchor, seed: it.p || it.net, kind: kindOfName(it.p || it.net || '') });
 	if (err) return html`<div class="page"><${Empty} icon="alert" title="Couldn't open this playlist" sub=${err} button="Try again" onClick=${() => load(false)} /></div>`;
 	if (!pl) return html`<div class="page">${slow ? html`<${Skeleton} />` : null}</div>`;
 	const nowV = view(), nowPath = nowV.has && !nowV.finished ? nowV.path : '';
 	const toggleSel = uid => setSel(x => { const n = new Set(x); n.has(uid) ? n.delete(uid) : n.add(uid); return n; });
 	return html`<div class=${'page ' + (selMode ? 'pl-sel' : '')}>
-		<div class="phead" style="padding-bottom:0"><div class="crumbs"><nav><button aria-label="Back to playlists" onClick=${() => go('#/playlists')}><${Icon} n="left" k=${1} />Playlists</button></nav></div></div>
+		<div class="phead" style="padding-bottom:0"><div class="crumbs"><nav><button aria-label="Back to playlists" onClick=${() => go('#/playlists')}><${Icon} n="left" k=${1} />재생 목록</button></nav></div></div>
 		<div class="plhero"><span class="cv"><${PlArt} p=${{ id, builtin }} k=${builtin ? 6 : 4} /></span>
 			<div class="grow" style="min-width:180px"><div class=${'kicker' + (builtin ? ' y' : '')} style="margin-bottom:8px">${builtin ? 'Built in · newest first' : 'Playlist'}</div><h1>${pl.name}</h1>
 				<div class="meta2">${builtin && !items.length ? 'Nothing yet' : plural(items.length, 'item', 'items') + (total > 0 ? ' · ' + fmtLong(total) : '')}</div></div>
-			<div class="acts">${items.length > 0 && html`<button class="btn primary" onClick=${() => playPlaylist(id, pl.name, items, 0, false)}><${Icon} n="play" k=${2} />Play</button>
-				<button class="btn" onClick=${() => playPlaylist(id, pl.name, items, 0, true)}><${Icon} n="shuffle" k=${2} />Shuffle</button>`}
-				${!builtin && html`<button class=${'btn' + (items.length ? ' icon' : '')} aria-label="Add files" title="Add files" onClick=${addFiles}><${Icon} n="plus" k=${2} />${!items.length && 'Add files'}</button>`}
+			<div class="acts">${items.length > 0 && html`<button class="btn primary" onClick=${() => playPlaylist(id, pl.name, items, 0, false)}><${Icon} n="play" k=${2} />재생</button>
+				<button class="btn" onClick=${() => playPlaylist(id, pl.name, items, 0, true)}><${Icon} n="shuffle" k=${2} />무작위 재생</button>`}
+				${!builtin && html`<button class=${'btn' + (items.length ? ' icon' : '')} aria-label="파일 추가" title="파일 추가" onClick=${addFiles}><${Icon} n="plus" k=${2} />${!items.length && 'Add files'}</button>`}
 				<button class="btn icon" aria-label=${'More about ' + pl.name} aria-haspopup="dialog" onClick=${e => menu(e.currentTarget)}><${MoreDots} /></button></div></div>
-		${items.length === 0 && builtin ? html`<${Empty} icon="heart-o" title="Nothing liked yet" sub="Tap the heart on anything playing, here or on your handheld. It shows up here, newest first." button="Go to Playing" onClick=${() => go('#/playing')} />` : items.length === 0 ? html`<${Empty} icon="playlist" title=${pl.name + ' is empty'} sub="Add songs and videos from Files." button="Add files" onClick=${addFiles} />` : html`
+		${items.length === 0 && builtin ? html`<${Empty} icon="heart-o" title="좋아요한 항목 없음" sub="Tap the heart on anything playing, here or on your handheld. It shows up here, newest first." button="Go to Playing" onClick=${() => go('#/playing')} />` : items.length === 0 ? html`<${Empty} icon="playlist" title=${pl.name + ' is empty'} sub="Add songs and videos from Files." button="Add files" onClick=${addFiles} />` : html`
 		<div class="box surface listbox"><div class="flist" ref=${listRef} role="list">${items.map((it, i) => { const k = kindOfName(it.p || it.net || ''), on = sel.has(it.uid), cur = !!it.p && it.p === nowPath && !selMode; return html`<div class=${'pitem' + (on ? ' sel' : '') + (kb && kb.uid === it.uid ? ' picked' : '') + (it.missing ? ' gone' : '') + (builtin ? ' nogrip' : '') + (it.fresh ? ' fresh' : '') + (cur ? ' cur' : '')} role="listitem" key=${it.uid} data-uid=${it.uid}>
 			<button class="chk" aria-label=${(on ? 'Deselect ' : 'Select ') + it.title} aria-pressed=${on} onClick=${() => toggleSel(it.uid)}><span class=${'check' + (on ? ' on' : '')}>${on && html`<${Icon} n="check" k=${2} />`}</span></button>
 			${!builtin && html`<button class="grip" aria-label=${'Reorder ' + it.title} aria-roledescription="drag handle" onKeyDown=${e => gripKey(e, i, it)}><${Icon} n="grip" k=${2} /></button>`}
 			<button class="main-btn tt" onClick=${() => selMode ? toggleSel(it.uid) : it.missing ? toast('That file is gone from the card') : builtin ? playLiked(i) : playItem(i)} onContextMenu=${e => { if (matchMedia('(hover: hover)').matches) { e.preventDefault(); (builtin ? likedMenu : rowMenu)(it, i, { x: e.clientX, y: e.clientY }); } }}>
 				<span class="tile"><${Art} seed=${it.p || it.net} kind=${k} /></span>
 				<span class="grow"><div class="fn ell">${titleFor(it.p || it.net || '', it.title)}</div>
-					<div class="fm">${cur && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />Playing</span>`}${it.missing && html`<span class="chip red tiny">Gone</span>`}${it.net && !it.missing && html`<span class="chip tiny"><${Icon} n="network" k=${1} />handheld only</span>`}<span class="ell">${it.net ? baseName(dirName(it.net)) : baseName(dirName(it.p))}</span></div></span>
+					<div class="fm">${cur && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />재생 중</span>`}${it.missing && html`<span class="chip red tiny">Gone</span>`}${it.net && !it.missing && html`<span class="chip tiny"><${Icon} n="network" k=${1} />handheld only</span>`}<span class="ell">${it.net ? baseName(dirName(it.net)) : baseName(dirName(it.p))}</span></div></span>
 				${it.duration > 0 && html`<span class="dur">${fmtTime(it.duration)}</span>`}</button>
-			${builtin && !selMode && html`<button class="ib like on" aria-label=${'Unlike ' + it.title} title="Unlike" onClick=${() => remove(new Set([it.uid]))}><${Icon} n="heart" k=${2} /></button>`}
+			${builtin && !selMode && html`<button class="ib like on" aria-label=${'Unlike ' + it.title} title="좋아요 취소" onClick=${() => remove(new Set([it.uid]))}><${Icon} n="heart" k=${2} /></button>`}
 			${!selMode && html`<button class="ib more" aria-label=${'More about ' + it.title} aria-haspopup="dialog" onClick=${e => (builtin ? likedMenu : rowMenu)(it, i, e.currentTarget)}><${MoreDots} /></button>`}</div>`; })}</div></div>
 		${selMode && html`<div class="selbar box surface" role="toolbar" aria-label="Selection"><div class="acts">
 			<button class="btn sm sb" onClick=${() => { setSelMode(false); setSel(new Set()); }} aria-label="Done selecting"><${Icon} n="cross" k=${2} /><span class="lbl" aria-live="polite">${sel.size} selected</span></button>
-			${sel.size < items.length ? html`<button class="btn sm sb" onClick=${() => setSel(new Set(items.map(x => x.uid)))}><${Icon} n="box-on" k=${2} /><span class="lbl">All</span></button>` : html`<button class="btn sm sb" onClick=${() => setSel(new Set())}><${Icon} n="box" k=${2} /><span class="lbl">None</span></button>`}
+			${sel.size < items.length ? html`<button class="btn sm sb" onClick=${() => setSel(new Set(items.map(x => x.uid)))}><${Icon} n="box-on" k=${2} /><span class="lbl">전체</span></button>` : html`<button class="btn sm sb" onClick=${() => setSel(new Set())}><${Icon} n="box" k=${2} /><span class="lbl">없음</span></button>`}
 			<button class="btn sm danger sb" disabled=${!sel.size} onClick=${() => remove(sel)}><${Icon} n=${builtin ? 'heart-o' : 'trash'} k=${2} /><span class="lbl">${builtin ? 'Unlike' : 'Remove'}</span></button></div></div>`}`}
 		<div class="sr" aria-live="assertive">${live}</div></div>`;
 }

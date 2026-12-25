@@ -39,7 +39,7 @@ async function chooseCard(kind, cards) {
 	let card = defaultCard(cards, kind);
 	if (cards.length > 1) {
 		const pick = await ask('Upload to ' + NAMES[kind], 'Choose the card. The ' + NAMES[kind] + ' folder is made there if it is missing.',
-			{ buttons: [{ label: 'Cancel', value: null }, ...cards.map(c => ({ label: c.name + (c[kind] ? '' : ' (new folder)'), value: c, cls: c === card ? 'primary' : '', focus: c === card }))] });
+			{ buttons: [{ label: '취소', value: null }, ...cards.map(c => ({ label: c.name + (c[kind] ? '' : ' (new folder)'), value: c, cls: c === card ? 'primary' : '', focus: c === card }))] });
 		if (!pick) return null;
 		card = pick;
 	}
@@ -50,7 +50,7 @@ export async function uploadToSection(kind, cards) {
 	const card = await chooseCard(kind, cards);
 	if (!card) return;
 	const mode = await ask('Upload ' + NAMES[kind], 'Pick files, or a whole folder (it keeps its folders, so an album stays an album).',
-		{ buttons: [{ label: 'Cancel', value: null }, { label: 'Folder', value: 'dir' }, { label: 'Files', value: 'files', cls: 'primary', focus: true }] });
+		{ buttons: [{ label: '취소', value: null }, { label: '폴더', value: 'dir' }, { label: '파일', value: 'files', cls: 'primary', focus: true }] });
 	if (!mode) return;
 	const inp = document.createElement('input');
 	inp.type = 'file';

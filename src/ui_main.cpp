@@ -127,8 +127,8 @@ namespace bp
 
 	std::string Ui::modeLabel(const Player& p) const
 	{
-		if (!p.settings.shuffle) return p.settings.loop == LOOP_OFF ? "In order" : loopLabel(p.settings.loop);
-		return p.settings.loop == LOOP_ALL ? "무작위 재생" : p.settings.loop == LOOP_ONE ? "Shuffle \xC2\xB7 Loop one" : "Shuffle \xC2\xB7 Once through";
+		if (!p.settings.shuffle) return p.settings.loop == LOOP_OFF ? "순서대로" : loopLabel(p.settings.loop);
+		return p.settings.loop == LOOP_ALL ? "무작위 재생" : p.settings.loop == LOOP_ONE ? "무작위 · 한 곡 반복" : "무작위 · 한 번 재생";
 	}
 
 	bool Ui::photoKey(Button b, Player& p)
@@ -147,7 +147,7 @@ namespace bp
 		case Button::Left: case Button::L: if (!p.prev()) p.osd("첫 번째 항목입니다"); return true;
 		case Button::Right: case Button::R: if (!p.next()) p.osd("마지막 항목입니다"); return true;
 		case Button::Up: case Button::Down: photoZoomTo(stepZoom(v.zoom, b == Button::Up ? 1 : -1), v.panX, v.panY, p); return true;
-		case Button::L3: p.rotatePhoto(); p.osd("Turned " + std::to_string(p.photo().rotate) + "°", 800); return true;
+		case Button::L3: p.rotatePhoto(); p.osd("회전 " + std::to_string(p.photo().rotate) + "°", 800); return true;
 		case Button::X: case Button::Y: return true;	// (X opens More, above, before this)
 		default: return false;	// B and START: as over a video
 		}
@@ -156,7 +156,7 @@ namespace bp
 	void Ui::photoZoomTo(double zoom, double panX, double panY, Player& p)
 	{
 		p.setPhotoView(zoom, panX, panY);
-		p.osd("Zoom " + std::to_string((int)std::lround(p.photo().zoom * 100)) + "%", 800);
+		p.osd("확대 " + std::to_string((int)std::lround(p.photo().zoom * 100)) + "%", 800);
 	}
 
 	Ui::Rect Ui::thumbRect(const Player& p) const
@@ -248,7 +248,7 @@ namespace bp
 		const Player::PhotoView& v = p.photo();
 		if (!p.error.empty())
 		{
-			drawText("This photo can't be shown:", 0, DANGER, pan.x + 12, pan.y + 12, pan.w - 24);
+			drawText("사진을 표시할 수 없습니다:", 0, DANGER, pan.x + 12, pan.y + 12, pan.w - 24);
 			drawText(p.error, 0, DANGER, pan.x + 12, pan.y + 40, pan.w - 24);
 		}
 		else if (p.thumbW > 0)
@@ -281,22 +281,22 @@ namespace bp
 			}
 		}
 		else if (p.thumbPending()) drawText("로딩 중" + std::string(SDL_GetTicks() / 400 % 4, '.'), 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
-		else drawText("No preview", 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
+		else drawText("미리보기 없음", 1, DIM, pan.x + pan.w / 2, pan.y + pan.h / 2 - 12, 0, 2);
 
 		// under the pan area: the zoom and the size; how to use it
-		std::string zoom = "Zoom " + std::to_string((int)std::lround(v.zoom * 100)) + "%";
+		std::string zoom = "확대 " + std::to_string((int)std::lround(v.zoom * 100)) + "%";
 		if (p.photoWidth() > 0) zoom += "   " + std::to_string(p.photoWidth()) + " x " + std::to_string(p.photoHeight());
 		drawText(zoom, 0, TEXT, pan.x, pan.y + pan.h + 10, pan.w);
-		drawText(maxPan(sc.x) > 0 || maxPan(sc.y) > 0 ? (p.settings.dragBox ? "Drag the box · double-tap: zoom out" : "Drag to move · double-tap: zoom out")
-			: "Double-tap: zoom in",
+		drawText(maxPan(sc.x) > 0 || maxPan(sc.y) > 0 ? (p.settings.dragBox ? "상자 드래그 · 두 번 터치: 축소" : "드래그 이동 · 두 번 터치: 축소")
+			: "두 번 터치: 확대",
 			0, DIM, pan.x, pan.y + pan.h + 36, pan.w);
 
 		bool hints = p.settings.buttonHotkeys;
 		struct { const char* label; const char* hint; bool off; } btns[PHOTO_BTNS] = {
 			{"이전", "L", p.index() == 0},
 			{"다음", "R", p.index() + 1 >= p.count()},
-			{"Zoom -", "DOWN", v.zoom <= 1.001},
-			{"Zoom +", "UP", v.zoom >= MAX_ZOOM - 0.001},
+			{"축소", "DOWN", v.zoom <= 1.001},
+			{"확대", "UP", v.zoom >= MAX_ZOOM - 0.001},
 			{"Rotate", "L3", false},
 			{v.fill ? "채우기" : "맞춤", "", false},
 			{"정보", "", false},
@@ -320,7 +320,7 @@ namespace bp
 
 		drawLeave(p);
 		// along the bottom, beside it: what A does here
-		if (hints) drawTextMid("A", 0, ACCENT, 24, 450), drawTextMid("Zoom to 2x, or the whole photo", 0, DIM, 24 + (int)std::lround(textWidth("A", 0) / sx) + 7, 450, 400);
+		if (hints) drawTextMid("A", 0, ACCENT, 24, 450), drawTextMid("2배 확대 또는 전체 사진 보기", 0, DIM, 24 + (int)std::lround(textWidth("A", 0) / sx) + 7, 450, 400);
 	}
 
 	void Ui::drawLeave(const Player& p)

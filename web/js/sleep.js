@@ -33,12 +33,12 @@ function SleepSheet({ close }) {
 	const pick = f => () => { close(); f(); };
 	return html`<${Modal} cls="sheet sleep-sheet" label="Sleep timer" raw=${true} onClose=${close}>
 		<div class="sheet-head"><span class="tile xs"><${Icon} n="clock" k=${2} /></span>
-			<div class="grow"><div class="t">Sleep timer</div><div class="s">${on ? leftWords(sl) : 'Off'}</div></div></div>
+			<div class="grow"><div class="t">취침 타이머</div><div class="s">${on ? leftWords(sl) : 'Off'}</div></div></div>
 		<div class="sleep-body"><div class="kicker">Pause the handheld after</div>
 			<div class="sleep-chips">${LENGTHS.map(m => html`<button class=${'sleep-chip' + (sl.kind === 'min' && sl.minutes === m ? ' on' : '')} aria-pressed=${sl.kind === 'min' && sl.minutes === m} onClick=${pick(() => sleepSet(m))}>${m} min</button>`)}
 				<button class=${'sleep-chip' + (sl.kind === 'end' ? ' on' : '')} aria-pressed=${sl.kind === 'end'} onClick=${pick(sleepEnd)}>This ${sl.word || 'song'}</button></div>
 			${on && html`<div class="sleep-keys"><button class="btn primary" onClick=${pick(sleepSnooze)}><${Icon} n="plus" k=${2} />${sl.snooze} more min</button>
-				<button class="btn" onClick=${pick(sleepOff)}><${Icon} n="cross" k=${2} />Timer off</button></div>
+				<button class="btn" onClick=${pick(sleepOff)}><${Icon} n="cross" k=${2} />타이머 끔</button></div>
 				${sl.at && html`<p class="dim sleep-at">Pauses at ${sl.at}.</p>`}`}</div></${Modal}>`;
 }
 
@@ -46,13 +46,13 @@ function SleepSheet({ close }) {
 export function SleepRow() {
 	const sl = sleepOf(), on = sl.kind !== 'off';
 	return html`<button class=${'sleep-row box' + (on ? ' on' : '')} aria-haspopup="dialog" onClick=${() => openSleepSheet()}>
-		<${Icon} n="clock" k=${2} /><span class="grow">Sleep timer</span><span class="sleep-left">${leftWords(sl)}</span></button>`;
+		<${Icon} n="clock" k=${2} /><span class="grow">취침 타이머</span><span class="sleep-left">${leftWords(sl)}</span></button>`;
 }
 
 // a desktop's width: a key at the right end of the player bar, reading what is left while one runs
 export function SleepKey() {
 	const sl = sleepOf(), on = sl.kind !== 'off';
-	return html`<button class=${'ib opt sleep-key' + (on ? ' on' : '')} aria-label=${on ? 'Sleep timer: ' + leftWords(sl) : 'Sleep timer'} title="Sleep timer"
+	return html`<button class=${'ib opt sleep-key' + (on ? ' on' : '')} aria-label=${on ? 'Sleep timer: ' + leftWords(sl) : 'Sleep timer'} title="취침 타이머"
 		aria-haspopup="dialog" onClick=${() => openSleepSheet()}><${Icon} n="clock" k=${2} />${on && html`<span>${sl.label}</span>`}</button>`;
 }
 
@@ -61,8 +61,8 @@ export function SleepKey() {
 export function SleepWarnCard() {
 	const s = useStore(), sl = sleepOf();
 	if (!sl.warn || s.conn === 'down') return null;
-	const words = sl.kind === 'end' ? 'Sleeping after this ' + (sl.word || 'song') + ' · ' + sl.label : 'Sleeping in ' + sl.label;
+	const words = sl.kind === 'end' ? 'Sleeping after this ' + (sl.word || 'song') + ' · ' + sl.label : '절전까지 ' + sl.label;
 	return html`<div class="sleep-warn box surface" role="alert"><${Icon} n="clock" k=${2} /><span class="grow">${words}</span>
 		<button class="btn sm primary" onClick=${sleepSnooze}>${sl.snooze} more min</button>
-		<button class="btn sm" onClick=${sleepOff}>Timer off</button></div>`;
+		<button class="btn sm" onClick=${sleepOff}>타이머 끔</button></div>`;
 }

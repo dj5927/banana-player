@@ -19,5 +19,19 @@
 설치 시 또는 앱 실행 시 다운로드하지 않습니다. 라이선스 전문은 assets/fonts/licenses/와 설치 패키지에 포함됩니다.
 
 ## 관리
-원본 업데이트는 별도 브랜치에서 merge하고, `tools/localize-kr.py`의 정확한 문자열 카탈로그를 검토한 뒤 다시 적용합니다.
+원본 업데이트는 별도 브랜치에서 merge하고, `tools/localize-kr.py`와 `tools/localize-web-kr.py`의 정확한 문자열 카탈로그를 검토한 뒤 다시 적용합니다. 원본과 충돌 시 자동 릴리즈하지 않고 변경된 필드, 설명, 문자열을 수동 검토합니다. 원본과 한글판 설정 폴더는 계속 분리합니다.
 테스트/ARM64 빌드가 성공하기 전에는 release/Store 배포를 하지 않습니다. 웹 대시보드 및 긴 설명의 일부 영문은 후속 한글화가 필요할 수 있습니다.
+
+```sh
+# 독립 검토 브랜치에서만 업데이트하여 원본과의 충돌을 검토
+git remote add upstream https://github.com/tonywei92/banana-player.git # 최초 한 번
+git fetch upstream
+git switch -c kr/upstream-review
+git merge --no-commit --no-ff upstream/main
+# 충돌이 없거나 모두 직접 해결한 후:
+python3 tools/localize-kr.py
+python3 tools/localize-web-kr.py
+bash tools/fetch-kr-fonts.sh
+python3 tools/test-kr.py
+# 새 코드와 라이선스, 배포 ID/경로, UI 변경을 검토하고 CI 통과 후에만 릴리즈
+```

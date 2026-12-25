@@ -1,874 +1,1002 @@
-Back	뒤로
-More	더 보기
-Open	열기
-Off	끔
-On	켬
-Close	닫기
-Move	이동
-Cancel	취소
-Search	검색
-Sections	메뉴
-Choose	선택
-Page	페이지
-Try again	다시 시도
-Books	책
-Browse Files	파일 탐색
-View	보기
-Delete	삭제
-Play	재생
-Videos	동영상
-Settings	설정
-Web dashboard	웹 대시보드
-Info	정보
-Tab	탭
-Files	파일
-Music	음악
-Home	홈
-Change	변경
-Read	읽기
-None	없음
-Quit	종료
-Paused	일시 정지
-Shuffle	무작위 재생
-Unknown artist	알 수 없는 아티스트
-Chapter	챕터
-Network	네트워크
-Edit	편집
-Playlists	재생 목록
-Light	밝게
-All	전체
-Resume	이어보기
-Done	완료
-Zoom	확대
-Manga	만화
-Pause	일시 정지
-Unknown album	알 수 없는 앨범
-Normal	보통
-Address	주소
-Show in folder	폴더에서 보기
-Unlike	좋아요 취소
-Press again	한 번 더 누르기
-Refresh	새로 고침
-This folder is read only	읽기 전용 폴더입니다
-Is the card read only?	SD 카드가 읽기 전용인가요?
-Scroll	스크롤
-Name	이름
-Select	선택
-Download	다운로드
-Up	위로
-Series	작품
-Albums	앨범
-Brightness	밝기
-Folder	폴더
-Recent	최근
-Extensions	확장 기능
-Quick settings	빠른 설정
-Kind	종류
-Now playing	재생 중
-Like	좋아요
-Video	영상
-Size	크기
-Add	추가
-Save	저장
-Password	비밀번호
-Artists	아티스트
-Reading the cards	SD 카드 읽는 중
-Remove	제거
-Console UI	콘솔 UI
-Nothing played yet	재생 기록이 없습니다
-Banana Player	바나나플레이어
-Now	지금
-Speed	배속
-Playing	재생 중
-Manage extensions	확장 기능 관리
-Copy	복사
-Subtitles	자막
-On card	SD 카드
-User	사용자
-Filter	필터
-Type	유형
-Chapters	챕터
-Songs	곡
-Picture	화면
-Manga settings	만화 설정
-Group	그룹
-No chapters	챕터가 없습니다
-Main menu	메인 메뉴
-Open Files	파일 열기
-Volume	음량
-Turn	넘기기
-Next	다음
-Check	확인
-File	파일
-Server	서버
-Source	소스
-Fill	채우기
-Bookmarks	책갈피
-Results	검색 결과
-Options	옵션
-Loading	로딩 중
-Update	업데이트
-List	목록
-Add a catalog	카탈로그 추가
-Nothing to play here	재생할 파일이 없습니다
-Player	플레이어
-Book	책
-Contents	목차
-Text	텍스트
-Find	찾기
-All recent	전체 최근 항목
-Play from the start	처음부터 재생
-Show hidden folders	숨긴 폴더 표시
-Stopped	재생 정지
-Pages	페이지
-Cancelled: nothing was changed	취소됨: 변경 사항 없음
-Cancelled	취소됨
-Audio	오디오
-Queued	대기 중
-Failed	실패
-Retry	다시 시도
-Read only	읽기 전용
-Add connection	연결 추가
-Find on the network	네트워크 검색
-Test	테스트
-Source not installed	소스 미설치
-Library	라이브러리
-Folders	폴더
-Playlist	재생 목록
-Play from here	여기부터 재생
-New playlist	새 재생 목록
-No Wi-Fi	Wi-Fi 연결 없음
-Width	너비
-Fullscreen	전체 화면
-Page fit	페이지 맞춤
-Hide	숨기기
-Show in Files	파일에서 보기
-Saved	저장됨
-Test connection	연결 테스트
-Stop	정지
-Off in incognito	시크릿 모드에서 끔
-Turn off	끄기
-Installed	설치됨
-Empty	비어 있음
-Later	나중에
-Accept	승인
-Nothing here	항목이 없습니다
-No books yet	책이 없습니다
-Manga reader	만화 뷰어
-Set	설정
-Warm	따뜻하게
-Liked	좋아요
-No connections yet	연결이 없습니다
-Continue	계속
-Go to it	이동
-In browser	브라우저에서
-Browser	브라우저
-One screen	한 화면
-Go	이동
-Filters	필터
-Popular	인기
-Latest	최신
-Song	곡
-Where	위치
-Downloads	다운로드
-Resume all	모두 계속
-Pause all	모두 정지
-Downloading	다운로드 중
+ Nothing was changed: you have\s	 변경 사항 없음. 현재 버전:\s
+ bookmarked	 책갈피
+ is out	 새 버전이 나왔습니다
+ is ready	 준비 완료
+ pages	 페이지
+ · charging	 · 충전 중
+, unchanged. Log: log.txt in the state folder.	, 변경되지 않았습니다. 설정 폴더의 log.txt를 확인하세요.
+. Downloads the new version, then Restart now.	. 새 버전을 내려받고 재시작합니다.
+1 minute	1분
+1 of 2	1 / 2
+12-hour	12시간
+15 seconds	15초
+2 minutes	2분
+2 of 2	2 / 2
+24-hour	24시간
+30 seconds	30초
+5 minutes	5분
+A card that’s out? Put it back first	SD 카드가 빠졌다면 먼저 다시 넣으세요
+A chapter has no pages	챕터에 페이지가 없습니다
+A chapter opens on both screens. SELECT leaves.	챕터를 두 화면으로 엽니다. SELECT로 종료합니다.
+A chapter’s pages didn’t come	챕터 페이지를 받지 못했습니다
+A comic	만화
+A copy, a move, a chapter download or an update keeps the handheld from sleeping on its own until it is done. Off: it may sleep in the middle.	파일 복사, 이동, 챕터 다운로드 또는 업데이트가 완료될 때까지 자동 절전을 방지합니다.
+A folder can’t go into itself.	폴더를 자기 자신 안으로 이동할 수 없습니다.
+A look on every video: Sharpen, Soften, Scanlines, S-Video or Retro. The Picture chip on a video chooses it too, with its strength, or for that video only. Songs and photos are left as they are. Drawn by the GPU.	모든 영상에 선명도, 부드럽게, 스캔라인, S-Video 또는 레트로 효과를 적용합니다. 영상별 효과 강도 조절도 가능합니다.
+A main menu of big tiles; every page	큰 타일 방식의 메인 메뉴
+A main menu; every page the whole width	메인 메뉴 및 전체 너비 표시
+A name starting with a dot would be hidden	마침표로 시작하는 이름은 숨김 처리됩니다
+A page didn’t come	페이지를 불러오지 못했습니다
+A page didn’t load	페이지 로딩 실패
+A page didn’t load · A: try again	페이지 로딩 실패 · A: 다시 시도
+A password is sealed on Save and never shown again.	저장하면 비밀번호는 암호화되어 다시 표시되지 않습니다.
+A plays	A · 재생
+A room or hall around music (not videos). A opens it	음악의 공간음향 효과입니다. A를 눌러 엽니다.
+A screenful	한 화면
+A shared folder on your Wi-Fi. Opened from Network, it lists like any folder on the card.	Wi-Fi의 공유 폴더입니다. 네트워크에서 열면 SD 카드 폴더처럼 탐색할 수 있습니다.
+A song's art, blurred and tinted by the theme's own ground, lies behind the player and the top screen. Every key, chip and word keeps the theme's colours; a grey or clashing art falls back to the plain ground.	앨범 아트를 흐리게 처리해 재생 화면과 상단 화면의 배경에 표시합니다. 테마에 맞지 않는 이미지는 기본 배경으로 표시합니다.
+A title too long for its place moves along after a moment, twice, then rests at its start. Off: it is cut with “…”.	긴 제목은 잠시 뒤 두 번 스크롤됩니다. 끄면 말줄임표로 생략됩니다.
+A video opens where you stopped. Songs always start at the beginning.	영상을 마지막 재생 위치에서 엽니다. 음악은 항상 처음부터 재생됩니다.
 About	앱 정보
-Select files	파일 선택
-Edit connection	연결 편집
-Your cards	SD 카드
-Search this catalog	카탈로그 검색
-On this handheld	이 기기에서
-Obsolete	이전 버전
-Browse	탐색
+Accept	승인
+Access	권한
+Add	추가
+Add a bookmark here	현재 위치에 책갈피 추가
+Add a catalog	카탈로그 추가
+Add a catalog…	카탈로그 추가…
+Add connection	연결 추가
+Add files	파일 추가
+Add files…	파일 추가…
+Add folder	폴더 추가
+Add folder…	폴더 추가…
 Add server	서버 추가
-Sources	소스
-This chapter has no pages	챕터에 페이지가 없습니다
-Get	가져오기
-Recent searches	최근 검색
-Search library	라이브러리 검색
-Tick	체크
-Type a name	이름 입력
-Fit	맞춤
-Hold	들고 보는 방향
-Hinge gap	힌지 간격
-Light & filter	밝기 및 필터
-No such series	작품이 없습니다
-Random	무작위
-Play / open	재생 / 열기
-In	포함
-History	기록
-Vertical scroll	세로 스크롤
-Drag to scroll	드래그하여 스크롤
-No network support in this build	이 빌드는 네트워크를 지원하지 않습니다
-Serif	명조
-Sans	고딕
-Mono	고정폭
-Pixel	픽셀
+Add this folder	이 폴더 추가
+Add this one	이 항목 추가
+Add to playlist	재생 목록에 추가
+Add to playlist…	재생 목록에 추가…
+Add to…	추가…
+Added to Liked	좋아요에 추가됨
+Adding repository…	저장소 추가 중…
+Address	주소
+Adjust	조정
+Adult sources	성인용 소스
+Album	앨범
+Album art only	앨범 아트만
+Albums	앨범
+Albums, songs	앨범, 음악
+All	전체
+All / none	전체 / 해제
+All recent	전체 최근 항목
+All unread	미열람 전체
+Already up to date	이미 최신 버전입니다
+Always	항상
+Ambient mode	분위기 모드
+Any repository URL, including ones ending in index.pb or index.min.json	index.pb 또는 index.min.json으로 끝나는 저장소 URL도 사용할 수 있습니다.
+Apply	적용
+Archive	압축 파일
+Art + visualizer	아트 + 시각화
+Artist	아티스트
+Artist ·\s	아티스트 ·\s
+Artists	아티스트
+As usual	기본 동작
+Ascending	오름차순
+Ask	물어보기
+Ask: opening Manga while a video plays asks first, and the video stops only when you say so (the same question as the Extensions page's Manga row). Stop: the video stops at once and Manga opens. A song or a photo never asks.	영상 재생 중 만화를 열 때 동영상을 중지할지 묻거나 즉시 중지할 수 있습니다. 음악이나 사진은 묻지 않습니다.
+Asking the server…	서버 요청 중…
+Aspect ratio	화면 비율
+Aspect:\s	화면 비율:\s
+Audio	오디오
+Audio delay	오디오 지연
+Audio track	오디오 트랙
+Audio:\s	오디오:\s
+Auto	자동
+Auto (	자동 (
+Autoplay	자동 재생
+Available	사용 가능
+Back	뒤로
+Back to Normal	기본 UI로 돌아가기
+Back to scrolling	스크롤로 돌아가기
+Banana Player	바나나플레이어
+Banana Player\s	바나나플레이어\s
+Banana Player closes.	바나나플레이어를 종료합니다.
+Battery\s	배터리\s
+Battery percentage	배터리 잔량 표시
+Biggest first	큰 파일순
+Black	검정
+Book	책
+Book (EPUB)	책 (EPUB)
+Book mode	책 모드
+Book, left	책 (왼쪽)
+Book, right	책 (오른쪽)
+Bookmark removed	책갈피 삭제됨
+Bookmark this page	현재 페이지에 책갈피
+Bookmarks	책갈피
+Bookmarks\s	책갈피\s
+Books	책
+Books, comics and documents on your cards.	SD 카드의 책, 만화, 문서입니다.
+Both show the same things; change it any time in Settings › Power & screens.	설정의 전원 및 화면에서 언제든 변경할 수 있습니다.
+Bottom brightness	하단 밝기
+Brightness	밝기
+Brightness & filter	밝기 및 필터
+Browse	탐색
+Browse Files	파일 탐색
+Browser	브라우저
+Built with	사용 기술
+Button hotkeys	버튼 단축키
+CAN'T PLAY	재생할 수 없습니다
+CAN’T PLAY	재생할 수 없습니다
 CJK pixel	CJK 픽셀
-Pixel CJK	CJK 픽셀
-Small	작게
-Medium	중간
+Cancel	취소
+Cancelled	취소됨
+Cancelled: nothing was changed	취소됨: 변경 사항 없음
+Can’t add repositories	저장소를 추가할 수 없습니다
+Can’t open it	열 수 없습니다
+Can’t open this file	이 파일을 열 수 없습니다
+Can’t put it here	여기에 놓을 수 없습니다
+Can’t put it there	해당 위치에 놓을 수 없습니다
+Catalog	카탈로그
+Catalog address	카탈로그 주소
+Catalog name	카탈로그 이름
+Catalogs	카탈로그
+Change	변경
+Change it any time in Settings › Power & screens.	설정의 전원 및 화면에서 변경할 수 있습니다.
+Changed	변경됨
+Chapter	챕터
+Chapter\s	챕터\s
+Chapter and page in Book	챕터 및 페이지 표시
+Chapters	챕터
+Check	확인
+Check automatically	자동 업데이트 확인
+Check for updates	업데이트 확인
+Check now	지금 확인
+Checked against its checksum. Restart now, or it's put in place at the next start.	체크섬 검증 완료. 지금 재시작하거나 다음 실행 시 적용합니다.
+Checking repositories…	저장소 확인 중…
+Chinese	중국어
+Choose	선택
+Choose a kind	유형 선택
+Choose again to delete it	다시 선택하면 삭제
+Choose again to remove	다시 선택하면 제거
+Choose chapters	챕터 선택
+Choose chapters…	챕터 선택…
+Clear	지우기
+Clear Recent	최근 기록 지우기
+Clear cache	캐시 지우기
+Clear failed	실패 항목 지우기
+Clear history	기록 지우기
+Clear missing	누락 항목 지우기
+Clear play history	재생 기록 지우기
+Clear recent searches	최근 검색 지우기
+Clear recent…	최근 기록 삭제…
+Clear selection	선택 해제
+Clock	시계
+Close	닫기
+Close all	모두 닫기
+Colours	색상
+Comes with Music	음악과 함께
+Comic	만화
+Comics and manga from files, servers and sources	파일, 서버, 소스의 만화 보기
+Comics need the Manga reader	만화 뷰어가 필요합니다
+Comics open as	만화 보기 방식
+Coming here starts nothing. An extension runs only once you open it.	확장 기능은 직접 열 때만 실행됩니다.
+Confirm	확인
+Connection	연결
+Console UI	콘솔 UI
+Console UI: the app opens on a main menu of big tiles, every page uses the whole screen, START opens the menu from anywhere and L2 / R2 step the sections. Normal: the sections are a rail at the left, START opens Settings.	콘솔 UI는 큰 타일 메인 메뉴이며 START로 열고 L2/R2로 영역을 바꿉니다. 기본 UI는 왼쪽 메뉴가 있으며 START로 설정을 엽니다.
+Contents	목차
+Continue	계속
+Continue reading	계속 읽기
+Contrast	대비
+Controls & screen	조작 및 화면
+Copy	복사
+Copy here	여기에 복사
+Copy videos, songs and books onto a card, or open the Web dashboard to send them from a computer.	SD 카드에 영상, 음악과 책을 복사하거나 웹 대시보드를 통해 PC에서 전송하세요.
+Copying	복사 중
+Copy…	복사…
+Couldn't ask the source	소스에 연결할 수 없습니다
+Couldn't read	읽기 실패
+Couldn't save Liked	좋아요 저장 실패
+Couldn't save it	저장하지 못했습니다
+Couldn't save the playlist	재생 목록을 저장하지 못했습니다
+Couldn’t ask the server	서버에 연결할 수 없습니다
+Couldn’t ask the source	소스에 연결할 수 없습니다
+Couldn’t ask the source for a chapter’s pages	소스에서 챕터 페이지를 요청하지 못했습니다
+Couldn’t ask the source for a page	소스에서 페이지를 요청하지 못했습니다
+Couldn’t change the folder	폴더를 변경하지 못했습니다
+Couldn’t check for new chapters	새 챕터 확인 실패
+Couldn’t copy it	복사 실패
+Couldn’t copy them	복사하지 못했습니다
+Couldn’t delete it	삭제하지 못했습니다
+Couldn’t delete the chapter	챕터 삭제 실패
+Couldn’t delete the series	작품 삭제 실패
+Couldn’t load it	불러오지 못했습니다
+Couldn’t move it	이동 실패
+Couldn’t move them	이동하지 못했습니다
+Couldn’t open it	열지 못했습니다
+Couldn’t read it	읽을 수 없습니다
+Couldn’t read the playlist	재생 목록을 읽지 못했습니다
+Couldn’t remove the repository	저장소를 삭제하지 못했습니다
+Couldn’t rename it	이름 변경 실패
+Couldn’t save the playlist	재생 목록을 저장하지 못했습니다
+Dark	어둡게
+Default	기본값
+Defaults	기본값
+Delete	삭제
+Delete connection	연결 삭제
+Delete from the card	SD 카드에서 삭제
+Delete playlist	재생목록 삭제
+Deleting	삭제 중
+Descending	내림차순
+Details	상세 정보
+Dim	어둡게
+Dim before turning off	화면 끄기 전 어둡게
+Dim the controls while reading	독서 중 조작 화면 어둡게
+Direction	방향
+Display	표시
+Don't ask again	다시 묻지 않기
+Done	완료
+Don’t ask again: stop the video without asking	다시 묻지 않고 영상 재생 중지
+Double-tap: zoom in	두 번 터치: 확대
+Download	다운로드
+Download it again from its series page	작품 페이지에서 다시 다운로드하세요
+Download queued	다운로드 대기 중
+Downloading	다운로드 중
+Downloading\s	다운로드 중\s
+Downloading…	다운로드 중…
+Downloads	다운로드
+Downloads from GitHub, checked before anything changes	GitHub에서 내려받고 검증 후 적용합니다
+Downloads paused	다운로드 일시 정지
+Downloads resumed	다운로드 재개됨
+Downloads the new version, then Restart now.	새 버전을 내려받은 뒤 재시작합니다.
+Drag moves	드래그 동작
+Drag the box to look around.	상자를 드래그하여 이동하세요.
+Drag the box · double-tap: zoom out	상자 드래그 · 두 번 터치: 축소
+Drag to move · double-tap: zoom out	드래그 이동 · 두 번 터치: 축소
+Drag to scroll	드래그하여 스크롤
+Duration	재생 시간
+Each opens whole	각각 전체 보기
+Edit	편집
+Edit catalog…	카탈로그 편집…
+Edit connection	연결 편집
+Edit playlist	재생 목록 편집
+Empties Recent. Press A twice. The places you stopped at are kept.	최근 기록을 비웁니다. A를 두 번 누르세요. 재생 위치는 유지됩니다.
+Empties the pages kept on the card. Press A twice.	SD 카드에 저장된 페이지 캐시를 비웁니다. A를 두 번 누르세요.
+Empty	비어 있음
+Encoding	문자 인코딩
+End of the slideshow	슬라이드쇼 종료
+English	영어
+Equalizer	이퀄라이저
+Error	오류
+Every song on your cards, by album and by artist, and your playlists.	앨범과 아티스트별 음악 및 재생 목록입니다.
+Every video on your cards, the unfinished ones first.	SD 카드의 동영상과 이어보기 목록입니다.
+Everything you played, newest first: videos, songs and books.	최근 재생한 영상, 음악, 책을 확인하세요.
+Exclude	제외
+Exit	종료
+Extension support isn’t installed	확장 기능 지원이 설치되지 않았습니다
+Extensions	확장 기능
+Failed	실패
+Failed: no connection	실패: 연결 없음
+Failed: the source didn’t answer	실패: 소스 응답 없음
+Fetching the chapter…	챕터 불러오는 중…
+File	파일
+File size	파일 크기
+Files	파일
+Files lists every folder.	파일에서 모든 폴더를 볼 수 있습니다.
+Files played from a network folder go in Recent too. Off: they're left out, and the ones there now go.	네트워크 폴더에서 재생한 파일도 최근 항목에 표시합니다. 끄면 기존 네트워크 기록도 제거됩니다.
+Fill	채우기
+Filter	필터
+Filters	필터
+Find	찾기
+Find a song, an album, an artist, a video or a book on your cards by its name.	음악, 앨범, 아티스트, 영상, 책의 이름으로 검색합니다.
+Find on the network	네트워크 검색
+Find stopped	검색 중지
+Find…	찾기…
+Fit	맞춤
+Fit page	페이지 맞춤
+Fit width	너비 맞춤
+Five sizes. Medium is the smallest that reads comfortably on the handheld.	글자 크기를 5단계로 조정합니다.
+Fold	접기
+Folder	폴더
+Folder ·\s	폴더 ·\s
+Folders	폴더
+Folders named Videos, Music and Books fill those sections by themselves; or send files from a phone.	Videos, Music, Books 폴더를 자동 분류합니다. 휴대폰에서 파일을 전송할 수도 있습니다.
+Font	글꼴
+For the last 5 seconds of Screen off's timer this screen dims smoothly to a third of its brightness, as a phone does before it turns off. A press or a touch then only brings it back. Turned off by hand: no warning.	화면 꺼짐 5초 전 밝기를 서서히 3분의 1로 줄입니다. 버튼 또는 터치하면 화면이 돌아옵니다.
+Found on this network	네트워크에서 찾음
+Found “	찾음: “
+Fullscreen	전체 화면
+Fullscreen only	전체 화면 전용
+Gamma	감마
+Get	가져오기
+Get help	도움말
+Getting the chapter…	챕터 가져오는 중…
+Go	이동
+Go to	이동
+Go to it	이동
+Go up	상위 폴더
+Group	그룹
+Handheld	휴대기기
+Held sideways in Book, both pages dim for the last 5 seconds and then turn off after that long untouched, music playing or not. A touch or any button brings them back.	책 모드에서 지정 시간 동안 조작하지 않으면 양쪽 화면을 서서히 어둡게 하고 끕니다. 버튼이나 터치로 다시 켭니다.
+Held sideways, top screen right	가로로 돌려 상단 화면을 오른쪽에
+Here	여기
+Hidden	숨김
+Hide	숨기기
+Hide folder	폴더 숨기기
+Hinge gap	힌지 간격
+History	기록
+History is off	기록 저장이 꺼져 있습니다
+History off	기록 꺼짐
+History on	기록 켜짐
+Hold	들고 보는 방향
+Home	홈
+How a series opens until you pick one for it (X while reading).	작품을 처음 열 때의 기본 읽기 모드를 정합니다. 독서 중 X에서 변경할 수 있습니다.
+How far apart the lines are.	줄 사이의 간격을 조정합니다.
+How far the volume keys go: past 100% the player turns the sound up itself (louder than the handheld's own top, a little rougher on loud parts). Over 120% can damage your hearing and the speakers.	음량 키의 최대 값입니다. 100% 이상은 소프트웨어 증폭으로 큰 소리에서 왜곡될 수 있습니다. 120%를 넘으면 청력과 스피커에 손상을 줄 수 있습니다.
+How much longer it plays when you press A in the sleep timer's last minute.	취침 타이머 종료 1분 전에 A를 눌렀을 때 연장되는 시간입니다.
+How plain subtitles (SRT, VTT...) look. Styled ones (ASS) keep theirs.	일반 자막(SRT, VTT 등)의 모양입니다. ASS 자막은 원래 스타일을 유지합니다.
+How should the app look?	어떤 화면 구성을 사용할까요?
+How smoothly the visualizers move: 60 is smoothest, 30 lightest on the battery.	시각화 프레임률입니다. 60은 가장 부드럽고 30은 배터리를 아낍니다.
+How to add	추가 방법
+Ignored	무시
+In	포함
+In Book, a double page is cut down the middle, half on each screen. Off: it shows whole on one.	책 모드에서 넓은 페이지를 중앙으로 나눠 두 화면에 각각 표시합니다. 끄면 한 화면에 모두 표시합니다.
+In Book, a turn slides the pages across both screens. Quick turns in a row are never slowed by it. Off: the pages change at once.	책 모드에서 페이지가 양쪽 화면으로 미끄러지며 넘어갑니다. 끄면 즉시 전환합니다.
+In browser	브라우저에서
+In order	순서대로
+Include	포함
+Incognito	시크릿 모드
+Incognito mode	시크릿 모드
+Incognito off	시크릿 모드 꺼짐
+Incognito on	시크릿 모드 켜짐
+Info	정보
+Install	설치
+Installed	설치됨
+Installed from the BananaOS Store: the Store updates it	BananaOS 스토어 설치판: 스토어에서 업데이트합니다
+Installing…	설치 중…
+Is the card full or read only?	SD 카드의 공간이 부족하거나 읽기 전용인가요?
+Is the card read only?	SD 카드가 읽기 전용인가요?
+Is the card still in?	SD 카드가 연결되어 있나요?
+It can't be read	읽을 수 없습니다
+It is removed from the card for good.	SD 카드에서 영구 삭제됩니다.
+It isn't there any more	더 이상 존재하지 않습니다
+It isn’t there any more	항목이 더 이상 없습니다
+It was deleted. Add it again in Network.	삭제되었습니다. 네트워크에서 다시 추가하세요.
+It was moved or deleted meanwhile.	이미 이동되었거나 삭제되었습니다.
+It works	연결 성공
+It's already here	이미 여기에 있습니다
+Its file may be damaged, or the card read only.	파일이 손상되었거나 SD 카드가 읽기 전용일 수 있습니다.
+Its folder\s	폴더:\s
+Its list is gone	목록이 사라졌습니다
+Its source isn’t installed now	현재 소스가 설치되어 있지 않습니다
+It’s not on a card now	SD 카드에 해당 항목이 없습니다
+It’s playing	현재 재생 중입니다
+Japanese	일본어
+Keep Banana Player open	바나나플레이어 계속 열기
+Keep holding...	계속 누르세요...
+Keep play history	재생 기록 저장
+Keep playing	계속 재생
+Keep zoom between photos	사진 확대 배율 유지
+Keeps Recent. Turning it off also deletes the history.	최근 재생 기록을 저장합니다. 끄면 기록도 삭제됩니다.
+Keeps each file's audio track. A new file starts in the language you chose last.	파일별 오디오 트랙을 기억합니다. 새 파일은 마지막으로 선택한 언어로 재생합니다.
+Keeps each file's subtitles. A new file starts in the language you chose last.	파일별 자막을 기억합니다. 새 파일은 마지막으로 선택한 언어로 시작합니다.
+Kept for the next document	다음 문서에도 유지됩니다
+Kind	종류
+Korean	한국어
+Language	언어
+Languages	언어
 Large	크게
 Larger	더 크게
 Largest	가장 크게
-Wide	넓게
-Match theme	테마에 맞춤
-Dark	어둡게
-Sepia	세피아
-Black	검정
-Book mode	책 모드
-Turn on	켜기
-Press again to clear	한 번 더 눌러 지우기
-Install	설치
-Keep playing	계속 재생
-Clear	지우기
-Equalizer	이퀄라이저
-Restart now	지금 다시 시작
-This is the first one	첫 번째 항목입니다
-This is the last one	마지막 항목입니다
-Handheld	휴대기기
-Found on this network	네트워크에서 찾음
-Sleep	절전
-Go up	상위 폴더
-Sleep timer	취침 타이머
-Timer off	타이머 끔
-Today	오늘
-Welcome	환영합니다
-Progress	진행률
-Back to scrolling	스크롤로 돌아가기
-Its folder\s	폴더:\s
-Nothing liked yet	좋아요한 항목 없음
-Songs and videos	음악과 영상
-Remove from Recent	최근에서 삭제
-Removed from Recent	최근 항목에서 삭제됨
-Recent cleared	최근 기록 삭제됨
-Comics need the Manga reader	만화 뷰어가 필요합니다
-Turn it on in Extensions to read CBZ and CBR files.	확장 기능에서 만화 뷰어를 켜면 CBZ와 CBR을 읽을 수 있습니다.
-Here	여기
-Opening	여는 중
-Copying	복사 중
-Move here	여기로 이동
-Photo	사진
-Comic	만화
-Book (EPUB)	책 (EPUB)
-Path	경로
-Length	길이
-This chapter	현재 챕터
-Retry failed	재시도 실패
-Download it again from its series page	작품 페이지에서 다시 다운로드하세요
-No chapters to download	다운로드할 챕터 없음
-Download queued	다운로드 대기 중
-Playback	재생
-Photos	사진
-Reading	독서
-Updates	업데이트
-None yet	아직 없음
-Port	포트
-Share	공유
-Search this source	소스 검색
-Clear recent searches	최근 검색 지우기
-Try another	다른 항목 시도
-No playlists yet	재생 목록 없음
-Put here	여기에 넣기
-Add files	파일 추가
-Add folder	폴더 추가
-Playlists aren't available	재생 목록을 사용할 수 없습니다
-Contrast	대비
-Saturation	채도
-Gamma	감마
-Fullscreen only	전체 화면 전용
+Last opened	최근 열기
+Last played	마지막 재생
+Later	나중에
+Latest	최신
 Layout	레이아웃
-Top screen right	상단 화면 오른쪽
-Top screen left	상단 화면 왼쪽
-Reading mode	읽기 모드
-On turn	페이지 넘길 때
-Always	항상
-Yes	예
-No	아니요
-Remove this bookmark	이 책갈피 삭제
-Bookmark this page	현재 페이지에 책갈피
-Bookmark removed	책갈피 삭제됨
-Changed	변경됨
-Nothing playing	재생 중인 항목 없음
-Manga engine ready	만화 엔진 준비
-Available	사용 가능
-Repositories	저장소
-Nothing is missing	누락된 항목 없음
-Remove missing	누락 항목 제거
-How to add	추가 방법
-Right to left	오른쪽에서 왼쪽
-Left to right	왼쪽에서 오른쪽
-Sign in	로그인
-User name	사용자 이름
-Testing...	테스트 중...
-It works	연결 성공
-Search again	다시 검색
-Tight	좁게
-Loose	넓게
-Narrow	좁게
-Warmer	더 따뜻하게
-Dim	어둡게
-Font	글꼴
-Text size	글자 크기
-Line spacing	줄 간격
-Margins	여백
-Colours	색상
-Brightness & filter	밝기 및 필터
-Encoding	문자 인코딩
-Go to	이동
-Page turn	페이지 넘김
-Find…	찾기…
-Fold	접기
-Auto (	자동 (
-Everything you played, newest first: videos, songs and books.	최근 재생한 영상, 음악, 책을 확인하세요.
-Your cards and your network shares, folder by folder.	SD 카드와 네트워크 공유 폴더를 탐색하세요.
-Every song on your cards, by album and by artist, and your playlists.	앨범과 아티스트별 음악 및 재생 목록입니다.
-Every video on your cards, the unfinished ones first.	SD 카드의 동영상과 이어보기 목록입니다.
-Books, comics and documents on your cards.	SD 카드의 책, 만화, 문서입니다.
-What you add to Banana Player. Nothing of one runs until you turn it on.	바나나플레이어의 확장 기능을 관리합니다.
-Playback, subtitles, the screens, the theme and the rest. About is its last tile.	재생, 자막, 화면, 테마 등의 설정입니다.
-Find a song, an album, an artist, a video or a book on your cards by its name.	음악, 앨범, 아티스트, 영상, 책의 이름으로 검색합니다.
-Welcome to Banana Player	바나나플레이어에 오신 것을 환영합니다
-New: Console UI	새로운 콘솔 UI
-Recommended	추천
-A main menu of big tiles; every page	큰 타일 방식의 메인 메뉴
-uses the whole screen. START opens	전체 화면으로 표시됩니다.
-the menu from anywhere.	START로 메뉴를 열 수 있습니다.
-The sections in a rail at the left.	왼쪽 사이드 메뉴 방식입니다.
-START opens Settings.	START로 설정을 엽니다.
-Playback pauses and the handheld	재생을 일시 정지하고
-sleeps, as usual.	기기가 절전 모드로 전환됩니다.
-The sound goes on with the lid shut.	뚜껑을 닫아도 소리가 재생됩니다.
-Then the power key pauses and	전원 키로 재생·일시 정지,
-plays, and holding a volume key skips.	음량 키를 길게 눌러 곡을 넘깁니다.
-1 of 2	1 / 2
-2 of 2	2 / 2
-How should the app look?	어떤 화면 구성을 사용할까요?
-When you close the lid	뚜껑을 닫았을 때
-Both show the same things; change it any time in Settings › Power & screens.	설정의 전원 및 화면에서 언제든 변경할 수 있습니다.
-What a song or a video does then.	음악과 영상의 재생 동작을 선택합니다.
-Next: what closing the lid does.	다음: 뚜껑 닫기 동작 설정
-Then the app opens as you chose.	선택한 설정으로 앱을 시작합니다.
-Change it any time in Settings › Power & screens.	설정의 전원 및 화면에서 변경할 수 있습니다.
-Music display	음악 화면 표시
-Ambient mode	분위기 모드
-Autoplay	자동 재생
-Visualizer style	시각화 스타일
-Visualizer frame rate	시각화 프레임률
-Max volume	최대 음량
-Text opens as	텍스트 보기 방식
-PDF opens as	PDF 보기 방식
-Comics open as	만화 보기 방식
-Preload	미리 불러오기
-Wide pages span both screens	넓은 페이지를 두 화면에 표시
-Chapter and page in Book	챕터 및 페이지 표시
-Page turn animation	페이지 넘김 애니메이션
-Page cache	페이지 캐시
-Remember position	재생 위치 기억
-Remember audio track	오디오 트랙 기억
-Remember subtitles	자막 설정 기억
-Remember last folder	마지막 폴더 기억
-Keep play history	재생 기록 저장
-Network files in Recent	최근에 네트워크 파일 표시
-Button hotkeys	버튼 단축키
-Battery percentage	배터리 잔량 표시
-Scroll long titles	긴 제목 스크롤
-Keep zoom between photos	사진 확대 배율 유지
-Check automatically	자동 업데이트 확인
-Same for both screens	두 화면 동일 설정
-Manga and a video	만화와 동영상
-Swap Left/Right	좌우 전환
-Adult sources	성인용 소스
-Reading history	읽기 기록
-Open fullscreen	전체 화면으로 열기
-Secure DNS	보안 DNS
-Theme	테마
-Clock	시계
-Screen off (music)	화면 끄기 (음악)
-Top screen off (music)	상단 화면 끄기 (음악)
-Dim before turning off	화면 끄기 전 어둡게
-Stay awake for copies and downloads	복사 및 다운로드 중 절전 방지
-Screen off in Book	책 모드 화면 끄기
-Dim the controls while reading	독서 중 조작 화면 어둡게
-Picture look	화면 조정
-Screen off (video)	화면 끄기 (영상)
-When the lid closes	뚜껑 닫기 동작
-When the sleep timer ends	취침 타이머 종료 시
-Sleep timer snooze	취침 타이머 연장
-Power key, lid shut	뚜껑 닫힘: 전원 키
-Volume keys, lid shut	뚜껑 닫힘: 음량 키
-Shoulder keys, lid shut	뚜껑 닫힘: 숄더 키
-Lid or sleep in incognito	시크릿 모드에서 절전 또는 닫기
-Pan area	이동 영역
-Drag moves	드래그 동작
-Album art only	앨범 아트만
-Art + visualizer	아트 + 시각화
-Visualizer only	시각화만
-No loop	반복 없음
-Loop all	전체 반복
-Loop one	한 곡 반복
-Never	사용 안 함
-15 seconds	15초
-30 seconds	30초
-1 minute	1분
-2 minutes	2분
-5 minutes	5분
-Ignored	무시
-As usual	기본 동작
-Play / pause	재생 / 일시 정지
-Volume and skip	음량 및 곡 넘김
-Volume only	음량만
-Nothing	아무 동작 안 함
-Close all	모두 닫기
-24-hour	24시간
-12-hour	12시간
-Hidden	숨김
-Shown	표시
-Ask	물어보기
+Leave incognito	시크릿 모드 종료
+Leave incognito to use the Web dashboard	웹 대시보드를 사용하려면 시크릿 모드를 끄세요
 Left	왼쪽
-Right	오른쪽
-The photo	사진
-The box	상자
-Single page	한 페이지
-Strip	연속 스크롤
-Book, left	책 (왼쪽)
-Book, right	책 (오른쪽)
-The font a TXT or EPUB is read in.	TXT 또는 EPUB 본문 글꼴을 선택합니다.
-Five sizes. Medium is the smallest that reads comfortably on the handheld.	글자 크기를 5단계로 조정합니다.
-How far apart the lines are.	줄 사이의 간격을 조정합니다.
-The room either side of the text.	본문 양쪽의 여백을 조정합니다.
-Scroll: down the page. Book: held sideways, a page on each screen.	스크롤로 내려 읽거나, 기기를 옆으로 돌려 두 화면을 책처럼 읽습니다.
-Single page, or Strip: the pages one after another.	한 페이지 또는 연속 스크롤 방식을 선택합니다.
-Quit Banana Player?	바나나플레이어를 종료할까요?
-Quit Banana Player	바나나플레이어 종료
-Banana Player closes.	바나나플레이어를 종료합니다.
-What's playing stops.	현재 재생이 중지됩니다.
-Banana Player\s	바나나플레이어\s
- is out	 새 버전이 나왔습니다
-Keep Banana Player open	바나나플레이어 계속 열기
-Loading…	로딩 중…
-Updating…	업데이트 중…
-Downloading…	다운로드 중…
-Add to playlist…	재생 목록에 추가…
-Copy…	복사…
-Move…	이동…
-Rename…	이름 변경…
-New playlist…	새 재생 목록…
-Add files…	파일 추가…
-Add folder…	폴더 추가…
-Add to…	추가…
-Couldn't ask the source	소스에 연결할 수 없습니다
-Couldn’t ask the source	소스에 연결할 수 없습니다
-Couldn’t ask the server	서버에 연결할 수 없습니다
-The reader’s network side is off	뷰어의 네트워크 기능이 꺼져 있습니다
-The source didn’t answer	소스 응답 없음
-This connection is gone	연결이 사라졌습니다
-It’s playing	현재 재생 중입니다
-Stop it first, then try again.	재생을 중지하고 다시 시도하세요.
-The player has no folder to keep them in.	저장할 폴더가 없습니다.
-This server isn’t saved	서버가 저장되지 않았습니다
-A page didn’t come	페이지를 불러오지 못했습니다
-Couldn’t delete it	삭제하지 못했습니다
-The sign-in was refused	로그인이 거부되었습니다
-Checking repositories…	저장소 확인 중…
-No card to save it on	저장할 SD 카드 없음
-The manga reader isn't running	만화 뷰어가 실행 중이 아닙니다
-X again to delete it	X를 한 번 더 눌러 삭제
-Y · Pages lists the bookmarks	Y · 페이지 목록에서 책갈피 확인
-Music display	음악 화면 표시
-Reading your cards	SD 카드 읽는 중
-Picture in picture	화면 속 화면
-Repeat	반복
-Subtitle	자막
-Track	트랙
-Play / open	재생 / 열기
-Power & screens	전원 및 화면
-Controls & screen	조작 및 화면
-Audio track	오디오 트랙
-Subtitle track	자막 트랙
-Text encoding	문자 인코딩
-Update available	업데이트 가능
-Check for updates	업데이트 확인
-Check now	지금 확인
-No update available	최신 버전입니다
-Up to date	최신 버전입니다
-Auto	자동
-Default	기본값
-Reset	초기화
-Reset all	모두 초기화
-Language	언어
-Korean	한국어
-English	영어
-Japanese	일본어
-Chinese	중국어
-Sort	정렬
-Name	이름
-Newest first	최신순
-Oldest first	오래된 순
-Biggest first	큰 파일순
-Audio delay	오디오 지연
-Subtitle delay	자막 지연
-Aspect ratio	화면 비율
-Stretch	늘이기
-Fit	맞춤
-Fill	채우기
-Brightness	밝기
-Power	전원
-Exit	종료
-Version	버전
-Licenses	라이선스
+Left to right	왼쪽에서 오른쪽
+Length	길이
+Let go	놓기
+Library	라이브러리
 Licence	라이선스
 Licences	라이선스
-Source code	소스 코드
-Clear cache	캐시 지우기
-Reset settings	설정 초기화
-Confirm	확인
-Continue reading	계속 읽기
-Play all	모두 재생
-No internet	인터넷 연결 없음
-No video here yet	동영상이 없습니다
-No music here yet	음악이 없습니다
-No files here yet	파일이 없습니다
-Search this folder	이 폴더 검색
-Select all	전체 선택
-Clear selection	선택 해제
-Hide folder	폴더 숨기기
-Copy here	여기에 복사
-Add to playlist	재생 목록에 추가
-Edit playlist	재생 목록 편집
-Remove playlist	재생 목록 제거
-Rename	이름 변경
-Album	앨범
-Artist	아티스트
-Title	제목
-Duration	재생 시간
-File size	파일 크기
-Resolution	해상도
-Unknown	알 수 없음
-Read · hold: more	읽기 · 길게 누르면 더 보기
-Up next	다음 재생
-Resume playback	이어 재생
-Playing now	재생 중
-Volume only	음량만
-Screen	화면
-Touch lock	터치 잠금
-Unlock	잠금 해제
-Lock	잠금
-Incognito	시크릿 모드
-Network error	네트워크 오류
-Search…	검색…
-Get help	도움말
-Apply	적용
-Not available	사용할 수 없음
-Not installed	미설치
-Clear history	기록 지우기
-Set as default	기본값으로 설정
-Uninstall	제거
-Error	오류
-Warning	경고
-The server didn’t answer	서버 응답 없음
-Not enough room: it needs\s	저장 공간이 부족합니다. 필요 공간:\s
-It was deleted. Add it again in Network.	삭제되었습니다. 네트워크에서 다시 추가하세요.
-Can’t add repositories	저장소를 추가할 수 없습니다
-The repository wasn’t added	저장소를 추가하지 못했습니다
-Couldn’t read it	읽을 수 없습니다
-None on	켜진 항목 없음
-Sleeping after this\s	재생 후 절전:\s
-Sleeping in\s	절전까지\s
-Paused by the sleep timer	취침 타이머로 재생이 중지되었습니다
-A plays	A · 재생
-Videos, music, photos and books from your cards, on two screens.	두 화면으로 SD 카드의 영상, 음악, 사진, 책을 즐기세요.
-Files lists every folder.	파일에서 모든 폴더를 볼 수 있습니다.
-Folder ·\s	폴더 ·\s
-What you play shows up here, so you can carry on.	재생한 항목이 여기에 표시되어 이어볼 수 있습니다.
-Can’t open this file	이 파일을 열 수 없습니다
-Comics and manga from files, servers and sources	파일, 서버, 소스의 만화 보기
-Something here already has that name	같은 이름의 항목이 이미 있습니다
-Not all of it was deleted	일부 항목을 삭제하지 못했습니다
-Couldn’t ask the source for a chapter’s pages	소스에서 챕터 페이지를 요청하지 못했습니다
-A chapter’s pages didn’t come	챕터 페이지를 받지 못했습니다
-A chapter has no pages	챕터에 페이지가 없습니다
-Couldn’t ask the source for a page	소스에서 페이지를 요청하지 못했습니다
-This source is behind a browser check	이 소스에는 브라우저 인증이 필요합니다
-Couldn’t load it	불러오지 못했습니다
-The chapter’s pages didn’t come	챕터 페이지를 받지 못했습니다
-The chapter didn’t open	챕터를 열지 못했습니다
-Getting the chapter…	챕터 가져오는 중…
-Couldn’t check for new chapters	새 챕터 확인 실패
-The manga engine didn’t start	만화 엔진이 시작되지 않았습니다
-Music, Videos and Books ·\s	음악, 영상, 책 ·\s
-This playlist can't be opened	재생 목록을 열 수 없습니다
-Couldn’t save the playlist	재생 목록을 저장하지 못했습니다
-Is the card full or read only?	SD 카드의 공간이 부족하거나 읽기 전용인가요?
-Couldn't save the playlist	재생 목록을 저장하지 못했습니다
-You have one called\s	이미 같은 이름이 있습니다:\s
-That name can't be used	사용할 수 없는 이름입니다
-Is the card still in?	SD 카드가 연결되어 있나요?
-Couldn’t read the playlist	재생 목록을 읽지 못했습니다
-Its file may be damaged, or the card read only.	파일이 손상되었거나 SD 카드가 읽기 전용일 수 있습니다.
-Its source isn’t installed now	현재 소스가 설치되어 있지 않습니다
-The source didn't answer	소스 응답 없음
-Albums, songs	앨범, 음악
-Artist ·\s	아티스트 ·\s
-Songs ·\s	음악 ·\s
-It’s not on a card now	SD 카드에 해당 항목이 없습니다
-The series on your card show up here in a moment.	잠시 후 SD 카드의 작품이 표시됩니다.
-On this handheld ·\s	이 기기에서 ·\s
-Type the server first	서버를 먼저 입력하세요
-A page didn’t load · A: try again	페이지 로딩 실패 · A: 다시 시도
-Leave incognito	시크릿 모드 종료
-New PIN	새 PIN
-No videos here yet	동영상이 없습니다
-Don't ask again	다시 묻지 않기
-Screen off	화면 끄기
+Licenses	라이선스
+Lid or sleep in incognito	시크릿 모드에서 절전 또는 닫기
 Lid or sleep: closes all	뚜껑 닫기 또는 절전: 모두 닫기
-Adding repository…	저장소 추가 중…
-The extension couldn’t be updated	확장 기능 업데이트 실패
-Installing…	설치 중…
-Removed the repository	저장소 삭제됨
-Couldn’t remove the repository	저장소를 삭제하지 못했습니다
-Already up to date	이미 최신 버전입니다
-Extension support isn’t installed	확장 기능 지원이 설치되지 않았습니다
-Update now	지금 업데이트
-Not until tomorrow	내일까지 알리지 않기
-Stop the download	다운로드 중지
-Details	상세 정보
-Your connections	연결 목록
-Shuffle play	무작위 재생
-Playing on the handheld	기기에서 재생 중
-Couldn't save it	저장하지 못했습니다
-No network in this build	이 빌드는 네트워크를 지원하지 않습니다
-Edit catalog…	카탈로그 편집…
-Type the address first	주소를 먼저 입력하세요
-Try Gutenberg	Gutenberg 사용
-Open the Shelf	책장 열기
-Add a catalog…	카탈로그 추가…
+Lid or sleep: quits	덮개 닫기 또는 절전 시 종료
+Light	밝게
+Light & filter	밝기 및 필터
+Like	좋아요
+Liked	좋아요
+Line spacing	줄 간격
+List	목록
+Loading	로딩 중
+Loading…	로딩 중…
+Lock	잠금
 Looking on this network…	네트워크 검색 중…
-A password is sealed on Save and never shown again.	저장하면 비밀번호는 암호화되어 다시 표시되지 않습니다.
-Not a catalog	카탈로그가 아닙니다
-Not signed in	로그인되지 않았습니다
-No summary.	설명이 없습니다.
-Catalog	카탈로그
-Searching…	검색 중…
-Catalogs	카탈로그
-Display	표시
-One	하나
-Adjust	조정
-Preset	프리셋
-Play there	여기서 재생
-Opening...	여는 중...
-Prev	이전
-Keep holding...	계속 누르세요...
-This chapter has no pages to read	읽을 페이지가 없는 챕터입니다
-Choose a kind	유형 선택
-The server wasn’t saved	서버를 저장하지 못했습니다
-This folder can't be opened	폴더를 열 수 없습니다
-Your playlists	재생 목록
-Couldn’t change the folder	폴더를 변경하지 못했습니다
-Room	여유 공간
-All / none	전체 / 해제
-Add this folder	이 폴더 추가
-Send files	파일 전송
-Comes with Music	음악과 함께
-Languages	언어
-No state folder for the chapter	챕터 저장 폴더가 없습니다
-The chapter didn’t come	챕터를 받지 못했습니다
-Archive	압축 파일
-Reading the folder on the network.	네트워크 폴더를 읽는 중입니다.
-No folders or archives of pictures.	사진 폴더 또는 압축 파일이 없습니다.
-Fetching the chapter…	챕터 불러오는 중…
-History is off	기록 저장이 꺼져 있습니다
-Nothing yet	아직 항목이 없습니다
-No songs yet	음악이 없습니다
-No videos yet	영상이 없습니다
-Theme:\s	테마:\s
-Songs, videos and books	음악, 영상, 책
-Back to Normal	기본 UI로 돌아가기
-The rail at the left; START opens Settings	왼쪽 사이드 메뉴, START로 설정 열기
-Quick	빠르게
-Start here	여기서 시작
-Your videos, songs and books are in Files.	파일에서 영상, 음악, 책을 열 수 있습니다.
-Copy videos, songs and books onto a card, or open the Web dashboard to send them from a computer.	SD 카드에 영상, 음악과 책을 복사하거나 웹 대시보드를 통해 PC에서 전송하세요.
-Sleep timer off	취침 타이머 끔
-Pause after	이후 일시 정지
-The last minute fades the volume. Then it pauses, and the handheld sleeps.	종료 1분 전부터 음량이 줄고 이후 일시 정지 및 절전됩니다.
-Connection	연결
-Media on NAS	NAS 미디어
-A shared folder on your Wi-Fi. Opened from Network, it lists like any folder on the card.	Wi-Fi의 공유 폴더입니다. 네트워크에서 열면 SD 카드 폴더처럼 탐색할 수 있습니다.
-Last opened	최근 열기
-Web dashboard: scan the code.	웹 대시보드: 코드 스캔
-Network finds shared folders.	네트워크에서 공유 폴더를 검색합니다.
-Opened	열었음
-Held sideways, top screen right	가로로 돌려 상단 화면을 오른쪽에
-Not started	시작 전
-Played	재생됨
-No folders	폴더가 없습니다
-Stopped for Manga	만화 읽기를 위해 정지됨
-Last played	마지막 재생
-Its list is gone	목록이 사라졌습니다
-Nothing missing in Recent	최근 항목에 누락 없음
-Folders named Videos, Music and Books fill those sections by themselves; or send files from a phone.	Videos, Music, Books 폴더를 자동 분류합니다. 휴대폰에서 파일을 전송할 수도 있습니다.
-What you play isn't kept, so there is nothing here to carry on from.	재생 기록을 저장하지 않아 이어볼 항목이 없습니다.
-Turn the history on in Settings › Files & history.	설정의 파일 및 기록에서 기록 저장을 켜세요.
-Play history is off (Settings › Files & history).	재생 기록 저장이 꺼져 있습니다. (설정 › 파일 및 기록)
-Play history is off	재생 기록 저장 꺼짐
-Shuffle Liked	좋아요 목록 무작위 재생
-Clear missing	누락 항목 지우기
-Clear recent…	최근 기록 삭제…
-A main menu; every page the whole width	메인 메뉴 및 전체 너비 표시
-No extensions are on	활성화된 확장 기능이 없습니다
-Stops the video	영상 재생을 중지합니다
-On / off · their settings	켜기/끄기 · 설정
-Coming here starts nothing. An extension runs only once you open it.	확장 기능은 직접 열 때만 실행됩니다.
-On: it is a row of Extensions, in the rail. X opens its settings.	켜면 확장 기능 메뉴에 나타납니다. X로 설정을 엽니다.
-Off: its row is gone from Extensions and nothing of it runs. Nothing is deleted.	끄면 메뉴에서 사라지고 실행되지 않습니다. 삭제되지는 않습니다.
-More extensions come with later versions.	향후 버전에 확장 기능이 추가됩니다.
+Looks for a new version a few seconds after the start (Wi-Fi needed).	앱 시작 몇 초 후 최신 버전을 확인합니다. Wi-Fi 연결이 필요합니다.
+Looks for a new version now.	새 버전을 확인합니다.
+Looks up sites through Cloudflare over HTTPS (one.one.one.one), past a network that blocks them.	Cloudflare의 HTTPS DNS를 사용하여 사이트 주소를 조회합니다.
+Loop all	전체 반복
+Loop one	한 곡 반복
+Loose	넓게
+MIT: copies and forks keep the copyright notice and the licence (LICENSE)	MIT: 복사본과 포크는 저작권 및 라이선스(LICENSE)를 유지합니다
+Made by	제작
+Main menu	메인 메뉴
+Manage extensions	확장 기능 관리
+Manga	만화
+Manga and a video	만화와 동영상
+Manga engine ready	만화 엔진 준비
+Manga reader	만화 뷰어
 Manga reader is on	만화 뷰어 켜짐
-Open Manga	만화 열기
-A comic	만화
-Stay	유지
-Don’t ask again: stop the video without asking	다시 묻지 않고 영상 재생 중지
-End of the slideshow	슬라이드쇼 종료
-A page didn’t load	페이지 로딩 실패
-No bookmarks in this one yet	아직 책갈피가 없습니다
-While reading: X · More, then Bookmark this page	독서 중 X · 더 보기에서 현재 페이지 책갈피 추가
-A screenful	한 화면
-Include	포함
-Exclude	제외
-Off / In / Ex	끔 / 포함 / 제외
-Defaults	기본값
-Direction	방향
-Ascending	오름차순
-Descending	내림차순
-It can't be read	읽을 수 없습니다
-That card (FAT) can't hold a file of 4 GB or more	FAT 형식의 SD 카드는 4GB 이상 파일을 저장할 수 없습니다
-This account can’t change anything in this network folder: you can copy from it, not into it.	이 계정은 네트워크 폴더에 쓰기 권한이 없습니다. 파일을 가져올 수만 있습니다.
-Can’t open it	열 수 없습니다
-There’s no folder on the card to copy it to.	SD 카드에 복사할 폴더가 없습니다.
-Type a name (no /)	이름 입력 (/ 제외)
-A name starting with a dot would be hidden	마침표로 시작하는 이름은 숨김 처리됩니다
-Let go	놓기
-The second card is out	두 번째 SD 카드가 분리되었습니다
-Put it back in, then try again.	다시 삽입한 후 시도하세요.
-It's already here	이미 여기에 있습니다
-It isn’t there any more	항목이 더 이상 없습니다
-It was moved or deleted meanwhile.	이미 이동되었거나 삭제되었습니다.
-Can’t put it there	해당 위치에 놓을 수 없습니다
-A folder can’t go into itself.	폴더를 자기 자신 안으로 이동할 수 없습니다.
-Can’t put it here	여기에 놓을 수 없습니다
-There’s no free name for it in this folder.	이 폴더에 사용 가능한 이름이 없습니다.
-Couldn’t open it	열지 못했습니다
-Couldn’t rename it	이름 변경 실패
-Couldn’t copy them	복사하지 못했습니다
-Couldn’t move them	이동하지 못했습니다
-Couldn’t copy it	복사 실패
-Couldn’t move it	이동 실패
-Renaming	이름 변경 중
-Deleting	삭제 중
-Moving	이동 중
-Asking the server…	서버 요청 중…
+Manga settings	만화 설정
+Manga sources	만화 소스
+Margins	여백
+Match theme	테마에 맞춤
+Max volume	최대 음량
 Measuring…	크기 확인 중…
-Stopping…	중지 중…
-It is removed from the card for good.	SD 카드에서 영구 삭제됩니다.
-They are removed from the card for good.	SD 카드에서 영구 삭제됩니다.
-Access	권한
-Read and write	읽기 및 쓰기
-Read only (for this account)	읽기 전용 (이 계정)
-It isn't there any more	더 이상 존재하지 않습니다
+Media on NAS	NAS 미디어
+Medium	중간
 Modified	수정일
+Mono	고정폭
+More	더 보기
+More extensions come with later versions.	향후 버전에 확장 기능이 추가됩니다.
+More: smoother on a slow server, more data.	더 많이 미리 불러오면 느린 서버에서도 부드럽지만 데이터를 더 사용합니다.
+Move	이동
+Move here	여기로 이동
+Move…	이동…
+Moving	이동 중
+Music	음악
+Music display	음악 화면 표시
+Music you start from the Music pages (an album, an artist, a folder, Play random) or Search plays on past its last song: 10 more songs from your library are added to Up next, under \"Picked for you\". Not for playlists, or with Repeat on.	음악 또는 검색에서 재생한 목록이 끝나면 라이브러리의 추천곡 10개를 이어 재생합니다. 재생 목록이나 반복 재생에는 적용되지 않습니다.
+Music, Videos and Books ·\s	음악, 영상, 책 ·\s
+NOW PLAYING	재생 중
+Name	이름
+Narrow	좁게
+Network	네트워크
+Network error	네트워크 오류
+Network files in Recent	최근에 네트워크 파일 표시
+Network finds shared folders.	네트워크에서 공유 폴더를 검색합니다.
+Never	사용 안 함
+New PIN	새 PIN
+New name	새 이름
+New playlist	새 재생 목록
+New playlist…	새 재생 목록…
+New: Console UI	새로운 콘솔 UI
+Newest first	최신순
+Next	다음
 Next 5 unread	다음 미열람 5개
-All unread	미열람 전체
-Choose chapters…	챕터 선택…
-Failed: the source didn’t answer	실패: 소스 응답 없음
-Failed: no connection	실패: 연결 없음
-Choose again to remove	다시 선택하면 제거
-Remove from the queue	대기 목록에서 제거
-Choose again to delete it	다시 선택하면 삭제
-Delete from the card	SD 카드에서 삭제
-Clear failed	실패 항목 지우기
-Couldn’t delete the chapter	챕터 삭제 실패
-Downloads resumed	다운로드 재개됨
-Downloads paused	다운로드 일시 정지
-Couldn’t delete the series	작품 삭제 실패
-Removed the failed download	실패한 다운로드 삭제됨
+Next page	다음 페이지
+Next: what closing the lid does.	다음: 뚜껑 닫기 동작 설정
+No	아니요
+No Wi-Fi	Wi-Fi 연결 없음
+No audio in this file	이 파일에는 오디오가 없습니다
+No bookmarks in this one yet	아직 책갈피가 없습니다
+No books yet	책이 없습니다
+No card to save it on	저장할 SD 카드 없음
+No chapters	챕터가 없습니다
+No chapters to download	다운로드할 챕터 없음
+No connections	연결 없음
+No connections yet	연결이 없습니다
+No extensions are on	활성화된 확장 기능이 없습니다
+No files here yet	파일이 없습니다
+No folders	폴더가 없습니다
+No folders or archives of pictures.	사진 폴더 또는 압축 파일이 없습니다.
+No internet	인터넷 연결 없음
+No loop	반복 없음
+No music here yet	음악이 없습니다
+No network in this build	이 빌드는 네트워크를 지원하지 않습니다
+No network support in this build	이 빌드는 네트워크를 지원하지 않습니다
+No playlists yet	재생 목록 없음
+No preview	미리보기 없음
+No songs yet	음악이 없습니다
+No state folder for the chapter	챕터 저장 폴더가 없습니다
+No subtitles in this file	이 파일에는 자막이 없습니다
+No such series	작품이 없습니다
+No summary.	설명이 없습니다.
+No update available	최신 버전입니다
+No video here yet	동영상이 없습니다
+No videos here yet	동영상이 없습니다
+No videos yet	영상이 없습니다
+No “	찾을 수 없음: “
+None	없음
+None on	켜진 항목 없음
+None yet	아직 없음
+Normal	보통
+Not a catalog	카탈로그가 아닙니다
+Not all of it was deleted	일부 항목을 삭제하지 못했습니다
+Not available	사용할 수 없음
+Not enough room: it needs\s	저장 공간이 부족합니다. 필요 공간:\s
+Not installed	미설치
+Not signed in	로그인되지 않았습니다
+Not started	시작 전
+Not until tomorrow	내일까지 알리지 않기
+Nothing	아무 동작 안 함
+Nothing downloaded yet	다운로드 기록이 없습니다
+Nothing here	항목이 없습니다
+Nothing is missing	누락된 항목 없음
+Nothing liked yet	좋아요한 항목 없음
+Nothing missing in Recent	최근 항목에 누락 없음
+Nothing played yet	재생 기록이 없습니다
+Nothing playing	재생 중인 항목 없음
 Nothing to download: already on the card or queued	다운로드할 항목 없음: 이미 저장되었거나 대기 중입니다
-Size unknown	크기 알 수 없음
-Choose chapters	챕터 선택
+Nothing to play here	재생할 파일이 없습니다
+Nothing was changed.	변경 사항이 없습니다.
+Nothing yet	아직 항목이 없습니다
+Now	지금
+Now playing	재생 중
+Obsolete	이전 버전
+Off	끔
+Off / In / Ex	끔 / 포함 / 제외
+Off clears it.	끄면 기록도 지워집니다.
+Off in incognito	시크릿 모드에서 끔
+Off: RIGHT is always forward. On: LEFT is forward (to match a right-to-left book).	끄면 오른쪽 키가 다음 페이지, 켜면 왼쪽 키가 다음 페이지입니다.
+Off: its row is gone from Extensions and nothing of it runs. Nothing is deleted.	끄면 메뉴에서 사라지고 실행되지 않습니다. 삭제되지는 않습니다.
+Off: the buttons can't pause, skip or close while something plays (touch still can).	끄면 재생 중 물리 버튼으로 일시 정지, 건너뛰기, 닫기를 할 수 없습니다. 터치는 계속 사용할 수 있습니다.
+Oldest first	오래된 순
+On	켬
+On / off · their settings	켜기/끄기 · 설정
+On card	SD 카드
+On the handheld	게임기에서
+On this handheld	이 기기에서
+On this handheld ·\s	이 기기에서 ·\s
+On turn	페이지 넘길 때
+On: it is a row of Extensions, in the rail. X opens its settings.	켜면 확장 기능 메뉴에 나타납니다. X로 설정을 엽니다.
+One	하나
+One brightness for both screens. Off: each its own.	두 화면의 밝기를 동일하게 조절합니다. 끄면 각각 조절합니다.
+One screen	한 화면
+Open	열기
+Open Files	파일 열기
+Open Manga	만화 열기
+Open from the start	처음부터 열기
+Open fullscreen	전체 화면으로 열기
+Open the Shelf	책장 열기
+Opened	열었음
+Opening	여는 중
+Opening...	여는 중...
+Options	옵션
+PDF opens as	PDF 보기 방식
+Page	페이지
+Page\s	페이지\s
+Page cache	페이지 캐시
+Page fit	페이지 맞춤
+Page turn	페이지 넘김
+Page turn animation	페이지 넘김 애니메이션
+Pages	페이지
+Pages\s	페이지\s
+Pages kept on the card to read again without downloading. Covers: 50 MB more.	다시 다운로드하지 않고 읽을 수 있도록 SD 카드에 캐시할 페이지 용량입니다. 표지에 50MB가 추가됩니다.
+Pan area	이동 영역
+Password	비밀번호
+Path	경로
+Pause	일시 정지
+Pause / resume	일시 정지 / 재개
+Pause after	이후 일시 정지
+Pause all	모두 정지
+Pause: closing the lid pauses and the handheld sleeps. Keep playing: a song or a video goes on with both screens off, and the handheld does not sleep while the lid is shut and something is loaded. Volume and Power still work.	일시 정지: 뚜껑을 닫으면 재생을 중지하고 절전합니다. 계속 재생: 화면을 끄고 음악 또는 영상을 계속 재생합니다.
+Paused	일시 정지
+Paused by the sleep timer	취침 타이머로 재생이 중지되었습니다
+Photo	사진
+Photos	사진
 Pick	선택
 Pick a chapter	챕터 선택
-Retry failed is in X · More	X · 더 보기에서 실패 재시도
-Nothing downloaded yet	다운로드 기록이 없습니다
-R2 on a source’s series page downloads it to read offline.	소스의 작품 페이지에서 R2를 눌러 오프라인 읽기용으로 다운로드할 수 있습니다.
-Pause / resume	일시 정지 / 재개
-Press X again to delete it	X를 다시 눌러 삭제합니다
-Web	웹
-No connections	연결 없음
-Add this one	이 항목 추가
-Preset name	프리셋 이름
+Picture	화면
+Picture in picture	화면 속 화면
+Picture look	화면 조정
+Pixel	픽셀
+Pixel CJK	CJK 픽셀
+Play	재생
+Play / open	재생 / 열기
+Play / pause	재생 / 일시 정지
+Play all	모두 재생
+Play from here	여기부터 재생
+Play from the start	처음부터 재생
+Play history is off	재생 기록 저장 꺼짐
+Play history is off (Settings › Files & history).	재생 기록 저장이 꺼져 있습니다. (설정 › 파일 및 기록)
+Play there	여기서 재생
+Playback	재생
+Playback pauses and the handheld	재생을 일시 정지하고
+Playback, subtitles, the screens, the theme and the rest. About is its last tile.	재생, 자막, 화면, 테마 등의 설정입니다.
+Played	재생됨
+Player	플레이어
+Playing	재생 중
+Playing now	재생 중
+Playing on the handheld	기기에서 재생 중
+Playlist	재생 목록
 Playlist name	재생 목록 이름
-New name	새 이름
-Repository URL	저장소 URL
-Search sources	소스 검색
-Server name	서버 이름
-Server address	서버 주소
-Catalog address	카탈로그 주소
-Catalog name	카탈로그 이름
-Any repository URL, including ones ending in index.pb or index.min.json	index.pb 또는 index.min.json으로 끝나는 저장소 URL도 사용할 수 있습니다.
+Playlists	재생 목록
+Playlists aren't available	재생 목록을 사용할 수 없습니다
+Popular	인기
+Port	포트
+Power	전원
+Power & screens	전원 및 화면
+Power key, lid shut	뚜껑 닫힘: 전원 키
+Preload	미리 불러오기
+Preset	프리셋
+Preset name	프리셋 이름
+Press X again to delete it	X를 다시 눌러 삭제합니다
+Press again	한 번 더 누르기
+Press again to clear	한 번 더 눌러 지우기
+Press again to delete	다시 눌러 삭제
+Press again:\s	다시 누르기:\s
+Press twice	두 번 누르기
+Prev	이전
+Previous page	이전 페이지
+Progress	진행률
+Put here	여기에 넣기
+Put it back in, then try again.	다시 삽입한 후 시도하세요.
+Queued	대기 중
+Quick	빠르게
+Quick settings	빠른 설정
+Quit	종료
+Quit Banana Player	바나나플레이어 종료
+Quit Banana Player?	바나나플레이어를 종료할까요?
+R2 on a source’s series page downloads it to read offline.	소스의 작품 페이지에서 R2를 눌러 오프라인 읽기용으로 다운로드할 수 있습니다.
+Random	무작위
+Read	읽기
+Read and write	읽기 및 쓰기
+Read only	읽기 전용
+Read only (for this account)	읽기 전용 (이 계정)
+Read · hold: more	읽기 · 길게 누르면 더 보기
+Reading	독서
+Reading history	읽기 기록
+Reading mode	읽기 모드
+Reading settings	읽기 설정
+Reading the cards	SD 카드 읽는 중
+Reading the folder on the network.	네트워크 폴더를 읽는 중입니다.
+Reading your cards	SD 카드 읽는 중
 Reading…	읽는 중…
-What the top screen shows while a song plays (the Display chip, on the player or in More, while playing).	음악 재생 중 상단 화면에 표시할 내용을 선택합니다. 재생 화면의 표시 버튼 또는 더 보기에서도 변경할 수 있습니다.
-A song's art, blurred and tinted by the theme's own ground, lies behind the player and the top screen. Every key, chip and word keeps the theme's colours; a grey or clashing art falls back to the plain ground.	앨범 아트를 흐리게 처리해 재생 화면과 상단 화면의 배경에 표시합니다. 테마에 맞지 않는 이미지는 기본 배경으로 표시합니다.
-Music you start from the Music pages (an album, an artist, a folder, Play random) or Search plays on past its last song: 10 more songs from your library are added to Up next, under \"Picked for you\". Not for playlists, or with Repeat on.	음악 또는 검색에서 재생한 목록이 끝나면 라이브러리의 추천곡 10개를 이어 재생합니다. 재생 목록이나 반복 재생에는 적용되지 않습니다.
-Which visualizer is drawn: fifteen styles, from Peaks to Dance line (the Display chip, on the player or in More, while playing).	15가지 음악 시각화 스타일 중 하나를 선택합니다. 재생 화면에서도 변경할 수 있습니다.
-How smoothly the visualizers move: 60 is smoothest, 30 lightest on the battery.	시각화 프레임률입니다. 60은 가장 부드럽고 30은 배터리를 아낍니다.
-How far the volume keys go: past 100% the player turns the sound up itself (louder than the handheld's own top, a little rougher on loud parts). Over 120% can damage your hearing and the speakers.	음량 키의 최대 값입니다. 100% 이상은 소프트웨어 증폭으로 큰 소리에서 왜곡될 수 있습니다. 120%를 넘으면 청력과 스피커에 손상을 줄 수 있습니다.
-How a series opens until you pick one for it (X while reading).	작품을 처음 열 때의 기본 읽기 모드를 정합니다. 독서 중 X에서 변경할 수 있습니다.
-Width: a page as wide as the screen, read down with RIGHT a screenful at a time.	너비 맞춤: 화면 너비로 페이지를 표시합니다. 오른쪽 키로 한 화면씩 내려 읽습니다.
-The page's colours. Match theme: the Light page with the Light theme, Black with High contrast, else Dark. Or dark, light, sepia or black whatever the theme.	책 페이지 색상을 설정합니다. 테마에 맞추거나 어두움, 밝음, 세피아, 검정을 직접 선택합니다.
-Strip: the pages one after another, read down (the default). Single page: one at a time.	연속 스크롤은 페이지를 이어 보여 줍니다. 한 페이지 모드는 한 장씩 표시합니다.
-More: smoother on a slow server, more data.	더 많이 미리 불러오면 느린 서버에서도 부드럽지만 데이터를 더 사용합니다.
-The part of the page hidden under the hinge in fullscreen, so pictures line up across the gap (Book's wide pages run on across it). Measure on your handheld.	두 화면을 이어 표시할 때 힌지 아래에 가려지는 부분입니다. 기기에 맞게 간격을 조정하세요.
-In Book, a double page is cut down the middle, half on each screen. Off: it shows whole on one.	책 모드에서 넓은 페이지를 중앙으로 나눠 두 화면에 각각 표시합니다. 끄면 한 화면에 모두 표시합니다.
-The “Ch. 1 · 3–4 / 6” tag beside the pages. On turn: a few seconds as pages load or turn, then it fades. Always: it stays.	페이지 옆의 챕터와 페이지 번호 표시입니다. 페이지 넘김 시 잠시 표시하거나 항상 표시할 수 있습니다.
-In Book, a turn slides the pages across both screens. Quick turns in a row are never slowed by it. Off: the pages change at once.	책 모드에서 페이지가 양쪽 화면으로 미끄러지며 넘어갑니다. 끄면 즉시 전환합니다.
-Pages kept on the card to read again without downloading. Covers: 50 MB more.	다시 다운로드하지 않고 읽을 수 있도록 SD 카드에 캐시할 페이지 용량입니다. 표지에 50MB가 추가됩니다.
-A video opens where you stopped. Songs always start at the beginning.	영상을 마지막 재생 위치에서 엽니다. 음악은 항상 처음부터 재생됩니다.
-Keeps each file's audio track. A new file starts in the language you chose last.	파일별 오디오 트랙을 기억합니다. 새 파일은 마지막으로 선택한 언어로 재생합니다.
-Keeps each file's subtitles. A new file starts in the language you chose last.	파일별 자막을 기억합니다. 새 파일은 마지막으로 선택한 언어로 시작합니다.
-The file list opens where you last were.	마지막으로 탐색한 폴더를 엽니다.
-Keeps Recent. Turning it off also deletes the history.	최근 재생 기록을 저장합니다. 끄면 기록도 삭제됩니다.
-Files played from a network folder go in Recent too. Off: they're left out, and the ones there now go.	네트워크 폴더에서 재생한 파일도 최근 항목에 표시합니다. 끄면 기존 네트워크 기록도 제거됩니다.
-Off: the buttons can't pause, skip or close while something plays (touch still can).	끄면 재생 중 물리 버튼으로 일시 정지, 건너뛰기, 닫기를 할 수 없습니다. 터치는 계속 사용할 수 있습니다.
-Shows the folders you've hidden (X on a folder), so you can unhide them.	숨긴 폴더(X 메뉴)를 표시하고 숨기기를 해제할 수 있게 합니다.
+Recent	최근
+Recent cleared	최근 기록 삭제됨
+Recent searches	최근 검색
+Recommended	추천
+Refresh	새로 고침
+Remember audio track	오디오 트랙 기억
+Remember last folder	마지막 폴더 기억
+Remember position	재생 위치 기억
+Remember subtitles	자막 설정 기억
+Remove	제거
+Remove duplicates	중복 제거
+Remove from Recent	최근에서 삭제
+Remove from playlist	재생목록에서 제거
+Remove from the queue	대기 목록에서 제거
+Remove missing	누락 항목 제거
+Remove playlist	재생 목록 제거
+Remove this bookmark	이 책갈피 삭제
+Removed from Liked	좋아요에서 삭제됨
+Removed from Recent	최근 항목에서 삭제됨
+Removed the failed download	실패한 다운로드 삭제됨
+Removed the repository	저장소 삭제됨
+Rename	이름 변경
+Rename…	이름 변경…
+Renaming	이름 변경 중
+Repeat	반복
+Repositories	저장소
+Repository URL	저장소 URL
+Reset	초기화
+Reset all	모두 초기화
+Reset settings	설정 초기화
+Resolution	해상도
+Restart now	지금 다시 시작
+Restart now, or it's put in place at the next start	지금 재시작하거나 다음 실행 시 적용합니다
+Results	검색 결과
+Resume	이어보기
+Resume all	모두 계속
+Resume at\s	이어서:\s
+Resume from\s	이어서:\s
+Resume off	이어서 재생 꺼짐
+Resume on	이어서 재생 켜짐
+Resume playback	이어 재생
+Retry	다시 시도
+Retry failed	재시도 실패
+Retry failed is in X · More	X · 더 보기에서 실패 재시도
+Right	오른쪽
+Right to left	오른쪽에서 왼쪽
+Room	여유 공간
+START opens Settings.	START로 설정을 엽니다.
+Same for both screens	두 화면 동일 설정
+Same on both screens	두 화면에 동일하게 표시
+Sans	고딕
+Saturation	채도
+Save	저장
+Saved	저장됨
+Screen	화면
+Screen filled, edges cut	화면 채우기 (가장자리 잘림)
+Screen filled, stretched	화면 채우기 (늘림)
+Screen off	화면 끄기
+Screen off (music)	화면 끄기 (음악)
+Screen off (video)	화면 끄기 (영상)
+Screen off in Book	책 모드 화면 끄기
+Screen off now	지금 화면 끄기
+Scroll	스크롤
+Scroll long titles	긴 제목 스크롤
+Scroll: down the page. Book: held sideways, a page on each screen.	스크롤로 내려 읽거나, 기기를 옆으로 돌려 두 화면을 책처럼 읽습니다.
+Search	검색
+Search again	다시 검색
+Search library	라이브러리 검색
+Search sources	소스 검색
+Search this catalog	카탈로그 검색
+Search this folder	이 폴더 검색
+Search this source	소스 검색
+Searching…	검색 중…
+Search…	검색…
+Sections	메뉴
+Secure DNS	보안 DNS
+Select	선택
+Select all	전체 선택
+Select files	파일 선택
+Send files	파일 전송
+Sepia	세피아
+Series	작품
+Serif	명조
+Server	서버
+Server address	서버 주소
+Server name	서버 이름
+Set	설정
+Set as default	기본값으로 설정
+Settings	설정
+Share	공유
+Shoulder keys, lid shut	뚜껑 닫힘: 숄더 키
+Show hidden folders	숨긴 폴더 표시
+Show in Files	파일에서 보기
+Show in folder	폴더에서 보기
+Shown	표시
 Shows the battery's percent beside its icon.	배터리 아이콘 옆에 잔량을 백분율로 표시합니다.
-A title too long for its place moves along after a moment, twice, then rests at its start. Off: it is cut with “…”.	긴 제목은 잠시 뒤 두 번 스크롤됩니다. 끄면 말줄임표로 생략됩니다.
-The next photo opens at the same zoom and place. Off: each opens whole.	다음 사진을 같은 확대 배율과 위치로 엽니다. 끄면 전체 사진으로 열립니다.
-Looks for a new version a few seconds after the start (Wi-Fi needed).	앱 시작 몇 초 후 최신 버전을 확인합니다. Wi-Fi 연결이 필요합니다.
-One brightness for both screens. Off: each its own.	두 화면의 밝기를 동일하게 조절합니다. 끄면 각각 조절합니다.
-Ask: opening Manga while a video plays asks first, and the video stops only when you say so (the same question as the Extensions page's Manga row). Stop: the video stops at once and Manga opens. A song or a photo never asks.	영상 재생 중 만화를 열 때 동영상을 중지할지 묻거나 즉시 중지할 수 있습니다. 음악이나 사진은 묻지 않습니다.
-Off: RIGHT is always forward. On: LEFT is forward (to match a right-to-left book).	끄면 오른쪽 키가 다음 페이지, 켜면 왼쪽 키가 다음 페이지입니다.
+Shows the folders you've hidden (X on a folder), so you can unhide them.	숨긴 폴더(X 메뉴)를 표시하고 숨기기를 해제할 수 있게 합니다.
+Shuffle	무작위 재생
+Shuffle Liked	좋아요 목록 무작위 재생
+Shuffle play	무작위 재생
+Shuffle · Loop one	무작위 · 한 곡 반복
+Shuffle · Once through	무작위 · 한 번 재생
+Sign in	로그인
+Single page	한 페이지
+Single page only	한 페이지씩 표시
+Single page, or Strip: the pages one after another.	한 페이지 또는 연속 스크롤 방식을 선택합니다.
+Size	크기
+Size unknown	크기 알 수 없음
+Sleep	절전
+Sleep timer	취침 타이머
+Sleep timer off	취침 타이머 끔
+Sleep timer snooze	취침 타이머 연장
+Sleeping after this\s	재생 후 절전:\s
+Sleeping in\s	절전까지\s
+Small	작게
+Something here already has that name	같은 이름의 항목이 이미 있습니다
+Song	곡
+Songs	곡
+Songs and videos	음악과 영상
+Songs ·\s	음악 ·\s
+Songs, videos and books	음악, 영상, 책
+Sort	정렬
+Sound effect	음향 효과
+Source	소스
+Source code	소스 코드
+Source not installed	소스 미설치
+Sources	소스
 Sources a repository marks as adult.	저장소에서 성인용으로 표시한 소스를 제어합니다.
-Off clears it.	끄면 기록도 지워집니다.
-A chapter opens on both screens. SELECT leaves.	챕터를 두 화면으로 엽니다. SELECT로 종료합니다.
-Looks up sites through Cloudflare over HTTPS (one.one.one.one), past a network that blocks them.	Cloudflare의 HTTPS DNS를 사용하여 사이트 주소를 조회합니다.
+Speed	배속
+Start here	여기서 시작
+Stay	유지
+Stay awake for copies and downloads	복사 및 다운로드 중 절전 방지
+Stop	정지
+Stop it first, then try again.	재생을 중지하고 다시 시도하세요.
+Stop the download	다운로드 중지
+Stopped	재생 정지
+Stopped for Manga	만화 읽기를 위해 정지됨
+Stopping…	중지 중…
+Stops the video	영상 재생을 중지합니다
+Stretch	늘이기
+Strip	연속 스크롤
+Strip: the pages one after another, read down (the default). Single page: one at a time.	연속 스크롤은 페이지를 이어 보여 줍니다. 한 페이지 모드는 한 장씩 표시합니다.
+Subtitle	자막
+Subtitle delay	자막 지연
+Subtitle style...	자막 스타일…
+Subtitle track	자막 트랙
+Subtitles	자막
+Subtitles look like this	자막 미리보기
+Subtitles:\s	자막:\s
+Swap Left/Right	좌우 전환
+Tab	탭
+Tap outside to close	바깥을 터치하여 닫기
+Tap the middle: options · B: back to scroll	가운데 터치: 옵션 · B: 스크롤로 돌아가기
+Tap: the upper half back, the lower half on	터치: 위쪽 이전, 아래쪽 다음
+Test	테스트
+Test connection	연결 테스트
+Testing...	테스트 중...
+Text	텍스트
+Text encoding	문자 인코딩
+Text opens as	텍스트 보기 방식
+Text options	텍스트 옵션
+Text size	글자 크기
+That card (FAT) can't hold a file of 4 GB or more	FAT 형식의 SD 카드는 4GB 이상 파일을 저장할 수 없습니다
+That name can't be used	사용할 수 없는 이름입니다
+That's very loud	음량이 너무 큽니다
+That’s very loud	음량이 너무 큽니다
 The app's colours, on both screens and on the Web dashboard. Every theme but High contrast is drawn Clean: the page has no edges, and the keys stay keys. High contrast is Classic. Videos, pictures, album art, subtitles and a book's page keep their own.	양쪽 화면과 웹 대시보드의 앱 색상을 설정합니다. 영상, 그림, 앨범 아트, 자막, 책의 본문은 자체 색상을 유지합니다.
-Console UI: the app opens on a main menu of big tiles, every page uses the whole screen, START opens the menu from anywhere and L2 / R2 step the sections. Normal: the sections are a rail at the left, START opens Settings.	콘솔 UI는 큰 타일 메인 메뉴이며 START로 열고 L2/R2로 영역을 바꿉니다. 기본 UI는 왼쪽 메뉴가 있으며 START로 설정을 엽니다.
-The time in the top corner of this screen	상단 모서리에 시간을 표시합니다.
-While a song plays, this screen goes dark after that long untouched. A touch brings it back.	음악 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.
-While a song plays, the top screen goes black after that long without a press or touch. Any press or touch, or the next song, brings it back. Never keeps it lit.	음악 재생 중 지정 시간 동안 조작하지 않으면 상단 화면을 끕니다. 버튼, 터치 또는 다음 곡으로 다시 켜집니다.
-For the last 5 seconds of Screen off's timer this screen dims smoothly to a third of its brightness, as a phone does before it turns off. A press or a touch then only brings it back. Turned off by hand: no warning.	화면 꺼짐 5초 전 밝기를 서서히 3분의 1로 줄입니다. 버튼 또는 터치하면 화면이 돌아옵니다.
-A copy, a move, a chapter download or an update keeps the handheld from sleeping on its own until it is done. Off: it may sleep in the middle.	파일 복사, 이동, 챕터 다운로드 또는 업데이트가 완료될 때까지 자동 절전을 방지합니다.
-Held sideways in Book, both pages dim for the last 5 seconds and then turn off after that long untouched, music playing or not. A touch or any button brings them back.	책 모드에서 지정 시간 동안 조작하지 않으면 양쪽 화면을 서서히 어둡게 하고 끕니다. 버튼이나 터치로 다시 켭니다.
-While a book, a comic or a document is open, this screen dims after that long untouched. A touch brings it back, and is still a page turn.	독서 중 지정 시간 동안 조작하지 않으면 이 화면을 어둡게 합니다. 터치하면 다시 밝아지며 페이지도 넘어갑니다.
-A look on every video: Sharpen, Soften, Scanlines, S-Video or Retro. The Picture chip on a video chooses it too, with its strength, or for that video only. Songs and photos are left as they are. Drawn by the GPU.	모든 영상에 선명도, 부드럽게, 스캔라인, S-Video 또는 레트로 효과를 적용합니다. 영상별 효과 강도 조절도 가능합니다.
-While a video plays, this screen goes dark after that long untouched. A touch brings it back.	영상 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.
-Pause: closing the lid pauses and the handheld sleeps. Keep playing: a song or a video goes on with both screens off, and the handheld does not sleep while the lid is shut and something is loaded. Volume and Power still work.	일시 정지: 뚜껑을 닫으면 재생을 중지하고 절전합니다. 계속 재생: 화면을 끄고 음악 또는 영상을 계속 재생합니다.
-What the sleep timer does at its end. Sleep: it pauses, both screens turn off and the handheld sleeps. Pause: it pauses and the screens turn off; the handheld stays awake.	취침 타이머 종료 동작입니다. 절전 또는 재생만 일시 정지하고 화면을 끄는 모드를 선택합니다.
-How much longer it plays when you press A in the sleep timer's last minute.	취침 타이머 종료 1분 전에 A를 눌렀을 때 연장되는 시간입니다.
-With the lid shut. Play / pause: a press of the power key plays or pauses; hold it 2 s to sleep. Sleep: a press sleeps the handheld, as with the lid open.	뚜껑 닫힘 상태에서 전원 키로 재생·일시 정지하거나 절전할 수 있습니다.
-With the lid shut, a press of a volume key is volume. Volume and skip: holding one for 0.6 s goes to the next (+) or the previous (-). Volume only: holding does what it does with the lid open.	뚜껑 닫힘 상태에서 음량 키를 0.6초 길게 눌러 곡을 넘기거나 음량만 조절합니다.
-What L, R, L2 and R2 do while the lid is shut and something plays. Ignored: they do nothing. Hold: they act when held for 0.6 s. As usual: they act at once.	뚜껑 닫힘 상태에서 L/R/L2/R2 키의 동작을 무시, 0.6초 길게 누르기, 기본 동작 중에서 선택합니다.
-What happens while incognito is on when the lid closes or the handheld goes to sleep. Close all: what plays stops, books and photos close, Home shows, and incognito is off.	시크릿 모드에서 뚜껑 닫기 또는 절전 시 동작입니다. 모두 닫기는 재생을 중지하고 책과 사진을 닫아 홈으로 돌아갑니다.
-Which side the pan area (the small photo) is on.	작은 사진의 이동 영역을 어느 쪽에 표시할지 정합니다.
+The box	상자
 The box: a drag moves the frame over the small photo. The photo: a drag moves the photo, as on a phone.	드래그로 작은 사진의 프레임 또는 사진 자체를 이동합니다.
+The card may be full or locked	SD 카드의 여유 공간과 잠금 상태를 확인하세요
+The chapter didn’t come	챕터를 받지 못했습니다
+The chapter didn’t open	챕터를 열지 못했습니다
+The chapter’s pages didn’t come	챕터 페이지를 받지 못했습니다
+The end	끝
+The equalizer for music (not videos). A opens it	음악용 이퀄라이저입니다. A를 눌러 엽니다.
+The extension couldn’t be updated	확장 기능 업데이트 실패
+The file list opens where you last were.	마지막으로 탐색한 폴더를 엽니다.
+The font a TXT or EPUB is read in.	TXT 또는 EPUB 본문 글꼴을 선택합니다.
+The last minute fades the volume. Then it pauses, and the handheld sleeps.	종료 1분 전부터 음량이 줄고 이후 일시 정지 및 절전됩니다.
+The lid pauses	덮개 닫으면 일시 정지
+The manga engine didn’t start	만화 엔진이 시작되지 않았습니다
+The manga reader isn't running	만화 뷰어가 실행 중이 아닙니다
+The next photo opens at the same zoom and place. Off: each opens whole.	다음 사진을 같은 확대 배율과 위치로 엽니다. 끄면 전체 사진으로 열립니다.
+The page's colours. Match theme: the Light page with the Light theme, Black with High contrast, else Dark. Or dark, light, sepia or black whatever the theme.	책 페이지 색상을 설정합니다. 테마에 맞추거나 어두움, 밝음, 세피아, 검정을 직접 선택합니다.
+The part of the page hidden under the hinge in fullscreen, so pictures line up across the gap (Book's wide pages run on across it). Measure on your handheld.	두 화면을 이어 표시할 때 힌지 아래에 가려지는 부분입니다. 기기에 맞게 간격을 조정하세요.
+The photo	사진
+The player has no folder to keep them in.	저장할 폴더가 없습니다.
+The rail at the left; START opens Settings	왼쪽 사이드 메뉴, START로 설정 열기
+The reader’s network side is off	뷰어의 네트워크 기능이 꺼져 있습니다
+The repository wasn’t added	저장소를 추가하지 못했습니다
+The room either side of the text.	본문 양쪽의 여백을 조정합니다.
+The second card is out	두 번째 SD 카드가 분리되었습니다
+The sections in a rail at the left.	왼쪽 사이드 메뉴 방식입니다.
+The series on your card show up here in a moment.	잠시 후 SD 카드의 작품이 표시됩니다.
+The server didn’t answer	서버 응답 없음
+The server wasn’t saved	서버를 저장하지 못했습니다
+The sign-in was refused	로그인이 거부되었습니다
+The sound goes on with the lid shut.	뚜껑을 닫아도 소리가 재생됩니다.
+The source didn't answer	소스 응답 없음
+The source didn’t answer	소스 응답 없음
+The time in the top corner of this screen	상단 모서리에 시간을 표시합니다.
+The update didn't work	업데이트 실패
+The whole picture	전체 화면
+The “Ch. 1 · 3–4 / 6” tag beside the pages. On turn: a few seconds as pages load or turn, then it fades. Always: it stays.	페이지 옆의 챕터와 페이지 번호 표시입니다. 페이지 넘김 시 잠시 표시하거나 항상 표시할 수 있습니다.
+Theme	테마
+Theme:\s	테마:\s
+Then the app opens as you chose.	선택한 설정으로 앱을 시작합니다.
+Then the power key pauses and	전원 키로 재생·일시 정지,
+There's a bookmark here already	이미 이 위치에 책갈피가 있습니다
+There’s no folder on the card to copy it to.	SD 카드에 복사할 폴더가 없습니다.
+There’s no free name for it in this folder.	이 폴더에 사용 가능한 이름이 없습니다.
+They are removed from the card for good.	SD 카드에서 영구 삭제됩니다.
+Third parties': Banana Player doesn't host or vouch for what they serve	외부 서비스: 바나나플레이어는 콘텐츠를 호스팅하거나 보증하지 않습니다
+This account can’t change anything in this network folder: you can copy from it, not into it.	이 계정은 네트워크 폴더에 쓰기 권한이 없습니다. 파일을 가져올 수만 있습니다.
+This chapter	현재 챕터
+This chapter has no pages	챕터에 페이지가 없습니다
+This chapter has no pages to read	읽을 페이지가 없는 챕터입니다
+This connection is gone	연결이 사라졌습니다
+This folder can't be opened	폴더를 열 수 없습니다
+This folder is read only	읽기 전용 폴더입니다
+This is the first one	첫 번째 항목입니다
+This is the last one	마지막 항목입니다
+This photo can't be shown:	사진을 표시할 수 없습니다:
+This playlist can't be opened	재생 목록을 열 수 없습니다
+This server isn’t saved	서버가 저장되지 않았습니다
+This source is behind a browser check	이 소스에는 브라우저 인증이 필요합니다
+This video's subtitles are styled (ASS): they keep their own look	이 영상의 ASS 자막은 원래 스타일을 유지합니다
+Through the page	페이지 이동
+Tick	체크
+Tight	좁게
+Timer off	타이머 끔
+Title	제목
+Today	오늘
+Top brightness	상단 밝기
+Top screen left	상단 화면 왼쪽
+Top screen off (music)	상단 화면 끄기 (음악)
+Top screen right	상단 화면 오른쪽
+Touch lock	터치 잠금
+Track	트랙
+Try Gutenberg	Gutenberg 사용
+Try again	다시 시도
+Try another	다른 항목 시도
+Turn	넘기기
+Turn it on in Extensions to read CBZ and CBR files.	확장 기능에서 만화 뷰어를 켜면 CBZ와 CBR을 읽을 수 있습니다.
+Turn off	끄기
+Turn on	켜기
+Turn the history on in Settings › Files & history.	설정의 파일 및 기록에서 기록 저장을 켜세요.
+Turned\s	회전\s
+Type	유형
+Type a name	이름 입력
+Type a name (no /)	이름 입력 (/ 제외)
+Type the address first	주소를 먼저 입력하세요
+Type the server first	서버를 먼저 입력하세요
+Unhide folder	폴더 숨기기 해제
+Uninstall	제거
+Unknown	알 수 없음
+Unknown album	알 수 없는 앨범
+Unknown artist	알 수 없는 아티스트
+Unlike	좋아요 취소
+Unlock	잠금 해제
+Up	위로
+Up next	다음 재생
+Up to date	최신 버전입니다
+Update	업데이트
+Update available	업데이트 가능
+Update now	지금 업데이트
+Update to\s	업데이트:\s
+Updates	업데이트
+Updates are for the handheld's Ports install	게임기의 Ports 설치판용 업데이트입니다
+Updates are for the handheld’s Ports install	게임기의 Ports 설치판용 업데이트입니다
+Updating…	업데이트 중…
+User	사용자
+User name	사용자 이름
+Version	버전
+Vertical scroll	세로 스크롤
+Video	영상
+Video and music on BananaOS for the Anbernic RG DS and RG DS Plus	Anbernic RG DS/Plus용 BananaOS 영상·음악 플레이어
+Videos	동영상
+Videos, music, photos and books from your cards, on two screens.	두 화면으로 SD 카드의 영상, 음악, 사진, 책을 즐기세요.
+View	보기
+Visualizer frame rate	시각화 프레임률
+Visualizer only	시각화만
+Visualizer style	시각화 스타일
+Volume	음량
+Volume and skip	음량 및 곡 넘김
+Volume keys, lid shut	뚜껑 닫힘: 음량 키
+Volume only	음량만
+Warm	따뜻하게
+Warmer	더 따뜻하게
+Warning	경고
+Web	웹
+Web dashboard	웹 대시보드
+Web dashboard: scan the code.	웹 대시보드: 코드 스캔
+Web dashboard…	웹 대시보드…
+Welcome	환영합니다
+Welcome to Banana Player	바나나플레이어에 오신 것을 환영합니다
+What L, R, L2 and R2 do while the lid is shut and something plays. Ignored: they do nothing. Hold: they act when held for 0.6 s. As usual: they act at once.	뚜껑 닫힘 상태에서 L/R/L2/R2 키의 동작을 무시, 0.6초 길게 누르기, 기본 동작 중에서 선택합니다.
+What a song or a video does then.	음악과 영상의 재생 동작을 선택합니다.
+What failed:\s	실패 원인:\s
+What happens while incognito is on when the lid closes or the handheld goes to sleep. Close all: what plays stops, books and photos close, Home shows, and incognito is off.	시크릿 모드에서 뚜껑 닫기 또는 절전 시 동작입니다. 모두 닫기는 재생을 중지하고 책과 사진을 닫아 홈으로 돌아갑니다.
+What the sleep timer does at its end. Sleep: it pauses, both screens turn off and the handheld sleeps. Pause: it pauses and the screens turn off; the handheld stays awake.	취침 타이머 종료 동작입니다. 절전 또는 재생만 일시 정지하고 화면을 끄는 모드를 선택합니다.
+What the top screen shows while a song plays (the Display chip, on the player or in More, while playing).	음악 재생 중 상단 화면에 표시할 내용을 선택합니다. 재생 화면의 표시 버튼 또는 더 보기에서도 변경할 수 있습니다.
+What you add to Banana Player. Nothing of one runs until you turn it on.	바나나플레이어의 확장 기능을 관리합니다.
+What you play isn't kept, so there is nothing here to carry on from.	재생 기록을 저장하지 않아 이어볼 항목이 없습니다.
+What you play shows here	재생 중인 항목이 여기 표시됩니다
+What you play shows up here, so you can carry on.	재생한 항목이 여기에 표시되어 이어볼 수 있습니다.
+What's playing stops.	현재 재생이 중지됩니다.
+When the lid closes	뚜껑 닫기 동작
+When the sleep timer ends	취침 타이머 종료 시
+When you close the lid	뚜껑을 닫았을 때
+Where	위치
+Which side the pan area (the small photo) is on.	작은 사진의 이동 영역을 어느 쪽에 표시할지 정합니다.
+Which visualizer is drawn: fifteen styles, from Peaks to Dance line (the Display chip, on the player or in More, while playing).	15가지 음악 시각화 스타일 중 하나를 선택합니다. 재생 화면에서도 변경할 수 있습니다.
+While a book, a comic or a document is open, this screen dims after that long untouched. A touch brings it back, and is still a page turn.	독서 중 지정 시간 동안 조작하지 않으면 이 화면을 어둡게 합니다. 터치하면 다시 밝아지며 페이지도 넘어갑니다.
+While a song plays, the top screen goes black after that long without a press or touch. Any press or touch, or the next song, brings it back. Never keeps it lit.	음악 재생 중 지정 시간 동안 조작하지 않으면 상단 화면을 끕니다. 버튼, 터치 또는 다음 곡으로 다시 켜집니다.
+While a song plays, this screen goes dark after that long untouched. A touch brings it back.	음악 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.
+While a video plays, this screen goes dark after that long untouched. A touch brings it back.	영상 재생 중 지정 시간 동안 조작하지 않으면 이 화면을 끕니다. 터치하면 다시 켜집니다.
+While reading: X · More, then Bookmark this page	독서 중 X · 더 보기에서 현재 페이지 책갈피 추가
+Wide	넓게
+Wide pages span both screens	넓은 페이지를 두 화면에 표시
+Width	너비
+Width: a page as wide as the screen, read down with RIGHT a screenful at a time.	너비 맞춤: 화면 너비로 페이지를 표시합니다. 오른쪽 키로 한 화면씩 내려 읽습니다.
+With the lid shut, a press of a volume key is volume. Volume and skip: holding one for 0.6 s goes to the next (+) or the previous (-). Volume only: holding does what it does with the lid open.	뚜껑 닫힘 상태에서 음량 키를 0.6초 길게 눌러 곡을 넘기거나 음량만 조절합니다.
+With the lid shut. Play / pause: a press of the power key plays or pauses; hold it 2 s to sleep. Sleep: a press sleeps the handheld, as with the lid open.	뚜껑 닫힘 상태에서 전원 키로 재생·일시 정지하거나 절전할 수 있습니다.
+X again to delete it	X를 한 번 더 눌러 삭제
+Y · Pages lists the bookmarks	Y · 페이지 목록에서 책갈피 확인
+Yes	예
+You are on page\s	현재 페이지:\s
+You can go on using it	계속 사용할 수 있습니다
+You have\s	현재 버전:\s
+You have one called\s	이미 같은 이름이 있습니다:\s
+Your cards	SD 카드
+Your cards and your network shares, folder by folder.	SD 카드와 네트워크 공유 폴더를 탐색하세요.
+Your connections	연결 목록
+Your files stay where they are	파일 위치는 변경되지 않습니다
+Your playlists	재생 목록
+Your videos, songs and books are in Files.	파일에서 영상, 음악, 책을 열 수 있습니다.
+Zoom	확대
+Zoom\s	확대\s
+Zoom +	확대
+Zoom -	축소
+Zoom kept	확대 유지
+Zoom to 2x, or the whole photo	2배 확대 또는 전체 사진 보기
+hidden folders off	숨긴 폴더 미표시
+hidden folders on	숨긴 폴더 표시
+pan area left	이동 영역 왼쪽
+pan area right	이동 영역 오른쪽
+plays, and holding a volume key skips.	음량 키를 길게 눌러 곡을 넘깁니다.
+sleeps, as usual.	기기가 절전 모드로 전환됩니다.
+the lid keeps playing	덮개 닫아도 재생
+the lid pauses	덮개 닫으면 일시 정지
+the menu from anywhere.	START로 메뉴를 열 수 있습니다.
+tracks remembered	트랙 기억
+tracks reset	트랙 초기화
+uses the whole screen. START opens	전체 화면으로 표시됩니다.

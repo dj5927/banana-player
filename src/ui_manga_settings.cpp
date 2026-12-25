@@ -101,7 +101,7 @@ namespace bp
 			int64_t done = 0, total = 0;
 			h.progress(done, total);
 			int pct = total > 0 ? (int)(done * 100 / total) : 0;
-			return "Downloading " + std::to_string(pct) + " %";
+			return "다운로드 중 " + std::to_string(pct) + " %";
 		}
 		case JavaExtHost::State::Installed:
 		{

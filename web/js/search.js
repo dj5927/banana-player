@@ -23,7 +23,7 @@ const SECS = [
 	{ k: 'videos', tab: 'videos', all: 'Videos', own: 'Videos', many: 'videos' },
 	{ k: 'books', tab: 'books', all: 'Books', own: 'Books', many: 'books' },
 ];
-const TABS = [['all', 'All'], ['music', 'Music'], ['videos', 'Videos'], ['books', 'Books']];
+const TABS = [['all', '전체'], ['music', '음악'], ['videos', '동영상'], ['books', '책']];
 const ALL_CAP = 3;	// (the handheld's lay::SEARCH_ALL_CAP)
 
 export const searchHash = q => '#/search' + (q ? '?q=' + encodeURIComponent(q) : '');
@@ -56,7 +56,7 @@ export function SearchField({ auto, slash, cls }) {
 	const input = v => { set({ searchText: v, searchTab: 'all' }); clearTimeout(typing); typing = setTimeout(() => show(v), 180); };
 	useEffect(() => { if (auto && ref.current && !text) ref.current.focus(); }, []);
 	return html`<label class=${'find sfind' + (cls ? ' ' + cls : '')}><${Icon} n="search" k=${2} />
-		<input class="field" ref=${ref} type="search" data-slash=${slash ? '1' : undefined} data-search="1" value=${text} placeholder="Search library" aria-label="Search library"
+		<input class="field" ref=${ref} type="search" data-slash=${slash ? '1' : undefined} data-search="1" value=${text} placeholder="라이브러리 검색" aria-label="라이브러리 검색"
 			autocomplete="off" autocapitalize="off" enterkeyhint="search" maxlength="120" onInput=${e => input(e.target.value)}
 			onKeyDown=${e => { if (e.key === 'Enter') { clearTimeout(typing); show(e.target.value); if (slash) e.target.blur(); } else if (e.key === 'Escape') { if (text) input(''); else e.target.blur(); } }} /></label>`;
 }
@@ -111,7 +111,7 @@ export function Search() {
 	const now = s.snap && s.snap.path;
 	const seeAll = c => { set({ searchTab: c.tab }); requestAnimationFrame(() => { const h = document.getElementById('sr-' + c.k); if (h) h.scrollIntoView({ block: 'start' }); }); };
 	return html`<div class="page search">
-		<div class="phead"><div class="row"><h1>Search</h1><${AppMenu} /></div>
+		<div class="phead"><div class="row"><h1>검색</h1><${AppMenu} /></div>
 			<${SearchField} auto=${true} slash=${true} cls="inpage" />
 			${q && data && count('all') > 0 && html`<div class="chips" role="tablist" aria-label="Kinds">${TABS.map(([k, l]) => html`<button class="chipbtn" role="tab" aria-pressed=${tab === k} onClick=${() => set({ searchTab: k })}>${l} ${count(k)}</button>`)}</div>`}</div>
 		${err ? html`<div class="banner box surface">${err}</div>`

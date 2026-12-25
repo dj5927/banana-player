@@ -2455,7 +2455,7 @@ namespace bp
 				int c = ui.shownChapter(p), n = (int)p.chapters.size();
 				Kit::Line line;
 				line.glyph = &G_CHAPTERS;
-				line.text = chapterUntitled(p.chapters[c].title) ? "Chapter " + std::to_string(c + 1) + " of " + std::to_string(n)
+				line.text = chapterUntitled(p.chapters[c].title) ? "챕터 " + std::to_string(c + 1) + " of " + std::to_string(n)
 					: std::to_string(c + 1) + " / " + std::to_string(n) + " \xC2\xB7 " + p.chapters[c].title;
 				line.keys = capOf("L2/R2");
 				line.pressed = pressed == T_LINE;

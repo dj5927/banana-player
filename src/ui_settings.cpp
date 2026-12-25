@@ -173,16 +173,16 @@ namespace bp
 		if (const SettingDef* d = rowDef(row)) return d->help;
 		if (row == STYLE_ROW0 + ENCODING)
 			return "How a subtitle file's letters are read. Auto works for most; if letters like š, č or ж come out wrong, pick the file's encoding.";
-		if (row >= STYLE_ROW0 && row < STYLE_ROW0 + STYLE_KEYS) return "How plain subtitles (SRT, VTT...) look. Styled ones (ASS) keep theirs.";
-		if (row == MANGA_CLEAR_ROW) return "Empties the pages kept on the card. Press A twice.";
+		if (row >= STYLE_ROW0 && row < STYLE_ROW0 + STYLE_KEYS) return "일반 자막(SRT, VTT 등)의 모양입니다. ASS 자막은 원래 스타일을 유지합니다.";
+		if (row == MANGA_CLEAR_ROW) return "SD 카드에 저장된 페이지 캐시를 비웁니다. A를 두 번 누르세요.";
 		if (row == MANGA_JAVA_ROW)
 			return "Needed for repositories whose address ends in index.pb or index.min.json: a 241 MB download, and about 300 MB of memory while one of their sources is open.";
-		if (row == SOUND_ROW) return "The equalizer for music (not videos). A opens it";
-		if (row == SOUND_FX_ROW) return "A room or hall around music (not videos). A opens it";
-		if (row == CLEAR_ROW) return "Empties Recent. Press A twice. The places you stopped at are kept.";
+		if (row == SOUND_ROW) return "음악용 이퀄라이저입니다. A를 눌러 엽니다.";
+		if (row == SOUND_FX_ROW) return "음악의 공간음향 효과입니다. A를 눌러 엽니다.";
+		if (row == CLEAR_ROW) return "최근 기록을 비웁니다. A를 두 번 누르세요. 재생 위치는 유지됩니다.";
 		if (row == TOP_LIGHT_ROW || row == BOTTOM_LIGHT_ROW) return "The backlight, 10% to 100%: the same levels as BananaOS's own settings.";
-		if (row == CHECK_ROW) return "Looks for a new version now.";
-		if (row == INSTALL_ROW) return "Downloads the new version, then Restart now.";
+		if (row == CHECK_ROW) return "새 버전을 확인합니다.";
+		if (row == INSTALL_ROW) return "새 버전을 내려받은 뒤 재시작합니다.";
 		return "";
 	}
 
@@ -331,23 +331,23 @@ namespace bp
 		switch (g)
 		{
 		case GROUP_PLAYBACK:
-			return std::string(s.rememberPosition ? "Resume on" : "Resume off") + " \xC2\xB7 " +
-				(s.rememberAudio || s.rememberSubs ? "tracks remembered" : "tracks reset");
+			return std::string(s.rememberPosition ? "이어서 재생 켜짐" : "이어서 재생 꺼짐") + " \xC2\xB7 " +
+				(s.rememberAudio || s.rememberSubs ? "트랙 기억" : "트랙 초기화");
 		case GROUP_SUBS:
 			return styleValueLabel(s.style, FONT) + " \xC2\xB7 " + styleValueLabel(s.style, SIZE) + " \xC2\xB7 " +
 				styleValueLabel(s.style, COLOR);
 		case GROUP_MUSIC: return std::string(musicShowLabel(s.musicShow)) + " \xC2\xB7 " + visualizerLabel(s.visualizer);
 		case GROUP_PHOTOS:
-			return std::string(s.keepPhotoZoom ? "Zoom kept" : "Each opens whole") + " \xC2\xB7 " +
-				(s.panRight ? "pan area right" : "pan area left");
+			return std::string(s.keepPhotoZoom ? "확대 유지" : "각각 전체 보기") + " \xC2\xB7 " +
+				(s.panRight ? "이동 영역 오른쪽" : "이동 영역 왼쪽");
 		case GROUP_READING:
 			return styleLikeLabel(s);
 		case GROUP_FILES:
-			return std::string(s.keepHistory ? "History on" : "History off") + " \xC2\xB7 " +
-				(s.showHiddenFolders ? "hidden folders on" : "hidden folders off");
+			return std::string(s.keepHistory ? "기록 켜짐" : "기록 꺼짐") + " \xC2\xB7 " +
+				(s.showHiddenFolders ? "숨긴 폴더 표시" : "숨긴 폴더 미표시");
 		case GROUP_SCREEN:
 			return std::string(theme::palette(s.theme).name) + " \xC2\xB7 screen off " + screenOffLabel(s.screenOffAfter) + " \xC2\xB7 " +
-				(s.lidKeepPlaying ? "the lid keeps playing" : "the lid pauses");
+				(s.lidKeepPlaying ? "덮개 닫아도 재생" : "덮개 닫으면 일시 정지");
 		case GROUP_WEB:
 			if (ui.incognito) return "시크릿 모드에서 끔";
 			if (!s.webDashboard) return "끔";
@@ -432,7 +432,7 @@ namespace bp
 			}
 			else if (row == TOP_LIGHT_ROW || row == BOTTOM_LIGHT_ROW)
 			{
-				r.label = row == BOTTOM_LIGHT_ROW ? "Bottom brightness" : p.settings.sameBrightness ? "밝기" : "Top brightness";
+				r.label = row == BOTTOM_LIGHT_ROW ? "하단 밝기" : p.settings.sameBrightness ? "밝기" : "상단 밝기";
 				int pm = ui.backlight.permille(row == TOP_LIGHT_ROW ? Backlight::TOP : Backlight::BOTTOM);
 				value = pm < 0 ? "-" : std::to_string((pm + 5) / 10) + "%";
 			}
@@ -444,13 +444,13 @@ namespace bp
 			}
 			else if (row == SOUND_FX_ROW)
 			{
-				r.label = "Sound effect";
+				r.label = "음향 효과";
 				value = soundFxName(p.settings.soundFx);
 				action = true;
 			}
 			else if (row == CLEAR_ROW)
 			{
-				r.label = "Clear play history";
+				r.label = "재생 기록 지우기";
 				size_t n = p.history().items().size();
 				value = ui.clearArmed ? "한 번 더 눌러 지우기" : n ? std::to_string(n) + (n == 1 ? " file" : " files") : "비어 있음";
 				action = true;
@@ -461,7 +461,7 @@ namespace bp
 				value = ui.updateStatus();
 				if (row == INSTALL_ROW)
 				{
-					r.label = "Update to " + ui.updater->available();
+					r.label = "업데이트: " + ui.updater->available();
 					int pct = ui.updater->progress();
 					value = ui.updater->state() == Updater::State::Ready ? "지금 다시 시작"
 						: ui.updater->state() == Updater::State::Downloading ? (pct >= 0 ? std::to_string(pct) + "%" : "다운로드 중")
@@ -478,7 +478,7 @@ namespace bp
 					d->intField == &Settings::lidShoulder) && !p.settings.lidKeepPlaying)
 				{
 					r.off = true;
-					value = "The lid pauses";
+					value = "덮개 닫으면 일시 정지";
 				}
 			}
 			r.value = value;
@@ -500,7 +500,7 @@ namespace bp
 			const Track* s = p.selected(TrackType::Sub);
 			if (s && (s->codec == "ass" || s->codec == "ssa"))
 			{
-				help = "This video's subtitles are styled (ASS): they keep their own look";
+				help = "이 영상의 ASS 자막은 원래 스타일을 유지합니다";
 				helpInk = ACCENT;
 			}
 			else
@@ -512,11 +512,11 @@ namespace bp
 		}
 		if (l.help.w > 0 && ui.setGroup == GROUP_UPDATES && ui.updater && ui.cursor < (int)rows.size() && (rows[ui.cursor] == CHECK_ROW || rows[ui.cursor] == INSTALL_ROW))
 		{
-			help = ui.updater->fromStore() ? "Installed from the BananaOS Store: the Store updates it"
-				: ui.updater->state() == Updater::State::Off ? "Updates are for the handheld's Ports install"
+			help = ui.updater->fromStore() ? "BananaOS 스토어 설치판: 스토어에서 업데이트합니다"
+				: ui.updater->state() == Updater::State::Off ? "게임기의 Ports 설치판용 업데이트입니다"
 				: ui.updater->state() == Updater::State::Failed ? ui.updater->message()
-				: ui.updater->state() == Updater::State::Ready ? "Restart now, or it's put in place at the next start"
-				: "Downloads from GitHub, checked before anything changes";
+				: ui.updater->state() == Updater::State::Ready ? "지금 재시작하거나 다음 실행 시 적용합니다"
+				: "GitHub에서 내려받고 검증 후 적용합니다";
 			helpInk = ui.updater->state() == Updater::State::Failed ? ACCENT : DIM;
 		}
 		if (l.help.w > 0)
@@ -579,7 +579,7 @@ namespace bp
 		std::string path = ui.fontsDir + "/" + look.fontFile;
 		TTF_Font* f = TTF_OpenFont(path.c_str(), std::max(8, (int)std::lround(look.size * toPanel)));
 		if (!f) return;
-		const char* sample = "Subtitles look like this";
+		const char* sample = "자막 미리보기";
 		SDL_Color fg{(Uint8)(look.color >> 16), (Uint8)(look.color >> 8), (Uint8)look.color, 255};
 		SDL_Color bc{(Uint8)(look.borderColor >> 16), (Uint8)(look.borderColor >> 8), (Uint8)look.borderColor, 255};
 		int outline = look.border > 0 ? std::max(1, (int)std::lround(look.border * toPanel)) : 0;

@@ -74,6 +74,6 @@ export async function clearMissing() {
 	try { const r = await post('/api/recent/clear-missing', {}); toast(r && r.n ? 'Removed ' + r.n + (r.n === 1 ? ' missing file' : ' missing files') : 'Nothing missing in Recent'); loadRecent(); } catch (e) { errToast(e); }
 }
 export async function clearRecent() {
-	if (!await ask('Clear Recent?', 'The places your videos were left at are kept.', { buttons: [{ label: 'Cancel', value: null }, { label: 'Clear', value: true, cls: 'danger' }] })) return;
+	if (!await ask('Clear Recent?', 'The places your videos were left at are kept.', { buttons: [{ label: '취소', value: null }, { label: '지우기', value: true, cls: 'danger' }] })) return;
 	try { await post('/api/recent/clear', {}); toast('Recent cleared'); loadRecent(); } catch (e) { errToast(e); }
 }

@@ -13,8 +13,8 @@ import { backToResults } from './search.js';
 // and a click plays "in the browser or on the handheld, as from Files" — with the view as the list, as the
 // handheld's own Play does (Next goes to the next row). The data is the index's (/api/library).
 const VIEWS = [
-	{ k: 'all', label: 'All' },
-	{ k: 'folders', label: 'Folders' },
+	{ k: 'all', label: '전체' },
+	{ k: 'folders', label: '폴더' },
 	{ k: 'unfinished', label: 'Not finished' },
 ];
 
@@ -71,20 +71,20 @@ export function Videos() {
 		const at = list.indexOf(x.p);
 		playHere(t => playPaths(asList(list, at >= 0 ? at : 0), new Set(), t, true), x.p);
 	};
-	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>Videos</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
-	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>Videos</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
+	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>동영상</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
+	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>동영상</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
 	const reading = data.gen === 0;
 	const empty = !reading && (!data.videos || !data.videos.length);
 	const nFolders = vk === 'folders' && rows.filter(r => r.folder).length;
 	const counts = { all: data.videos ? data.videos.length : 0, folders: nFolders, unfinished: vk === 'unfinished' ? rows.length : data.videos ? data.videos.filter(x => x.pos != null).length : 0 };
 	const now = s.snap && s.snap.path;
 	return html`<div class="page">
-		<div class="phead"><div class="row">${from && vk === 'folders' && html`<button class="ib" aria-label="Back to the results" title="Back to the results" onClick=${() => backToResults(from)}><${Icon} n="left" k=${2} /></button>`}<h1>Videos</h1><${SectionUpload} kind="videos" cards=${data.cards} /><${AppMenu} /></div>
+		<div class="phead"><div class="row">${from && vk === 'folders' && html`<button class="ib" aria-label="Back to the results" title="Back to the results" onClick=${() => backToResults(from)}><${Icon} n="left" k=${2} /></button>`}<h1>동영상</h1><${SectionUpload} kind="videos" cards=${data.cards} /><${AppMenu} /></div>
 			<div class="chips" role="tablist" aria-label="Views">${VIEWS.map(w => html`<button class="chipbtn" role="tab" aria-pressed=${vk === w.k} onClick=${() => setView(w.k)}>${w.label}${counts[w.k] ? ' ' + counts[w.k] : ''}</button>`)}</div></div>
-		${empty ? html`<${Empty} icon="film" title="No videos here yet" sub="Videos and Movies folders at the top of either card are listed here. Upload into Videos and they appear here." button="Upload to Videos" onClick=${() => uploadToSection('videos', data.cards)} />`
+		${empty ? html`<${Empty} icon="film" title="동영상이 없습니다" sub="Videos and Movies folders at the top of either card are listed here. Upload into Videos and they appear here." button="Upload to Videos" onClick=${() => uploadToSection('videos', data.cards)} />`
 			: reading ? html`<${Banner} title="Reading the cards…" />`
 			: html`<div class="box surface listbox"><ul class="flist">
-				${vk === 'folders' && upDir != null && html`<li class="frow"><button class="main-btn" aria-label="Up one folder" onClick=${() => setDir(upDir)}><span class="tile wide folder"><${Icon} n="left" k=${2} /></span><span class="grow"><div class="fn ell">${dir.split('/').pop()}</div><div class="fm">Up</div></span></button></li>`}
+				${vk === 'folders' && upDir != null && html`<li class="frow"><button class="main-btn" aria-label="Up one folder" onClick=${() => setDir(upDir)}><span class="tile wide folder"><${Icon} n="left" k=${2} /></span><span class="grow"><div class="fn ell">${dir.split('/').pop()}</div><div class="fm">위로</div></span></button></li>`}
 				${rows.map(x => {
 				const cur = x.p === now, part = x.pos != null;
 				return html`<li class=${'frow' + (cur ? ' cur' : '')} key=${x.p}>

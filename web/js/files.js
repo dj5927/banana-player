@@ -42,7 +42,7 @@ function MovePicker({ paths, start, onClose, done, copy }) {
 			else if (moved && !r.job) toast('Moved ' + n + ' to ' + where);
 		} catch (e) { setErr(e.body && e.body.code === 'exists' ? 'Something in ' + where + ' already has that name' : errMsg(e)); setBusy(false); }
 	};
-	return html`<${Modal} title=${(copy ? 'Copy ' : 'Move ') + n + ' to…'} onClose=${onClose} actions=${html`<button class="btn" onClick=${onClose}>Cancel</button><button class="btn primary" disabled=${busy || dir === dirName(paths[0])} onClick=${submit}>${copy ? 'Copy here' : 'Move here'}</button>`}>
+	return html`<${Modal} title=${(copy ? 'Copy ' : 'Move ') + n + ' to…'} onClose=${onClose} actions=${html`<button class="btn" onClick=${onClose}>취소</button><button class="btn primary" disabled=${busy || dir === dirName(paths[0])} onClick=${submit}>${copy ? 'Copy here' : 'Move here'}</button>`}>
 		${roots.length > 1 && html`<div class="seg tabs2 cardpick" role="tablist" aria-label="Card">${roots.map(r => html`<button role="tab" aria-selected=${r.path === card} title=${fmtSize(r.free) + ' free'} onClick=${() => r.path !== card && setDir(r.path)}><${Icon} n="card" k=${1} /><span class="ell">${r.name}</span></button>`)}</div>`}
 		<div class="crumbs" style="gap:8px"><nav aria-label="Destination" class="grow">${segs.map((sg, i) => html`${i > 0 && html`<${Icon} n="right" k=${1} cls="sep" />`}<button aria-current=${i === segs.length - 1 ? 'page' : undefined} onClick=${() => setDir(segs.slice(0, i + 1).join('/'))}>${i === 0 ? rootName(sg) : sg}</button>`)}</nav><button class="btn sm" onClick=${mkdir}><${Icon} n="plus" k=${2} />New folder</button></div>
 		<div class="picklist">${items === null ? html`<div style="padding:var(--s4)" class="dim">${err ? '' : 'Loading…'}</div>` : items.length === 0 ? html`<div style="padding:var(--s4)" class="dim">No folders here</div>` :
@@ -67,13 +67,13 @@ async function deletePaths(paths, done, info) {
 	if (one && row && row.dir) title = row.items || row.itemsMore ? `Delete “${row.name}” and ${row.itemsMore ? 'everything' : row.items === 1 ? 'the 1 item' : 'the ' + row.items.toLocaleString() + ' items'} in it?` : `Delete “${row.name}”?`;
 	else title = one ? `Delete “${baseName(paths[0])}”?` : 'Delete ' + plural(paths.length, 'item', 'items') + '?';
 	const sub = (playing ? (one ? "It's playing on your handheld. " : 'One of them is playing on your handheld. ') : '') + (one ? "It's removed from the card. This can't be undone." : "They're removed from the card. This can't be undone.");
-	const r = await ask(title, sub, { buttons: [{ label: 'Cancel', value: null }, { label: playing ? 'Stop and delete' : 'Delete', value: true, cls: 'danger' }] });
+	const r = await ask(title, sub, { buttons: [{ label: '취소', value: null }, { label: playing ? 'Stop and delete' : 'Delete', value: true, cls: 'danger' }] });
 	if (!r) return;
 	const del = stop => post('/api/delete', { p: paths, stop: stop ? 1 : undefined });
 	try { await del(playing); toast('Deleted ' + plural(paths.length, 'item', 'items')); done(); }
 	catch (e) {
 		if (e.status === 409 && e.body.code === 'playing' && !playing) {
-			if (await ask("It's playing on your handheld", 'Stop it there and delete it?', { buttons: [{ label: 'Cancel', value: null }, { label: 'Stop and delete', value: true, cls: 'danger' }] })) {
+			if (await ask("It's playing on your handheld", 'Stop it there and delete it?', { buttons: [{ label: '취소', value: null }, { label: 'Stop and delete', value: true, cls: 'danger' }] })) {
 				try { await del(true); toast('Deleted ' + plural(paths.length, 'item', 'items')); } catch (x) { toast(x.message); }
 			}
 		} else errToast(e.status === 409 ? Object.assign(e, { message: 'Can’t delete: ' + e.message }) : e);
@@ -94,7 +94,7 @@ function setShowHidden(on) {
 }
 function renamePath(p, done) {
 	const old = baseName(p), isDir = store.knownFolders.has(p);
-	nameDialog({ title: 'Rename', label: 'New name', initial: old, ok: 'Rename', select: !isDir, submit: async n => {
+	nameDialog({ title: 'Rename', label: '새 이름', initial: old, ok: 'Rename', select: !isDir, submit: async n => {
 		n = n.trim(); const bad = nameError(n); if (bad) return bad;
 		if (n === old) return '';
 		try { await post('/api/rename', { p, name: n }); done(); return ''; } catch (e) { return e.message; }
@@ -182,13 +182,13 @@ export function Files() {
 		openSheet(it.name, isDir ? 'folder' : GLYPH[k], [...plays, '-',
 			// a song or video: Like (never a photo or a folder), then Add
 			playable && (liked => ({ label: liked ? 'Unlike' : 'Like', icon: liked ? 'heart' : 'heart-o', y: liked, sub: liked ? 'In Liked' : undefined, fn: () => setLike(p, !liked, 'menu') }))(isLiked(p)),
-			(isDir || playable) && { label: 'Add to playlist…', icon: 'pl-add', fn: () => addToPlaylist([p], isDir ? it.name : titleFor(p)) },
+			(isDir || playable) && { label: '재생 목록에 추가…', icon: 'pl-add', fn: () => addToPlaylist([p], isDir ? it.name : titleFor(p)) },
 			'-',
 			isDir && canHide && { label: it.hidden ? 'Unhide folder' : 'Hide folder', icon: 'eye', sub: it.hidden ? 'Listed on the handheld again' : 'Left out of the handheld’s lists', fn: () => setHidden([p], !it.hidden, refresh) },
-			{ label: 'Rename…', icon: 'pencil', fn: () => renamePath(p, refresh) },
-			{ label: 'Move…', icon: 'folder-move', fn: () => openPicker([p], path, refresh, false) },
-			{ label: 'Copy…', icon: 'copy', fn: () => openPicker([p], path, refresh, true) },
-			!isDir && { label: 'Download', icon: 'download', fn: () => downloadPaths([p]) },
+			{ label: '이름 변경…', icon: 'pencil', fn: () => renamePath(p, refresh) },
+			{ label: '이동…', icon: 'folder-move', fn: () => openPicker([p], path, refresh, false) },
+			{ label: '복사…', icon: 'copy', fn: () => openPicker([p], path, refresh, true) },
+			!isDir && { label: '다운로드', icon: 'download', fn: () => downloadPaths([p]) },
 			{ label: 'Delete…', icon: 'trash', danger: true, fn: () => deletePaths([p], refresh, byName) }],
 			{ anchor, sub: metaOf(it), seed: isDir ? null : p, kind: k, cover: k === 'audio' ? art : '' });
 	}
@@ -222,7 +222,7 @@ export function Files() {
 
 	if (!path) {
 		if (!roots) return html`<div class="page"><${Skeleton} /></div>`;
-		return html`<div class="page"><div class="phead"><div class="row"><h1>Files</h1><${AppMenu} /></div></div>
+		return html`<div class="page"><div class="phead"><div class="row"><h1>파일</h1><${AppMenu} /></div></div>
 			<div class="box surface listbox"><ul class="flist">${roots.map(r => html`<li class="frow placerow"><button class="main-btn" onClick=${() => go(filesHash(r.path))}><span class="tile folder"><${Icon} n=${r.card ? 'card' : 'folder'} k=${2} /></span>${r.card ? html`<${Place} root=${r} />` : html`<span class="grow"><div class="fn ell">${r.name}</div><div class="fm">${r.where || 'Folder'}</div></span>`}</button><${Icon} n="right" k=${2} cls="chev" /></li>`)}</ul></div></div>`;
 	}
 	const addPick = async () => {
@@ -233,23 +233,23 @@ export function Files() {
 	(data ? data.items : []).forEach(i => { const k = i.dir ? 'folder' : i.kind; if (k in cnt) cnt[k]++; });
 	const chips = [['folder', 'folder', 'folders', 'folder'], ['audio', 'song', 'songs', 'note'], ['video', 'video', 'videos', 'film'], ['photo', 'photo', 'photos', 'picture']].filter(([k]) => cnt[k]);
 	const head = showSel && !pick ? html`<div class="phead"><div class="row">
-			<button class="ib" aria-label="Clear selection" onClick=${() => { setSel([]); setSelMode(false); }}><${Icon} n="cross" k=${2} /></button>
+			<button class="ib" aria-label="선택 해제" onClick=${() => { setSel([]); setSelMode(false); }}><${Icon} n="cross" k=${2} /></button>
 			<h1 aria-live="polite">${selCount} selected</h1>
-			${selCount < items.length ? html`<button class="btn sm" onClick=${() => setSel(items.map(i => full(i.name)))}>All</button>` : html`<button class="btn sm" onClick=${() => setSel([])}>None</button>`}</div></div>`
+			${selCount < items.length ? html`<button class="btn sm" onClick=${() => setSel(items.map(i => full(i.name)))}>전체</button>` : html`<button class="btn sm" onClick=${() => setSel([])}>없음</button>`}</div></div>`
 		: html`<div class="phead">
 			${canUp && html`<div class="crumbs"><button class="ib upbtn" aria-label=${crumbs.length > 1 ? 'Up a folder' : 'All cards'} title=${crumbs.length > 1 ? 'Up a folder (Backspace)' : 'All cards (Backspace)'} onClick=${goUp}><${Icon} n="up" k=${2} /></button><nav aria-label="Folder path">${manyCards && html`<button onClick=${() => go(filesHash(''))}>Cards</button><${Icon} n="right" k=${1} cls="sep" />`}${crumbs.slice(0, -1).map((sg, i) => html`<button onClick=${() => go(filesHash(crumbs.slice(0, i + 1).join('/')))}>${i === 0 ? rootName(sg) : sg}</button><${Icon} n="right" k=${1} cls="sep" />`)}</nav></div>`}
 			<div class="row"><h1>${folderName}</h1><${AppMenu} /></div>
 			${data && html`<div class="sub">${chips.map(([k, one, many, g]) => html`<span class="chip"><${Icon} n=${g} k=${1} />${plural(cnt[k], one, many)}</span>`)}<span class="grow"></span>${free != null && html`<${Storage} free=${free} total=${data.total} />`}</div>`}</div>`;
 	return html`<div class=${'page files' + (showSel ? ' selmode' : '')}>
-		${pick && html`<div class="pickbar box surface"><span class="t">Adding to ${pick.name} · ${selCount} selected</span><button class="btn primary sm" disabled=${!selCount} onClick=${addPick}>Add</button><button class="btn sm" onClick=${() => { const id = pick.id; set({ pick: null, sel: new Set() }); go('#/playlists/' + encodeURIComponent(id)); }}>Cancel</button></div>`}
+		${pick && html`<div class="pickbar box surface"><span class="t">Adding to ${pick.name} · ${selCount} selected</span><button class="btn primary sm" disabled=${!selCount} onClick=${addPick}>추가</button><button class="btn sm" onClick=${() => { const id = pick.id; set({ pick: null, sel: new Set() }); go('#/playlists/' + encodeURIComponent(id)); }}>취소</button></div>`}
 		${head}
 		${!showSel && html`<div class="toolbar">
 			<button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'New folder'} title="New folder" onClick=${() => newFolderIn(path, () => load(true))}><${Icon} n="plus" k=${2} />${wide && 'New folder'}</button>
-			<button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'Upload files'} title="Upload files" onClick=${() => pickUpload('files')}><${Icon} n="note" k=${2} />${wide && 'Upload files'}</button>
+			<button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'Upload files'} title="파일 업로드" onClick=${() => pickUpload('files')}><${Icon} n="note" k=${2} />${wide && 'Upload files'}</button>
 			${!isIOS && html`<button class=${'btn' + (wide ? '' : ' icon')} aria-label=${wide ? undefined : 'Upload a folder'} title="Upload a folder" onClick=${() => pickUpload('dir')}><${Icon} n="folder" k=${2} />${wide && 'Upload folder'}</button>`}
-			<button class="btn" onClick=${() => setSelMode(true)}><${Icon} n="box-on" k=${2} />Select</button>
+			<button class="btn" onClick=${() => setSelMode(true)}><${Icon} n="box-on" k=${2} />선택</button>
 			${desk ? html`<label class="find"><${Icon} n="search" k=${2} /><input class="field" data-slash="1" value=${filter} placeholder="Filter this folder" aria-label="Filter this folder" autocomplete="off" onInput=${e => setFilter(e.target.value)} onKeyDown=${e => { if (e.key === 'Escape') { setFilter(''); e.target.blur(); } }} /><span class="key">/</span></label>` : html`<span class="grow"></span>`}
-			${canHide && html`<button class="btn icon" aria-label="More for this folder" aria-haspopup="dialog" onClick=${e => openSheet(folderName, 'folder', [{ label: 'Show hidden folders', icon: 'eye', on: !!showHidden, sub: showHidden ? 'On: the folders hidden on the handheld are listed, dimmed' : 'Off: the folders hidden on the handheld are left out', fn: () => setShowHidden(!showHidden) }], { anchor: e.currentTarget })}><${MoreDots} /></button>`}
+			${canHide && html`<button class="btn icon" aria-label="More for this folder" aria-haspopup="dialog" onClick=${e => openSheet(folderName, 'folder', [{ label: '숨긴 폴더 표시', icon: 'eye', on: !!showHidden, sub: showHidden ? 'On: the folders hidden on the handheld are listed, dimmed' : 'Off: the folders hidden on the handheld are left out', fn: () => setShowHidden(!showHidden) }], { anchor: e.currentTarget })}><${MoreDots} /></button>`}
 		</div>`}
 		${!showSel && html`<div class="dropzone ${over ? 'over' : ''}" onDragEnter=${e => { e.preventDefault(); setOver(true); set({ overZone: true }); }} onDragOver=${e => { e.preventDefault(); setOver(true); store.overZone = true; }} onDragLeave=${e => { if (!e.currentTarget.contains(e.relatedTarget)) { setOver(false); set({ overZone: false }); } }} onDrop=${onDrop}>
 			<${Icon} n="up" k=${2} /><span>Drop files or folders here · they go to <b>${folderName}</b></span></div>`}
@@ -261,20 +261,20 @@ export function Files() {
 				<button class="chk" aria-label=${(on ? 'Deselect ' : 'Select ') + it.name} aria-pressed=${on} onClick=${() => toggle(p)}><span class=${'check' + (on ? ' on' : '')}>${on && html`<${Icon} n="check" k=${2} />`}</span></button>
 				<button class="main-btn" onClick=${() => rowClick(it)} onPointerDown=${e => lpStart(e, it)} onPointerMove=${lpMove} onPointerUp=${lpEnd} onPointerCancel=${lpEnd} onContextMenu=${e => { e.preventDefault(); if (lp.current.mouse !== false && !lp.current.fired) rowSheet(it, { x: e.clientX, y: e.clientY }); }}>
 					<${RowTile} it=${it} p=${p} art=${art} />
-					<span class="grow"><div class="fn ell">${it.name}${it.hidden && html`<span class="hidmark" title="Hidden on the handheld"><${Icon} n="eye" k=${2} label="Hidden" /></span>`}${playable && isLiked(p) && html`<span class="likemark" title="Liked"><${Icon} n="heart-s" k=${2} label="Liked" /></span>`}</div>
-						<div class="fm">${now && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />Playing</span>`}<span class="ell">${it.hidden ? 'Hidden · ' : ''}${metaOf(it)}</span></div></span>
+					<span class="grow"><div class="fn ell">${it.name}${it.hidden && html`<span class="hidmark" title="Hidden on the handheld"><${Icon} n="eye" k=${2} label="Hidden" /></span>`}${playable && isLiked(p) && html`<span class="likemark" title="좋아요"><${Icon} n="heart-s" k=${2} label="Liked" /></span>`}</div>
+						<div class="fm">${now && html`<span class="chip y tiny"><${Icon} n="play" k=${1} />재생 중</span>`}<span class="ell">${it.hidden ? 'Hidden · ' : ''}${metaOf(it)}</span></div></span>
 				</button>
 				${playable && !showSel && html`<button class="ib rowplay" aria-label=${'Play ' + it.name} title=${here ? 'Play in this browser' : 'Play on handheld'} onClick=${() => playRow(it, p)}><${Icon} n="play" k=${2} /></button>`}
 				${!showSel && html`<button class="ib more" aria-label=${'More about ' + it.name} aria-haspopup="dialog" onClick=${e => rowSheet(it, e.currentTarget)}><${MoreDots} /></button>`}
 				${it.dir && !showSel && html`<${Icon} n="right" k=${2} cls="chev" />`}</li>`; })}</ul></div>`}
 		${selCount > 0 && !pick && html`<div class="selbar box surface" role="toolbar" aria-label="Selection"><div class="acts">
-			<button class="btn sm primary sb" onClick=${() => playOn(s.target, selected)}><${Icon} n="play" k=${2} /><span class="lbl">Play</span></button>
-			<button class="btn sm sb" onClick=${() => addToPlaylist(selected, selCount === 1 ? titleFor(selected[0]) : plural(selCount, 'item', 'items'))}><${Icon} n="pl-add" k=${2} /><span class="lbl">Add</span></button>
-			<button class="btn sm sb" onClick=${() => openPicker(selected, path, refresh, false)}><${Icon} n="folder-move" k=${2} /><span class="lbl">Move</span></button>
-			<button class="btn sm sb" onClick=${() => openPicker(selected, path, refresh, true)}><${Icon} n="copy" k=${2} /><span class="lbl">Copy</span></button>
-			<button class="btn sm sb" onClick=${() => downloadPaths(selected)}><${Icon} n="download" k=${2} /><span class="lbl">Download</span></button>
+			<button class="btn sm primary sb" onClick=${() => playOn(s.target, selected)}><${Icon} n="play" k=${2} /><span class="lbl">재생</span></button>
+			<button class="btn sm sb" onClick=${() => addToPlaylist(selected, selCount === 1 ? titleFor(selected[0]) : plural(selCount, 'item', 'items'))}><${Icon} n="pl-add" k=${2} /><span class="lbl">추가</span></button>
+			<button class="btn sm sb" onClick=${() => openPicker(selected, path, refresh, false)}><${Icon} n="folder-move" k=${2} /><span class="lbl">이동</span></button>
+			<button class="btn sm sb" onClick=${() => openPicker(selected, path, refresh, true)}><${Icon} n="copy" k=${2} /><span class="lbl">복사</span></button>
+			<button class="btn sm sb" onClick=${() => downloadPaths(selected)}><${Icon} n="download" k=${2} /><span class="lbl">다운로드</span></button>
 			${canHide && selFolders.length > 0 && html`<button class="btn sm sb" onClick=${() => setHidden(selFolders, !selAllHidden, refresh)}><${Icon} n="eye" k=${2} /><span class="lbl">${selAllHidden ? 'Unhide' : 'Hide'}</span></button>`}
-			<button class="btn sm danger sb" onClick=${() => deletePaths(selected, refresh, byName)}><${Icon} n="trash" k=${2} /><span class="lbl">Delete</span></button></div></div>`}
+			<button class="btn sm danger sb" onClick=${() => deletePaths(selected, refresh, byName)}><${Icon} n="trash" k=${2} /><span class="lbl">삭제</span></button></div></div>`}
 	</div>`;
 }
 
@@ -300,7 +300,7 @@ export function Lightbox() {
 		<img src="/api/file?p=${encodeURIComponent(p)}" alt=${baseName(p)} draggable="false" />
 		<div class="lb-top"><span class="grow ell">${baseName(p)}${items.length > 1 ? ' · ' + (i + 1) + ' / ' + items.length : ''}</span>
 			<button class="btn sm ghost" onClick=${show}><${Icon} n="card" k=${2} />Show on handheld</button>
-			<button class="ib" aria-label="Close" onClick=${close}><${Icon} n="cross" k=${2} /></button></div>
+			<button class="ib" aria-label="닫기" onClick=${close}><${Icon} n="cross" k=${2} /></button></div>
 		${items.length > 1 && html`<button class="nav l" aria-label="Previous photo" onClick=${() => step(-1)}><${Icon} n="left" k=${4} /></button><button class="nav r" aria-label="Next photo" onClick=${() => step(1)}><${Icon} n="right" k=${4} /></button>`}</div>`;
 }
 
@@ -366,11 +366,11 @@ function UploadSheet({ pos, onClose }) {
 	const rows = html`<div class="uprows">${items.map(it => { const cls = it.state === 'done' ? 'done' : it.state === 'failed' ? 'err' : it.state === 'up' ? 'run' : 'wait'; return html`<div class=${'up ' + cls} key=${it.id}>
 		<span class="nm ell">${joinPath(it.rel, it.name)}${dirs.length > 1 && html`<span class="dir ell">${dirLabel(it.dir)}</span>`}</span>
 		<span class="st">${it.state === 'done' ? html`<${Icon} n="check" k=${1} />done`
-			: it.state === 'failed' ? html`<span>${it.error}</span><button class="btn sm" style="min-height:28px;font-size:13px" onClick=${() => retryUpload(it)}>Retry</button>`
+			: it.state === 'failed' ? html`<span>${it.error}</span><button class="btn sm" style="min-height:28px;font-size:13px" onClick=${() => retryUpload(it)}>다시 시도</button>`
 			: html`<span class=${it.state === 'up' ? 'y' : ''}>${it.state === 'up' ? Math.floor(it.loaded / (it.size || 1) * 100) + '%' : it.state === 'queued' ? 'next' : u.paused ? 'paused' : 'waiting'}</span><button class="ib sm" aria-label=${'Cancel ' + it.name} onClick=${() => cancelUpload(it)}><${Icon} n="cross" k=${1} /></button>`}</span>
 		${it.state !== 'failed' && html`<div class="bar"><i style=${'width:' + (it.state === 'done' ? 100 : it.size ? it.loaded / it.size * 100 : 0) + '%'}></i></div>`}</div>`; })}</div>`;
 	const foot = html`<div class="upfoot">${st.running ? html`<button class="btn sm" onClick=${() => pauseUploads(!u.paused)}>${u.paused ? 'Resume' : 'Pause'}</button><button class="btn sm danger" onClick=${cancelAllUploads}>Cancel all</button>`
-		: html`<span></span><button class="btn sm" onClick=${() => { clearTimeout(doneTimer); set({ upload: { ...u, items: [] }, upDone: 0 }); }}>Clear</button>`}</div>`;
+		: html`<span></span><button class="btn sm" onClick=${() => { clearTimeout(doneTimer); set({ upload: { ...u, items: [] }, upDone: 0 }); }}>지우기</button>`}</div>`;
 	if (pos) return html`<div class="popcatch" onMouseDown=${onClose}></div><div class="uppop box surface" role="dialog" aria-label="Uploads" style=${pos}>${head}${rows}${foot}</div>`;
 	return html`<${Modal} cls="upsheet" label="Uploads" raw=${true} onClose=${onClose}>${head}${rows}${foot}</${Modal}>`;
 }

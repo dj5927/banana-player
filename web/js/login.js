@@ -79,18 +79,18 @@ export function Login() {
 	const dis = busy || locked;
 	return html`<main class="login"><div class="signin">
 		<div class="brand"><img src="/logo.png" alt="" width="64" height="64" />바나나플레이어</div>
-		${s.signedOut === 'pin' && html`<${Banner} cls="info" title="Signed out: a new PIN was made on your handheld." />`}
-		${s.signedOut === 'expired' && html`<${Banner} cls="info" title="You were signed out. Enter the PIN to continue." />`}
+		${s.signedOut === 'pin' && html`<${Banner} cls="info" title="게임기에서 새 PIN을 생성하여 로그아웃됐습니다." />`}
+		${s.signedOut === 'expired' && html`<${Banner} cls="info" title="로그아웃되었습니다. PIN을 입력하세요." />`}
 		${s.loginNote && html`<${Banner} cls="info" title=${s.loginNote} />`}
-		<div class="box surface how"><${HandheldArt} mode="qr" /><div><div class="kicker y">Quickest</div><div class="t">Scan the QR on your handheld</div><p>Point your phone's camera at its bottom screen. It signs you in.</p></div></div>
-		<div class="or" aria-hidden="true">OR TYPE THE PIN</div>
+		<div class="box surface how"><${HandheldArt} mode="qr" /><div><div class="kicker y">가장 빠른 방법</div><div class="t">게임기의 QR 코드 스캔</div><p>휴대폰 카메라로 하단 화면의 QR 코드를 스캔하면 로그인됩니다.</p></div></div>
+		<div class="or" aria-hidden="true">또는 PIN 입력</div>
 		<div class="pin ${status === 'wrong' ? 'wrong' : ''} ${busy ? 'busy' : ''} ${shake && status === 'wrong' ? 'shake' : ''}" key=${shake} role="group" aria-label="PIN">
 			${chars.map((c, i) => html`<input ref=${r => refs.current[i] = r} class=${c ? 'filled' : ''} value=${c} disabled=${dis} inputmode="text" autocomplete=${i ? 'off' : 'one-time-code'} autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength=${i === 0 ? 4 : 2}
 				aria-label=${'PIN character ' + (i + 1)} onInput=${e => input(i, e)} onKeyDown=${e => keydown(i, e)} onPaste=${paste} onFocus=${e => e.target.select()} />`)}
 		</div>
 		<div class="msg ${status === 'wrong' || locked ? 'err' : 'dim'}" aria-live="polite">${s.signingIn ? 'Signing in…' : locked ? 'Too many tries. Try again in ' + fmtTime(left) + '.' : msg}</div>
-		<p class="help">On the handheld: <span class="key">START</span> › Settings › Web dashboard</p>
-		<p class="lnote"><${Icon} n="lock" k=${1} />Not encrypted: use it on your home Wi-Fi only.</p>
+		<p class="help">On the handheld: <span class="key">시작</span> › Settings › Web dashboard</p>
+		<p class="lnote"><${Icon} n="lock" k=${1} />암호화되지 않은 연결입니다. 집 Wi-Fi에서만 사용하세요.</p>
 	</div></main>`;
 }
 

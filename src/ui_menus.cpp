@@ -39,7 +39,7 @@ namespace bp
 		if (tracksTab == TRACKS_PICTURE)
 		{
 			// the picture's size, as the old SELECT went round them (the mode the id)
-			static const char* NOTES[] = {"The whole picture", "Screen filled, edges cut", "Screen filled, stretched"};
+			static const char* NOTES[] = {"전체 화면", "화면 채우기 (가장자리 잘림)", "화면 채우기 (늘림)"};
 			for (int m = 0; m < 3; m++)
 				out.push_back({m, aspectName((AspectMode)m), p.aspect == (AspectMode)m, NOTES[m]});
 			return out;
@@ -47,10 +47,10 @@ namespace bp
 		TrackType type = trackType();
 		auto list = p.tracksOf(type);
 		if (type == TrackType::Sub)
-			out.push_back({0, "끔", p.selected(TrackType::Sub) == nullptr, list.empty() ? "No subtitles in this file" : ""});
+			out.push_back({0, "끔", p.selected(TrackType::Sub) == nullptr, list.empty() ? "이 파일에는 자막이 없습니다" : ""});
 		for (size_t i = 0; i < list.size(); i++) out.push_back({list[i].id, trackLabel(list[i], (int)i + 1), list[i].selected});
-		if (type == TrackType::Sub) out.push_back({STYLE_ROW, "Subtitle style...", false});
-		if (out.empty()) out.push_back({-1, "No audio in this file", false});
+		if (type == TrackType::Sub) out.push_back({STYLE_ROW, "자막 스타일…", false});
+		if (out.empty()) out.push_back({-1, "이 파일에는 오디오가 없습니다", false});
 		return out;
 	}
 
@@ -139,7 +139,7 @@ namespace bp
 		if (tracksTab == TRACKS_PICTURE)
 		{
 			p.setAspect((AspectMode)std::clamp((int)r[i].id, 0, 2));
-			p.osd(std::string("Aspect: ") + aspectName(p.aspect));
+			p.osd(std::string("화면 비율: ") + aspectName(p.aspect));
 			page = Page::Main;
 			return;
 		}
@@ -158,7 +158,7 @@ namespace bp
 		if (label.empty()) return false;
 		p.selectTrack(type, id);
 		SessionHost::get().handheldPicked(type, id);
-		p.osd(std::string(type == TrackType::Audio ? "Audio: " : "Subtitles: ") + label);
+		p.osd(std::string(type == TrackType::Audio ? "오디오: " : "자막: ") + label);
 		return true;
 	}
 
@@ -639,7 +639,7 @@ namespace bp
 		// with the same PIN and sign-ins when it ends (the WebServer keeps both in the state folder)
 		if (p.settings.webDashboard && webPower) webPower(!on);
 		fprintf(stderr, "incognito mode %s%s\n", on ? "on" : "off", on ? " (the Web dashboard is off while it is on)" : "");
-		if (note) p.osd(on ? "Incognito on" : "Incognito off", on ? 3000 : 2000);
+		if (note) p.osd(on ? "시크릿 모드 켜짐" : "시크릿 모드 꺼짐", on ? 3000 : 2000);
 	}
 
 	void Ui::incognitoCloseAll(Player& p)
@@ -688,7 +688,7 @@ namespace bp
 			if (incognito)
 			{
 				// off in incognito: the switch keeps its saved value; a note says why it can't be changed
-				p.osd("Leave incognito to use the Web dashboard", 2500);
+				p.osd("웹 대시보드를 사용하려면 시크릿 모드를 끄세요", 2500);
 				return;
 			}
 			if (quickSub == 1 && p.settings.webDashboard) { closeQuick(); openWeb(); }
@@ -886,19 +886,19 @@ namespace bp
 		if (!live)
 		{
 			drawTextMid("재생 중인 항목 없음", F_P16, DIM, words.x, words.y + 18, words.w);
-			drawTextMid("What you play shows here", F_I12, DIM, words.x, words.y + 40, words.w);
+			drawTextMid("재생 중인 항목이 여기 표시됩니다", F_I12, DIM, words.x, words.y + 40, words.w);
 		}
 		else
 		{
 			// three lines beside the art: the state in small capitals (ACCENT), the title a size up from every
 			// other row's words, then artist and time; the progress line closes the column, level with the art
-			drawTextMid(err ? "CAN'T PLAY" : bp.paused ? "PAUSED" : "NOW PLAYING", F_I11B, err ? DANGER : ACCENT, words.x, words.y + 6, words.w);
+			drawTextMid(err ? "재생할 수 없습니다" : bp.paused ? "PAUSED" : "재생 중", F_I11B, err ? DANGER : ACCENT, words.x, words.y + 6, words.w);
 			std::string title = !bp.title.empty() ? bp.title : entryTitle(bp.currentPath());
 			drawTextMid(title, F_P16, TEXT, words.x, words.y + 24, words.w);
 			// artist and time, then the state marks the mini bar's pills said, in ACCENT
 			std::string line = bp.artist();
 			if (!line.empty()) line += " \xC2\xB7 ";
-			line += err ? "Couldn't read" : formatTime(shownPosition(bp)) + " / " + formatTime(bp.duration);
+			line += err ? "읽기 실패" : formatTime(shownPosition(bp)) + " / " + formatTime(bp.duration);
 			SDL_Color ink = err ? DANGER : DIM_ON;
 			drawTextMid(line, F_I12, ink, words.x, words.y + 42, words.w);
 			int px = words.x + kit->textW(line, F_I12), xr = words.x + words.w;
@@ -950,7 +950,7 @@ namespace bp
 		// the title line: the name (Pixelify 20), the battery at its right
 		drawTextMid("빠른 설정", F_P20, ACCENT, q.title.x, q.title.y + q.title.h / 2);
 		if (battery.percent >= 0)
-			drawTextMid("Battery " + std::to_string(battery.percent) + "%" + (battery.charging ? " \xC2\xB7 charging" : ""),
+			drawTextMid("배터리 " + std::to_string(battery.percent) + "%" + (battery.charging ? " · 충전 중" : ""),
 				F_I12, DIM, q.title.x + q.title.w, q.title.y + q.title.h / 2, 0, 1);
 		drawQuickNow(p, q);
 		auto rows = quickRows();
@@ -1041,7 +1041,7 @@ namespace bp
 			if (row == Q_SAME)
 			{
 				glyph = &G_SUN;
-				name = "Same on both screens";
+				name = "두 화면에 동일하게 표시";
 				on = p.settings.sameBrightness;
 			}
 			else if (row == Q_WEB)
@@ -1056,15 +1056,15 @@ namespace bp
 			else if (row == Q_SCREENOFF)
 			{
 				glyph = &G_MOON;
-				name = "Screen off now";
+				name = "지금 화면 끄기";
 			}
 			else
 			{
-				name = "Incognito mode";
+				name = "시크릿 모드";
 				on = incognito;
 				// while it's on, what the lid or a sleep does
 				if (incognito && p.settings.lidIncognito != LID_INCOGNITO_NOTHING)
-					note = p.settings.lidIncognito == LID_INCOGNITO_QUIT ? "Lid or sleep: quits" : "뚜껑 닫기 또는 절전: 모두 닫기";
+					note = p.settings.lidIncognito == LID_INCOGNITO_QUIT ? "덮개 닫기 또는 절전 시 종료" : "뚜껑 닫기 또는 절전: 모두 닫기";
 			}
 			bool down = pressedBtn == 302 + i * 4;
 			k.flat(r, Kit::off(down ? PRESSED : k.cardFill(SURFACE), off), theme::R_TILE,
@@ -1096,7 +1096,7 @@ namespace bp
 				k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"SELECT", "플레이어"}, {"F/B", "닫기"}});
 			else k.hints({{"UP/DOWN", "선택"}, {"LEFT/RIGHT", "변경"}, {"A", "Toggle"}, {"F/B", "닫기"}});
 		}
-		else k.hints({{"", "Tap outside to close"}});
+		else k.hints({{"", "바깥을 터치하여 닫기"}});
 	}
 
 	bool Ui::popupShown(const Player& p) const
@@ -1228,7 +1228,7 @@ namespace bp
 			c.third = "내일까지 알리지 않기";
 			c.focus = std::clamp(popupCursor, 0, 2);
 			c.pressed = pressedBtn >= 200 ? pressedBtn - 200 : -1;
-			std::vector<std::string> lines = wrapText("You have " + updater->current() + ". Downloads the new version, then Restart now.",
+			std::vector<std::string> lines = wrapText("현재 버전: " + updater->current() + ". 새 버전을 내려받고 재시작합니다.",
 				F_I14, lay::PANEL_W - 2 * lay::SHEET_PAD - 4, 2);
 			k.confirmSheet(l, c, lines);
 			return;
@@ -1237,12 +1237,12 @@ namespace bp
 		{
 			lay::BusySheet l = lay::busySheet(true);
 			Kit::BusySpec b;
-			b.title = "Downloading " + updater->available();
+			b.title = "다운로드 중 " + updater->available();
 			b.file = updater->available();
 			int pct = updater->progress();
 			b.share = pct >= 0 ? pct / 100.0 : -1;
 			b.left = pct >= 0 ? std::to_string(pct) + "%" : "Starting";
-			b.right = "You can go on using it";
+			b.right = "계속 사용할 수 있습니다";
 			b.key = "숨기기";
 			b.cap = "B";
 			b.primary = true;
@@ -1257,12 +1257,12 @@ namespace bp
 		{
 			lay::ConfirmSheet l = lay::confirmSheet(2, false);
 			Kit::ConfirmSpec c;
-			c.title = updater->available() + " is ready";
+			c.title = updater->available() + " 준비 완료";
 			c.safe = "나중에";	// the safe key: focused, and B
 			c.action = "지금 다시 시작";
 			c.focus = popupCursor == 1 ? 1 : 0;
 			c.pressed = pressedBtn >= 200 ? pressedBtn - 200 : -1;
-			std::vector<std::string> lines = wrapText("Checked against its checksum. Restart now, or it's put in place at the next start.",
+			std::vector<std::string> lines = wrapText("체크섬 검증 완료. 지금 재시작하거나 다음 실행 시 적용합니다.",
 				F_I14, lay::PANEL_W - 2 * lay::SHEET_PAD - 4, 2);
 			k.confirmSheet(l, c, lines);
 			return;
@@ -1270,7 +1270,7 @@ namespace bp
 		// Failed: an alert's red title, the reason, and (Details) the whole of it; Try again, Close, Details
 		lay::ConfirmSheet l = lay::confirmSheet(popupDetails ? 4 : 2, false, true);
 		Kit::ConfirmSpec c;
-		c.title = "The update didn't work";
+		c.title = "업데이트 실패";
 		c.titleDanger = true;
 		c.safe = "다시 시도";
 		c.action = "닫기";
@@ -1281,10 +1281,10 @@ namespace bp
 		std::vector<std::string> lines;
 		if (popupDetails)
 		{
-			lines = wrapText("What failed: " + updater->message() + " Nothing was changed: you have " + updater->current() +
-				", unchanged. Log: log.txt in the state folder.", F_I14, lay::PANEL_W - 2 * lay::SHEET_PAD - 4, 4);
+			lines = wrapText("실패 원인: " + updater->message() + " 변경 사항 없음. 현재 버전: " + updater->current() +
+				", 변경되지 않았습니다. 설정 폴더의 log.txt를 확인하세요.", F_I14, lay::PANEL_W - 2 * lay::SHEET_PAD - 4, 4);
 		}
-		else lines = wrapText(updater->message().empty() ? "Nothing was changed." : updater->message(), F_I14,
+		else lines = wrapText(updater->message().empty() ? "변경 사항이 없습니다." : updater->message(), F_I14,
 			lay::PANEL_W - 2 * lay::SHEET_PAD - 4, 2);
 		k.confirmSheet(l, c, lines);
 	}
@@ -1305,7 +1305,7 @@ namespace bp
 		bool plArmed = ctxArmed && ctxCursor < (int)ctxItems.size() && ctxItems[ctxCursor] == CTX_PL_DELETE;
 		bool missArmed = ctxArmed && ctxCursor < (int)ctxItems.size() && ctxItems[ctxCursor] == CTX_PL_MISSING;
 		if (!ctxNote.empty() || plArmed || missArmed)
-			spec.note = missArmed ? "A card that\xE2\x80\x99s out? Put it back first" : plArmed ? "Your files stay where they are" : ctxNote;
+			spec.note = missArmed ? "SD 카드가 빠졌다면 먼저 다시 넣으세요" : plArmed ? "파일 위치는 변경되지 않습니다" : ctxNote;
 		else
 			spec.note = ctxStatus.empty() ? std::string(sv ? std::string(netTypeLabel(sv->type)) + "  " + sv->host : "") : ctxStatus;
 		for (int i = 0; i < (int)ctxItems.size(); i++)
@@ -1321,31 +1321,31 @@ namespace bp
 			if (it == CTX_HIDDEN) note = showHidden ? "켬" : "끔";
 			if (it == CTX_PL_MISSING && ctxArmed && i == ctxCursor)
 			{
-				note = "Press again: " + std::to_string(ctxMissing);
+				note = "다시 누르기: " + std::to_string(ctxMissing);
 			}
 			if (it == CTX_CLEAR_RECENT)
 			{
 				bool armedClear = ctxArmed && i == ctxCursor;
-				note = browse->homeView->recent.empty() ? "비어 있음" : armedClear ? "한 번 더 눌러 지우기" : "Press twice";
+				note = browse->homeView->recent.empty() ? "비어 있음" : armedClear ? "한 번 더 눌러 지우기" : "두 번 누르기";
 			}
 			bool docR = isDocumentName(browse->homeView->ctxRecent) || isComicName(browse->homeView->ctxRecent);	// (a document is read, at a page)
-			std::string resume = ri && !ri->at.empty() ? (docR ? "Resume at " : "Resume from ") + ri->at : docR ? "열기" : "재생";
+			std::string resume = ri && !ri->at.empty() ? (docR ? "이어서: " : "이어서: ") + ri->at : docR ? "열기" : "재생";
 			bool likedR = it == CTX_R_LIKE && browse->playlists->plStore && browse->playlists->plStore->isLiked(browse->homeView->ctxRecent);
 			bool inLiked = plIsLiked(browse->playlists->ctxPlFile);	// Liked's Remove is Unlike
-			const char* label = it == CTX_R_PLAY ? resume.c_str() : it == CTX_R_START ? (docR ? "Open from the start" : "처음부터 재생")
+			const char* label = it == CTX_R_PLAY ? resume.c_str() : it == CTX_R_START ? (docR ? "처음부터 열기" : "처음부터 재생")
 				: it == CTX_R_SHOW ? "폴더에서 보기" : it == CTX_R_ADD || it == CTX_PL_ADD_ONE ? "재생 목록에 추가…"
 				: it == CTX_R_LIKE ? (likedR ? "좋아요 취소" : "좋아요") : it == CTX_R_REMOVE ? "최근에서 삭제"
-				: it == CTX_CLEAR_RECENT ? "Clear Recent" : it == CTX_HIDDEN ? "숨긴 폴더 표시" : it == CTX_SETTINGS ? "설정"
-				: it == CTX_HIDE ? (isHiddenFolder(ctxPath) ? "Unhide folder" : "폴더 숨기기")
+				: it == CTX_CLEAR_RECENT ? "최근 기록 지우기" : it == CTX_HIDDEN ? "숨긴 폴더 표시" : it == CTX_SETTINGS ? "설정"
+				: it == CTX_HIDE ? (isHiddenFolder(ctxPath) ? "폴더 숨기기 해제" : "폴더 숨기기")
 				: it == CTX_REFRESH ? "새로 고침" : it == CTX_ADD ? "연결 추가" : it == CTX_FIND ? "네트워크 검색"
 				: it == CTX_EDIT ? "연결 편집" : it == CTX_TEST ? "연결 테스트"
-				: armed ? "Press again to delete" : it == CTX_DELETE ? "Delete connection" : it == CTX_PL_DELETE ? "Delete playlist"
+				: armed ? "다시 눌러 삭제" : it == CTX_DELETE ? "연결 삭제" : it == CTX_PL_DELETE ? "재생목록 삭제"
 				: it == CTX_PL_NEW ? "새 재생 목록…" : it == CTX_PL_PLAY ? (isPlDir(browse->browseDir) ? "모두 재생" : "재생")
-				: it == CTX_PL_SHUFFLE ? "무작위 재생" : it == CTX_PL_RENAME ? "이름 변경…" : it == CTX_PL_DEDUP ? "Remove duplicates" : it == CTX_PL_MISSING ? "누락 항목 제거"
-				: it == CTX_PL_HERE ? "여기부터 재생" : it == CTX_PL_REMOVE ? (inLiked ? "좋아요 취소" : "Remove from playlist") : it == CTX_PL_SHOW ? "폴더에서 보기"
+				: it == CTX_PL_SHUFFLE ? "무작위 재생" : it == CTX_PL_RENAME ? "이름 변경…" : it == CTX_PL_DEDUP ? "중복 제거" : it == CTX_PL_MISSING ? "누락 항목 제거"
+				: it == CTX_PL_HERE ? "여기부터 재생" : it == CTX_PL_REMOVE ? (inLiked ? "좋아요 취소" : "재생목록에서 제거") : it == CTX_PL_SHOW ? "폴더에서 보기"
 				: it == CTX_PL_ADD_FILES ? "파일 추가…" : it == CTX_PL_ADD_FOLDER ? "폴더 추가…"
 				: it == CTX_PL_SELECT ? "선택" : it == CTX_PL_MOVE ? "이동" : it == CTX_SELECT_FILES ? "파일 선택"
-				: it == CTX_ADD_TO ? "재생 목록에 추가…" : it == CTX_WEB ? "Web dashboard\xE2\x80\xA6"
+				: it == CTX_ADD_TO ? "재생 목록에 추가…" : it == CTX_WEB ? "웹 대시보드…"
 				: it == CTX_F_COPY ? "복사…" : it == CTX_F_MOVE ? "이동…" : it == CTX_F_RENAME ? "이름 변경…"
 				: it == CTX_F_DELETE ? "삭제" : it == CTX_F_INFO ? "정보" : "취소";
 			const Glyph* g = it == CTX_R_PLAY ? &G_PLAY : it == CTX_R_START ? &G_REFRESH : it == CTX_R_SHOW ? &G_FOLDER
@@ -1513,14 +1513,14 @@ namespace bp
 		setInfoLines({
 			{"바나나플레이어", "", true},
 			{"버전", BP_VERSION},
-			{"Made by", "tonywei92"},
+			{"제작", "tonywei92"},
 			{"소스", "https://github.com/tonywei92/banana-player"},
-			{"License", "MIT: copies and forks keep the copyright notice and the licence (LICENSE)"},
+			{"License", "MIT: 복사본과 포크는 저작권 및 라이선스(LICENSE)를 유지합니다"},
 			// (the licence's own terms, said plainly: as the README's No warranty says them)
 			{"Warranty", "None: provided as is. Use it at your own risk: the authors aren't responsible for any damage to your handheld or lost files"},
-			{"Manga sources", "Third parties': Banana Player doesn't host or vouch for what they serve"},
-			{"Plays", "Video and music on BananaOS for the Anbernic RG DS and RG DS Plus"},
-			{"Built with", "", true},
+			{"만화 소스", "외부 서비스: 바나나플레이어는 콘텐츠를 호스팅하거나 보증하지 않습니다"},
+			{"Plays", "Anbernic RG DS/Plus용 BananaOS 영상·음악 플레이어"},
+			{"사용 기술", "", true},
 			{"mpv", mpv},
 			{"FFmpeg", p.property("ffmpeg-version")},
 			{"SDL", sdlVersion},
@@ -1687,7 +1687,7 @@ namespace bp
 		if (v > 120 && !loudWarned)
 		{
 			loudWarned = true;
-			alert("That's very loud", "Over 120% can damage your hearing, and the speakers (headphones too). Keep it short.");
+			alert("음량이 너무 큽니다", "Over 120% can damage your hearing, and the speakers (headphones too). Keep it short.");
 		}
 	}
 
@@ -1705,8 +1705,8 @@ namespace bp
 	void Ui::likeCard(Player& p, bool liked, const std::string& title)
 	{
 		// in the volume card's place: which file it was (a Like pressed as the song changes still says)
-		if (liked) p.showNoteCard(G_HEART_ROWS, G_HEART.h, "Added to Liked", title);
-		else p.showNoteCard(G_HEART_O_ROWS, G_HEART_O.h, "Removed from Liked", title);
+		if (liked) p.showNoteCard(G_HEART_ROWS, G_HEART.h, "좋아요에 추가됨", title);
+		else p.showNoteCard(G_HEART_O_ROWS, G_HEART_O.h, "좋아요에서 삭제됨", title);
 	}
 
 	void Ui::likeNow(Player& p)
@@ -1764,7 +1764,7 @@ namespace bp
 		if (c.tab == cur) return;
 		fprintf(stderr, "ui: play on %s\n", c.tab.empty() ? "the handheld" : c.tab.c_str());
 		sh.sendTo(c.tab.empty() ? handheldOut() : browserOut(c.tab));
-		if (c.tab.empty()) p.osd(sh.session().playing ? "기기에서 재생 중" : "On the handheld");
+		if (c.tab.empty()) p.osd(sh.session().playing ? "기기에서 재생 중" : "게임기에서");
 	}
 
 	bool Ui::setLikedNow(Player& p, bool on)
@@ -1791,7 +1791,7 @@ namespace bp
 			if (!browse->playlists->plStore->setLiked(path, title, duration, on, at, dropped))
 			{
 				if (browse->playlists->plStore->likable(path))
-					p.showNoteCard(G_ALERT_ROWS, G_ALERT.h, "Couldn't save Liked", "The card may be full or locked", true);
+					p.showNoteCard(G_ALERT_ROWS, G_ALERT.h, "좋아요 저장 실패", "SD 카드의 여유 공간과 잠금 상태를 확인하세요", true);
 				return browse->playlists->plStore->isLiked(path);
 			}
 			// Liked is what plays: its order moved (a new one goes first), the player told as an edit

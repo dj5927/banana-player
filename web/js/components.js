@@ -177,7 +177,7 @@ export function useLater(loading, ms) { const [s, setS] = useState(false); useEf
 
 // a library row's ⋯ (Music, Videos, Books): Show in Files, the folder with the file lit, to rename, move or delete it there
 export function FileMore({ p, name, glyph }) {
-	return html`<button class="ib more" aria-label=${'More about ' + name} aria-haspopup="dialog" onClick=${e => openSheet(name, glyph, [{ label: 'Show in Files', icon: 'folder', fn: () => showInFiles(p) }], { anchor: e.currentTarget, seed: p })}><${MoreDots} /></button>`;
+	return html`<button class="ib more" aria-label=${'More about ' + name} aria-haspopup="dialog" onClick=${e => openSheet(name, glyph, [{ label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(p) }], { anchor: e.currentTarget, seed: p })}><${MoreDots} /></button>`;
 }
 export function MoreDots() { return html`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`; }
 export function Storage({ free, total }) {
@@ -221,7 +221,7 @@ export function openSheet(title, glyph, items, opts) {
 function appMenu() {
 	const sn = store.snap, places = storages(store.roots).map(r => capacity(r.free, r.total) && r.name + ': ' + capacity(r.free, r.total).free);
 	const bits = [store.reconnecting ? 'Reconnecting…' : 'Connected', sn && sn.battery >= 0 ? 'battery ' + sn.battery + '%' : '', ...places].filter(Boolean).join(' · ');
-	openSheet('Your handheld', 'card', [{ label: 'Sign out', icon: 'power', fn: signOut }], { sub: bits });
+	openSheet('Your handheld', 'card', [{ label: '로그아웃', icon: 'power', fn: signOut }], { sub: bits });
 }
 // incognito mode's mark while the handheld is in it (switched on the handheld only, in its Quick settings)
 export function IncognitoMark() {
@@ -235,7 +235,7 @@ export function AppMenu() {
 	if (wide) return null;
 	// (the mark and the button together at the header's end: the header spreads its children apart)
 	// (a phone has no sidebar: Search library's way in is here, on every page's header)
-	return html`<span class="hdr-end"><${IncognitoMark} />${store.route.page !== 'search' && html`<button class="ib" aria-label="Search library" title="Search library" onClick=${() => { location.hash = '#/search'; }}><${Icon} n="search" k=${2} /></button>`}<button class="ib" aria-label="Your handheld" aria-haspopup="dialog" onClick=${appMenu}><${Icon} n="card" k=${2} /></button></span>`;
+	return html`<span class="hdr-end"><${IncognitoMark} />${store.route.page !== 'search' && html`<button class="ib" aria-label="라이브러리 검색" title="라이브러리 검색" onClick=${() => { location.hash = '#/search'; }}><${Icon} n="search" k=${2} /></button>`}<button class="ib" aria-label="내 게임기" aria-haspopup="dialog" onClick=${appMenu}><${Icon} n="card" k=${2} /></button></span>`;
 }
 
 /* the handheld, drawn small: two panels, the bottom one showing the QR (sign-in) or dark (the down screen) */

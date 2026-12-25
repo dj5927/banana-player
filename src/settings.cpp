@@ -636,7 +636,7 @@ namespace bp
 			D::flag("comic-view", &Settings::comicStrip, "page", "strip")
 				.page(SG_READING, 81, "만화 보기 방식", "연속 스크롤은 페이지를 이어 보여 줍니다. 한 페이지 모드는 한 장씩 표시합니다.").shownAs(PDF_VIEW_LABELS),
 			D::ints("manga-preload", &Settings::mangaPreload, MANGA_PRELOADS, MANGA_PRELOAD_COUNT)
-				.page(SG_MANGA, 60, "미리 불러오기", "더 많이 미리 불러오면 느린 서버에서도 부드럽지만 데이터를 더 사용합니다.").shownAs(nullptr, " pages").stepped(true).digitsOnly(),
+				.page(SG_MANGA, 60, "미리 불러오기", "더 많이 미리 불러오면 느린 서버에서도 부드럽지만 데이터를 더 사용합니다.").shownAs(nullptr, " 페이지").stepped(true).digitsOnly(),
 			// 0 to 200 in steps of 4 (a value a file kept from before may sit off the step: it snaps onto one on the page)
 			D::range("manga-hinge", &Settings::mangaHinge, 0, 200)
 				.page(SG_MANGA, 40, "힌지 간격", "두 화면을 이어 표시할 때 힌지 아래에 가려지는 부분입니다. 기기에 맞게 간격을 조정하세요.")

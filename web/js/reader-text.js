@@ -10,11 +10,11 @@ import { openModal } from './toasts.js';
    900 px of page width), or as one long scroll (Scroll: the parts follow one another as the reader nears the end);
    the place is the block at the top of the page shown. The publisher's styling is not kept, as on the handheld. */
 
-const THEMES = [['light', 'Light'], ['sepia', 'Sepia'], ['dark', 'Dark']];
-const FONTS = [['serif', 'Serif'], ['sans', 'Sans']];
-const SPACINGS = [['tight', 'Tight'], ['normal', 'Normal'], ['loose', 'Loose']];
-const MARGINS = [['narrow', 'Narrow'], ['normal', 'Normal'], ['wide', 'Wide']];
-const MODES = [['pages', 'Pages'], ['scroll', 'Scroll']];
+const THEMES = [['light', '밝게'], ['sepia', '세피아'], ['dark', '어둡게']];
+const FONTS = [['serif', '명조체'], ['sans', '고딕체']];
+const SPACINGS = [['tight', '좁게'], ['normal', '보통'], ['loose', '넓게']];
+const MARGINS = [['narrow', '좁게'], ['normal', '보통'], ['wide', '넓게']];
+const MODES = [['pages', '페이지'], ['scroll', '스크롤']];
 const SIZES = [14, 16, 18, 20, 22, 25, 28, 32];
 const LINE = { tight: 1.35, normal: 1.55, loose: 1.8 };
 const one = (list, v, d) => list.some(([k]) => k === v) ? v : d;
@@ -30,13 +30,13 @@ function TextSheet({ close, onChange }) {
 	const put = patch => { const n = Object.assign({}, s, patch); setS(n); saveSettings(n); onChange(); };
 	const i = SIZES.indexOf(s.size);
 	const seg = (list, k) => html`<div class="rd-seg" role="group">${list.map(([v, l]) => html`<button class=${'btn sm' + (s[k] === v ? ' primary' : '')} aria-pressed=${s[k] === v} onClick=${() => put({ [k]: v })}>${l}</button>`)}</div>`;
-	return html`<${Modal} title="Text" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>Done</button>`}>
+	return html`<${Modal} title="텍스트" onClose=${close} actions=${html`<button class="btn primary" onClick=${close}>완료</button>`}>
 		<div class="rd-set">${seg(THEMES, 'theme')}
-			<div class="rd-seg"><button class="btn sm" aria-label="Smaller text" disabled=${i <= 0} onClick=${() => put({ size: SIZES[i - 1] })}>A−</button><span class="rd-size">${s.size}</span><button class="btn sm" aria-label="Larger text" disabled=${i >= SIZES.length - 1} onClick=${() => put({ size: SIZES[i + 1] })}>A+</button></div>
+			<div class="rd-seg"><button class="btn sm" aria-label="글자 작게" disabled=${i <= 0} onClick=${() => put({ size: SIZES[i - 1] })}>A−</button><span class="rd-size">${s.size}</span><button class="btn sm" aria-label="글자 크게" disabled=${i >= SIZES.length - 1} onClick=${() => put({ size: SIZES[i + 1] })}>A+</button></div>
 			${seg(FONTS, 'font')}
-			<div class="rd-lab">Spacing</div>${seg(SPACINGS, 'spacing')}
-			<div class="rd-lab">Margins</div>${seg(MARGINS, 'margins')}
-			<div class="rd-lab">Layout</div>${seg(MODES, 'mode')}
+			<div class="rd-lab">줄 간격</div>${seg(SPACINGS, 'spacing')}
+			<div class="rd-lab">여백</div>${seg(MARGINS, 'margins')}
+			<div class="rd-lab">배치</div>${seg(MODES, 'mode')}
 			<p class="dim sm">Kept in this browser. The handheld keeps its own text settings; only your place and bookmarks are shared.</p></div></${Modal}>`;
 }
 export function textSettingsSheet(onChange) { openModal(close => html`<${TextSheet} close=${close} onChange=${onChange} />`); }
@@ -72,9 +72,9 @@ async function fetchPart(cache, p, i) {
 	if (cache.size > 4) cache.delete(cache.keys().next().value);
 	return blocks;
 }
-const LostPart = ({ onRetry, onBack }) => html`<div class="rd-lost"><div class="rd-box"><div class="t">This part is still on the handheld</div>
-	<div class="s">It isn’t answering: asleep, or off Wi-Fi. Wake it and try again. Your place is sent when it is back.</div>
-	<div class="rd-acts"><button class="btn primary" onClick=${onRetry}>Try again</button>${onBack && html`<button class="btn" onClick=${onBack}>Back to the page</button>`}</div></div></div>`;
+const LostPart = ({ onRetry, onBack }) => html`<div class="rd-lost"><div class="rd-box"><div class="t">이 부분은 게임기에 있습니다</div>
+	<div class="s">게임기가 응답하지 않습니다. 절전 또는 Wi-Fi를 확인하고 다시 시도하세요. 연결되면 읽던 위치가 동기화됩니다.</div>
+	<div class="rd-acts"><button class="btn primary" onClick=${onRetry}>다시 시도</button>${onBack && html`<button class="btn" onClick=${onBack}>페이지로 돌아가기</button>`}</div></div></div>`;
 
 export function TextView(props) {
 	return textSettings().mode === 'scroll' ? html`<${ScrollText} ...${props} />` : html`<${PagedText} ...${props} />`;
@@ -282,9 +282,9 @@ function ScrollText({ book, p, ctl, onMoved, onTap }) {
 	const first = shown.length ? shown[0].i : 0;
 	return html`<div class=${paperClass(s)} style=${paperStyle(s)}>
 		<div class=${'rd-view rd-scroll' + (book.para ? '' : ' lines')} ref=${view} onScroll=${onScroll} onClick=${e => { if (!e.target.closest('button')) onTap(); }}>
-			${first > 0 && html`<button class="btn sm rd-prevpart" onClick=${() => grow(-1)}>Previous part</button>`}
+			${first > 0 && html`<button class="btn sm rd-prevpart" onClick=${() => grow(-1)}>이전 부분</button>`}
 			${shown.map(pt => html`<section class="rd-cols" data-part=${pt.i} key=${pt.i} onLoadCapture=${relayout}>${pt.blocks.map(b => html`<${Block} key=${b.id} b=${b} p=${p} />`)}</section>`)}
-			${shown.length > 0 && shown[shown.length - 1].i === parts.length - 1 && html`<p class="rd-end">The end</p>`}
+			${shown.length > 0 && shown[shown.length - 1].i === parts.length - 1 && html`<p class="rd-end">끝</p>`}
 		</div>
 		${lost && html`<${LostPart} onRetry=${() => jump(lost.i, lost.w)} onBack=${shown.length ? () => setLost(null) : null} />`}
 	</div>`;

@@ -37,7 +37,7 @@ function Library() {
 	if (seriesId) return html`<${SeriesView} id=${seriesId} data=${data} onBack=${() => setSeriesId('')} />`;
 	if (!items.length) return html`<${Empty} icon="bookmark" title="No series in the library" sub="Add series from Browse on the handheld." />`;
 	const remove = async (id, title) => {
-		if (!await ask('Remove ' + title + '?', 'It leaves the chapter files where they are.', { buttons: [{ label: 'Cancel', value: null }, { label: 'Remove', value: true, cls: 'danger' }] })) return;
+		if (!await ask('Remove ' + title + '?', 'It leaves the chapter files where they are.', { buttons: [{ label: '취소', value: null }, { label: '제거', value: true, cls: 'danger' }] })) return;
 		try { await del('/api/manga/library', { id }); load(); } catch (e) { toast(e.message); }
 	};
 	return html`<div class="manga-grid">${items.map(s => html`<div class="mcard box surface" key=${s.id}>
@@ -45,7 +45,7 @@ function Library() {
 			<span class="mc-cover">${s.cover ? html`<img src=${'/api/manga/cover?s=' + encodeURIComponent(s.source) + '&k=' + encodeURIComponent(s.cover)} alt="" loading="lazy" />` : html`<span class="mc-gen">${(s.title || '?').charAt(0).toUpperCase()}</span>`}</span>
 			<span class="mc-txt"><span class="mc-title ell">${s.title || 'Untitled'}</span><span class="mc-sub ell">${s.source || ''}</span></span>
 		</button>
-		<button class="ib sm" aria-label=${'Remove ' + s.title} title="Remove" onClick=${() => remove(s.id, s.title)}><${Icon} n="trash" k=${1} /></button>
+		<button class="ib sm" aria-label=${'Remove ' + s.title} title="제거" onClick=${() => remove(s.id, s.title)}><${Icon} n="trash" k=${1} /></button>
 	</div>`)}</div>`;
 }
 
@@ -66,14 +66,14 @@ function SeriesView({ id, data, onBack }) {
 		const t = setTimeout(load, (r.retry || 500));
 		return () => clearTimeout(t);
 	}, [r, load]);
-	const back = html`<div class="crumbs"><nav><button onClick=${onBack}><${Icon} n="left" k=${1} />Library</button></nav></div>`;
+	const back = html`<div class="crumbs"><nav><button onClick=${onBack}><${Icon} n="left" k=${1} />라이브러리</button></nav></div>`;
 	if (err) return html`${back}<p class="note">${err}</p>`;
 	if (!r) return slow ? html`<${Skeleton} />` : null;
 	const info = r.series || {};
 	const title = info.title || (series && series.title) || id;
 	const head = html`<div class="mser-head" style="display:flex;gap:12px;align-items:center;margin:8px 0 16px">
 		<div class="grow">
-			<div class="kicker">Series</div>
+			<div class="kicker">작품</div>
 			<h2 style="font-size:20px;margin:4px 0">${title}</h2>
 			${info.source && info.source !== 'local' ? html`<div class="dim">${info.source}</div>` : null}
 		</div>
@@ -162,7 +162,7 @@ function Sources({ reposOnly } = {}) {
 	};
 	const removeRepo = async (u, name) => {
 		if (!await ask('Remove ' + (name || 'this repository') + '?', 'Its installed sources stay. Remove them too from their entries.',
-			{ buttons: [{ label: 'Cancel', value: null }, { label: 'Remove', value: true, cls: 'danger' }] })) return;
+			{ buttons: [{ label: '취소', value: null }, { label: '제거', value: true, cls: 'danger' }] })) return;
 		try { await del('/api/manga/repo', { url: u }); load(); } catch (e) { toast(e.message); }
 	};
 	const refresh = async () => {
@@ -176,16 +176,16 @@ function Sources({ reposOnly } = {}) {
 	};
 	const uninstall = async (id, name) => {
 		if (!await ask('Uninstall ' + name + '?', 'Its library entries stay, marked "Source not installed".',
-			{ buttons: [{ label: 'Cancel', value: null }, { label: 'Uninstall', value: true, cls: 'danger' }] })) return;
+			{ buttons: [{ label: '취소', value: null }, { label: '제거', value: true, cls: 'danger' }] })) return;
 		try { await post('/api/manga/uninstall', { id }); load(); } catch (e) { toast(e.message); }
 	};
 	return html`<div>
-		<section class="box surface card" aria-label="Repositories" style="margin-bottom:16px">
-			<div class="card-head"><h2>Repositories</h2></div>
+		<section class="box surface card" aria-label="저장소" style="margin-bottom:16px">
+			<div class="card-head"><h2>저장소</h2></div>
 			<div class="mrepo-add" style="display:flex;gap:8px;margin-bottom:8px">
 				<input class="field grow" type="url" placeholder="Paste a repository URL" value=${url} onInput=${e => setUrl(e.target.value)}
-					onKeyDown=${e => { if (e.key === 'Enter') addRepo(); }} aria-label="Repository URL" />
-				<button class="btn primary" disabled=${!url.trim()} onClick=${addRepo}>Add</button>
+					onKeyDown=${e => { if (e.key === 'Enter') addRepo(); }} aria-label="저장소 URL" />
+				<button class="btn primary" disabled=${!url.trim()} onClick=${addRepo}>추가</button>
 			</div>
 			<p class="note" style="margin:0 0 8px">Any repository URL, including ones ending in <code>index.pb</code> or <code>index.min.json</code> (extensions).</p>
 			${repos.length === 0 ? html`<p class="note" style="margin:0">No repositories yet. Paste a URL above to add one.</p>` : html`
@@ -194,30 +194,30 @@ function Sources({ reposOnly } = {}) {
 						<div class="ell" style="font-weight:600">${r.name || r.url}</div>
 						<div class="dim" style="font-size:13px">${r.java ? (r.queued ? 'Waits for the manga engine' : 'Extensions') : (r.count || 0) + ' sources' + (r.lastFetched ? ' · fetched ' + new Date(r.lastFetched * 1000).toLocaleDateString() : '')}</div>
 					</div>
-					<button class="ib sm" aria-label="Refresh" title="Refresh" onClick=${refresh}><${Icon} n="refresh" k=${1} /></button>
-					<button class="ib sm" aria-label=${'Remove ' + (r.name || r.url)} title="Remove" onClick=${() => removeRepo(r.url, r.name)}><${Icon} n="trash" k=${1} /></button>
+					<button class="ib sm" aria-label="새로 고침" title="새로 고침" onClick=${refresh}><${Icon} n="refresh" k=${1} /></button>
+					<button class="ib sm" aria-label=${'Remove ' + (r.name || r.url)} title="제거" onClick=${() => removeRepo(r.url, r.name)}><${Icon} n="trash" k=${1} /></button>
 				</div>`)}</div>`}
 			<p class="note" style="margin-top:8px;margin-bottom:0">Repositories are added by you. Banana Player doesn't provide or check their content.</p>
 		</section>
 		${!reposOnly && installed.length > 0 && html`<section style="margin-bottom:16px">
-			<div class="band" style="margin-bottom:8px"><span class="kicker">Installed</span><span class="rule"></span></div>
+			<div class="band" style="margin-bottom:8px"><span class="kicker">설치됨</span><span class="rule"></span></div>
 			<div class="msrc-list">${installed.map(src => html`<div class="msrc-row box surface" key=${src.id}>
 				<div class="grow">
 					<div class="ell" style="font-weight:600">${src.name}</div>
 					<div class="dim" style="font-size:13px">${src.lang || ''} · v${src.version}${src.adult ? ' · adult' : ''}</div>
 				</div>
-				${src.update ? html`<button class="btn sm primary" onClick=${() => update(src.id)}>Update</button>` : null}
-				<button class="ib sm" aria-label=${'Uninstall ' + src.name} title="Uninstall" onClick=${() => uninstall(src.id, src.name)}><${Icon} n="trash" k=${1} /></button>
+				${src.update ? html`<button class="btn sm primary" onClick=${() => update(src.id)}>업데이트</button>` : null}
+				<button class="ib sm" aria-label=${'Uninstall ' + src.name} title="제거" onClick=${() => uninstall(src.id, src.name)}><${Icon} n="trash" k=${1} /></button>
 			</div>`)}</div>
 		</section>`}
 		${!reposOnly && available.length > 0 && html`<section>
-			<div class="band" style="margin-bottom:8px"><span class="kicker">Available</span><span class="rule"></span></div>
+			<div class="band" style="margin-bottom:8px"><span class="kicker">사용 가능</span><span class="rule"></span></div>
 			<div class="msrc-list">${available.filter(a => showAdult || !a.adult).map(a => html`<div class="msrc-row box surface" key=${a.id}>
 				<div class="grow">
 					<div class="ell" style="font-weight:600">${a.name}</div>
 					<div class="dim" style="font-size:13px">${a.lang || ''} · v${a.version}${a.adult ? ' · adult' : ''} · ${a.repoName || ''}</div>
 				</div>
-				<button class="btn sm" onClick=${() => install(a.id)}>Install</button>
+				<button class="btn sm" onClick=${() => install(a.id)}>설치</button>
 			</div>`)}</div>
 		</section>`}
 	</div>`;
@@ -243,7 +243,7 @@ function Downloads() {
 	};
 	const remove = async (id, title) => {
 		if (!await ask('Delete ' + (title || 'this download') + '?', 'Its pages are removed from the card.',
-			{ buttons: [{ label: 'Cancel', value: null }, { label: 'Delete', value: true, cls: 'danger' }] })) return;
+			{ buttons: [{ label: '취소', value: null }, { label: '삭제', value: true, cls: 'danger' }] })) return;
 		try { await del('/api/manga/download', { id }); load(); } catch (e) { toast(e.message); }
 	};
 	const pauseAll = async () => {
@@ -279,9 +279,9 @@ function Downloads() {
 						<div class="dim" style="font-size:12px">${it.done || 0} / ${total} pages${it.error ? ' · ' + it.error : ''}</div>
 						${(running || it.done > 0) && html`<div class="mdl-prog" style="height:3px;background:var(--track);border-radius:2px;margin-top:4px"><i style=${'width:' + (frac * 100) + '%;display:block;height:100%;background:var(--yellow);border-radius:2px'}></i></div>`}
 					</div>
-					${!paused && it.state !== 'done' && html`<button class="ib sm" aria-label="Pause" title="Pause" onClick=${() => pause(it.id)}><${Icon} n="pause" k=${1} /></button>`}
-					${paused && html`<button class="ib sm" aria-label="Resume" title="Resume" onClick=${() => resume(it.id)}><${Icon} n="play" k=${1} /></button>`}
-					<button class="ib sm" aria-label="Delete" title="Delete" onClick=${() => remove(it.id, it.chapterTitle)}><${Icon} n="trash" k=${1} /></button>
+					${!paused && it.state !== 'done' && html`<button class="ib sm" aria-label="일시 정지" title="일시 정지" onClick=${() => pause(it.id)}><${Icon} n="pause" k=${1} /></button>`}
+					${paused && html`<button class="ib sm" aria-label="이어보기" title="이어보기" onClick=${() => resume(it.id)}><${Icon} n="play" k=${1} /></button>`}
+					<button class="ib sm" aria-label="삭제" title="삭제" onClick=${() => remove(it.id, it.chapterTitle)}><${Icon} n="trash" k=${1} /></button>
 				</div>`;
 			})}
 		</section>`)}

@@ -9,6 +9,7 @@
 #pragma once
 #include "tagtext.h"
 #include <SDL_ttf.h>
+#include <algorithm>
 #include <string>
 #include <utility>
 #include <vector>
@@ -25,7 +26,7 @@ namespace bp
 	// character by character (own, else the first fallback that has it). fallback(k) opens the k-th of `count` (null:
 	// none). With kana in s, what `cjk` draws goes to `ja` wherever ja has the character (ja may be null)
 	template <class Fallback>
-	std::vector<FontRun> fontRuns(const std::string& s, TTF_Font* own, size_t count, Fallback fallback, TTF_Font* cjk, TTF_Font* ja)
+	std::vector<FontRun> fontRuns(const std::string& s, TTF_Font* own, size_t count, Fallback fallback, TTF_Font* cjk, TTF_Font* ja, TTF_Font* kr)
 	{
 		std::vector<std::pair<Uint32, std::string>> chars;	// each character with its bytes
 		for (size_t i = 0; i < s.size();)
@@ -47,9 +48,15 @@ namespace bp
 				if (!has(f, c.first)) return false;
 			return f != nullptr;
 		};
+		const bool korean = std::any_of(chars.begin(), chars.end(), [](const auto& c) {
+			return (c.first >= 0xAC00 && c.first <= 0xD7AF) || (c.first >= 0x1100 && c.first <= 0x11FF)
+				|| (c.first >= 0x3130 && c.first <= 0x318F);
+		});
+		// Preserve the original Japanese and Chinese primary glyph forms for non-Korean text.
+		auto chosenFallback = [&](size_t k) { TTF_Font* f = fallback(k); return f && f == kr && !korean ? nullptr : f; };
 		TTF_Font* whole = hasAll(own) ? own : nullptr;
 		for (size_t k = 0; !whole && k < count; k++)
-			if (hasAll(fallback(k))) whole = fallback(k);
+			if (hasAll(chosenFallback(k))) whole = chosenFallback(k);
 		bool jaForms = ja && cjk && hasKana(s);
 		std::vector<FontRun> out;
 		for (auto& c : chars)
@@ -60,7 +67,7 @@ namespace bp
 				f = own;
 				if (!has(own, c.first))
 					for (size_t k = 0; k < count; k++)
-						if (has(fallback(k), c.first)) { f = fallback(k); break; }
+						if (has(chosenFallback(k), c.first)) { f = chosenFallback(k); break; }
 			}
 			if (jaForms && f == cjk && has(ja, c.first)) f = ja;
 			if (!f) f = own;

@@ -99,9 +99,9 @@ function JobSheet({ pos, onClose }) {
 	const rows = html`<div class="uprows">${js.map(j => { const f = j.total ? j.done / j.total : 0; return html`<div class=${'up ' + (j.state === 'copying' ? 'run' : 'wait')} key=${j.id}>
 		<span class="nm ell">${verb(j)} to ${j.toName}<span class="dir ell">${j.state === 'waiting' ? 'Waits for the copy before it' : j.state === 'counting' ? 'Measuring…' : j.cur || '…'}</span></span>
 		<span class="st"><span class=${j.state === 'copying' ? 'y' : ''}>${j.state === 'copying' ? fmtSize(j.done) + ' of ' + fmtSize(j.total) : j.state === 'waiting' ? 'next' : ''}</span>
-			<button class="btn sm" style="min-height:28px;font-size:13px" onClick=${() => cancelJob(j)}>Cancel</button></span>
+			<button class="btn sm" style="min-height:28px;font-size:13px" onClick=${() => cancelJob(j)}>취소</button></span>
 		<div class="bar"><i style=${'width:' + f * 100 + '%'}></i></div></div>`; })}</div>`;
-	const foot = html`<div class="upfoot"><span class="dim" style="font-size:13px;align-self:center">Cancel removes what's half copied.</span><button class="btn sm" onClick=${onClose}>Close</button></div>`;
-	if (pos) return html`<div class="popcatch" onMouseDown=${onClose}></div><div class="uppop box surface" role="dialog" aria-label="Copying" style=${pos}>${head}${rows}${foot}</div>`;
+	const foot = html`<div class="upfoot"><span class="dim" style="font-size:13px;align-self:center">Cancel removes what's half copied.</span><button class="btn sm" onClick=${onClose}>닫기</button></div>`;
+	if (pos) return html`<div class="popcatch" onMouseDown=${onClose}></div><div class="uppop box surface" role="dialog" aria-label="복사 중" style=${pos}>${head}${rows}${foot}</div>`;
 	return html`<${Modal} cls="upsheet" label="Copying" raw=${true} onClose=${onClose}>${head}${rows}${foot}</${Modal}>`;
 }

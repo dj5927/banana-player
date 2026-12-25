@@ -21,6 +21,12 @@ assert sd['release']['asset']=='BananaPlayer_kr-{version}-aarch64.zip'
 assert '/data/home/.config/banana-player_kr' in (root/'src/main.cpp').read_text()
 assert all(n in (root/'src/textreader.cpp').read_text() for n in fonts)
 assert 'userFontsDir' in (root/'src/textreader.cpp').read_text()
+assert 'TXT_FONTS = 8' in (root/'src/textreader.h').read_text()
+assert 'bp_kr_s' in (root/'src/web/server.cpp').read_text()
+assert 'bp_kr:' in (root/'web/js/store.js').read_text()
+assert 'bp_kr-theme' in (root/'web/index.html').read_text()
+assert 'bp-kr-dashboard' in (root/'web/js/onetab.js').read_text()
+assert '8180' in (root/'src/web/server.h').read_text()
 if '--bundle' in sys.argv:
     zip_path,=list((root/'dist').glob('BananaPlayer_kr-*-aarch64.zip'))
     with zipfile.ZipFile(zip_path) as z:

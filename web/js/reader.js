@@ -71,7 +71,7 @@ export function Reader({ p }) {
 	// in a text) or offered back for a moment (a page)
 	async function twoPlaces(b, mine, theirs) {
 		const mineFirst = placeFrac(mine) >= placeFrac(theirs);
-		const keepMine = { label: 'Continue', value: 'mine' }, goThere = { label: 'Go there', value: 'theirs' };
+		const keepMine = { label: '계속', value: 'mine' }, goThere = { label: 'Go there', value: 'theirs' };
 		const v = await ask('Two places in this book', 'You read on here while the handheld couldn’t be reached, and the book was read on the handheld too.',
 			{ buttons: mineFirst ? [goThere, Object.assign({ cls: 'primary' }, keepMine)] : [keepMine, Object.assign({ cls: 'primary' }, goThere)] });
 		const other = v === 'theirs' ? mine : theirs;
@@ -97,15 +97,15 @@ export function Reader({ p }) {
 	function more(anchor) {
 		const text = book && book.kind === 'text';
 		openSheet(book ? book.title : '', 'book', [
-			{ label: 'Open on handheld', icon: 'card', fn: openThere },
-			text && { label: 'Contents', icon: 'chapters', fn: contents },
-			text && { label: 'Bookmarks', icon: 'bookmark', fn: bookmarks },
-			text && { label: 'Text', icon: 'page', fn: textSheet },
-			!text && { label: 'View', icon: 'page', fn: () => ctl.current.view && ctl.current.view() },
-			!text && { label: 'Pages', icon: 'blocks', fn: () => ctl.current.grid && ctl.current.grid() },
+			{ label: '게임기에서 열기', icon: 'card', fn: openThere },
+			text && { label: '목차', icon: 'chapters', fn: contents },
+			text && { label: '책갈피', icon: 'bookmark', fn: bookmarks },
+			text && { label: '텍스트', icon: 'page', fn: textSheet },
+			!text && { label: '보기', icon: 'page', fn: () => ctl.current.view && ctl.current.view() },
+			!text && { label: '페이지', icon: 'blocks', fn: () => ctl.current.grid && ctl.current.grid() },
 			'-',
 			{ label: 'Read from the start', icon: 'prev', fn: fromStart },
-			{ label: 'Download', icon: 'download', fn: () => { location.href = '/api/file?dl=1&p=' + encodeURIComponent(p); } },
+			{ label: '다운로드', icon: 'download', fn: () => { location.href = '/api/file?dl=1&p=' + encodeURIComponent(p); } },
 		], { anchor });
 	}
 	// the Text sheet: a change of layout (Pages / Scroll) opens the other view at the place shown
@@ -182,8 +182,8 @@ export function Reader({ p }) {
 		addEventListener('keydown', key); return () => removeEventListener('keydown', key);
 	});
 
-	if (err) return html`<div class="rd rd-msg"><div class="rd-box"><div class="t">This book couldn’t be opened here.</div><div class="s">${err}</div>
-		<div class="rd-acts"><button class="btn" onClick=${leave}>Back to Books</button>${err.indexOf('no longer') < 0 && html`<button class="btn" onClick=${openThere}>Open on handheld</button><a class="btn" href=${'/api/file?dl=1&p=' + encodeURIComponent(p)}>Download</a>`}</div></div></div>`;
+	if (err) return html`<div class="rd rd-msg"><div class="rd-box"><div class="t">이곳에서 책을 열 수 없습니다.</div><div class="s">${err}</div>
+		<div class="rd-acts"><button class="btn" onClick=${leave}>책 목록으로</button>${err.indexOf('no longer') < 0 && html`<button class="btn" onClick=${openThere}>게임기에서 열기</button><a class="btn" href=${'/api/file?dl=1&p=' + encodeURIComponent(p)}>다운로드</a>`}</div></div></div>`;
 	if (!book) return html`<div class="rd rd-opening" aria-busy="true"></div>`;
 	const frac = placeFrac(here), text = book.kind === 'text';
 	const pos = !here ? '' : here.t === 'pages' ? (here.to > here.pos ? 'Pages ' + (here.pos + 1) + '–' + (here.to + 1) : 'Page ' + (Math.floor(here.pos) + 1)) + ' of ' + here.share : where(book, here);
@@ -196,23 +196,23 @@ export function Reader({ p }) {
 				: html`<${PagesView} book=${book} p=${p} ctl=${ctl} onMoved=${moved} onTap=${tap} onLayout=${setPv} />`}
 		</div>
 		<header class="rd-top">
-			<button class=${desk ? 'btn sm rd-back' : 'ib'} aria-label="Back to Books" onClick=${leave}><${Icon} n="back" k=${2} />${desk && 'Books'}</button>
+			<button class=${desk ? 'btn sm rd-back' : 'ib'} aria-label="책 목록으로" onClick=${leave}><${Icon} n="back" k=${2} />${desk && 'Books'}</button>
 			<div class="grow ell rd-title">${book.title}${desk && !text && pos && html`<span class="rd-sub">${pos}${pv.rtl ? ' · right to left' : ''}</span>`}</div>
 			${desk && text && html`${key('bookmark', 'Bookmark this page (D)', markHere)}${key('page', 'Text (T)', textSheet)}${key('chapters', 'Contents (C)', () => toggleContents('contents'), showSide)}`}
 			${!text && html`${key('page', 'View', () => ctl.current.view && ctl.current.view())}${key('blocks', 'Pages (G)', () => ctl.current.grid && ctl.current.grid())}`}
-			${desk && html`<button class="btn sm" onClick=${openThere}><${Icon} n="card" k=${2} />Open on handheld</button>`}
-			<button class="ib" aria-label="More" onClick=${e => more(e.currentTarget)}><${Icon} n="more" k=${2} /></button>
+			${desk && html`<button class="btn sm" onClick=${openThere}><${Icon} n="card" k=${2} />게임기에서 열기</button>`}
+			<button class="ib" aria-label="더 보기" onClick=${e => more(e.currentTarget)}><${Icon} n="more" k=${2} /></button>
 		</header>
 		<footer class="rd-bot">
-			<input type="range" class="rd-slider" min="0" max="1000" value=${Math.round(frac * 1000)} aria-label="Where in the book"
+			<input type="range" class="rd-slider" min="0" max="1000" value=${Math.round(frac * 1000)} aria-label="책 속 위치"
 				dir=${!text && pv.rtl ? 'rtl' : 'ltr'} onChange=${e => ctl.current.seekFrac && ctl.current.seekFrac(e.target.value / 1000)} />
 			<div class="rd-line"><span>${pos}</span><span class="rd-sync">${SYNC[sync]}</span></div>
 		</footer>
 		${!desk && !lsGet('bp-read-tip') && bars && html`<div class="rd-tip">Sides turn the page · middle shows the controls</div>`}
 		${note && html`<div class="rd-note" role="status"><span class="grow">${note.text}</span>${note.label && html`<button class="btn sm" onClick=${() => { setNote(null); note.fn(); }}>${note.label}</button>`}</div>`}
-		${there && html`<div class="rd-there"><div class="rd-box"><${Icon} n="card" k=${3} /><div class="t">Open on the handheld</div>
+		${there && html`<div class="rd-there"><div class="rd-box"><${Icon} n="card" k=${3} /><div class="t">게임기에서 열기</div>
 			<div class="s">${there.t ? where(book, there) + ', where you were here.' : 'At its place.'}</div>
-			<div class="rd-acts"><button class="btn primary" onClick=${() => { place.current.there = false; setThere(null); }}>Read here instead</button><button class="btn" onClick=${leave}>Back to Books</button></div></div></div>`}
+			<div class="rd-acts"><button class="btn primary" onClick=${() => { place.current.there = false; setThere(null); }}>여기에서 읽기</button><button class="btn" onClick=${leave}>책 목록으로</button></div></div></div>`}
 	</div>`;
 }
 
@@ -222,12 +222,12 @@ function Side({ book, here, marks, tab, setTab, ctl, onMark }) {
 	let cur = -1;
 	list.forEach((c, i) => { if (c.id <= at) cur = i; });
 	const chip = (k, label) => html`<button class=${'chip' + (tab === k ? ' y' : '')} aria-pressed=${tab === k} onClick=${() => setTab(k)}>${label}</button>`;
-	return html`<aside class="rd-side" aria-label="Contents and bookmarks">
+	return html`<aside class="rd-side" aria-label="목차와 책갈피">
 		<div class="rd-side-tabs">${chip('contents', 'Contents · ' + list.length)}${chip('marks', 'Bookmarks · ' + marks.length)}</div>
 		<div class="rd-side-list">${tab === 'contents'
 			? (list.length ? list.map((c, i) => html`<button class=${'rd-ch' + (i === cur ? ' cur' : '')} style=${'padding-left:' + (10 + Math.min(c.d, 4) * 14) + 'px'} aria-current=${i === cur ? 'true' : undefined} onClick=${() => ctl.current.go({ t: 'text', pos: c.id })}><span class="ell">${c.t}</span></button>`)
-				: html`<p class="dim sm">This book has no contents list.</p>`)
-			: html`<button class="btn sm" onClick=${onMark}><${Icon} n="plus" k=${2} />Bookmark this page</button>
+				: html`<p class="dim sm">목차가 없는 책입니다.</p>`)
+			: html`<button class="btn sm" onClick=${onMark}><${Icon} n="plus" k=${2} />이 페이지 책갈피</button>
 				${marks.map(m => html`<button class="rd-ch" onClick=${() => ctl.current.go({ t: 'text', pos: m.id })}><span class="ell grow">${m.label}</span><span class="dim">${pct(m.frac)}</span></button>`)}`}</div>
 	</aside>`;
 }

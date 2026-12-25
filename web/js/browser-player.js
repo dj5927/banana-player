@@ -383,7 +383,7 @@ export async function chooseSub(i, quiet) {
 			SUBS.urls[i] = URL.createObjectURL(new Blob([text], { type: 'text/vtt' }));
 			const t = document.createElement('track');
 			t.kind = 'subtitles'; t.src = SUBS.urls[i]; t.dataset.i = i;
-			const s = SUBS.list.find(x => x.i === i); t.label = s ? s.label : 'Subtitles'; if (s && s.lang) t.srclang = s.lang;
+			const s = SUBS.list.find(x => x.i === i); t.label = s ? s.label : '자막'; if (s && s.lang) t.srclang = s.lang;
 			t.addEventListener('load', () => placeCues());
 			el.appendChild(t);
 			break;
@@ -539,7 +539,7 @@ function picPlace() {
 }
 
 // the viewer's own look: size (a share of the picture's height) and how high the lines sit
-export const CUE_SIZES = [['s', 'Small', .8], ['m', 'Medium', 1], ['l', 'Large', 1.25], ['xl', 'Extra large', 1.5]];
+export const CUE_SIZES = [['s', '작게', .8], ['m', '보통', 1], ['l', '크게', 1.25], ['xl', '매우 크게', 1.5]];
 export const cueStyle = { size: lsGet('bpCueSize') || 'm', pos: lsGet('bpCuePos') || 'bottom' };
 function placeCues() {
 	const off = B.remux ? B.remux.base : 0;
@@ -971,7 +971,7 @@ export async function whereToPlay(p, playable) {
 	const m = playable === 'no' ? { playable: 'no' } : await probe1(p);
 	if (!m || probeOK(m)) return 'browser';
 	const yes = await ask("This browser can't play it", baseName(p) + ' plays on your handheld only. Play it there?',
-		{ buttons: [{ label: 'Play on handheld', value: true }, { label: 'Cancel', value: null, cls: 'primary', focus: true }] });
+		{ buttons: [{ label: 'Play on handheld', value: true }, { label: '취소', value: null, cls: 'primary', focus: true }] });
 	return yes ? 'handheld' : null;
 }
 // Play random (the Music page): 50 songs of the whole library, drawn by the handheld, a new list where picks go

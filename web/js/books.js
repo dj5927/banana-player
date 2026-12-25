@@ -23,9 +23,9 @@ function bookSheet(b, anchor) {
 	const who = b.started ? (b.by && b.by !== 'the handheld' ? 'Last read in ' + b.by : 'Last read on the handheld') + ' \u00b7 ' + progress(b) : '';
 	openSheet(b.n, null, [
 		{ label: b.started ? 'Continue here' : 'Read here', icon: 'book', fn: () => readHere(b) },
-		{ label: 'Open on handheld', icon: 'card', fn: () => openDoc({ p: b.p, title: b.n }) },
-		{ label: 'Show in Files', icon: 'folder', fn: () => showInFiles(b.p) },
-		{ label: 'Download', icon: 'download', fn: () => { location.href = '/api/file?dl=1&p=' + encodeURIComponent(b.p); } },
+		{ label: '게임기에서 열기', icon: 'card', fn: () => openDoc({ p: b.p, title: b.n }) },
+		{ label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(b.p) },
+		{ label: '다운로드', icon: 'download', fn: () => { location.href = '/api/file?dl=1&p=' + encodeURIComponent(b.p); } },
 	], { anchor, sub: who, seed: b.p, cover: bookCoverUrl(b.p), kind: kindOf(b.p) });
 }
 
@@ -37,13 +37,13 @@ export function Books() {
 	useEffect(() => { if (s.bookTick) get('/api/library', null, { quiet: true }).then(setData).catch(() => {}); }, [s.bookTick]);
 	// a pass of the media index landed (an upload, a file op): the shelf again, quietly
 	useEffect(() => { if (s.libTick) get('/api/library', null, { quiet: true }).then(setData).catch(() => {}); }, [s.libTick]);
-	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>Books</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
-	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>Books</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
+	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>책</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
+	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>책</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
 	const reading = data.gen === 0;
 	// the ones being read first (the handheld's order: last opened first), then the rest by name
 	const books = (data.books || []).slice().sort((a, b) => (a.at ? a.at : 1e9) - (b.at ? b.at : 1e9) || cmpName(a.n, b.n));
 	return html`<div class="page">
-		<div class="phead"><div class="row"><h1>Books</h1><${SectionUpload} kind="books" cards=${data.cards} /><${AppMenu} /></div></div>
+		<div class="phead"><div class="row"><h1>책</h1><${SectionUpload} kind="books" cards=${data.cards} /><${AppMenu} /></div></div>
 		${reading ? html`<${Banner} title="Reading the cards…" />`
 			: !books.length ? html`<${Empty} icon="book" title="No books here yet" sub="Books, PDFs and comics in a folder named Books, Ebook or Ebooks at the top of either card are shelved here." button="Upload to Books" onClick=${() => uploadToSection('books', data.cards)} />`
 			: html`<div class="box surface listbox"><ul class="flist">${books.map(b => html`<li class="frow" key=${b.p}>

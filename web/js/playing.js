@@ -52,7 +52,7 @@ const hereWhy = () => NO_HERE ? NO_HERE_WHY : noHereFor() ? (isNetPath(store.sna
 export function DevSwitch({ small }) {
 	const t = store.target, why = hereWhy();
 	return html`<div class="seg dev" role="group" aria-label="Where it plays">
-		<button aria-pressed=${t === 'handheld'} aria-label="On handheld" title="On handheld" onClick=${() => setTarget('handheld')}><${Icon} n="card" k=${2} />${!small && 'Handheld'}</button>
+		<button aria-pressed=${t === 'handheld'} aria-label="게임기에서" title="게임기에서" onClick=${() => setTarget('handheld')}><${Icon} n="card" k=${2} />${!small && 'Handheld'}</button>
 		<button aria-pressed=${t === 'browser'} aria-label=${'In this browser' + (why ? '. ' + why : '')} title=${why || 'In this browser'} aria-disabled=${why && t !== 'browser' ? 'true' : undefined} onClick=${() => setTarget('browser')}><${Icon} n="laptop" k=${2} />${!small && 'This browser'}</button></div>`;
 }
 export function DevButton() {
@@ -79,9 +79,9 @@ function DevBubble({ pos, onClose }) {
 	const hhSub = t === 'browser' && live ? 'Pauses this browser, carries on there at ' + at : "The handheld's speakers or headphones";
 	const pick = x => { onClose(); setTarget(x); };
 	return html`<div class="popcatch" onMouseDown=${onClose}></div>
-		<div class="bubble box surface" role="dialog" aria-label="Play on" ref=${ref} style=${pos}>
-			<div class="kicker">Play on</div>
-			<button class=${'sheet-item' + (t === 'handheld' ? ' on' : '')} aria-pressed=${t === 'handheld'} onClick=${() => pick('handheld')}><${Icon} n="card" k=${2} /><span class="grow"><b>On handheld</b><span class="sm">${hhSub}</span></span></button>
+		<div class="bubble box surface" role="dialog" aria-label="재생 기기" ref=${ref} style=${pos}>
+			<div class="kicker">재생 기기</div>
+			<button class=${'sheet-item' + (t === 'handheld' ? ' on' : '')} aria-pressed=${t === 'handheld'} onClick=${() => pick('handheld')}><${Icon} n="card" k=${2} /><span class="grow"><b>게임기에서</b><span class="sm">${hhSub}</span></span></button>
 			<button class=${'sheet-item' + (t === 'browser' ? ' on' : '')} aria-pressed=${t === 'browser'} aria-disabled=${NO_HERE || noHereFor() ? 'true' : undefined} onClick=${() => pick('browser')}><${Icon} n="laptop" k=${2} /><span class="grow"><b>In this browser</b><span class="sm">${hereSub}</span></span></button></div>`;
 }
 
@@ -112,10 +112,10 @@ export function showTab(tab, extra) {
 }
 const showTracks = tab => showTab('tracks', { tracksTab: tab });
 function npTabs(v) {
-	const vid = v.kind === 'video', t = [['queue', 'Up next']];
-	if (v.chapters.length) t.push(['chapters', 'Chapters']);
+	const vid = v.kind === 'video', t = [['queue', '다음 재생']];
+	if (v.chapters.length) t.push(['chapters', '챕터']);
 	if (vid || (v.tracks && (v.tracks.audio || []).length > 1)) t.push(['tracks', 'Tracks']);	// (the tab's own switch says Audio / Subtitles)
-	t.push(['sound', 'Sound'], ['details', 'Details']);
+	t.push(['sound', 'Sound'], ['details', '상세 정보']);
 	return t;
 }
 const NP_GLYPH = { queue: 'playlist', chapters: 'chapters', tracks: 'cc', sound: 'eq', details: 'info' };
@@ -263,12 +263,12 @@ function Media({ v, off, immersive, onCollapse }) {
 			<div class="mov-mid">
 				${full && html`<button class="mov-s" aria-label="Previous" onClick=${ctl.prev} disabled=${off}><${Icon} n="prev" k=${3} /></button>`}
 				<button class="mov-play" aria-label=${v.paused ? 'Play' : 'Pause'} onClick=${toggle} disabled=${off}><${Icon} n=${v.paused ? 'play' : 'pause'} k=${4} /></button>
-				${full && html`<button class="mov-s" aria-label="Next" onClick=${ctl.next} disabled=${off}><${Icon} n="next" k=${3} /></button>`}</div>
+				${full && html`<button class="mov-s" aria-label="다음" onClick=${ctl.next} disabled=${off}><${Icon} n="next" k=${3} /></button>`}</div>
 			<div class="mov-bot">
 				${full && html`<div class="mov-seek"><${Seek} view=${v} onSeek=${ctl.seek} disabled=${off || v.finished} /><${Times} v=${v} /></div>`}
 				<div class="mov-r">
-					${hasSubs && html`<button class=${'ib mov-cc' + (ccOn ? ' on' : '')} aria-label="Subtitles" title=${'Subtitles: ' + (subChip(v) || 'Off') + ' (C)'} aria-pressed=${ccOn} onClick=${() => { toggleCaptions(); showOv(); }}><${Icon} n="cc" k=${2} /></button>`}
-					<button class=${'ib mov-gear' + (menu ? ' on' : '')} aria-label="Settings" title="Settings" aria-haspopup="menu" aria-expanded=${!!menu} onClick=${() => setMenu(menu ? null : 'main')}><${Icon} n="gear" k=${2} /></button>
+					${hasSubs && html`<button class=${'ib mov-cc' + (ccOn ? ' on' : '')} aria-label="자막" title=${'Subtitles: ' + (subChip(v) || 'Off') + ' (C)'} aria-pressed=${ccOn} onClick=${() => { toggleCaptions(); showOv(); }}><${Icon} n="cc" k=${2} /></button>`}
+					<button class=${'ib mov-gear' + (menu ? ' on' : '')} aria-label="설정" title="설정" aria-haspopup="menu" aria-expanded=${!!menu} onClick=${() => setMenu(menu ? null : 'main')}><${Icon} n="gear" k=${2} /></button>
 					<button class="ib mov-fs" aria-label=${fs ? 'Leave fullscreen' : 'Fullscreen'} onClick=${() => toggleFullscreen(box.current)}><${Icon} n=${fs ? 'fullscreen-exit' : 'fullscreen'} k=${2} /></button></div></div></div>`}
 			${live && menu && !floatMenu && html`<${VidMenu} page=${menu} setPage=${setMenu} fs=${fs} box=${box} />`}
 		${pulse && html`<div class="mpulse" key=${pulse.id} aria-hidden="true"><${Icon} n=${pulse.k} k=${4} /></div>`}
@@ -337,25 +337,25 @@ function VidMenu({ page, setPage, fs, box, float }) {
 			if (why(i)) { toast(trackName(a.label)[0] + ': ' + why(i), { label: 'Play on handheld', fn: () => handoffToHandheld({ a: a.i }) }, 8000); return; }
 			chooseAudio(i); setPage(null);
 		};
-		body = html`<${VmBack} setPage=${setPage} title="Audio track" />${audio.map((a, i) => { const [l, c] = trackName(a.label); return html`<${VmRow} on=${switching != null ? i === switching : i === playing} label=${l}
+		body = html`<${VmBack} setPage=${setPage} title="오디오 트랙" />${audio.map((a, i) => { const [l, c] = trackName(a.label); return html`<${VmRow} on=${switching != null ? i === switching : i === playing} label=${l}
 			sub=${why(i) || (switching === i ? 'Switching…' : c)} dim=${!!why(i)} onClick=${() => pick(a, i)} />`; })}`;
 	} else if (page === 'subs') {
 		const pick = i => { lsSet('bpSubOff', i < 0 ? '1' : '0'); chooseSub(i); setPage(null); };
-		body = html`<${VmBack} setPage=${setPage} title="Subtitles" /><${VmRow} on=${SUBS.chosen < 0} label="Off" onClick=${() => pick(-1)} />
+		body = html`<${VmBack} setPage=${setPage} title="자막" /><${VmRow} on=${SUBS.chosen < 0} label="Off" onClick=${() => pick(-1)} />
 			${subs.map(x => { const [l] = trackName(x.label), pic = x.kind === 'image';
 				const sub = pic ? 'Shows on the handheld only' : x.i === SUBS.chosen && SUBS.progress != null ? 'Preparing… ' + Math.round(SUBS.progress * 100) + '%'
 					: SUBS.failed[x.i] || [trackName(x.label)[1], x.external ? 'beside the video' : ''].filter(Boolean).join(' · ');
 				return html`<${VmRow} on=${x.i === SUBS.chosen} label=${l} sub=${sub} dim=${pic} onClick=${() => pic ? toast(l + ': shows on the handheld only (picture subtitles)', { label: 'Watch on handheld', fn: () => handoffToHandheld({ s: x.i }) }, 8000) : pick(x.i)} />`; })}
 			<button class="vm-item vm-more" role="menuitem" onClick=${() => { setPage(null); if (fs) toggleFullscreen(box.current); showTracks('sub'); }}><span class="vm-tick"></span><span class="grow">Size and position…</span></button>`;
 	} else if (page === 'speed') {
-		body = html`<${VmBack} setPage=${setPage} title="Speed" />${SPEEDS.map(r => html`<${VmRow} on=${Math.abs(rate - r) < .01} label=${speedName(r)} onClick=${() => { setSpeed(r); setPage(null); }} />`)}`;
+		body = html`<${VmBack} setPage=${setPage} title="배속" />${SPEEDS.map(r => html`<${VmRow} on=${Math.abs(rate - r) < .01} label=${speedName(r)} onClick=${() => { setSpeed(r); setPage(null); }} />`)}`;
 	} else {
 		const aCur = audio[switching != null ? switching : playing];
 		body = html`<${VmNav} setPage=${setPage} k="audio" label="Audio track" val=${aCur ? trackName(aCur.label)[0] : '—'} show=${audio.length > 1} />
 			<${VmNav} setPage=${setPage} k="subs" label="Subtitles" val=${cur ? trackName(cur.label)[0] : subs.length ? 'Off' : 'None'} show=${subs.length > 0} />
 			<${VmNav} setPage=${setPage} k="speed" label="Speed" val=${speedName(Math.round(rate * 100) / 100)} />`;
 	}
-	return html`<div class=${'vmenu box surface' + (float ? ' float' : '')} style=${pos} role="menu" aria-label="Settings" ref=${ref} onKeyDown=${key} onPointerUp=${e => e.stopPropagation()}>${body}</div>`;
+	return html`<div class=${'vmenu box surface' + (float ? ' float' : '')} style=${pos} role="menu" aria-label="설정" ref=${ref} onKeyDown=${key} onPointerUp=${e => e.stopPropagation()}>${body}</div>`;
 }
 
 // a soft glow behind the player, tinted by the cover (blurred), or by the generated cover's colour
@@ -371,10 +371,10 @@ function Glow({ v }) {
 // the player's ⋯: what to do with what plays, then the app's own
 function npMore(v, anchor) {
 	openSheet(v.title, v.kind === 'video' ? 'film' : 'note', [
-		likable(v) && { label: 'Add to playlist…', icon: 'pl-add', fn: () => addToPlaylist([v.path], v.title) },
-		v.path && { label: 'Show in Files', icon: 'folder', fn: () => showInFiles(v.path) },
+		likable(v) && { label: '재생 목록에 추가…', icon: 'pl-add', fn: () => addToPlaylist([v.path], v.title) },
+		v.path && { label: '파일에서 보기', icon: 'folder', fn: () => showInFiles(v.path) },
 		'-',
-		!touchOnly && { label: 'Keyboard shortcuts', icon: 'info', fn: () => set({ help: true }) }, { label: 'Sign out', icon: 'power', fn: signOut }],
+		!touchOnly && { label: 'Keyboard shortcuts', icon: 'info', fn: () => set({ help: true }) }, { label: '로그아웃', icon: 'power', fn: signOut }],
 		{ anchor, seed: v.path, kind: v.kind, cover: coverUrl(v.kind === 'video' ? v.path : v.cover), sub: v.artist || targetLabel(store.target) });
 }
 // the title, what it's from, the subtitles chip; acts: the heart and ⋯ beside the title (the phone)
@@ -385,7 +385,7 @@ function NpMeta({ v, acts }) {
 		<div class="np-tl"><div class=${'grow ' + trackClass(v.path)} key=${v.path}><div class="np-title clamp2">${v.title}</div>
 			${(v.artist || v.album) && html`<div class="np-artist ell">${[v.artist, v.album].filter(Boolean).join(' · ')}</div>`}</div>
 			${acts && likable(v) && html`<${LikeBtn} v=${v} cls="np-ib" />`}
-			${acts && html`<button class="np-ib" aria-label="More" aria-haspopup="dialog" onClick=${e => npMore(v, e.currentTarget)}><${MoreDots} /></button>`}</div>
+			${acts && html`<button class="np-ib" aria-label="더 보기" aria-haspopup="dialog" onClick=${e => npMore(v, e.currentTarget)}><${MoreDots} /></button>`}</div>
 		${(src || chip != null || v.chapters.length > 0) && html`<div class="np-lines">
 			${(src || chip != null) && html`<div class="np-source">${src && html`<${Icon} n=${isNetPath(v.path) ? 'network' : src.kind === 'playlist' ? 'playlist' : 'folder'} k=${2} /><span class="ell">From <b>${src.title}</b>${isNetPath(v.path) && store.snap && store.snap.netServer ? ' on ' + store.snap.netServer : ''}${src.count ? ' · ' + (src.index + 1) + ' / ' + src.count : ''}</span>`}
 				${chip != null && html`<button class=${'chip' + (chip === 'Off' ? ' ghost' : '')} aria-label=${'Subtitles: ' + chip} title=${'Subtitles: ' + chip} onClick=${() => showTracks('sub')}><${Icon} n="cc" k=${1} /><span class="ell" style="max-width:120px">${chip}</span></button>`}</div>`}
@@ -401,10 +401,10 @@ export const loopName = l => 'Loop: ' + (l === 'one' ? 'One' : l === 'all' ? 'Al
 function Transport({ v, off }) {
 	const fin = off || !!v.finished;
 	return html`<div class="tp">
-		<button class=${'tp-s' + (v.shuffled ? ' on' : '')} aria-label="Shuffle" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
+		<button class=${'tp-s' + (v.shuffled ? ' on' : '')} aria-label="무작위 재생" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
 		<button class="tp-m" aria-label=${v.finished ? 'Play the last one again' : 'Previous'} onClick=${ctl.prev} disabled=${off}><${Icon} n="prev" k=${3} /></button>
 		<button class="box yellow tp-play" aria-label=${v.finished ? 'Play the list again' : v.paused ? 'Play' : 'Pause'} onClick=${ctl.toggle} disabled=${off}><${Icon} n=${v.paused ? 'play' : 'pause'} k=${4} /></button>
-		<button class="tp-m" aria-label="Next" onClick=${ctl.next} disabled=${fin}><${Icon} n="next" k=${3} /></button>
+		<button class="tp-m" aria-label="다음" onClick=${ctl.next} disabled=${fin}><${Icon} n="next" k=${3} /></button>
 		<button class=${'tp-s' + (v.loop !== 'no' ? ' on' : '')} aria-label=${loopName(v.loop)} title=${loopName(v.loop)} aria-pressed=${v.loop !== 'no'} onClick=${ctl.loop} disabled=${off}><${LoopIcon} loop=${v.loop} k=${2} /></button></div>`;
 }
 // the volume as a speaker button that opens a small slider
@@ -417,15 +417,15 @@ function VolButton() {
 		document.addEventListener('pointerdown', f, true); document.addEventListener('keydown', k, true);
 		return () => { document.removeEventListener('pointerdown', f, true); document.removeEventListener('keydown', k, true); };
 	}, [open]);
-	return html`<div class="volwrap" ref=${ref}><button class=${'np-ib' + (open ? ' on' : '')} aria-label="Volume" aria-expanded=${open} onClick=${() => setOpen(!open)}><${Icon} n="speaker" k=${2} /></button>
-		${open && html`<div class="volpop box surface" role="group" aria-label="Volume"><${VolumeRow} lab=${true} />${store.target === 'browser' && html`<${VolumeRow} lab=${true} which="handheld" />`}</div>`}</div>`;
+	return html`<div class="volwrap" ref=${ref}><button class=${'np-ib' + (open ? ' on' : '')} aria-label="음량" aria-expanded=${open} onClick=${() => setOpen(!open)}><${Icon} n="speaker" k=${2} /></button>
+		${open && html`<div class="volpop box surface" role="group" aria-label="음량"><${VolumeRow} lab=${true} />${store.target === 'browser' && html`<${VolumeRow} lab=${true} which="handheld" />`}</div>`}</div>`;
 }
 
 function Strips({ v, other, sn }) {
 	// (the list that ended: Play plays it again, Up next any row of it; Clear puts it away)
 	const src = v.finished && v.source && v.source.title;
 	return html`${v.finished && html`<div class="strip box surface"><span>${src ? html`The end of <b>${src}</b>` : 'The end of the list'}</span>
-			<button class="btn sm" onClick=${clearFinished}>Clear</button></div>`}
+			<button class="btn sm" onClick=${clearFinished}>지우기</button></div>`}
 		${v.here && v.parked != null && html`<div class="strip box surface"><span>Stopped when the connection to your handheld dropped.</span><button class="btn sm primary" onClick=${playParked}><${Icon} n="play" k=${2} />Play here from ${fmtTime(v.parked)}</button></div>`}
 		${other && !NO_HERE && !isNetPath(sn.path) && html`<div class="strip box surface"><span>Your handheld is playing <b>${titleFor(sn.path, sn.title)}</b></span><button class="btn sm primary" onClick=${continueHere}>Continue here</button></div>`}`;
 }
@@ -437,14 +437,14 @@ export function NowPlaying() {
 	const off = s.reconnecting && !v.here;
 	// the handheld plays something this page doesn't have: offer it here
 	const other = s.target === 'browser' && sn && sn.path && sn.kind !== 'photo' && (!B.meta || (sn.path !== B.meta.p && !sn.paused));
-	const top = html`<div class="np-top"><span class="kicker">Now playing</span><${DevSwitch} /><span style="width:44px"></span></div>`;
+	const top = html`<div class="np-top"><span class="kicker">재생 중</span><${DevSwitch} /><span style="width:44px"></span></div>`;
 	if (!v.has) return html`<div class="np idle">
-		<div class="np-idlehead"><span class="kicker">Now playing</span><${AppMenu} /></div>
+		<div class="np-idlehead"><span class="kicker">재생 중</span><${AppMenu} /></div>
 		<div style="display:flex;justify-content:center"><${DevSwitch} /></div>
 		<${Strips} v=${v} other=${other} sn=${sn} />
-		<${Empty} icon="note" title="Nothing playing" sub="Pick something in Files or Playlists." button="Open Files" onClick=${() => go(filesHash(store.lastDir || ''))} />
+		<${Empty} icon="note" title="재생 중인 항목 없음" sub="Pick something in Files or Playlists." button="Open Files" onClick=${() => go(filesHash(store.lastDir || ''))} />
 		${!wide && html`<div class="tp" style="justify-content:center;gap:24px" aria-label="Play mode for the next list">
-			<button class=${'tp-s' + (v.shuffled ? ' on' : '')} aria-label="Shuffle" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
+			<button class=${'tp-s' + (v.shuffled ? ' on' : '')} aria-label="무작위 재생" title=${v.shuffled ? 'Shuffle: On' : 'Shuffle: Off'} aria-pressed=${!!v.shuffled} onClick=${ctl.shuffle} disabled=${off}><${Icon} n="shuffle" k=${2} /></button>
 			<button class=${'tp-s' + (v.loop !== 'no' ? ' on' : '')} aria-label=${loopName(v.loop)} title=${loopName(v.loop)} aria-pressed=${v.loop !== 'no'} onClick=${ctl.loop} disabled=${off}><${LoopIcon} loop=${v.loop} k=${2} /></button></div>`}</div>`;
 	const tabs = npTabs(v), tab = tabs.some(x => x[0] === s.npTab) ? s.npTab : 'queue';
 	const vid = v.kind === 'video';
@@ -453,7 +453,7 @@ export function NowPlaying() {
 	if (desk) return html`<div class=${'np desk' + (vid ? ' vid' : '')}>
 		<div class="np-stagecol"><${Glow} v=${v} />${top}
 			<${Strips} v=${v} other=${other} sn=${sn} />
-			<section class="np-stage" aria-label="Now playing"><div class="stage-in"><${Media} v=${v} off=${off} /><${NpMeta} v=${v} /></div></section></div>
+			<section class="np-stage" aria-label="재생 중"><div class="stage-in"><${Media} v=${v} off=${off} /><${NpMeta} v=${v} /></div></section></div>
 		<aside class="np-panel" aria-label="Queue and more">${panel}</aside></div>`;
 	if (wide) return html`<div class=${'np wide' + (vid ? ' vid' : '')}><${Glow} v=${v} />${top}
 		<${Strips} v=${v} other=${other} sn=${sn} />
@@ -514,7 +514,7 @@ function FullPlayer({ v, off, other, sn, tabs, tab }) {
 			<div class="grow fp-mid"><${DevSwitch} small=${true} /></div>
 			<${VolButton} /></header>
 		<${Strips} v=${v} other=${other} sn=${sn} />
-		<section class="fp-body" aria-label="Now playing">
+		<section class="fp-body" aria-label="재생 중">
 			<div class="fp-media"><${Media} v=${v} off=${off} immersive=${immersive} onCollapse=${collapse} /></div>
 			<div class="np-ctl">
 				<${NpMeta} v=${v} acts=${true} />
@@ -599,15 +599,15 @@ function DetailsTab({ v }) {
 	if (isNetPath(p)) {
 		const sn = store.snap, dec = x => { try { return decodeURIComponent(x); } catch { return x; } };
 		const where = dirName(p.replace(/^bpnet:\/\/[^/]+/, '')).split('/').filter(Boolean).map(dec).join(' › ');
-		return html`<section class="box surface card" aria-label="Details"><dl class="details">${rows.map(([k, val]) => html`<dt>${k}</dt><dd>${val}</dd>`)}
+		return html`<section class="box surface card" aria-label="상세 정보"><dl class="details">${rows.map(([k, val]) => html`<dt>${k}</dt><dd>${val}</dd>`)}
 			<dt>Plays</dt><dd>On the handheld, from the network</dd>
-			<dt>Server</dt><dd>${sn && sn.netServer || 'A network folder'}</dd>${where && html`<dt>Folder</dt><dd>${where}</dd>`}</dl></section>`;
+			<dt>서버</dt><dd>${sn && sn.netServer || 'A network folder'}</dd>${where && html`<dt>폴더</dt><dd>${where}</dd>`}</dl></section>`;
 	}
-	return html`<section class="box surface card" aria-label="Details"><dl class="details">${rows.map(([k, val]) => html`<dt>${k}</dt><dd>${val}</dd>`)}</dl></section>
+	return html`<section class="box surface card" aria-label="상세 정보"><dl class="details">${rows.map(([k, val]) => html`<dt>${k}</dt><dd>${val}</dd>`)}</dl></section>
 		<button class="box surface det-path" onClick=${() => go(filesHash(dirName(p)))} aria-label=${'Location: ' + segs.join(' › ') + '. Show in Files'}><${Icon} n="folder" k=${2} />
-			<span class="grow">${segs.map((sg, i) => html`${i > 0 && html`<span class="sep">›</span>`}<span>${i === 0 ? rootName(sg) : sg}</span>`)}<span class="sep">›</span><b>${baseName(p)}</b></span><span class="chip">Show in Files</span></button>
-		<div class="det-acts">${onCard && html`<button class="btn sm" onClick=${() => downloadPaths([p])}><${Icon} n="download" k=${2} />Download</button>`}
-			${likable(v) && html`<button class="btn sm" onClick=${e => addToPlaylist([p], v.title, e.currentTarget)}><${Icon} n="pl-add" k=${2} />Add to playlist</button>`}</div>`;
+			<span class="grow">${segs.map((sg, i) => html`${i > 0 && html`<span class="sep">›</span>`}<span>${i === 0 ? rootName(sg) : sg}</span>`)}<span class="sep">›</span><b>${baseName(p)}</b></span><span class="chip">파일에서 보기</span></button>
+		<div class="det-acts">${onCard && html`<button class="btn sm" onClick=${() => downloadPaths([p])}><${Icon} n="download" k=${2} />다운로드</button>`}
+			${likable(v) && html`<button class="btn sm" onClick=${e => addToPlaylist([p], v.title, e.currentTarget)}><${Icon} n="pl-add" k=${2} />재생 목록에 추가</button>`}</div>`;
 }
 
 // lab: says whose volume (the speaker button's pop-up; the Sound tab's card has it in its head)
@@ -627,11 +627,11 @@ function VolumeRow({ lab, which }) {
 }
 function VolumeCard() {
 	const here = store.target === 'browser';
-	return html`<section class="box surface card" aria-label="Volume"><div class="card-head"><h2 class="grow">Volume</h2><span class="chip ghost"><${Icon} n=${here ? 'laptop' : 'card'} k=${1} />${here ? 'this browser' : 'handheld'}</span></div><${VolumeRow} />${here && html`<div class="vol-lab">Handheld volume</div><${VolumeRow} which="handheld" />`}</section>`;
+	return html`<section class="box surface card" aria-label="음량"><div class="card-head"><h2 class="grow">음량</h2><span class="chip ghost"><${Icon} n=${here ? 'laptop' : 'card'} k=${1} />${here ? 'this browser' : 'handheld'}</span></div><${VolumeRow} />${here && html`<div class="vol-lab">Handheld volume</div><${VolumeRow} which="handheld" />`}</section>`;
 }
 
 function ChaptersCard({ v }) {
-	return html`<section id="chapters-card" aria-label="Chapters"><div class="list-lines">
+	return html`<section id="chapters-card" aria-label="챕터"><div class="list-lines">
 		${v.chapters.map((c, i) => html`<button class="line ${i === v.chapter ? 'cur' : ''}" aria-current=${i === v.chapter ? 'true' : undefined} onClick=${() => ctl.chapterTo(i)}>
 			<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="tt ell">${chapterTitle(c, i)}</span><span class="tm">${fmtTime(c.start)}</span></button>`)}</div></section>`;
 }
@@ -711,7 +711,7 @@ function UpNext({ v }) {
 	const rowMenu = (i, anchor) => {
 		const it = items[i], now = i === idx, picked = !!(added && added.has(it.p)), fromPl = sn && sn.source && sn.source.kind === 'playlist' || S.s && S.s.source && S.s.source.kind === 'playlist';
 		openSheet(it.title, 'note', [
-			!now && { label: 'Play from here', icon: 'play', fn: () => play(i) },
+			!now && { label: '여기부터 재생', icon: 'play', fn: () => play(i) },
 			rowOf(i) >= 0 && { label: 'Remove from list', icon: 'minus', sub: now ? 'The next song plays' : fromPl ? 'The playlist itself is unchanged' : '', fn: () => remove(i) },
 			headAt >= 0 && { label: keepOn ? 'Turn Autoplay off' : 'Turn Autoplay on', icon: 'shuffle', sub: 'Songs it added stay in the list', fn: toggleKeep }
 		], { anchor, seed: it.p, kind: kindOfName(it.p), cover: kindOfName(it.p) === 'audio' ? coverUrl(it.p) : '', sub: picked ? 'Picked by Autoplay' : 'Row ' + (i + 1) + ' of Up next' });
@@ -720,7 +720,7 @@ function UpNext({ v }) {
 		<div class="upnext list-lines" ref=${box}>
 		${items.map((it, i) => { const d = it.duration > 0 ? it.duration : durationOf(it.p); return html`${i === headAt && html`<${ListHead} label=${keepOn ? 'Autoplay \u00B7 songs picked for you' : 'Songs picked for you'} action=${keepOn ? 'Turn off' : 'Turn on'} onAction=${toggleKeep} />`}<div class="qrow"><button class="line ${i === idx ? 'cur' : ''} ${i < idx ? 'past' : ''}" data-dur=${!d && durable(it.p) ? it.p : undefined} onClick=${() => play(i)} onContextMenu=${fin ? undefined : e => { e.preventDefault(); rowMenu(i, { x: e.clientX, y: e.clientY }); }} aria-current=${i === idx ? 'true' : undefined}>
 			<span class="tile sm"><${Art} src=${kindOfName(it.p) === 'audio' ? coverUrl(it.p) : ''} seed=${it.p} kind=${kindOfName(it.p)} k=${1} /></span>
-			<span class="tt"><span class="ell" style="display:block">${it.title}</span>${i === idx && html`<span class="m">${fin ? html`<span class="chip tiny">Finished</span>` : html`<span class="chip y tiny"><${Icon} n="play" k=${1} />Now</span>`}</span>`}</span>
+			<span class="tt"><span class="ell" style="display:block">${it.title}</span>${i === idx && html`<span class="m">${fin ? html`<span class="chip tiny">완료</span>` : html`<span class="chip y tiny"><${Icon} n="play" k=${1} />지금</span>`}</span>`}</span>
 			${d > 0 && html`<span class="tm">${fmtTime(d)}</span>`}</button>${!fin && html`<button class="ib more" aria-label=${'More about ' + it.title} aria-haspopup="dialog" onClick=${e => rowMenu(i, e.currentTarget)}><${MoreDots} /></button>`}</div>`; })}</div></section>`;
 }
 
@@ -734,7 +734,7 @@ function TracksCard({ v }) {
 	const s = useStore(), tab = s.tracksTab || 'audio';
 	const here = v.here;
 	if (!here && !v.tracks) return null;	// a player too old to say
-	const tabs = [['audio', 'Audio'], ['sub', 'Subtitles']];
+	const tabs = [['audio', '오디오'], ['sub', '자막']];
 	return html`<section class="box surface card tracks" id="tracks-card" tabindex="-1" aria-label="Audio and subtitles">
 		${here && html`<div class="card-head"><span class="grow"></span><span class="chip ghost"><${Icon} n="laptop" k=${1} />this browser</span></div>`}
 		<div class="seg tabs2" role="tablist">${tabs.map(([k, l]) => html`<button role="tab" id=${'tt-' + k} aria-controls="tracks-panel" aria-selected=${tab === k} onClick=${() => set({ tracksTab: k })}>${l}</button>`)}</div>
@@ -765,14 +765,14 @@ function HandheldAudio({ t }) {
 	if (!list.length) return html`<p class="note pad">This video has no sound.</p>`;
 	if (list.length === 1) return html`<div class="radios"><${TrackRow} on=${true} label=${list[0].label} /></div><p class="note pad">Only one audio track</p>`;
 	const pick = id => { if (id === cur) return; hold(id); sendTrack('SetAudio', list, id).catch(e => { hold(null); errToast(e); }); };
-	return html`<div class="radios" role="radiogroup" aria-label="Audio track">${list.map(a => html`<${TrackRow} on=${a.id === cur} label=${a.label} onClick=${() => pick(a.id)} />`)}</div>`;
+	return html`<div class="radios" role="radiogroup" aria-label="오디오 트랙">${list.map(a => html`<${TrackRow} on=${a.id === cur} label=${a.label} onClick=${() => pick(a.id)} />`)}</div>`;
 }
 function HandheldSubs({ t }) {
 	const list = t.sub || [];
 	const [cur, hold] = useChosen(t.sid || 0);
 	const [styleOpen, setStyleOpen] = useState(false);
 	const pick = id => { if (id === cur) return; hold(id); sendTrack('SetSub', list, id).catch(e => { hold(null); errToast(e); }); };
-	return html`${list.length ? html`<div class="radios" role="radiogroup" aria-label="Subtitles">
+	return html`${list.length ? html`<div class="radios" role="radiogroup" aria-label="자막">
 			<${TrackRow} on=${!cur} label="Off" onClick=${() => pick(0)} />
 			${list.map(x => html`<${TrackRow} on=${x.id === cur} label=${x.label} sub=${x.forced ? 'Forced' : x.external ? 'From a file beside the video' : ''} onClick=${() => pick(x.id)} />`)}</div>`
 		: html`<p class="note pad">No subtitles in this file</p>`}
@@ -814,7 +814,7 @@ function BrowserAudio() {
 	const pick = i => { if (why(i)) { setWant(want === i ? -1 : i); return; } setWant(-1); chooseAudio(i); };
 	const subOf = (a, i) => why(i) ? why(i) : switching === i ? 'Switching…' : native ? '' : i === def ? 'Direct Play' : 'Direct Stream';
 	const blocked = want >= 0 && why(want);
-	return html`<div class="radios" role="radiogroup" aria-label="Audio track">${list.map((a, i) => html`<${TrackRow} on=${want >= 0 ? i === want : switching != null ? i === switching : i === playing}
+	return html`<div class="radios" role="radiogroup" aria-label="오디오 트랙">${list.map((a, i) => html`<${TrackRow} on=${want >= 0 ? i === want : switching != null ? i === switching : i === playing}
 			label=${a.label} sub=${subOf(a, i)} tag=${i === playing && switching == null ? 'Playing here' : ''} onClick=${() => pick(i)} />`)}</div>
 		${blocked && html`<div class="track-note"><p class="note">${list[want].label}: ${why(want)}.</p>
 			<button class="btn sm primary" onClick=${() => handoffToHandheld({ a: list[want].i })}><${Icon} n="card" k=${2} />Play this one on the handheld</button></div>`}
@@ -826,7 +826,7 @@ function BrowserSubs() {
 	const text = list.filter(x => x.kind !== 'image'), pics = list.filter(x => x.kind === 'image');
 	const pick = i => { lsSet('bpSubOff', i < 0 ? '1' : '0'); chooseSub(i); };
 	const failed = Object.values(SUBS.failed)[0];
-	return html`${list.length ? html`<div class="radios" role="radiogroup" aria-label="Subtitles">
+	return html`${list.length ? html`<div class="radios" role="radiogroup" aria-label="자막">
 			<${TrackRow} on=${cur < 0} label="Off" onClick=${() => pick(-1)} />
 			${text.map(x => html`<${TrackRow} on=${x.i === cur} label=${x.label} sub=${x.i === cur && SUBS.progress != null ? 'Preparing subtitles… ' + Math.round(SUBS.progress * 100) + '%'
 				: [x.styled ? (SUBS.noAss[x.i] ? 'Styled (ASS), shown plain here' : 'Styled (ASS)') : '', x.external ? 'From a file beside the video' : ''].filter(Boolean).join(' · ')} onClick=${() => pick(x.i)} />`)}
@@ -835,7 +835,7 @@ function BrowserSubs() {
 		${failed && html`<p class="note pad err" role="alert">${failed}</p>`}
 		${pics.length > 0 && html`<div class="track-note"><button class="btn sm" onClick=${() => handoffToHandheld()}><${Icon} n="card" k=${2} />Watch on handheld</button></div>`}
 		<div class="substyle here">
-			<div class="ss-row"><div class="ss-lab" id="cue-size">Size</div><div class="chips" role="radiogroup" aria-labelledby="cue-size">${CUE_SIZES.map(([k, l]) => html`<button class="chipbtn" role="radio" aria-checked=${cueStyle.size === k} onClick=${() => setCueStyle('size', k)}>${l}</button>`)}</div></div>
+			<div class="ss-row"><div class="ss-lab" id="cue-size">크기</div><div class="chips" role="radiogroup" aria-labelledby="cue-size">${CUE_SIZES.map(([k, l]) => html`<button class="chipbtn" role="radio" aria-checked=${cueStyle.size === k} onClick=${() => setCueStyle('size', k)}>${l}</button>`)}</div></div>
 			<div class="ss-row"><div class="ss-lab" id="cue-pos">Position</div><div class="chips" role="radiogroup" aria-labelledby="cue-pos">${[['bottom', 'Bottom'], ['raised', 'Raised']].map(([k, l]) => html`<button class="chipbtn" role="radio" aria-checked=${cueStyle.pos === k} onClick=${() => setCueStyle('pos', k)}>${l}</button>`)}</div></div>
 			<p class="note">${SUBS.ass ? 'These subtitles are styled (ASS): they keep their own look. Size and position apply to plain ones (SRT, VTT…).' : 'How subtitles look in this browser, on this device.'}</p></div>`;
 }
@@ -843,7 +843,7 @@ function BrowserSubs() {
 /* ---- sound: equalizer and effects ---- */
 const BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const bandLabel = f => f >= 1000 ? f / 1000 + 'k' : '' + f;
-const FX = [['none', 'None'], ['room', 'Room'], ['hall', 'Concert hall'], ['church', 'Church'], ['cave', 'Cave'], ['wide', 'Wide stereo'], ['headphones', 'Headphones']];
+const FX = [['none', '없음'], ['room', '여유 공간'], ['hall', 'Concert hall'], ['church', 'Church'], ['cave', 'Cave'], ['wide', 'Wide stereo'], ['headphones', 'Headphones']];
 const dbText = g => (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toFixed(1);
 // a song in this browser: the equalizer and effects are the handheld's
 function SoundHere() {
@@ -876,13 +876,13 @@ function SoundCard({ v }) {
 	const vid = v.kind === 'video';
 	const presets = store.eq || [{ name: 'Flat' }];
 	const cd = eq.preset === '', fx = sn && sn.fx || 'none';
-	return html`<section class="box surface card sound" aria-label="Equalizer" aria-disabled=${vid ? 'true' : undefined}>
-		<div class="eqhead"><h2>Equalizer</h2>
-			<button class="btn sm ghost" disabled=${vid} onClick=${() => { holdGains(Array(10).fill(0)); post('/api/eq', { preset: 'Flat' }).catch(() => {}); }}>Reset</button>
+	return html`<section class="box surface card sound" aria-label="이퀄라이저" aria-disabled=${vid ? 'true' : undefined}>
+		<div class="eqhead"><h2>이퀄라이저</h2>
+			<button class="btn sm ghost" disabled=${vid} onClick=${() => { holdGains(Array(10).fill(0)); post('/api/eq', { preset: 'Flat' }).catch(() => {}); }}>초기화</button>
 			<button class=${'ib sm' + (eq.on ? ' on' : '')} role="switch" aria-checked=${!!eq.on} aria-label="Equalizer on" disabled=${vid} onClick=${() => post('/api/eq', { on: eq.on ? 0 : 1 }).catch(e => errToast(e))}><${Icon} n=${eq.on ? 'box-on' : 'box'} k=${2} /></button></div>
 		${vid && html`<p class="note" style="margin-bottom:var(--s3)">Sound changes music only.</p>`}
 		<div class=${vid ? 'greyed' : ''} inert=${vid ? true : undefined}>
-			<div class="chips" role="radiogroup" aria-label="Preset">${cd && html`<button class="chipbtn" role="radio" aria-checked="true">Custom</button>`}${presets.map(p => html`<button class="chipbtn" role="radio" aria-checked=${eq.preset === p.name} onClick=${() => post('/api/eq', { preset: p.name }).catch(x => errToast(x))}>${p.name}</button>`)}</div>
+			<div class="chips" role="radiogroup" aria-label="프리셋">${cd && html`<button class="chipbtn" role="radio" aria-checked="true">Custom</button>`}${presets.map(p => html`<button class="chipbtn" role="radio" aria-checked=${eq.preset === p.name} onClick=${() => post('/api/eq', { preset: p.name }).catch(x => errToast(x))}>${p.name}</button>`)}</div>
 			<div class=${'eq' + (eq.on ? '' : ' greyed')} role="group" aria-label="Bands">${BANDS.map((f, i) => html`<${EqBand} f=${f} g=${gains[i]} onSet=${val => setGain(i, val)} />`)}</div></div></section>
 	<section class="box surface card" aria-label="Effect"><div class="card-head"><h2>Effect</h2></div>
 		<div class=${vid ? 'greyed' : ''} inert=${vid ? true : undefined}><div class="chips" role="radiogroup" aria-label="Effect">${FX.map(([k, l]) => html`<button class="chipbtn" role="radio" aria-checked=${fx === k} onClick=${() => post('/api/fx', { key: k }).catch(e => errToast(e))}>${l}</button>`)}</div></div></section>`;

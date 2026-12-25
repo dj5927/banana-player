@@ -37,7 +37,7 @@ export function ask(title, sub, opts) {
 	opts = opts || {};
 	return new Promise(res => {
 		openModal(close => html`<${Modal} title=${title} sub=${sub} onClose=${() => { close(); res(null); }}
-			actions=${html`${(opts.buttons || [{ label: 'Cancel', value: null }, { label: opts.ok || 'OK', value: true, cls: 'primary' }]).map(b =>
+			actions=${html`${(opts.buttons || [{ label: '취소', value: null }, { label: opts.ok || 'OK', value: true, cls: 'primary' }]).map(b =>
 				html`<button class="btn ${b.cls || ''}" data-focus=${b.focus ? '1' : undefined} onClick=${() => { close(); res(b.value); }}>${b.label}</button>`)}`}>${opts.body}</${Modal}>`, () => res(null));
 	});
 }

@@ -777,7 +777,7 @@ namespace bp
 		int at = held ? (int)ui.slide.value : ui.pageReader->readerStatus.page;
 		double share = ui.slideShare(SL_MANGA, 0, pages > 1 ? ui.pageReader->readerStatus.page / (double)(pages - 1) : 0);
 		ui.drawTextMid(std::to_string(at + 1), F_SMALL, TEXT, l.from.x + l.from.w / 2, l.from.y + l.from.h / 2, l.from.w, 2);
-		ui.kit->progress(l.track, share, {}, held, held ? "Page " + std::to_string(at + 1) : "");
+		ui.kit->progress(l.track, share, {}, held, held ? "페이지 " + std::to_string(at + 1) : "");
 		ui.drawTextMid(std::to_string(pages), F_SMALL, DIM, l.to.x + l.to.w / 2, l.to.y + l.to.h / 2, l.to.w, 2);
 	}
 
@@ -3106,7 +3106,7 @@ namespace bp
 		m.off = read;
 		if (read) m.note = "읽기";
 		else if (pr && (pr->pages > 0 || pr->page > 0)) m.note = chapterPageLine(pr->page, pr->pages);
-		else if (pages > 0) m.note = std::to_string(pages) + " pages";
+		else if (pages > 0) m.note = std::to_string(pages) + " 페이지";
 		return m;
 	}
 
@@ -3181,7 +3181,7 @@ namespace bp
 		hd.title = series.empty() ? chapter : series;
 		if (!series.empty() && chapter != series) hd.crumb = chapter;
 		auto crumb = [&](const std::string& part) { if (!part.empty()) hd.crumb += (hd.crumb.empty() ? "" : " \xC2\xB7 ") + part; };
-		crumb(st.atEnd ? "the end" : pages > 0 ? "Page " + std::to_string(shown + 1) + " of " + std::to_string(pages) : "");
+		crumb(st.atEnd ? "the end" : pages > 0 ? "페이지 " + std::to_string(shown + 1) + " of " + std::to_string(pages) : "");
 		crumb(MODES[m]);
 		hd.titleFont = F_SMALL;
 		hd.inlineTitle = true;

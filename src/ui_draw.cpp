@@ -105,12 +105,14 @@ namespace bp
 
 	std::vector<std::pair<TTF_Font*, std::string>> Ui::shapeRuns(const std::string& s, int size) const
 	{
-		// (fallback 0 is Fusion Pixel, the CJK font: init lists it first)
+		// Look up the CJK and Korean fallback faces without assuming an optional font loaded.
 		TTF_Font* cjk = nullptr;
+		TTF_Font* kr = nullptr;
 		for (size_t k = 0; k < fallbackFiles.size(); ++k)
-			if (fallbackFiles[k] == FONT_CJK) { cjk = fallbackFont(k, size); break; }
+			if (fallbackFiles[k] == FONT_CJK) cjk = fallbackFont(k, size);
+			else if (fallbackFiles[k] == FONT_KR) kr = fallbackFont(k, size);
 		TTF_Font* ja = cjk && hasKana(s) ? jaFormsFont(size) : nullptr;
-		return fontRuns(s, font(size), fallbacks.size(), [&](size_t k) { return fallbackFont(k, size); }, cjk, ja);
+		return fontRuns(s, font(size), fallbacks.size(), [&](size_t k) { return fallbackFont(k, size); }, cjk, ja, kr);
 	}
 
 	int Ui::textWidth(const std::string& s, int size) const

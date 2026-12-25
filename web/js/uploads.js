@@ -47,7 +47,7 @@ export async function startUpload(entries, dir) {
 	if (free != null && total + SPACE_MARGIN > free) {
 		const fit = []; let used = SPACE_MARGIN;
 		for (const e of list) if (used + e.file.size <= free) { fit.push(e); used += e.file.size; }
-		const r = await ask('Not enough space on ' + dirLabel(dir), `These files need ${fmtSize(total)}; there's ${fmtSize(free)} free.`, fit.length ? { buttons: [{ label: 'Cancel', value: null }, { label: 'Upload what fits', value: true, cls: 'primary' }] } : { buttons: [{ label: 'OK', value: null, cls: 'primary' }] });
+		const r = await ask('Not enough space on ' + dirLabel(dir), `These files need ${fmtSize(total)}; there's ${fmtSize(free)} free.`, fit.length ? { buttons: [{ label: '취소', value: null }, { label: 'Upload what fits', value: true, cls: 'primary' }] } : { buttons: [{ label: 'OK', value: null, cls: 'primary' }] });
 		if (!r || !fit.length) return;
 		list = fit;
 	}

@@ -158,7 +158,7 @@ namespace bp
 		TTF_Font* f = fonts[slot] ? fonts[slot] : fonts[0];
 		if (!f || cp < 0x20 || TTF_GlyphIsProvided32(f, cp)) return f;
 		// The non-pixel options choose a smooth Korean face before Fusion Pixel.
-		// Custom fonts may fill other missing characters, but pixel modes keep their pixel fallback.
+		// The selected user font is the primary face; non-Korean and pixel fallback rules stay unchanged.
 		bool pixel = style.font == TXT_FONT_PIXEL || style.font == TXT_FONT_CJK;
 		auto tryFont = [&](int i, const std::string& path) -> TTF_Font* {
 			auto& list = fallbacks[{i, slot}];
@@ -171,13 +171,13 @@ namespace bp
 			}
 			return list[0] && TTF_GlyphIsProvided32(list[0], cp) ? list[0] : nullptr;
 		};
-		if (!pixel)
+		const bool hangul = (cp >= 0xAC00 && cp <= 0xD7AF) || (cp >= 0x1100 && cp <= 0x11FF)
+			|| (cp >= 0x3130 && cp <= 0x318F);
+		if (!pixel && hangul)
 		{
 			if (style.font == TXT_FONT_SERIF || style.font == TXT_FONT_RIDI)
 				if (auto* ko = tryFont(-1, fontsDir + "/RIDIBatang.otf")) return ko;
 			if (auto* ko = tryFont(-2, fontsDir + "/NanumGothic-Regular.ttf")) return ko;
-			for (size_t i = 0; i < userFonts.size(); ++i)
-				if (auto* u = tryFont(-3 - (int)i, userFonts[i])) return u;
 		}
 		for (int i = 0; i < FALLBACK_COUNT; i++)
 		{

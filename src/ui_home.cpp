@@ -118,12 +118,12 @@ namespace bp
 				if (d && d->position > 0)
 				{
 					it.at = pages ? "page " + std::to_string((int)d->position + 1) : std::to_string((int)std::lround(d->duration * 100)) + "%";
-					it.sub = pages ? "Page " + std::to_string((int)d->position + 1) + " / " + std::to_string((int)d->duration) : it.at + " read";
+					it.sub = pages ? "페이지 " + std::to_string((int)d->position + 1) + " / " + std::to_string((int)d->duration) : it.at + " read";
 					it.frac = pages ? (d->position + 1) / d->duration : d->duration;
 				}
 				else
 				{
-					it.sub = pages ? std::to_string((int)d->duration) + " pages" : "시작 전";
+					it.sub = pages ? std::to_string((int)d->duration) + " 페이지" : "시작 전";
 					it.frac = 0;
 				}
 				std::string w = ui.whereOf(parentFolder(path));

@@ -452,15 +452,15 @@ namespace bp
 		findJob.reset();
 		if (j->t.joinable()) j->t.join();
 		docNoteAt = SDL_GetTicks();
-		if (j->cancel) { docNote = "Find stopped"; return; }
+		if (j->cancel) { docNote = "검색 중지"; return; }
 		if (!j->hit)
 		{
-			docNote = "No \u201C" + j->query + "\u201D in this " + (j->epub ? "book" : "text");
+			docNote = "찾을 수 없음: “" + j->query + "\u201D in this " + (j->epub ? "book" : "text");
 			return;
 		}
 		textCmds.push_back({j->back ? TextReader::JumpToLast : TextReader::JumpTo, (double)j->found, (int64_t)SDL_GetTicks()});
 		findOn = true;
-		docNote = "Found \u201C" + j->query + "\u201D";
+		docNote = "찾음: “" + j->query + "\u201D";
 		fprintf(stderr, "docs: found at %llu\n", (unsigned long long)j->found);
 	}
 
@@ -611,7 +611,7 @@ namespace bp
 	void Ui::Docs::docBookmarkHere(Player& p)
 	{
 		for (int i : docMarksHere())
-			if (docMarks[i].id == textStatus.place) { p.osd("There's a bookmark here already", 1500); return; }
+			if (docMarks[i].id == textStatus.place) { p.osd("이미 이 위치에 책갈피가 있습니다", 1500); return; }
 		DocMark m;
 		m.path = docPath;
 		m.id = textStatus.place;
@@ -685,7 +685,7 @@ namespace bp
 		ui.fill({0, 0, W, H}, BG);
 		ui.fill({0, 60, W, 2}, RULE);
 		Kit& k = *ui.kit;
-		ui.drawTextMid(marks ? "책갈피" : contents ? "목차" : "Text options", F_P20, ACCENT, 24, 32, 400);
+		ui.drawTextMid(marks ? "책갈피" : contents ? "목차" : "텍스트 옵션", F_P20, ACCENT, 24, 32, 400);
 		auto here = docMarksHere();
 		int shown = (H - MENU_TOP - 40) / MENU_ROW_H;
 		int n = marks ? (int)here.size() + 1 : contents ? contentsCount() : (int)docMenuRows().size();
@@ -706,7 +706,7 @@ namespace bp
 			if (marks && i == 0)
 			{
 				m.glyph = &G_PLUS;
-				m.name = "Add a bookmark here";
+				m.name = "현재 위치에 책갈피 추가";
 			}
 			else if (marks)
 			{
@@ -1303,7 +1303,7 @@ namespace bp
 		for (int i = 0; i < (int)textStatus.contents.size(); i++)
 			if (textStatus.contents[i].second.first <= textStatus.place &&
 				(ci < 0 || textStatus.contents[i].second.first > textStatus.contents[ci].second.first)) ci = i;
-		if (ci >= 0) s.note = "Chapter " + std::to_string(ci + 1) + " of " + std::to_string((int)textStatus.contents.size());
+		if (ci >= 0) s.note = "챕터 " + std::to_string(ci + 1) + " of " + std::to_string((int)textStatus.contents.size());
 		s.share = textStatus.fraction;
 		s.keys[0] = {&G_CHAPTERS, "목차", "Y", ""};
 		s.keys[1] = {&G_PAGE, "텍스트", "START", ""};
@@ -1437,7 +1437,7 @@ namespace bp
 			{
 				int alpha = since < DOC_NOTICE_MS - 600 ? 255 : (int)(255 * (DOC_NOTICE_MS - since) / 600);
 				std::string text = note ? docNote + (findOn ? "  \xC2\xB7  R next, L back" : "")
-					: std::string(textStatus.noticeDir > 0 ? "Next page" : "Previous page");	// (the page's % is just below it)
+					: std::string(textStatus.noticeDir > 0 ? "다음 페이지" : "이전 페이지");	// (the page's % is just below it)
 				if (SDL_Surface* sf = TTF_RenderUTF8_Blended(ui.fonts[0], text.c_str(), TEXT))
 				{
 					if (SDL_Texture* t = SDL_CreateTextureFromSurface(ui.ren, sf))
@@ -1467,7 +1467,7 @@ namespace bp
 				struct Line { std::string text; int size; SDL_Color ink; };
 				Line lines[3] = {{"책 모드", 1, ACCENT},
 					{std::string("Hold it with the top screen on the ") + (textStatus.book == MANGA_BOOK_RIGHT ? "right" : "left"), 0, TEXT},
-					{"Tap the middle: options \xC2\xB7 B: back to scroll", 0, DIM}};
+					{"가운데 터치: 옵션 · B: 스크롤로 돌아가기", 0, DIM}};
 				bool cw = textStatus.book != MANGA_BOOK_RIGHT;	// (MANGA_BOOK_LEFT: the page turned clockwise)
 				int cx = pw / 2, cy = ph / 2;
 				// the box upright is 420 x 150 units: on the panel, its sides swapped
@@ -1528,8 +1528,8 @@ namespace bp
 		else
 		{
 			ui.drawTextMid("드래그하여 스크롤", 1, DIM, W / 2, pad.y + pad.h / 2 - 14, 0, 2);
-			ui.drawTextMid("Tap: the upper half back, the lower half on", 0, DIM_ON, W / 2, pad.y + pad.h / 2 + 14, 0, 2);
-			if (textStatus.atEnd) ui.drawTextMid("The end", 0, ACCENT, W / 2, pad.y + pad.h - 20, 0, 2);
+			ui.drawTextMid("터치: 위쪽 이전, 아래쪽 다음", 0, DIM_ON, W / 2, pad.y + pad.h / 2 + 14, 0, 2);
+			if (textStatus.atEnd) ui.drawTextMid("끝", 0, ACCENT, W / 2, pad.y + pad.h - 20, 0, 2);
 		}
 		// each with its key under it (as the photo viewer's), so Book is seen to be there
 		struct { const char* label; const char* key; bool off; } btns[5] = {
@@ -1619,10 +1619,10 @@ namespace bp
 		int pages = ui.pageReader->readerStatus.pages;
 		bool strip = ui.pageReader->readerStatus.mode == MANGA_STRIP;
 		if (pages > 0)
-			hd.crumb = "Page " + std::to_string(pagesShown() + 1) + " of " + std::to_string(pages);
+			hd.crumb = "페이지 " + std::to_string(pagesShown() + 1) + " of " + std::to_string(pages);
 		if (ui.pageReader->readerStatus.zoomPct != 100)
 			hd.crumb += std::string(hd.crumb.empty() ? "" : "  \xC2\xB7  ") + std::to_string(ui.pageReader->readerStatus.zoomPct) + "%";
-		if (!strip && pages > 0) hd.crumb += std::string("  \xC2\xB7  ") + (p.settings.mangaFit == MANGA_FIT_WIDTH ? "Fit width" : "Fit page");
+		if (!strip && pages > 0) hd.crumb += std::string("  \xC2\xB7  ") + (p.settings.mangaFit == MANGA_FIT_WIDTH ? "너비 맞춤" : "페이지 맞춤");
 		if (hd.crumb.empty()) hd.crumb = fileName(docPath);
 		hd.titleFont = F_SMALL;
 		hd.inlineTitle = true;
@@ -1648,7 +1648,7 @@ namespace bp
 		drawPagesSlider(l);
 		drawPagesKeys(p);
 		if (strip) k.hints({{"LEFT/RIGHT", "스크롤"}, {"L/R", "페이지"}, {"UP/DOWN", "확대"}, {"X", "더 보기"}, {"B", "닫기"}});
-		else k.hints({{"LEFT/RIGHT", "Through the page"}, {"L/R", "페이지"}, {"UP/DOWN", "확대"}, {"A", "200%"}, {"X", "더 보기"}, {"B", "닫기"}});
+		else k.hints({{"LEFT/RIGHT", "페이지 이동"}, {"L/R", "페이지"}, {"UP/DOWN", "확대"}, {"A", "200%"}, {"X", "더 보기"}, {"B", "닫기"}});
 		// the Pages sheet over all of it
 		if (ui.pageReader->mangaPages) ui.pageReader->drawMangaPages(p);
 	}
@@ -1758,7 +1758,7 @@ namespace bp
 		if (ui.pageReader->readerStatus.failedHere)
 			ui.drawTextMid("페이지 로딩 실패 · A: 다시 시도", F_I12, DANGER, pan.x + pan.w / 2, pan.y + pan.h - 16, pan.w - 16, 2);
 		// how the finger works it, under the keys
-		ui.drawTextMid("Drag the box to look around.", F_I12, DIM, l.help.x, l.help.y + 10, l.help.w);
+		ui.drawTextMid("상자를 드래그하여 이동하세요.", F_I12, DIM, l.help.x, l.help.y + 10, l.help.w);
 		ui.drawTextMid("Double-tap: 200% and back.", F_I12, DIM, l.help.x, l.help.y + 30, l.help.w);
 	}
 
@@ -1769,7 +1769,7 @@ namespace bp
 		int at = pagesShown();
 		double share = ui.slideShare(SL_DOC, 0, pages > 1 ? at / (double)(pages - 1) : 0);
 		ui.drawTextMid(std::to_string(at + 1), F_SMALL, TEXT, l.from.x + l.from.w / 2, l.from.y + l.from.h / 2, l.from.w, 2);
-		ui.kit->progress(l.track, share, {}, ui.slideHeld(SL_DOC), ui.slideHeld(SL_DOC) ? "Page " + std::to_string(at + 1) : "");
+		ui.kit->progress(l.track, share, {}, ui.slideHeld(SL_DOC), ui.slideHeld(SL_DOC) ? "페이지 " + std::to_string(at + 1) : "");
 		ui.drawTextMid(std::to_string(pages), F_SMALL, DIM, l.to.x + l.to.w / 2, l.to.y + l.to.h / 2, l.to.w, 2);
 	}
 
@@ -1918,7 +1918,7 @@ namespace bp
 		const PageReader::ReaderStatus& st = ui.pageReader->readerStatus;
 		if (!st.open || st.pages <= 0) return;
 		docMarksLoad();
-		std::string page = "Page " + std::to_string(st.page + 1);
+		std::string page = "페이지 " + std::to_string(st.page + 1);
 		for (int i : docMarksHere())
 			if ((int)docMarks[i].id == st.page)
 			{
@@ -1935,7 +1935,7 @@ namespace bp
 		docMarks.push_back(m);
 		docMarksSave();
 		// said over the page on the top panel (the reader's own note: mpv's is under the pages)
-		ui.pageReader->topNote = {page + " bookmarked", "Y · 페이지 목록에서 책갈피 확인", 2400};
+		ui.pageReader->topNote = {page + " 책갈피", "Y · 페이지 목록에서 책갈피 확인", 2400};
 	}
 
 	void Ui::Docs::openPagesMore(Player&)
@@ -1947,7 +1947,7 @@ namespace bp
 			if (ui.page != Page::DocPages || docPath != path) return m;
 			m.glyph = isPdfName(path) ? &G_PDF : &G_COMIC;
 			m.title = ui.pageReader->mangaReadChapterTitle.empty() ? fileName(path) : ui.pageReader->mangaReadChapterTitle;
-			if (ui.pageReader->readerStatus.pages > 0) m.note = std::to_string(ui.pageReader->readerStatus.pages) + " pages";
+			if (ui.pageReader->readerStatus.pages > 0) m.note = std::to_string(ui.pageReader->readerStatus.pages) + " 페이지";
 			// a browser's page first, while it differs from this one
 			if (foreignShown()) m.rows.push_back({&G_BOOKMARK, foreignLabel(), "", "", [this](Player&) { foreignGo(); return false; }});
 			{
@@ -1969,7 +1969,7 @@ namespace bp
 			}});
 			std::string light = ui.lightNote(pl);
 			m.rows.push_back({&G_SUN, "밝기 및 필터", light.empty() ? "끔" : light, "", [this](Player&) { ui.openLight(); return false; }});
-			m.rows.push_back({&G_GEAR, "Reading settings", "", "", [this](Player& p) {
+			m.rows.push_back({&G_GEAR, "읽기 설정", "", "", [this](Player& p) {
 				ui.openSettings(p, true);	// (B comes back to the page)
 				ui.settingsPage->openGroup(GROUP_READING, &p);
 				return false;
@@ -2078,7 +2078,7 @@ namespace bp
 			Kit::SheetHead head;
 			head.glyph = &G_EYE;
 			head.title = "보기";
-			head.note = "Kept for the next document";
+			head.note = "다음 문서에도 유지됩니다";
 			k.sheet(s, head);
 			const PageReader::ReaderStatus& st = ui.pageReader->readerStatus;
 			{
@@ -2095,7 +2095,7 @@ namespace bp
 				Kit::SettingRow sr;
 				sr.label = label;
 				sr.off = rowOff(id);
-				sr.value = !sr.off ? value : id == ROW_HINGE ? "전체 화면 전용" : "Single page only";
+				sr.value = !sr.off ? value : id == ROW_HINGE ? "전체 화면 전용" : "한 페이지씩 표시";
 				sr.focused = cursor == id;
 				k.settingRow(s.row(id), sr);
 			};

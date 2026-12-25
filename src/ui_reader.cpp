@@ -260,8 +260,8 @@ namespace bp
 		int pages = readerStatus.pages, at = held ? (int)ui.slide.value : readerStatus.page;
 		ui.drawTextMid(n.title, F_P16, TEXT, l.title.x, l.title.y + l.title.h / 2, l.title.w);
 		if (pages > 0)
-			ui.drawTextMid((n.chapter.empty() ? "" : n.chapter + " \xC2\xB7 ") + "Page " + std::to_string(at + 1) + " of " + std::to_string(pages), F_SMALL, DIM, l.page.x + l.page.w, l.page.y + l.page.h / 2, l.page.w, 1);
-		k.progress(l.track, ui.slideShare(n.slider, 0, pages > 1 ? at / (double)(pages - 1) : 0), {}, held, held ? "Page " + std::to_string(at + 1) : "");
+			ui.drawTextMid((n.chapter.empty() ? "" : n.chapter + " \xC2\xB7 ") + "페이지 " + std::to_string(at + 1) + " of " + std::to_string(pages), F_SMALL, DIM, l.page.x + l.page.w, l.page.y + l.page.h / 2, l.page.w, 1);
+		k.progress(l.track, ui.slideShare(n.slider, 0, pages > 1 ? at / (double)(pages - 1) : 0), {}, held, held ? "페이지 " + std::to_string(at + 1) : "");
 		static const Glyph* const GLYPHS[FN_KEYS] = {&G_PREV, &G_LEFT, &G_RIGHT, &G_NEXT, &G_BLOCKS, &G_EYE, &G_FULL};
 		static const char* const LABELS[FN_KEYS] = {"챕터", "페이지", "페이지", "챕터", "페이지", "보기", "한 화면"};
 		static const char* const CAPS[FN_KEYS] = {"L2", "L", "R", "R2", "Y", "START", "SELECT"};
@@ -293,7 +293,7 @@ namespace bp
 
 	std::vector<std::string> Ui::PageReader::mangaPagesTabLabels() const
 	{
-		return {"Pages " + std::to_string(readerStatus.pages), "Bookmarks " + std::to_string(pageMarks.size())};
+		return {"페이지 " + std::to_string(readerStatus.pages), "책갈피 " + std::to_string(pageMarks.size())};
 	}
 
 	void Ui::PageReader::mpCentre()
@@ -520,7 +520,7 @@ namespace bp
 		k.tabs(lay::pagesTabs(ps), mangaPagesTabLabels(), mangaPagesTab);
 		{
 			Rect hd = ps.sheet.head;
-			ui.drawTextMid("You are on page " + std::to_string(mangaPagesHere + 1), F_I12, DIM, hd.x + hd.w, hd.y + hd.h / 2, 200, 1);
+			ui.drawTextMid("현재 페이지: " + std::to_string(mangaPagesHere + 1), F_I12, DIM, hd.x + hd.w, hd.y + hd.h / 2, 200, 1);
 		}
 		if (pages <= 0)
 		{

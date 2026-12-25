@@ -387,8 +387,8 @@ namespace bp
 		bool on = mangaStore->toggleBookmark(ui.pageReader->mangaReadSeriesId, ui.pageReader->mangaReadChapterId, st.page);
 		mangaSave();
 		// said over the page on the top panel (the reader's own note: mpv's is under the pages)
-		std::string page = "Page " + std::to_string(st.page + 1);
-		if (on) ui.pageReader->topNote = {page + " bookmarked", "Y · 페이지 목록에서 책갈피 확인", 2400};
+		std::string page = "페이지 " + std::to_string(st.page + 1);
+		if (on) ui.pageReader->topNote = {page + " 책갈피", "Y · 페이지 목록에서 책갈피 확인", 2400};
 		else if (had) ui.pageReader->topNote = {"책갈피 삭제됨", page, 1500};
 		else ui.pageReader->topNote = {"No room for another bookmark", "This chapter has " + std::to_string(MangaStore::MAX_MARKS), 2200};
 	}

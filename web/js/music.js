@@ -15,10 +15,10 @@ import { backToResults } from './search.js';
 // tab of the dashboard: it is Music's third view there too"). The data is the index's (/api/library, its
 // ?album= and ?artist= pages for the one under the tap).
 const VIEWS = [
-	{ k: 'albums', label: 'Albums' },
-	{ k: 'artists', label: 'Artists' },
-	{ k: 'folders', label: 'Folders' },
-	{ k: 'playlists', label: 'Playlists' },
+	{ k: 'albums', label: '앨범' },
+	{ k: 'artists', label: '아티스트' },
+	{ k: 'folders', label: '폴더' },
+	{ k: 'playlists', label: '재생 목록' },
 ];
 
 // Play and Shuffle for a whole list (an album's, an artist's): from the tapped song, or a random one with the
@@ -41,8 +41,8 @@ function OneList({ data, kind, index, song, results, onBack }) {
 		<div class="onehead box surface">
 			<span class="tile art-lg"><${Art} src=${kind === 'album' ? coverUrl(song || (data && data.albums[index] ? data.albums[index].song : '')) : ''} seed=${page.title} kind="audio" k=${4} /></span>
 			<div class="grow"><h2 class="clamp2">${page.title}</h2><div class="dim" style="margin-top:6px">${page.sub}</div>
-				<div class="acts" style="margin-top:14px"><button class="btn primary" onClick=${() => play(0, false)}><${Icon} n="play" k=${2} />Play</button>
-					<button class="btn" onClick=${() => play(0, true)}><${Icon} n="shuffle" k=${2} />Shuffle</button></div></div></div>
+				<div class="acts" style="margin-top:14px"><button class="btn primary" onClick=${() => play(0, false)}><${Icon} n="play" k=${2} />재생</button>
+					<button class="btn" onClick=${() => play(0, true)}><${Icon} n="shuffle" k=${2} />무작위 재생</button></div></div></div>
 		<div class="box surface listbox"><ul class="flist">${page.songs.map((x, i) => html`<li class=${'frow' + (x.p === now ? ' cur' : '')} key=${x.p}>
 			<button class="main-btn" aria-label=${'Play ' + x.title} onClick=${() => play(i, false)}>
 				<span class="tile xs dim-tile">${x.track || ''}</span>
@@ -69,7 +69,7 @@ function MusicFolders() {
 	const label = f => dir ? f.n : (page.folders.length > 1 ? 'SD' + (+f.p.split('/')[0] + 1) + ' \u00b7 ' : '') + f.n;
 	if (!page.folders.length && !songs.length) return html`<${Empty} icon="note" title="No music here" sub=${dir ? 'This folder has no songs.' : 'Music folders at the top of either card are listed here.'} />`;
 	return html`<div class="box surface listbox"><ul class="flist">
-		${dir && html`<li class="frow"><button class="main-btn" aria-label="Up one folder" onClick=${() => go(page.up || '')}><span class="tile folder"><${Icon} n="left" k=${2} /></span><span class="grow"><div class="fn ell">${page.name}</div><div class="fm">Up</div></span></button></li>`}
+		${dir && html`<li class="frow"><button class="main-btn" aria-label="Up one folder" onClick=${() => go(page.up || '')}><span class="tile folder"><${Icon} n="left" k=${2} /></span><span class="grow"><div class="fn ell">${page.name}</div><div class="fm">위로</div></span></button></li>`}
 		${page.folders.map(f => html`<li class="frow" key=${f.p}><button class="main-btn" aria-label=${'Open ' + f.n} onClick=${() => go(f.p)}>
 			<span class="tile folder"><${Icon} n="folder" k=${2} /></span>
 			<span class="grow"><div class="fn ell">${label(f)}</div><div class="fm">${plural(f.count, 'song', 'songs')}</div></span></button><${Icon} n="right" k=${2} cls="chev" /></li>`)}
@@ -100,18 +100,18 @@ export function Music() {
 	useEffect(() => { if (s.libTick) get('/api/library', null, { quiet: true }).then(setData).catch(() => {}); }, [s.libTick]);
 	const v = view();
 	if (one) return html`<${OneList} data=${data} kind=${one.kind} index=${one.index} song=${one.song} results=${!!one.back} onBack=${() => { const b = one.back; setOne(null); if (b) backToResults(b); }} />`;
-	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>Music</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
-	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>Music</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
+	if (err) return html`<div class="page"><div class="phead"><div class="row"><h1>음악</h1><${AppMenu} /></div></div><div class="banner box surface">${err}</div></div>`;
+	if (!data) return html`<div class="page"><div class="phead"><div class="row"><h1>음악</h1><${AppMenu} /></div></div><${Skeleton} /></div>`;
 	const reading = data.gen === 0;
 	const noFolder = !reading && !data.musicFrom;
 	const albums = data.albums || [], artists = data.artists || [];
 	// the empty Music page's upload: the same as the header's (the card is asked, the folder is made)
 	const upMusic = () => uploadToSection('music', data.cards);
 	return html`<div class="page">
-		<div class="phead"><div class="row">${from && vk === 'folders' && html`<button class="ib" aria-label="Back to the results" title="Back to the results" onClick=${() => backToResults(from)}><${Icon} n="left" k=${2} /></button>`}<h1>Music</h1><${SectionUpload} kind="music" cards=${data.cards} /><${AppMenu} /></div>
+		<div class="phead"><div class="row">${from && vk === 'folders' && html`<button class="ib" aria-label="Back to the results" title="Back to the results" onClick=${() => backToResults(from)}><${Icon} n="left" k=${2} /></button>`}<h1>음악</h1><${SectionUpload} kind="music" cards=${data.cards} /><${AppMenu} /></div>
 			<div class="chips" role="tablist" aria-label="Views">${VIEWS.map(w => html`<button class="chipbtn" role="tab" aria-pressed=${vk === w.k} onClick=${() => setView(w.k)}>${w.label} ${w.k === 'albums' ? albums.length : w.k === 'artists' ? artists.length : w.k === 'folders' ? '' : (s.pls || []).length}</button>`)}
 				${!noFolder && !reading && vk !== 'playlists' && html`<span class="grow"></span><button class="btn sm" id="play-random" onClick=${playRandom} title="50 songs from your whole library, in a random order"><${Icon} n="shuffle" k=${2} />Play random</button>`}</div></div>
-		${noFolder ? html`<${Empty} icon="note" title="No music here yet" sub="Albums and artists come from a folder named Music at the top of either card. Upload into it and they appear here." button="Upload to Music" onClick=${upMusic} />`
+		${noFolder ? html`<${Empty} icon="note" title="음악이 없습니다" sub="Albums and artists come from a folder named Music at the top of either card. Upload into it and they appear here." button="Upload to Music" onClick=${upMusic} />`
 			: reading ? html`<${Banner} title="Reading the cards…" />`
 			: vk === 'albums' ? html`<div class="lib-grid">${albums.map((a, i) => html`<button class="lib-tile" key=${a.i} onClick=${() => setOne({ kind: 'album', index: a.i })} aria-label=${'Open ' + a.name}>
 				<span class="tile art-sq"><${Art} src=${coverUrl(a.song)} seed=${a.song} kind="audio" k=${5} /></span>

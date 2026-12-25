@@ -141,7 +141,7 @@ namespace bp
 				const int cjkPt = std::max(12, (int)std::lround(units * k / 12.0f) * 12);
 				auto fallback = [&](size_t i) { return fileFont(fonts, FALLBACKS[i], i == 1 ? cjkPt : pt); };
 				TTF_Font* ja = hasKana(s) ? fileFont(fonts, FONT_JA_FORMS, cjkPt) : nullptr;
-				return fontRuns(s, font(f, units), sizeof FALLBACKS / sizeof FALLBACKS[0], fallback, fallback(1), ja);
+				return fontRuns(s, font(f, units), sizeof FALLBACKS / sizeof FALLBACKS[0], fallback, fallback(1), ja, fallback(0));
 			}
 			int textW(Face f, float units, const std::string& s) const
 			{
